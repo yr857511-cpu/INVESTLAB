@@ -3537,6 +3537,13 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 
 /* 시장 하위 탭(환율·금리·암호화폐·원자재): PC도 칸 크기 같게 */
 @media(min-width:761px){ .mkt-subtabs{display:inline-grid !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;} .mkt-subtabs button{justify-content:center;text-align:center;} }
+
+#v-settings .set-links .urlrow,#view-settings .set-links .urlrow{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+#v-settings .set-links .btn.small,#view-settings .set-links .btn.small{width:100%;justify-content:center;white-space:nowrap;padding:0 8px !important;}
+@media(max-width:760px){
+ #v-settings .set-links .urlrow,#view-settings .set-links .urlrow{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #v-settings .set-links .btn.small:last-child:nth-child(odd),#view-settings .set-links .btn.small:last-child:nth-child(odd){grid-column:1/-1;}
+}
 </style>
 </head>
 <body>
