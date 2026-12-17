@@ -4068,6 +4068,11 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
         <input type="file" id="importSettingsInput" accept="application/json" hidden>
         <span class="hint" id="importSettingsHint" style="padding:0;"></span>
       </div>
+      <div class="set-row set-backup">
+        <span class="set-row-title set-t2">📥 토스증권 내역</span>
+        <button class="btn small" id="tossImportBtn" type="button">가져오기</button>
+        <input type="file" id="tossImportInput" accept="application/pdf,.pdf" multiple hidden>
+      </div>
     </div>
     <div class="section-title set-sec">내 돈 입력</div>
     <div class="set-group">
@@ -15782,6 +15787,238 @@ if("serviceWorker" in navigator && (location.protocol==="https:" || location.hos
   });
 }
 
+/* 토스증권 거래내역서 PDF 가져오기: 앱 안에서 PDF 글자를 읽어(pdf.js, 누를 때만 불러옴)
+   매매·배당·환전 기록을 "메인 계좌"에 합친다. 같은 PDF를 또 넣거나 기간이 겹쳐도
+   기록마다 내용으로 만든 번호(tp-)로 걸러서 두 번 들어가지 않는다. */
+var TOSS_PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+var TOSS_ACCT = "메인 계좌";
+var TOSS_TK = {US25460G2865:"TSLL",US4642875151:"IGV",US74347X8314:"TQQQ",US26923N8193:"NVDX",US92864M3016:"BITX",US88636X8801:"TSYY",US25459W4583:"SOXL",US88636X8561:"CONY",US88636X7324:"MSTY",US74347R2067:"QLD",US46654Q2030:"JEPQ",US46641Q3323:"JEPI",US74347R1077:"SSO",US74347R6696:"USD",US78463V1070:"GLD",US25461A8099:"FBL",US88636W1971:"ORCX",US8085247976:"SCHD",US92864M7983:"ETHU",US38747R7109:"PTIR",US78462F1030:"SPY",US4642875235:"SOXX",US25461A8412:"GGLL",US46152V6627:"SNXX",US88160R1014:"TSLA",US69608A1088:"PLTR",US0378331005:"AAPL",US67066G1040:"NVDA",US0846707026:"BRK-B",US68389X1054:"ORCL",US11135F1012:"AVGO",US5949724083:"MSTR",US0079031078:"AMD",US4581401001:"INTC",KYG651631007:"JOBY",US02079K3059:"GOOGL",US64110L1061:"NFLX",US30303M1027:"META",US5949181045:"MSFT",US46090E1038:"QQQ",US78467X1090:"DIA",US80004C2008:"SNDK",US0231351067:"AMZN",US7731211089:"RKLB",US5951121038:"MU"};
+function tossLoadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise(function(res, rej){
+    var sc = document.createElement("script"); sc.src = TOSS_PDFJS+"pdf.min.js";
+    sc.onload = function(){ if(!window.pdfjsLib) return rej(new Error("no pdfjs")); window.pdfjsLib.GlobalWorkerOptions.workerSrc = TOSS_PDFJS+"pdf.worker.min.js"; res(window.pdfjsLib); };
+    sc.onerror = function(){ rej(new Error("load")); };
+    document.head.appendChild(sc);
+  });
+}
+// PDF 한 개 → 줄 글자 목록(같은 높이의 글자를 왼쪽부터 이어 붙이고, 칸 사이는 넓게 띄움)
+function tossPdfLines(lib, buf){
+  return lib.getDocument({data:new Uint8Array(buf), cMapUrl:TOSS_PDFJS+"cmaps/", cMapPacked:true}).promise.then(function(pdf){
+    var out = [], n = pdf.numPages, chain = Promise.resolve();
+    for(var pi=1; pi<=n; pi++) (function(pi){
+      chain = chain.then(function(){ return pdf.getPage(pi); }).then(function(pg){ return pg.getTextContent(); }).then(function(tc){
+        var rowsY = [];
+        tc.items.forEach(function(it){
+          if(!it.str) return;
+          var y = it.transform[5], x = it.transform[4], r = null;
+          for(var i=0;i<rowsY.length;i++) if(Math.abs(rowsY[i].y-y) < 2.5){ r = rowsY[i]; break; }
+          if(!r){ r = {y:y, it:[]}; rowsY.push(r); }
+          r.it.push({x:x, w:it.width||0, s:it.str});
+        });
+        rowsY.sort(function(a,b){ return b.y-a.y; });
+        rowsY.forEach(function(r){
+          r.it.sort(function(a,b){ return a.x-b.x; });
+          var t = "", end = null, sp = false;
+          r.it.forEach(function(o){
+            if(!o.s.trim()){ sp = true; return; }
+            if(end!=null){ var g = o.x-end; t += g>6 ? "   " : ((g>0.8 || sp) ? " " : ""); }
+            t += o.s; end = o.x+o.w; sp = false;
+          });
+          out.push(t.replace(/\s+$/,""));
+        });
+      });
+    })(pi);
+    return chain.then(function(){ return out; });
+  });
+}
+function tossNum(s){ return parseFloat(String(s).replace(/,/g,"")); }
+function tossHash(s){ var h1 = 5381, h2 = 52711; for(var i=0;i<s.length;i++){ var c = s.charCodeAt(i); h1 = (h1*33) ^ c; h2 = (h2*33) ^ c; } return (h1>>>0).toString(36)+(h2>>>0).toString(36); }
+// 줄 목록 → 달러 거래내역의 행(날짜·구분·이름·ISIN·환율·숫자칸·($)금액)
+function tossParseRows(lines){
+  var rows = [], cur = null, sec = "KRW";
+  var dre = /^(\d{4})\.(\d\d)\.(\d\d)\s+(\S+)\s*(.*)$/;
+  lines.forEach(function(l){
+    l = l.replace(/^\s+/,"");
+    if(/달러\s*거래내역/.test(l)){ sec = "USD"; cur = null; return; }
+    if(/원화\s*거래내역/.test(l)){ sec = "KRW"; cur = null; return; }
+    var m = l.match(dre);
+    if(m){ cur = sec==="USD" ? {date:m[1]+"-"+m[2]+"-"+m[3], kind:m[4], rest:m[5], usd:null, isin:null} : null; if(cur) rows.push(cur); return; }
+    if(!cur) return;
+    var mi = l.match(/\(((?:US|KY)[0-9A-Z]{10})\)/); if(mi) cur.isin = mi[1];
+    var dd = l.match(/\(\$\s*-?[\d,\.]+\)/g);
+    if(dd && !cur.usd) cur.usd = dd.map(function(x){ return tossNum(x.replace(/[()$\s]/g,"")); });
+  });
+  rows.forEach(function(r){
+    var s = " "+r.rest, m = s.match(/\s(\d,\d{3}\.\d{1,2})\s+(.*)$/);
+    var name = m ? s.slice(0, m.index).trim() : s.trim();
+    r.fx = m ? tossNum(m[1]) : null; r.toks = m ? m[2].trim().split(/\s+/) : [];
+    var mi = name.match(/\(((?:US|KY)[0-9A-Z]{10})\)/);
+    if(mi){ r.isin = mi[1]; name = name.slice(0, mi.index).trim(); }
+    r.name = name;
+  });
+  return rows;
+}
+// 행 → 새 거래·환전 기록(기존 기록과 합칠 준비까지)
+function tossBuild(rows){
+  var occ = {}, nm = {}, ev = [], fxr = [];
+  function oid(key){ occ[key] = (occ[key]||0)+1; return "tp-"+tossHash(key+"#"+occ[key]); }
+  rows.forEach(function(r, n){
+    var k = r.kind, u = r.usd||[];
+    if(r.isin && r.name && !/^(이체|환전)/.test(k)) nm[r.isin] = r.name;
+    var base = r.date+"|"+k+"|"+(r.isin||"")+"|"+(r.toks[0]||"")+"|"+(u[0]!=null?u[0]:"")+"|"+(u[1]!=null?u[1]:"");
+    if(k==="구매"||k==="판매"){
+      var q = tossNum(r.toks[0]); if(!(q>0) || u.length<2) return;
+      ev.push({d:r.date, o:n, isin:r.isin, t:k==="구매"?"buy":"sell", q:q, p:u[0]/q, fee:Math.round(Math.abs(u[1]-u[0])*100)/100, fx:r.fx, id:oid(base)});
+    } else if(k==="외화증권배당금입금"){
+      if(u.length<2) return; ev.push({d:r.date, o:n, isin:r.isin, t:"div", amt:u[1], fx:r.fx, id:oid(base)});
+    } else if(k==="해외주식이벤트입고"){
+      var q2 = tossNum(r.toks[0]), krw = tossNum(r.toks[3]);
+      ev.push({d:r.date, o:n, isin:r.isin, t:"buy", q:q2, p:(krw/q2)/r.fx, fee:0, fx:r.fx, memo:"이벤트로 받은 주식", id:oid(base)});
+    } else if(/^주식(분할|병합)(입고|출고)$/.test(k)){
+      ev.push({d:r.date, o:n, isin:r.isin, t:"corp", dir:/출고$/.test(k)?"out":"in", q:tossNum(r.toks[0]), fx:r.fx, split:/분할/.test(k), id:oid(base)});
+    } else if(k==="외화주식병합단주대금"){
+      if(u.length<2) return; ev.push({d:r.date, o:n, isin:r.isin, t:"cash", amt:u[1], fx:r.fx, id:oid(base)});
+    } else if(k==="환전외화입금"||k==="환전외화출금"||k==="환전외화입금취소"){
+      if(!u.length) return; fxr.push({d:r.date, k:k, rate:r.fx, krw:tossNum(r.toks[1]), usd:u[0]});
+    }
+  });
+  // 취소된 환전은 짝을 찾아 같이 뺌
+  var live = [];
+  fxr.forEach(function(f){
+    if(f.k==="환전외화입금취소"){
+      for(var i=live.length-1;i>=0;i--){ var x = live[i]; if(x.k==="환전외화입금" && x.d===f.d && x.rate===f.rate && Math.abs(x.usd-f.usd)<0.01){ live.splice(i,1); break; } }
+    } else live.push(f);
+  });
+  var fxOut = live.map(function(f){ return {id:oid("fx|"+f.d+"|"+f.k+"|"+f.krw+"|"+f.usd+"|"+f.rate), date:f.d, type:f.k==="환전외화입금"?"매수":"매도", krw:f.krw, usd:Math.round(f.usd*100)/100}; });
+  return {ev:ev, fx:fxOut, names:nm};
+}
+// 종목별로 날짜순 재생하면서 분할·병합을 "판 것 + 새 단가로 산 것"(손익 0)으로 바꿈
+function tossTrades(ev, names, existingByKey){
+  var by = {}, out = [], info = {};
+  ev.forEach(function(e){ if(e.isin) (by[e.isin]=by[e.isin]||[]).push(e); });
+  Object.keys(by).forEach(function(isin){
+    var sym = TOSS_TK[isin] || names[isin] || isin, key = TOSS_ACCT+"||"+sym;
+    var list = (existingByKey[key]||[]).slice(), made = [], pend = null, maxQ = 0;
+    function mk(e, type, q, p, amt, fee, memo, idSuf){
+      var t = {id:e.id+(idSuf||""), date:e.d, account:TOSS_ACCT, sym:sym, type:type, currency:"USD", qty:type==="div"?null:q, price:type==="div"?null:p, amount:type==="div"?amt:null, fee:fee||0, fx:e.fx||null, memo:memo||""};
+      made.push(t); list.push(t); if(q) maxQ = Math.max(maxQ, q); return t;
+    }
+    function now(d){ var r = replayTrades(list.filter(function(t){ return t.date<=d; }), 0, 0); return r; }
+    by[isin].sort(function(a,b){ return a.d<b.d?-1:(a.d>b.d?1:a.o-b.o); }).forEach(function(e){
+      if(e.t==="buy") mk(e,"buy",e.q,e.p,null,e.fee,e.memo);
+      else if(e.t==="sell") mk(e,"sell",e.q,e.p,null,e.fee);
+      else if(e.t==="div") mk(e,"div",null,null,Math.round(e.amt*100)/100,0);
+      else if(e.t==="corp"){
+        if(e.dir==="out"){ pend = e; return; }
+        if(!pend) return;
+        var st = now(e.d), avg = st.avg||0, oq = pend.q, nq = e.q, word = e.split?"분할":"병합";
+        mk(pend,"sell",oq,avg,null,0,word+": 이전 주식 정리","s");
+        mk(e,"buy",nq,nq?avg*oq/nq:0,null,0,word+": 새 주식 받음","b");
+        pend = null;
+      } else if(e.t==="cash" && pend){
+        mk(e,"sell",pend.q,e.amt/pend.q,null,0,"병합 후 남은 조각 주식 처분"); pend = null;
+      }
+    });
+    var fin = replayTrades(list, 0, 0);
+    info[sym] = {name:names[isin]||sym, known:!!TOSS_TK[isin], qty:fin.qty, value:fin.qty*fin.avg, maxQ:maxQ, key:key};
+    made.forEach(function(t){ out.push(t); });
+  });
+  return {trades:out, info:info};
+}
+function tossImportFiles(files){
+  if(!files.length) return;
+  toast("PDF 읽는 중…");
+  tossLoadPdfJs().then(function(lib){
+    return Promise.all(files.map(function(f){ return f.arrayBuffer().then(function(b){ return tossPdfLines(lib, b); }); }));
+  }).then(function(all){
+    var sets = all.map(function(lines){ return tossParseRows(lines); }).filter(function(r){ return r.length; });
+    if(!sets.length){ toast("토스증권 거래내역서에서 달러 거래를 찾지 못했어요."); return; }
+    sets.sort(function(a,b){ return a[0].date<b[0].date?-1:1; });
+    var rows = [].concat.apply([], sets);
+    tossApply(tossBuild(rows));
+  }).catch(function(e){
+    console.error(e);
+    toast(e && e.message==="load" ? "PDF 읽는 도구를 못 불러왔어요. 인터넷 연결을 확인해 주세요." : "PDF를 읽지 못했어요. 토스증권 거래내역서가 맞는지 확인해 주세요.");
+  });
+}
+function tossApply(b){
+  // 예전 파일(json)로 넣은 기록은 지우고 PDF 기준으로 다시 넣는다
+  var oldN = state.trades.filter(function(t){ return /^toss-/.test(t.id); }).length;
+  state.trades = state.trades.filter(function(t){ return !/^toss-/.test(t.id); });
+  var fxAll = getFxJournalEntries().filter(function(e){ return !/^toss-/.test(e.id); });
+  if(oldN){
+    state.manualWatchlist = state.manualWatchlist.filter(function(w){ return !(w.account==="토스증권" && !state.trades.some(function(t){ return tradeKeyOf(t)===multKey(w); })); });
+    ensurePortfolioKeysArray(); state.portfolioKeys = state.portfolioKeys.filter(function(k){ return k.indexOf("토스증권||")!==0; });
+  }
+  var have = {}, existingByKey = {}, manualByKey = {};
+  state.trades.forEach(function(t){
+    have[t.id] = 1; var k = tradeKeyOf(t);
+    (existingByKey[k]=existingByKey[k]||[]).push(t);
+    if(!/^tp-/.test(t.id)) (manualByKey[k]=manualByKey[k]||[]).push(t);
+  });
+  var built = tossTrades(b.ev, b.names, existingByKey), info = built.info;
+  var wlKeys = {}; state.manualWatchlist.forEach(function(w){ wlKeys[multKey(w)] = 1; });
+  // 소수점 조각만 사고판 종목(남은 값 $20 미만)은 뺀다. 이미 목록에 있는 종목은 그대로 넣는다.
+  var dust = lsGet("tossDust", {}) || {}, dustOld = JSON.stringify(dust);
+  Object.keys(info).forEach(function(s){ var i = info[s]; if(wlKeys[i.key]) delete dust[s]; else if(i.qty>1e-9 && i.value<20 && i.maxQ<1) dust[s] = 1; });
+  if(JSON.stringify(dust)!==dustOld) lsSet("tossDust", dust);
+  var newTr = built.trades.filter(function(t){
+    if(dust[t.sym] || have[t.id]) return false;
+    // 직접 적어 둔 같은 날·같은 수량 거래가 있으면 겹치지 않게 뺀다
+    return !(manualByKey[tradeKeyOf(t)]||[]).some(function(m){ return m.date===t.date && m.type===t.type && (t.type==="div" ? Math.abs((m.amount||0)-(t.amount||0))<0.01 : Math.abs((m.qty||0)-(t.qty||0))<1e-6); });
+  });
+  var haveFx = {}; fxAll.forEach(function(e){ haveFx[e.id] = 1; });
+  var newFx = b.fx.filter(function(e){ return !haveFx[e.id]; });
+  if(!newTr.length && !newFx.length){
+    if(oldN){ lsSet("trades", state.trades); saveFxJournalEntries(fxAll); }
+    toast("이미 다 가져왔어요."); return;
+  }
+  var syms = {}; newTr.forEach(function(t){ syms[t.sym] = 1; });
+  var firstTime = Object.keys(syms).filter(function(s){ return !(existingByKey[info[s].key]||[]).some(function(t){ return /^tp-/.test(t.id); }) && wlKeys[info[s].key]; });
+  var msg = "거래 "+newTr.length+"건, 환전 "+newFx.length+"건을 "+TOSS_ACCT+"에 넣을까요?";
+  if(firstTime.length) msg += "\n\n"+firstTime.join(", ")+"은(는) 직접 적은 수량·평단 대신\n거래 기록으로 계산해요.";
+  if(!confirm(msg)) return;
+  var t0 = Date.now(), fetchList = [];
+  Object.keys(syms).forEach(function(sym){
+    var i = info[sym];
+    if(!wlKeys[i.key]){
+      var h = {account:TOSS_ACCT, assetClass:"본주", risk:"", sector:"", name:i.name, ticker:sym, currency:"USD",
+        qty:0, buy:0, buyAmount:null, multiplier:1, price:0, volume:0,
+        prevClose:null, changePct:null, tradeValue:null, marketCap:null, high52:null, highDiffPct:null, low52:null, per:null, eps:null,
+        manualAdd:true, manualExch:""};
+      state.manualWatchlist.push(h); wlKeys[i.key] = 1;
+      if(i.known) fetchList.push(h);
+    }
+  });
+  firstTime.forEach(function(s){ var k = info[s].key; state.qtyOverrides[k] = 0; state.buyOverrides[k] = 0;
+    state.manualWatchlist.forEach(function(w){ if(multKey(w)===k){ w.qty = 0; w.buy = 0; } }); });
+  if(firstTime.length){ lsSet("qtyOverrides", state.qtyOverrides); lsSet("buyOverrides", state.buyOverrides); }
+  lsSet("manualWatchlist", state.manualWatchlist);
+  newTr.forEach(function(t, n){ t.createdAt = t0+n; state.trades.push(t); });
+  lsSet("trades", state.trades);
+  ensurePortfolioKeysArray();
+  Object.keys(syms).forEach(function(s){ var k = info[s].key; if(info[s].qty>1e-9 && state.portfolioKeys.indexOf(k)<0) state.portfolioKeys.push(k); });
+  lsSet("portfolioKeys", state.portfolioKeys);
+  newFx.forEach(function(e, n){ fxAll.push({id:e.id, ts:new Date(e.date+"T00:00:00").getTime(), createdAt:t0+n, type:e.type, krw:e.krw, usd:e.usd, memo:"토스증권"}); });
+  saveFxJournalEntries(fxAll);
+  state.watchlist = state.manualWatchlist.slice(); state.usingSample = false;
+  syncPortfolioFromWatchlist(); invalidateLedger(); refreshAfterHoldingEdit(); renderFxJournalSummary();
+  toast("가져왔어요. 거래 "+newTr.length+"건, 환전 "+newFx.length+"건");
+  Promise.all(fetchList.map(function(h){ return fetchLiveQuoteForTicker(h.ticker).then(function(res){
+    applyQuoteToHolding(h, res.data);
+    if(res.data) h.assetClass = classifyAssetClass(res.data.quoteType, res.data.longName, res.data.dividendYield);
+  }).catch(function(){}); })).then(function(){
+    lsSet("manualWatchlist", state.manualWatchlist); syncPortfolioFromWatchlist(); rebuildAssetGroupSnapshot(); renderAll();
+  });
+}
+(function(){
+  var btn = document.getElementById("tossImportBtn"), inp = document.getElementById("tossImportInput");
+  if(!btn || !inp) return;
+  btn.onclick = function(){ inp.click(); };
+  inp.onchange = function(){ var fs = Array.prototype.slice.call(inp.files||[]); inp.value = ""; tossImportFiles(fs); };
+})();
+
 })();
 </script>
 <script>(function(){ var l=document.querySelector('link[rel="icon"]'); if(!l) return; document.querySelectorAll('img[data-logo-img]').forEach(function(i){ i.src=l.href; }); })();</script>
@@ -15990,6 +16227,7 @@ if("serviceWorker" in navigator && (location.protocol==="https:" || location.hos
   document.addEventListener("click", function(e){ var r = e.target.closest && e.target.closest("#mccTrend rect.tb"); if(r) show(r); else hide(); }, true);
   window.addEventListener("scroll", hide, true);
 })();
+
 </script>
 </body>
 </html>
