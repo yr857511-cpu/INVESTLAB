@@ -3544,6 +3544,34 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
  #v-settings .set-links .urlrow,#view-settings .set-links .urlrow{grid-template-columns:repeat(2,minmax(0,1fr));}
  #v-settings .set-links .btn.small:last-child:nth-child(odd),#view-settings .set-links .btn.small:last-child:nth-child(odd){grid-column:1/-1;}
 }
+
+/* PC: 머리 버튼 글자 앞 이모지 대신 모바일과 같은 단색 선 아이콘 */
+@media (min-width:761px){
+  #addHoldingBtn{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22/%3E%3C/svg%3E");}
+  #pfEditBtn{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L18.5%209.5a2.1%202.1%200%200%200-4-4L4%2016v4z%22/%3E%3Cpath%20d%3D%22M13.5%206.5l4%204%22/%3E%3C/svg%3E");}
+  #pfEditBtn.primary{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012.5l4.5%204.5L19%207.5%22/%3E%3C/svg%3E");}
+  #simCompareBtn{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208h14l-3.5-3.5M20%2016H6l3.5%203.5%22/%3E%3C/svg%3E");}
+  #simDcaBtn{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M3%2010h18M8%203v4M16%203v4M12%2013v5M9.5%2015.5h5%22/%3E%3C/svg%3E");}
+  #simEditRatesBtn{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L18.5%209.5a2.1%202.1%200%200%200-4-4L4%2016v4z%22/%3E%3Cpath%20d%3D%22M13.5%206.5l4%204%22/%3E%3C/svg%3E");}
+  #addHoldingBtn .bi,#pfEditBtn .bi,#simCompareBtn .bi,#simDcaBtn .bi,#simEditRatesBtn .bi{display:block !important;width:15px;height:15px;flex:none;margin:0 1px 0 -1px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;}
+}
+
+/* 흐린 i(LIFE와 같음): 올리면 바로, 폰은 누르면 말풍선 */
+.tipi{display:inline-flex;align-items:center;justify-content:center;width:10px;height:10px;margin-left:4px;border:1px solid var(--ink-muted);border-radius:50%;opacity:.55;font:700 7px/1 var(--font-sans,inherit);color:var(--ink-muted);cursor:help;position:relative;vertical-align:1px;outline:0;}
+.tipi:hover,.tipi:focus{opacity:1;color:var(--ink);border-color:var(--ink);}
+.tipi::before{content:"";position:absolute;inset:-9px;}
+#tipPop{position:fixed;z-index:99999;max-width:270px;background:var(--surface-3);color:var(--ink);border:1px solid var(--card-border,var(--line));border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.45;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;pointer-events:none;word-break:keep-all;}
+#tipPop > div + div{margin-top:7px;}
+#tipPop b{display:block;font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-bottom:1px;}
+.tipi{font-size:0 !important;line-height:0 !important;border:0 !important;background:none !important;box-sizing:border-box;}
+.tipi::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='5' cy='3.1' r='.8'/%3E%3Crect x='4.3' y='4.4' width='1.4' height='3.4' rx='.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='5' cy='3.1' r='.8'/%3E%3Crect x='4.3' y='4.4' width='1.4' height='3.4' rx='.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+.stat .label .tipi{margin-left:5px;text-transform:none;letter-spacing:0;}
+
+#summaryGrid .stat > .label{column-gap:0 !important;}
+
+/* 티커 배지: 글자 수와 상관없이 같은 크기, 글자는 정가운데 */
+.ticker-badge{display:inline-flex !important;align-items:center;justify-content:center;width:52px;height:22px;padding:1px 2px 0 !important;box-sizing:border-box;line-height:1 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;}
+.ticker-badge.tb-long{font-size:9px !important;letter-spacing:-.02em;}
 </style>
 </head>
 <body>
@@ -3717,8 +3745,8 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
         <div class="ctrlbar">
           <div class="ctrlbar-title" id="portfolioCtrlTitle"></div>
           <div class="ctrlbar-segs">
-            <button class="btn small" id="addHoldingBtn" type="button" title="관심종목에서 포트폴리오로 종목 추가"><span class="bi" aria-hidden="true"></span><span class="bl">＋ 추가</span></button>
-            <button class="btn small" id="pfEditBtn" type="button" title="수량·단가 고치기 · 계좌 이동 · 삭제"><span class="bi" aria-hidden="true"></span><span class="bl">✏️ 편집</span></button>
+            <button class="btn small" id="addHoldingBtn" type="button" title="관심종목에서 포트폴리오로 종목 추가"><span class="bi" aria-hidden="true"></span><span class="bl">추가</span></button>
+            <button class="btn small" id="pfEditBtn" type="button" title="수량·단가 고치기 · 계좌 이동 · 삭제"><span class="bi" aria-hidden="true"></span><span class="bl">편집</span></button>
             <div class="pf-more-wrap" id="pfMoreWrap">
               <button class="btn small pf-more-btn" id="pfMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" title="더보기"><span class="bi" aria-hidden="true"></span><span class="bl">⋯</span></button>
               <div class="pf-more-pop" id="pfMorePop" hidden>
@@ -3775,7 +3803,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
       <div class="card-head">
         <h3>🧮 시뮬레이션</h3>
         <div class="sim-scenario-tabs" id="simScenarioTabs"></div>
-        <div class="sim-head-btns"><button type="button" class="btn small" id="simCompareBtn" title="다른 시나리오를 같은 그래프에 겹쳐 보기"><span class="bi" aria-hidden="true"></span><span class="bl">🔀 비교</span></button><button type="button" class="btn small" id="simDcaBtn" title="매달 일정 금액씩 사는 계획을 한 번에 넣기"><span class="bi" aria-hidden="true"></span><span class="bl">➕ 적립</span></button><button type="button" class="btn small sim-edit-btn" id="simEditRatesBtn"><span class="bi" aria-hidden="true"></span><span class="bl">✏️ 값 수정</span></button></div>
+        <div class="sim-head-btns"><button type="button" class="btn small" id="simCompareBtn" title="다른 시나리오를 같은 그래프에 겹쳐 보기"><span class="bi" aria-hidden="true"></span><span class="bl">비교</span></button><button type="button" class="btn small" id="simDcaBtn" title="매달 일정 금액씩 사는 계획을 한 번에 넣기"><span class="bi" aria-hidden="true"></span><span class="bl">적립</span></button><button type="button" class="btn small sim-edit-btn" id="simEditRatesBtn"><span class="bi" aria-hidden="true"></span><span class="bl">값 수정</span></button></div>
       </div>
       <div class="simstrip-box">
         <div class="simstrip" id="simBars"></div>
@@ -3860,11 +3888,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
     <div class="fx-grid-2col">
       <div class="card" id="dollarTimingCard">
         <div class="card-head">
-          <h3>🧭 달러 매수 판단</h3>
-          <span class="info-tip" id="dollarTimingInfoTip" tabindex="0">
-            <span class="info-tip-icon">!</span>
-            <span class="info-tip-pop">오늘 값이 최근 1년 평균에서 얼마나 벗어났는지 나타내는 수치예요.</span>
-          </span>
+          <h3>🧭 달러 매수 판단<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="오늘 환율이 최근 1년 평균과 얼마나 다른지 보여 줘요.">i</span></h3>
         </div>
         <div id="dollarTimingBody"><div class="empty">불러오는 중…</div></div>
       </div>
@@ -4354,9 +4378,9 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
           <li>STEP이나 그래프를 누르면 그 달까지의 포트폴리오 변화(%)를 아래 표에서 보여줘요.</li>
           <li>◀ ▶ 화살표로 STEP을 하나씩 넘길 수 있어요.</li>
         </ol>
-        <p>그래프 아래 네 칸은 <b>결과 요약</b>(선택한 STEP 금액, 12개월 뒤 금액, 최저점, 최대 낙폭)이에요. <b>🔀 비교</b>를 누르면 다른 시나리오가 점선으로 겹쳐 보이고, <b>➕ 적립</b>에서는 "매달 얼마씩 어떤 종목을 산다"를 한 번에 넣을 수 있어요. 휴대폰에서는 그래프를 좌우로 밀어 STEP을 넘길 수 있어요.</p>
+        <p>그래프 아래 네 칸은 <b>결과 요약</b>(선택한 STEP 금액, 12개월 뒤 금액, 최저점, 최대 낙폭)이에요. <b>비교</b>를 누르면 다른 시나리오가 점선으로 겹쳐 보이고, <b>➕ 적립</b>에서는 "매달 얼마씩 어떤 종목을 산다"를 한 번에 넣을 수 있어요. 휴대폰에서는 그래프를 좌우로 밀어 STEP을 넘길 수 있어요.</p>
         <h4>✏️ 값 수정<small class="h4-sub">12개월 시나리오 직접 만들기</small></h4>
-        <p>오른쪽 위 <b>"✏️ 값 수정"</b>에서 STEP별 등락률(%)을 직접 입력해요. 2020년 코로나 폭락, 2008년 금융위기 같은 실제 상황을 드롭다운에서 불러올 수도 있어요.</p>
+        <p>오른쪽 위 <b>"값 수정"</b>에서 STEP별 등락률(%)을 직접 입력해요. 2020년 코로나 폭락, 2008년 금융위기 같은 실제 상황을 드롭다운에서 불러올 수도 있어요.</p>
         <div class="help-box note"><b class="lbl">📌 시나리오는 여러 개 저장할 수 있어요</b>위 숫자 탭이 각각 하나의 시나리오예요. +로 추가, ×로 삭제 (최소 1개는 남아야 해요).</div>
         <h4>그 달에 사고팔았다면?<small class="h4-sub">매매수량</small></h4>
         <p>표의 <b>매매수량</b> 칸에 숫자를 넣으면 "그 STEP에 더 사거나(+)/팔았을 때(-)" 결과도 함께 계산돼요. <b>"매매 초기화"</b>로 그 STEP 기록만 지울 수 있어요.</p>
@@ -9265,8 +9289,8 @@ function renderSummary(){
   var taxBasisKRW = Math.max(0, t.pnlKRW);
   var taxKRW = estimateCapitalGainsTaxKRW(taxBasisKRW);
   var taxTitle = basisIdx===-1
-    ? "지금 이 시점 가격으로 보유 종목을 전량 매도(청산)한다고 가정한 참고용 추정치예요. 해외주식 기준 연 250만원 공제 후 22%, 실제 매매 시점 환율·수수료는 반영하지 않아요."
-    : "이 STEP 시점 가격 기준 누적 손익(매매수량을 입력했다면 그 효과 포함) 추정치예요. 해외주식 기준 연 250만원 공제 후 22%, 실제 매매 시점 환율·수수료는 반영하지 않아요.";
+    ? "가정|지금 가격으로 다 판다고 치고 계산했어요\n계산|이익에서 250만원을 빼고 22%\n참고|환율·수수료는 빠져 있어서 실제 세금과 달라요"
+    : "가정|이 STEP 가격으로 다 판다고 치고 계산했어요\n계산|이익에서 250만원을 빼고 22%\n참고|환율·수수료는 빠져 있어서 실제 세금과 달라요";
   // 과세 대상 손익은 있지만(양수) 세금이 0원이면 대부분 "연 250만원 기본공제 이하"라 그런
   // 거지 계산이 안 되는 게 아니라는 걸 보조문구에서 바로 알 수 있게 한다(사용자가 "항상
   // 0원만 나온다"고 오해하지 않도록 — 실제로 소액 포트폴리오는 흔히 공제 이하로 세금이 없다).
@@ -9286,10 +9310,10 @@ function renderSummary(){
   // 지금 보고 있는 계좌 이름("전체"면 전체)을 붙여서 지금 어느 계좌를 보고 있는지 항상 보이게 한다.
   var acctLabel = ui.selectedAccount==="__ALL__" ? "전체" : ui.selectedAccount;
   el.innerHTML =
-    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>'+"총 평가금액"+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' ▾</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
-    '<div class="stat stat-total '+(btc?pctClass(btc.chg24h):"")+'"><span class="label">BTC</span><span class="value num" id="summaryBtcValue">'+(btc?fmtUSD(btc.usd,0):"-")+'</span><span class="sub '+(btc?pctClass(btc.chg24h):"")+'">'+(btc?fmtPct(btc.chg24h)+' (24h)':'불러오는 중')+'</span>'+(btc?yearAgoChgHtml("btc", btc.usd, 0, "$"):'')+'</div>'+
+    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' ▾</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
+    '<div class="stat stat-total '+(btc?pctClass(btc.chg24h):"")+'"><span class="label">🪙 BTC</span><span class="value num" id="summaryBtcValue">'+(btc?fmtUSD(btc.usd,0):"-")+'</span><span class="sub '+(btc?pctClass(btc.chg24h):"")+'">'+(btc?fmtPct(btc.chg24h)+' (24h)':'불러오는 중')+'</span>'+(btc?yearAgoChgHtml("btc", btc.usd, 0, "$"):'')+'</div>'+
     perfCompareStatHtml()+
-    '<div class="stat'+(taxKRW>0?' stat-warn':'')+'"><span class="label" title="'+escAttr(taxTitle)+'">예상 양도세ⓘ</span><span class="value num">'+fmtKRW(taxKRW)+'</span><span class="sub">'+taxSub+'</span></div>';
+    '<div class="stat'+(taxKRW>0?' stat-warn':'')+'"><span class="label">🧾 예상 양도세<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></span><span class="value num">'+fmtKRW(taxKRW)+'</span><span class="sub">'+taxSub+'</span></div>';
   // 총 평가금액(사용자 요청) — 1분마다 실시간 현재가로 갱신되는 값이라, 다른 요약 칸(BTC)과
   // 같은 방식으로 실제로 바뀔 때만 반짝인다. 방향은 이미 계산된 손익 부호(pctClass(t.pnlKRW))를
   // 그대로 재사용 — 새 계산 없음.
@@ -9340,7 +9364,7 @@ function tickerBadgeHtml(h){
   var key = tickerColorKey(h);
   var hasCustom = !!(key && state.tickerColorOverrides.hasOwnProperty(key));
   var reset = '';   // 되돌리기(↺) 버튼은 사용자 요청으로 없앴다 — 색은 배지를 눌러 다시 고르면 된다
-  return '<span class="ticker-badge-wrap"><span class="ticker-badge" data-ticker-color-key="'+escAttr(key)+'" style="background:'+color.bg+';color:'+color.text+'" title="눌러서 배지 색 바꾸기">'+escHtml(badgeLabel)+'</span>'+reset+'</span>';
+  return '<span class="ticker-badge-wrap"><span class="ticker-badge'+(badgeLabel.length>5?' tb-long':'')+'" data-ticker-color-key="'+escAttr(key)+'" style="background:'+color.bg+';color:'+color.text+'" title="눌러서 배지 색 바꾸기">'+escHtml(badgeLabel)+'</span>'+reset+'</span>';
 }
 function nameCell(h, withExtras){
   var badge = tickerBadgeHtml(h);
@@ -10450,8 +10474,8 @@ function renderPortfolioBody(){
   if(!scopedHoldings(ui.selectedAccount).length){
     var titleElEmpty = document.getElementById("portfolioCtrlTitle");
     var emptyMsg = ui.selectedAccount==="__ALL__"
-      ? '포트폴리오에 추가된 종목이 없습니다. 위 <b>✏️ 편집 → ＋ 종목 추가</b>나 [관심종목] 탭에서 종목을 추가해 보세요.'
-      : '"'+escHtml(ui.selectedAccount)+'" 계좌에 보유 종목이 없습니다. 위 <b>✏️ 편집 → ＋ 종목 추가</b>로 이 계좌에 종목을 추가해 보세요.';
+      ? '포트폴리오에 추가된 종목이 없습니다. 위 <b>편집 → ＋ 종목 추가</b>나 [관심종목] 탭에서 종목을 추가해 보세요.'
+      : '"'+escHtml(ui.selectedAccount)+'" 계좌에 보유 종목이 없습니다. 위 <b>편집 → ＋ 종목 추가</b>로 이 계좌에 종목을 추가해 보세요.';
     if(titleElEmpty) titleElEmpty.innerHTML = '<h3>📁 전체 포트폴리오</h3><span class="meta">'+(ui.selectedAccount==="__ALL__"?"전체":escHtml(ui.selectedAccount))+' · 보유 0개 종목</span>';
     document.getElementById("portfolioBody").innerHTML = '<div class="card"><div class="empty">'+emptyMsg+'</div></div>';
     return;
@@ -10463,7 +10487,7 @@ function renderPortfolioBody(){
   var vw = document.getElementById("portfolioViewOptsWrap"); if(vw) vw.style.display = oneAcct ? "none" : "";
   renderGroupedBody("portfolioBody", oneAcct ? "all" : ui.groupPortfolio, -1, pfEditable, "position", "portfolioCtrlTitle", true);
   var eb = document.getElementById("pfEditBtn");
-  if(eb){ var ebl = eb.querySelector(".bl"); if(ebl) ebl.textContent = ui.pfEdit ? "✓ 완료" : "✏️ 편집"; else eb.textContent = ui.pfEdit ? "✓ 완료" : "✏️ 편집"; eb.classList.toggle("primary", !!ui.pfEdit); }
+  if(eb){ var ebl = eb.querySelector(".bl"); if(ebl) ebl.textContent = ui.pfEdit ? "완료" : "편집"; else eb.textContent = ui.pfEdit ? "완료" : "편집"; eb.classList.toggle("primary", !!ui.pfEdit); }
   var pb = document.getElementById("portfolioBody"); if(pb) pb.classList.toggle("pf-editing", pfEditable);
   if(!pfEditable && ui.groupPortfolio==="all" && ui.selectedAccount==="__ALL__") mergeSameTicker(pb);
   pfListify(pb, !pfEditable);
@@ -15894,14 +15918,14 @@ function tossBuild(rows){
   return {ev:ev, fx:fxOut, names:nm};
 }
 // 종목별로 날짜순 재생하면서 분할·병합을 "판 것 + 새 단가로 산 것"(손익 0)으로 바꿈
-function tossTrades(ev, names, existingByKey){
+function tossTrades(ev, names, existingByKey, map){
   var by = {}, out = [], info = {};
   ev.forEach(function(e){ if(e.isin) (by[e.isin]=by[e.isin]||[]).push(e); });
   Object.keys(by).forEach(function(isin){
-    var sym = TOSS_TK[isin] || names[isin] || isin, key = TOSS_ACCT+"||"+sym;
+    var sym = (map&&map[isin]) || TOSS_TK[isin] || names[isin] || isin, key = TOSS_ACCT+"||"+sym;
     var list = (existingByKey[key]||[]).slice(), made = [], pend = null, maxQ = 0;
     function mk(e, type, q, p, amt, fee, memo, idSuf){
-      var t = {id:e.id+(idSuf||""), date:e.d, account:TOSS_ACCT, sym:sym, type:type, currency:"USD", qty:type==="div"?null:q, price:type==="div"?null:p, amount:type==="div"?amt:null, fee:fee||0, fx:e.fx||null, memo:memo||""};
+      var t = {id:e.id+(idSuf||""), date:e.d, account:TOSS_ACCT, sym:sym, isin:isin, type:type, currency:"USD", qty:type==="div"?null:q, price:type==="div"?null:p, amount:type==="div"?amt:null, fee:fee||0, fx:e.fx||null, memo:memo||""};
       made.push(t); list.push(t); if(q) maxQ = Math.max(maxQ, q); return t;
     }
     function now(d){ var r = replayTrades(list.filter(function(t){ return t.date<=d; }), 0, 0); return r; }
@@ -15921,10 +15945,25 @@ function tossTrades(ev, names, existingByKey){
       }
     });
     var fin = replayTrades(list, 0, 0);
-    info[sym] = {name:names[isin]||sym, known:!!TOSS_TK[isin], qty:fin.qty, value:fin.qty*fin.avg, maxQ:maxQ, key:key};
+    info[sym] = {name:names[isin]||sym, isin:isin, known:!!((map&&map[isin])||TOSS_TK[isin]), qty:fin.qty, value:fin.qty*fin.avg, maxQ:maxQ, key:key};
     made.forEach(function(t){ out.push(t); });
   });
   return {trades:out, info:info};
+}
+// 종목코드(ISIN) → 티커: 워커(?isin=)에 물어보고, 찾은 건 기억해 둔다. 못 찾으면 위 표(TOSS_TK)를 쓴다.
+function tossResolveIsins(isins){
+  var map = lsGet("isinTicker", {}) || {};
+  var need = isins.filter(function(i){ return i && !map[i]; });
+  if(!need.length || !state.quoteBackendUrl) return Promise.resolve(map);
+  var k = 0, changed = false;
+  function next(){
+    if(k>=need.length) return Promise.resolve();
+    var i = need[k++];
+    return fetchText(state.quoteBackendUrl+"?isin="+encodeURIComponent(i)).then(function(t){
+      var j = JSON.parse(t); if(j && j.symbol){ map[i] = String(j.symbol).toUpperCase(); changed = true; }
+    }).catch(function(){}).then(next);
+  }
+  return Promise.all([next(),next(),next(),next()]).then(function(){ if(changed) lsSet("isinTicker", map); return map; });
 }
 function tossImportFiles(files){
   if(!files.length) return;
@@ -15935,12 +15974,39 @@ function tossImportFiles(files){
     var sets = all.map(function(lines){ return tossParseRows(lines); }).filter(function(r){ return r.length; });
     if(!sets.length){ toast("토스증권 거래내역서에서 달러 거래를 찾지 못했어요."); return; }
     sets.sort(function(a,b){ return a[0].date<b[0].date?-1:1; });
-    var rows = [].concat.apply([], sets);
-    tossApply(tossBuild(rows));
+    var rows = [].concat.apply([], sets), b = tossBuild(rows);
+    var isins = {}; b.ev.forEach(function(e){ if(e.isin) isins[e.isin] = 1; });
+    toast("종목코드로 종목 찾는 중…");
+    return tossResolveIsins(Object.keys(isins)).then(function(map){ b.map = map; tossApply(b); });
   }).catch(function(e){
     console.error(e);
     toast(e && e.message==="load" ? "PDF 읽는 도구를 못 불러왔어요. 인터넷 연결을 확인해 주세요." : "PDF를 읽지 못했어요. 토스증권 거래내역서가 맞는지 확인해 주세요.");
   });
+}
+function tossRenameOld(b){
+  var map = b.map||{}, n = 0;
+  var isins = {}; b.ev.forEach(function(e){ if(e.isin) isins[e.isin] = 1; });
+  Object.keys(isins).forEach(function(isin){
+    var to = map[isin]; if(!to) return;
+    var olds = [TOSS_TK[isin], b.names[isin]].filter(function(x){ return x && x!==to; });
+    olds.forEach(function(from){
+      var fk = TOSS_ACCT+"||"+from, tk = TOSS_ACCT+"||"+to;
+      var mine = state.trades.filter(function(t){ return tradeKeyOf(t)===fk && /^tp-/.test(t.id); });
+      if(!mine.length) return;
+      mine.forEach(function(t){ t.sym = to; t.isin = isin; }); n += mine.length;
+      var hasNew = state.manualWatchlist.some(function(w){ return multKey(w)===tk; });
+      state.manualWatchlist = state.manualWatchlist.filter(function(w){
+        if(multKey(w)!==fk) return true;
+        if(hasNew) return false;
+        w.ticker = to; w.price = 0; return true;
+      });
+      ensurePortfolioKeysArray();
+      state.portfolioKeys = state.portfolioKeys.map(function(k){ return k===fk ? tk : k; }).filter(function(k,i,a){ return a.indexOf(k)===i; });
+      ["qtyOverrides","buyOverrides","assetClassOverrides","riskOverrides"].forEach(function(o){ var m = state[o]; if(m && m.hasOwnProperty(fk)){ if(!m.hasOwnProperty(tk)) m[tk] = m[fk]; delete m[fk]; lsSet(o, m); } });
+    });
+  });
+  if(n){ lsSet("trades", state.trades); lsSet("manualWatchlist", state.manualWatchlist); lsSet("portfolioKeys", state.portfolioKeys); }
+  return n;
 }
 function tossApply(b){
   // 예전 파일(json)로 넣은 기록은 지우고 PDF 기준으로 다시 넣는다
@@ -15951,13 +16017,14 @@ function tossApply(b){
     state.manualWatchlist = state.manualWatchlist.filter(function(w){ return !(w.account==="토스증권" && !state.trades.some(function(t){ return tradeKeyOf(t)===multKey(w); })); });
     ensurePortfolioKeysArray(); state.portfolioKeys = state.portfolioKeys.filter(function(k){ return k.indexOf("토스증권||")!==0; });
   }
+  var renamed = tossRenameOld(b);
   var have = {}, existingByKey = {}, manualByKey = {};
   state.trades.forEach(function(t){
     have[t.id] = 1; var k = tradeKeyOf(t);
     (existingByKey[k]=existingByKey[k]||[]).push(t);
     if(!/^tp-/.test(t.id)) (manualByKey[k]=manualByKey[k]||[]).push(t);
   });
-  var built = tossTrades(b.ev, b.names, existingByKey), info = built.info;
+  var built = tossTrades(b.ev, b.names, existingByKey, b.map), info = built.info;
   var wlKeys = {}; state.manualWatchlist.forEach(function(w){ wlKeys[multKey(w)] = 1; });
   // 소수점 조각만 사고판 종목(남은 값 $20 미만)은 뺀다. 이미 목록에 있는 종목은 그대로 넣는다.
   var dust = lsGet("tossDust", {}) || {}, dustOld = JSON.stringify(dust);
@@ -15972,14 +16039,16 @@ function tossApply(b){
   var newFx = b.fx.filter(function(e){ return !haveFx[e.id]; });
   if(!newTr.length && !newFx.length){
     if(oldN){ lsSet("trades", state.trades); saveFxJournalEntries(fxAll); }
-    toast("이미 다 가져왔어요."); return;
+    if(renamed){ state.watchlist = state.manualWatchlist.slice(); syncPortfolioFromWatchlist(); invalidateLedger(); refreshAfterHoldingEdit(); }
+    tossFetchQuotes();
+    toast(renamed ? "종목 이름을 티커로 바꿨어요." : "이미 다 가져왔어요."); return;
   }
   var syms = {}; newTr.forEach(function(t){ syms[t.sym] = 1; });
   var firstTime = Object.keys(syms).filter(function(s){ return !(existingByKey[info[s].key]||[]).some(function(t){ return /^tp-/.test(t.id); }) && wlKeys[info[s].key]; });
   var msg = "거래 "+newTr.length+"건, 환전 "+newFx.length+"건을 "+TOSS_ACCT+"에 넣을까요?";
   if(firstTime.length) msg += "\n\n"+firstTime.join(", ")+"은(는) 직접 적은 수량·평단 대신\n거래 기록으로 계산해요.";
   if(!confirm(msg)) return;
-  var t0 = Date.now(), fetchList = [];
+  var t0 = Date.now();
   Object.keys(syms).forEach(function(sym){
     var i = info[sym];
     if(!wlKeys[i.key]){
@@ -15988,7 +16057,6 @@ function tossApply(b){
         prevClose:null, changePct:null, tradeValue:null, marketCap:null, high52:null, highDiffPct:null, low52:null, per:null, eps:null,
         manualAdd:true, manualExch:""};
       state.manualWatchlist.push(h); wlKeys[i.key] = 1;
-      if(i.known) fetchList.push(h);
     }
   });
   firstTime.forEach(function(s){ var k = info[s].key; state.qtyOverrides[k] = 0; state.buyOverrides[k] = 0;
@@ -16005,10 +16073,22 @@ function tossApply(b){
   state.watchlist = state.manualWatchlist.slice(); state.usingSample = false;
   syncPortfolioFromWatchlist(); invalidateLedger(); refreshAfterHoldingEdit(); renderFxJournalSummary();
   toast("가져왔어요. 거래 "+newTr.length+"건, 환전 "+newFx.length+"건");
-  Promise.all(fetchList.map(function(h){ return fetchLiveQuoteForTicker(h.ticker).then(function(res){
-    applyQuoteToHolding(h, res.data);
-    if(res.data) h.assetClass = classifyAssetClass(res.data.quoteType, res.data.longName, res.data.dividendYield);
-  }).catch(function(){}); })).then(function(){
+  tossFetchQuotes();
+}
+// 시세가 아직 없는 메인 계좌 종목만 3개씩 차례로 불러온다(한꺼번에 부르면 막히기 쉬움)
+function tossFetchQuotes(){
+  var list = state.manualWatchlist.filter(function(w){ return w.account===TOSS_ACCT && !(w.price>0) && /^[A-Z0-9.\-]+$/.test(w.ticker||""); });
+  if(!list.length) return;
+  var k = 0;
+  function next(){
+    if(k>=list.length) return Promise.resolve();
+    var h = list[k++];
+    return fetchLiveQuoteForTicker(h.ticker).then(function(res){
+      applyQuoteToHolding(h, res.data);
+      if(res.data && h.assetClass==="본주") h.assetClass = classifyAssetClass(res.data.quoteType, res.data.longName, res.data.dividendYield);
+    }).catch(function(){}).then(next);
+  }
+  Promise.all([next(),next(),next()]).then(function(){
     lsSet("manualWatchlist", state.manualWatchlist); syncPortfolioFromWatchlist(); rebuildAssetGroupSnapshot(); renderAll();
   });
 }
@@ -16112,7 +16192,7 @@ function tossApply(b){
   setCat(CATS.some(function(c){ return c[0]===saved; }) ? saved : "guide");
 })();
 </script>
-<script>window.MI_SEL="h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,#help-ck i";window.MI_INIT="#help-gu";
+<script>window.MI_SEL=".analysis-sub,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,#help-ck i";window.MI_INIT="#help-gu";
 /* ===== 단색 선 아이콘: 제목 앞 이모지를 탭 아이콘과 같은 선 아이콘으로 바꾼다 (포인트색) ===== */
 (function(){
   var P={
@@ -16183,7 +16263,7 @@ function tossApply(b){
     tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
     arrows:'<polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/>'
   };
-  var E={"💰":"wallet","🧭":"compass","💾":"save","🏭":"grid","📈":"trend","📉":"down","✨":"zap","⚡":"zap","📅":"cal","📆":"cal","🗓":"cal","🏦":"bank","🏛":"bank","💡":"bulb","📚":"book","📘":"book","📒":"bookopen","🩺":"pulse","💵":"cash","🔄":"refresh","⚖":"scale","🛒":"cart","🧘":"mind","🏢":"building","🎯":"target","🧾":"receipt","📝":"edit","✏":"edit","📊":"bars","🏠":"home","🏡":"home","⭐":"star","🔍":"search","💱":"swap","⚙":"gear","📁":"folder","🗂":"folder","🧮":"calc","🧱":"grid","🟩":"grid","🎖":"medal","🥇":"medal","🐷":"piggy","🪙":"coin","🛢":"drop","⛽":"drop","😨":"gauge","🔑":"key","📜":"scroll","📋":"clip","❓":"help","🎬":"film","📤":"upload","📱":"phone","🔌":"plug","🧪":"flask","🧹":"eraser","🥧":"pie","🔀":"shuffle","🖥":"monitor","🌐":"globe","➕":"plus","👤":"user","📨":"send","🤖":"cpu","🔥":"flame","🟤":"dot","🏰":"shield","💎":"gem","⏳":"hourglass","🤪":"smile","🧠":"bulb","↔":"arrows","🛠":"tool","💳":"card","💸":"minus","📥":"download","☁":"cloud"};
+  var E={"⚠":"alert","💰":"wallet","🧭":"compass","💾":"save","🏭":"grid","📈":"trend","📉":"down","✨":"zap","⚡":"zap","📅":"cal","📆":"cal","🗓":"cal","🏦":"bank","🏛":"bank","💡":"bulb","📚":"book","📘":"book","📒":"bookopen","🩺":"pulse","💵":"cash","🔄":"refresh","⚖":"scale","🛒":"cart","🧘":"mind","🏢":"building","🎯":"target","🧾":"receipt","📝":"edit","✏":"edit","📊":"bars","🏠":"home","🏡":"home","⭐":"star","🔍":"search","💱":"swap","⚙":"gear","📁":"folder","🗂":"folder","🧮":"calc","🧱":"grid","🟩":"grid","🎖":"medal","🥇":"medal","🐷":"piggy","🪙":"coin","🛢":"drop","⛽":"drop","😨":"gauge","🔑":"key","📜":"scroll","📋":"clip","❓":"help","🎬":"film","📤":"upload","📱":"phone","🔌":"plug","🧪":"flask","🧹":"eraser","🥧":"pie","🔀":"shuffle","🖥":"monitor","🌐":"globe","➕":"plus","👤":"user","📨":"send","🤖":"cpu","🔥":"flame","🟤":"dot","🏰":"shield","💎":"gem","⏳":"hourglass","🤪":"smile","🧠":"bulb","↔":"arrows","🛠":"tool","💳":"card","💸":"minus","📥":"download","☁":"cloud"};
   function svg(k){ return '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>'; }
   var RE=/^\s*((?:\p{Extended_Pictographic}|[←-⇿])️?)\s*/u;
   function key(ch){ ch=ch.replace(/️/g,""); return E[ch]; }
@@ -16228,6 +16308,24 @@ function tossApply(b){
   window.addEventListener("scroll", hide, true);
 })();
 
+
+// 안내 아이콘(i): 제목 옆으로 옮기고, 올리거나 누르면 말풍선으로 보여요
+(function(){
+  var tp = document.createElement("div"); tp.id = "tipPop"; document.body.appendChild(tp);
+  var cur = null;
+  function show(el){ cur = el; tp.textContent = ""; String(el.getAttribute("data-tip")||"").split("\n").forEach(function(ln){ var d = document.createElement("div"), k = ln.indexOf("|"); if(k>0){ var b = document.createElement("b"); b.textContent = ln.slice(0,k); d.appendChild(b); d.appendChild(document.createTextNode(ln.slice(k+1))); } else d.textContent = ln; tp.appendChild(d); }); tp.style.display = "block"; tp.style.left = "0px"; tp.style.top = "0px";
+    var r = el.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight;
+    var l = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)), t = r.bottom + 8; if(t + h > innerHeight - 8) t = Math.max(8, r.top - h - 8);
+    tp.style.left = l+"px"; tp.style.top = t+"px"; }
+  var pin = false;
+  function hide(){ cur = null; pin = false; tp.style.display = "none"; }
+  document.addEventListener("mouseover", function(e){ var el = e.target.closest && e.target.closest(".tipi"); if(el && el!==cur) show(el); });
+  document.addEventListener("mouseout", function(e){ var el = e.target.closest && e.target.closest(".tipi"); if(el && !pin && !(e.relatedTarget && el.contains(e.relatedTarget))) hide(); });
+  document.addEventListener("focusin", function(e){ var el = e.target.closest && e.target.closest(".tipi"); if(el) show(el); });
+  document.addEventListener("focusout", function(e){ if(!pin && e.target.closest && e.target.closest(".tipi")) hide(); });
+  document.addEventListener("click", function(e){ var el = e.target.closest && e.target.closest(".tipi"); if(el){ e.preventDefault(); e.stopPropagation(); show(el); pin = true; } else hide(); }, true);
+  window.addEventListener("scroll", hide, true); window.addEventListener("resize", hide);
+})();
 </script>
 </body>
 </html>
