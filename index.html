@@ -3668,6 +3668,18 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 /* i 아이콘: 옆 글자의 가운데 높이에 맞춤(제목처럼 큰 글자 옆에서 아래로 처지던 것) */
 .tipi{vertical-align:middle !important;top:-2px;}
 .stat .label .tipi,.bj-top .tipi{top:0;} .tsr-detail-section-label .tipi{top:-1px;}
+#tipPop .tip-hit{color:var(--pos);font-weight:700;}
+/* 폰용 티커 색 고르기 칸 */
+.tcp-pal{position:fixed;z-index:99998;background:var(--surface-3);border:1px solid var(--border-strong);border-radius:12px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);width:212px;}
+.tcp-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.tcp-sw button,.tcp-more{width:32px;height:32px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;box-sizing:border-box;}
+.tcp-sw button.on{border-color:var(--ink);}
+.tcp-more{position:relative;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border:1px dashed var(--border-strong);color:var(--ink-2);font-size:18px;overflow:hidden;}
+.tcp-more input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer;}
+.tcp-reset{display:block;width:100%;margin-top:10px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;}
+.jv-url{display:block;word-break:break-all;font-size:11.5px;margin:2px 0 8px;}
+.ask-acts{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ask-acts .btn{width:100%;justify-content:center;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -4830,10 +4842,12 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
       <label><input type="checkbox" id="askAiHideAmt" checked> 금액 숨기기(비중·수익률만)</label>
     </div>
     <textarea class="ask-ta" id="askAiText" readonly></textarea>
-    <div class="journal-form-actions" style="margin-bottom:6px;">
-      <button class="btn small primary" id="askAiCopyBtn" type="button">📋 복사하기</button>
+    <div class="journal-form-actions ask-acts" style="margin-bottom:6px;">
+      <button class="btn small primary" id="askAiClaudeBtn" type="button">Claude ↗</button>
+      <button class="btn small" id="askAiGptBtn" type="button">ChatGPT ↗</button>
+      <button class="btn small" id="askAiCopyBtn" type="button">복사</button>
     </div>
-    <div class="hint" style="padding:0;">복사한 글을 Claude 같은 AI 앱 대화창에 붙여넣으세요. 이 앱은 글만 만들고 어디에도 보내지 않아요. AI의 답은 참고 의견이고, 결정과 책임은 내 몫이에요.</div>
+    <div class="hint" style="padding:0;">이 앱은 글만 만들어요. AI의 답은 참고 의견이고, 결정은 내 몫이에요.</div>
   </div>
 </div>
 
@@ -5127,8 +5141,29 @@ function resolveCssColorToHex(colorStr){
 // 재사용하던 게 원인이라, 누를 때마다 새 input을 만들어 바로 클릭하고 창이 닫히면(선택이든
 // 취소든) 곧바로 없애는 방식으로 바꿨다. 네이티브 색상 선택창이 닫히면 브라우저 창이 다시
 // 포커스를 받으므로 그 시점을 "닫힘" 신호로 쓴다.
+// 폰: 브라우저 색 선택창이 안 뜨는 경우가 많아(아이폰 사파리) 앱 안에 색 고르는 칸을 띄운다.
+var TCP_COLORS = ["#ef4444","#f97316","#eab308","#84cc16","#22c55e","#14b8a6","#06b6d4","#3b82f6","#6366f1","#a855f7","#ec4899","#64748b","#111111","#e5e7eb"];
+function openTickerColorPalette(key, anchor){
+  var old = document.getElementById("tcpPal"); if(old) old.remove();
+  var cur = state.tickerColorOverrides[key];
+  var pal = document.createElement("div"); pal.id = "tcpPal"; pal.className = "tcp-pal";
+  pal.innerHTML = '<div class="tcp-sw">'+TCP_COLORS.map(function(c){ return '<button type="button" data-c="'+c+'" style="background:'+c+'"'+(cur && cur.toLowerCase()===c ? ' class="on"' : '')+' aria-label="'+c+'"></button>'; }).join("")+
+    '<label class="tcp-more" aria-label="직접 고르기"><input type="color" value="'+escAttr(cur||"#3b82f6")+'"><span>+</span></label></div>'+
+    '<button type="button" class="tcp-reset">원래 색으로</button>';
+  document.body.appendChild(pal);
+  var rc = anchor.getBoundingClientRect(), w = pal.offsetWidth, h = pal.offsetHeight;
+  var l = Math.max(8, Math.min(innerWidth - w - 8, rc.left)), t = rc.bottom + 6; if(t + h > innerHeight - 8) t = Math.max(8, rc.top - h - 6);
+  pal.style.left = l+"px"; pal.style.top = t+"px";
+  function set(c){ if(c) state.tickerColorOverrides[key] = c; else delete state.tickerColorOverrides[key]; lsSet("tickerColorOverrides", state.tickerColorOverrides); refreshAfterHoldingEdit(); close(); }
+  function close(){ pal.remove(); document.removeEventListener("pointerdown", outside, true); }
+  function outside(e){ if(!pal.contains(e.target)) close(); }
+  pal.addEventListener("click", function(e){ var b = e.target.closest("button[data-c]"); if(b){ set(b.getAttribute("data-c")); return; } if(e.target.closest(".tcp-reset")) set(null); });
+  pal.querySelector('input[type=color]').addEventListener("change", function(){ set(this.value); });
+  setTimeout(function(){ document.addEventListener("pointerdown", outside, true); }, 0);
+}
 function openTickerColorPicker(key, anchor){
   if(!key) return;
+  if(anchor && window.matchMedia && window.matchMedia("(pointer:coarse)").matches){ openTickerColorPalette(key, anchor); return; }
   Array.prototype.forEach.call(document.querySelectorAll('input.tcp'), function(x){ if(x.parentNode) x.parentNode.removeChild(x); });
   var h = null;
   var pools = [state.watchlist, state.holdings];
@@ -11227,10 +11262,10 @@ function renderDollarTiming(usdPoints, dxyPoints){
   var fxPct = avgFx ? (curFx-avgFx)/avgFx*100 : 0, dxyPct = avgDxy ? (curDxy-avgDxy)/avgDxy*100 : 0;
   var sg = function(v){ return (v>0?"+":"")+fmtNum(v,1); };
   var steps = [["wait","관망"],["watch","관심"],["split","매수"]].map(function(t){ return '<span class="bj-step'+(tierClass===t[0]?" on "+t[0]:"")+'">'+t[1]+'</span>'; }).join("");
-  var tip = ["뜻|오늘 환율이 최근 1년 평균과 얼마나 다른지 보고 달러 살 때를 알려 줘요.", "단계|3개 모두면 매수 / 1~2개면 관심 / 0개면 관망",
-    "환율|1년 평균보다 평소 오르내림의 절반 이상 낮으면 ✓ (지금 z "+fmtNum(zFx,2)+", 기준 -0.5 이하)",
-    "달러 가치|달러지수가 1년 평균 이하면 ✓ (지금 z "+fmtNum(zDxy,2)+", 기준 0 이하)",
-    "유독 쌈|달러가 약해진 것보다 환율이 더 많이 내려갔으면 ✓ (지금 "+fmtNum(relZ,2)+", 기준 0.5 이상)",
+  var tip = ["뜻|오늘 환율이 최근 1년 평균과 얼마나 다른지 보고 달러 살 때를 알려 줘요.", "단계|"+(tier==="buy" ? "[[3개 모두면 매수]]" : "3개 모두면 매수")+" / "+(tier==="watch" ? "[[1~2개면 관심]]" : "1~2개면 관심")+" / "+(tier==="wait" ? "[[0개면 관망]]" : "0개면 관망"),
+    "환율|"+(function(t){ return cond1 ? "[["+t+"]]" : t; })("1년 평균보다 평소 오르내림의 절반 이상 낮으면 해당 (지금 z "+fmtNum(zFx,2)+", 기준 -0.5 이하)"),
+    "달러 가치|"+(function(t){ return cond2 ? "[["+t+"]]" : t; })("달러지수가 1년 평균 이하면 해당 (지금 z "+fmtNum(zDxy,2)+", 기준 0 이하)"),
+    "유독 쌈|"+(function(t){ return cond3 ? "[["+t+"]]" : t; })("달러가 약해진 것보다 환율이 더 많이 내려갔으면 해당 (지금 "+fmtNum(relZ,2)+", 기준 0.5 이상)"),
     "1년 평균|환율 "+fmtNum(avgFx,2)+" / 달러지수 "+fmtNum(avgDxy,2),
     "참고|예측이나 매매 권유가 아니에요."].join("\n");
   function row(ok, name, val){ var c = ok ? "yes" : "no"; return '<div class="cond-item bj-row '+c+'"><span class="cond-mark '+c+'">'+(ok?"✓":"✗")+'</span><span class="cond-name">'+name+'</span><span class="cond-val '+c+'">'+val+'</span></div>'; }
@@ -14044,9 +14079,13 @@ function buyJudge(points, kind, mktKey){
   var panic = volMult!=null && px<prev && volMult>=R.panicVol;
   // 지수: 풋/콜 비율을 받아 왔으면 6개 조건(만점 12), 못 받았으면 5개(만점 10)로 센다
   var pts = [p1,p2,p3,p4].concat(isIdx ? [p5] : []).concat(isIdx && pcr!=null ? [pP] : []);
-  var score = pts.reduce(function(a,x){ return a+(x||0); },0), max = pts.length*2;
+  var score, max;
+  if(isIdx){
+    var moodRaw = (p1||0)+(p2||0)+(pcr!=null ? (pP||0) : 0);
+    score = Math.min(4, moodRaw)+(p3||0)+(p4||0)+(p5||0); max = 10;   // 분위기 신호들은 서로 겹쳐서 합쳐 최대 4점
+  } else { score = pts.reduce(function(a,x){ return a+(x||0); },0); max = pts.length*2; }
   // 단계 기준: 만점의 약 25% 관심 · 42% 분할매수 · 67% 적극매수 (지수 12점 → 3·5·8, 10점 → 2·4·7)
-  var cut = isIdx ? (pcr!=null ? {strong:8, split:5, watch:3} : {strong:7, split:4, watch:2}) : {strong:6, split:4, watch:2};
+  var cut = isIdx ? {strong:7, split:4, watch:2} : {strong:6, split:4, watch:2};
   var tier = score>=cut.strong ? "strong" : score>=cut.split ? "split" : score>=cut.watch ? "watch" : "wait";
   var notes = [];
   if(!isIdx && trendOk===false && (tier==="strong" || tier==="split")){ tier = "watch"; notes.push("<b>장기 추세가 꺾여</b> 관심까지만"); }
@@ -14075,7 +14114,7 @@ function buyJudge(points, kind, mktKey){
   shortV.push(volMult==null ? "–" : "거래량 "+fmtNum(volMult,1)+"배");
   if(!isIdx) shortV.push(ma==null ? "–" : trendOk ? "위" : "아래");
   conds.forEach(function(k,i){ k.v = shortV[i]; });
-  return {tier:tier, label:BUY_TIERS[tier], reason:reason, notes:notes, conds:conds, contra:score, cmax:max, score:score, max:max, cut:cut, raw:{dd:dd, fg:fgS, vix:vixL, rsi:rsi, panic:panic}};
+  return {tier:tier, label:BUY_TIERS[tier], reason:reason, notes:notes, conds:conds, moodCap: isIdx ? {raw:moodRaw, cap:4} : null, contra:score, cmax:max, score:score, max:max, cut:cut, raw:{dd:dd, fg:fgS, vix:vixL, rsi:rsi, panic:panic}};
 }
 // 조건 한 줄 아래 색 칩: [현재값] [약 기준] [강 기준] [+점수] — 지금 닿은 기준만 색이 켜짐
 function condChips(k, cls){
@@ -14103,7 +14142,7 @@ function renderBuyJudge(el, res){
     var mm = main.match(/^장기 추세선\((\d+)일선\) 아래/); if(mm){ main = mm[1]+"일선 아래예요"; sub = ""; }
     if(/^투매\(/.test(main)){ main = "투매가 아니에요"; sub = ""; }
     var P = k.parts;
-    if(P && P.w) tips.push((sub||main)+"|"+P.w+" +1점 / "+P.s+" +2점");
+    if(P && P.w){ var w1 = P.w+" +1점", s2 = P.s+" +2점"; tips.push((sub||main)+"|"+(k.pt===1 ? "[["+w1+"]]" : w1)+" / "+(k.pt>=2 ? "[["+s2+"]]" : s2)); }
     else if(P && P.note) tips.push((sub||main)+"|"+P.note+(/^투매/.test(main) ? " (투매 = 크게 떨어지면서 거래량이 평소보다 확 늘어난 날)" : ""));
     var pt = scored ? '<span class="cond-pt p'+(k.pt||0)+'">'+(k.pt==null ? "–" : k.pt ? "+"+k.pt : "0")+'</span>' : '<span class="cond-pt none"></span>';
     rows += '<div class="cond-item bj-row '+cls+'"><span class="cond-mark '+cls+'">'+mark+'</span>'+
@@ -14113,7 +14152,8 @@ function renderBuyJudge(el, res){
   var c = res.cut;
   var steps = ["wait","watch","split","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join("");
   if(res.tier==="hot") steps += '<span class="bj-step on hot">과열 주의</span>';
-  var tip = ["단계|관심 "+c.watch+"점 / 분할매수 "+c.split+"점 / 적극매수 "+c.strong+"점부터", "점수|✓ 약하게 해당 +1점 / ✓✓ 강하게 해당 +2점"].concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
+  var hs = function(t, txt){ return res.tier===t ? "[["+txt+"]]" : txt; };
+  var tip = ["단계|"+hs("watch","관심 "+c.watch+"점")+" / "+hs("split","분할매수 "+c.split+"점")+" / "+hs("strong","적극매수 "+c.strong+"점부터")].concat(res.moodCap ? ["시장 분위기|공포·탐욕, VIX, 풋/콜은 같은 걸 보는 신호라 합쳐서 최대 4점"+(res.moodCap.raw>4 ? " (지금 "+res.moodCap.raw+"점 → 4점)" : "")] : []).concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
   el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span>'+
       '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></div>'+
     ((res.notes && res.notes.length) ? '<div class="bj-notes">'+res.notes.join(" · ")+'</div>' : '')+
@@ -14852,6 +14892,19 @@ function buildAskAiText(){
   if(num(R.minCash)) rules.push("현금 최소 "+R.minCash+"%");
   if(num(R.lossPct)) rules.push("수익률 "+R.lossPct+"% 이하면 점검");
   L.push("[내가 정한 기준] "+(rules.length ? rules.join(", ") : "없음"));
+  // [2026-12] 자비스: 오늘 시장 매수 판단 · 최근 30일 매매도 같이 넘김
+  try{
+    var mj = ["sp500","nasdaq"].map(function(k){ var r = mktJudgeResult(k); return r ? (k==="sp500"?"S&P 500":"나스닥")+" "+r.label+" ("+r.score+"/"+r.max+"점)" : ""; }).filter(Boolean);
+    if(mj.length) L.push("[오늘 시장 매수 판단] "+mj.join(", ")+" · 내가 정한 규칙에 따른 참고 신호");
+  }catch(eJ){}
+  var since = new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+  var tr = (state.trades||[]).filter(function(t){ return String(t.date||"")>=since && (t.type==="buy"||t.type==="sell") && (scope==="__ALL__" || t.account===scope); })
+    .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  if(tr.length){
+    L.push("[최근 30일 매매 "+tr.length+"건]");
+    tr.slice(0,15).forEach(function(t){ L.push("- "+t.date+" "+(t.type==="buy"?"매수":"매도")+" "+t.sym+" "+fmtNum(t.qty,4)+"주"+(hide ? "" : " @ "+fmtNum(t.price,2))); });
+    if(tr.length>15) L.push("- 외 "+(tr.length-15)+"건");
+  }
   var flagged = res.items.filter(function(it){ return it.ico==="⚖️" || it.ico==="💵" || it.ico==="📉"; });
   L.push("[기준을 벗어난 항목] "+(flagged.length ? "" : "없음"));
   flagged.forEach(function(it){ L.push("- "+it.text.replace(" (레버리지)","")); });
@@ -14861,6 +14914,7 @@ function buildAskAiText(){
   L.push("2) 수익률이 많이 나쁜 종목과 많이 좋은 종목을 어떻게 바라보면 좋을지(비중과 함께)");
   L.push("3) 현금 비중이 지금 수준으로 괜찮은지");
   L.push("4) 내가 정한 기준을 벗어난 항목이 있다면 먼저, 그다음 중요한 순서로");
+  L.push("5) 최근 매매가 있다면, 그 매매에서 보이는 습관(자주 사고파는지, 오를 때 사는지 등)");
   L.push("마지막에 3줄로 요약해줘.");
   L.push("");
   L.push("답할 때 지켜줘: 위 숫자에 근거해서 말하고, 모르는 것은 모른다고 해줘. 특정 종목을 사라·팔라고 단정하지 말고, 위험 요인·반대 논리·내가 확인해야 할 점을 같이 알려줘.");
@@ -14876,6 +14930,16 @@ document.getElementById("askAiBtn").addEventListener("click", function(){
 document.getElementById("askAiCloseBtn").addEventListener("click", function(){ document.getElementById("askAiOverlay").hidden = true; });
 document.getElementById("askAiOverlay").addEventListener("click", function(e){ if(e.target===this) this.hidden = true; });
 document.getElementById("askAiHideAmt").addEventListener("change", refreshAskAi);
+// 글을 복사해 두고 AI 앱을 연다. 주소에 글을 담아 보내되(길면 잘릴 수 있어 복사본도 같이), 안 담기면 붙여넣으면 됨.
+function askAiOpen(base){
+  var text = document.getElementById("askAiText").value;
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){}); }catch(e){}
+  var url = text.length <= 3500 ? base+encodeURIComponent(text) : base.replace(/[?&]q=$/, "");
+  window.open(url, "_blank", "noopener");
+  toast(text.length <= 3500 ? "AI 앱을 열었어요. 글이 안 들어가 있으면 붙여넣기 하세요." : "글이 길어서 복사해 뒀어요. 열린 AI 앱에 붙여넣기 하세요.");
+}
+document.getElementById("askAiClaudeBtn").addEventListener("click", function(){ askAiOpen("https://claude.ai/new?q="); });
+document.getElementById("askAiGptBtn").addEventListener("click", function(){ askAiOpen("https://chatgpt.com/?q="); });
 document.getElementById("askAiCopyBtn").addEventListener("click", function(){
   var ta = document.getElementById("askAiText"), text = ta.value;
   var done = function(){ toast("복사했어요. AI 앱 대화창에 붙여넣으세요."); };
@@ -15613,6 +15677,30 @@ document.getElementById("backupHomeChip").addEventListener("click", function(){
 });
 renderBackupStatus();
 
+/* ================= 자비스(Claude 예약 작업용 읽기 주소) ================= */
+function jarvisUrl(k){ return apiBase()+"/api/jarvis?k="+k; }
+function jarvisTaskText(k){
+  return "아래 주소에서 내 투자 앱 INVEST LAB의 오늘 요약을 읽어서, 내 투자 비서 '자비스'로서 아침 브리핑을 해 줘.\n"+jarvisUrl(k)+"\n\n"+
+    "1) 오늘 꼭 알아야 할 것 3가지\n2) 내가 정한 기준에서 벗어난 것\n3) 최근 매매에서 보이는 습관과 다음에 확인할 점\n\n"+
+    "주소의 숫자만 근거로 쓰고, 없는 건 모른다고 해 줘. 특정 종목을 사라·팔라고 단정하지 말고 근거와 위험을 알려 줘. 짧고 쉽게, 한국어로.\n"+
+    "내가 이 대화에서 더 물어보면, 같은 주소를 다시 읽어서 최신 숫자로 답해 줘.";
+}
+function copyText(t, msg){ var done = function(){ toast(msg||"복사했어요."); }; if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt("길게 눌러 복사하세요.", t); }); else prompt("길게 눌러 복사하세요.", t); }
+async function renderJarvisBox(){
+  var box = document.getElementById("jvBox"); if(!box) return;
+  var r = await api("GET","/api/jarvis/key");
+  if(!r.ok){ box.innerHTML = '<div class="acct-hint">'+escHtml(r.j.error || "서버를 새 버전으로 배포하면 쓸 수 있어요.")+'</div>'; return; }
+  var k = r.j.key;
+  if(!k){ box.innerHTML = '<div class="acct-btns"><button type="button" class="btn small primary" id="jvMake">주소 만들기</button></div>'; }
+  else box.innerHTML = '<span class="acct-code jv-url">'+escHtml(jarvisUrl(k))+'</span>'+
+    '<div class="acct-btns"><button type="button" class="btn small primary" id="jvTask">예약 글 복사</button><button type="button" class="btn small" id="jvCopy">주소 복사</button><a class="btn small" href="'+escAttr(jarvisUrl(k))+'" target="_blank" rel="noopener">미리 보기 ↗</a><button type="button" class="btn small acct-danger" id="jvOff">끊기</button></div>';
+  var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
+  on("jvMake", async function(){ var x = await api("POST","/api/jarvis/key"); if(x.ok) renderJarvisBox(); else toast(x.j.error||"만들지 못했어요."); });
+  on("jvCopy", function(){ copyText(jarvisUrl(k), "주소를 복사했어요."); });
+  on("jvTask", function(){ copyText(jarvisTaskText(k), "복사했어요. Claude 앱 예약 작업에 붙여넣으세요."); });
+  on("jvOff", async function(){ if(!confirm("이 주소를 끊을까요? 예약 작업도 더 이상 읽지 못해요.")) return; await api("DELETE","/api/jarvis/key"); renderJarvisBox(); toast("끊었어요."); });
+}
+
 /* ================= 계정 · 기기 간 동기화 · 텔레그램 알림 =================
    Worker(state.quoteBackendUrl)의 /api/... 로 로그인하고, 이 기기의 데이터(백업 항목과 같음)를 서버에 올려
    폰·아이패드·PC가 같은 데이터를 보게 한다. 바뀌면 몇 초 뒤 자동으로 올리고, 앱을 열거나 다시 볼 때 다른
@@ -15796,11 +15884,13 @@ function renderAcct(){
       }).join("");
   }else html += '<div class="acct-btns"><button type="button" class="btn small primary" id="tgLink">텔레그램 연결</button></div><div id="tgLinkInfo"></div>';
   html += '</div></div>';
+  if(a.admin) html += '<div class="acct-sec acct-fold'+(ui.jvOpen?' open':'')+'" data-fold="jv"><h4>🤖 자비스<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="뭐예요|Claude 앱이 매일 내 투자 요약을 읽어 가서 브리핑해 주는 주소예요.&#10;쓰는 법|주소 만들기 → 예약 글 복사 → Claude 앱 새 예약 작업에 붙여넣기&#10;안전|이 주소는 읽기만 돼요. 남에게 알려지면 끊고 새로 만드세요.">i</span></h4><div class="acct-fold-body"><div id="jvBox"><div class="acct-hint">불러오는 중…</div></div></div></div>';
   if(a.admin){
     html += '<div class="acct-sec acct-fold'+(ui.admOpen?' open':'')+'" data-fold="adm"><h4>🛠 관리자</h4><div class="acct-fold-body"><div class="acct-btns"><button type="button" class="btn small" id="admUsers">사용자 목록</button><button type="button" class="btn small" id="admTg" title="텔레그램 봇 연결(처음 1번)">봇 연결</button><button type="button" class="btn small" id="admRun" title="알림 지금 보내 보기">알림 보내기</button></div><div id="admOut"></div></div></div>';
   }
   el.innerHTML = html;
-  el.querySelectorAll(".acct-fold > h4").forEach(function(h){ h.addEventListener("click", function(){ var f = h.parentNode; f.classList.toggle("open"); var k = f.getAttribute("data-fold"); if(k==="tg") ui.tgOpen = f.classList.contains("open"); if(k==="adm") ui.admOpen = f.classList.contains("open"); }); });
+  el.querySelectorAll(".acct-fold > h4").forEach(function(h){ h.addEventListener("click", function(){ var f = h.parentNode; f.classList.toggle("open"); var k = f.getAttribute("data-fold"); if(k==="tg") ui.tgOpen = f.classList.contains("open"); if(k==="adm") ui.admOpen = f.classList.contains("open"); if(k==="jv") ui.jvOpen = f.classList.contains("open"); }); });
+  renderJarvisBox();
   renderAcctSyncLine();
   var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
   on("acctSyncNow", function(){ syncCheck().then(function(){ if(!syncIsDirty()) syncPush(false); }); });
@@ -16538,7 +16628,9 @@ function tossFetchQuotes(){
 (function(){
   var tp = document.createElement("div"); tp.id = "tipPop"; document.body.appendChild(tp);
   var cur = null;
-  function show(el){ cur = el; tp.textContent = ""; String(el.getAttribute("data-tip")||"").split("\n").forEach(function(ln){ var d = document.createElement("div"), k = ln.indexOf("|"); if(k>0){ var b = document.createElement("b"); b.textContent = ln.slice(0,k); d.appendChild(b); d.appendChild(document.createTextNode(ln.slice(k+1))); } else d.textContent = ln; tp.appendChild(d); }); tp.style.display = "block"; tp.style.left = "0px"; tp.style.top = "0px";
+  // [[...]]로 감싼 부분 = 지금 해당되는 조건 → 색으로 표시
+  function addHit(d, txt){ String(txt).split(/(\[\[[^\]]*\]\])/).forEach(function(part){ if(!part) return; var m = part.match(/^\[\[([^\]]*)\]\]$/); if(m){ var sp = document.createElement("span"); sp.className = "tip-hit"; sp.textContent = m[1]; d.appendChild(sp); } else d.appendChild(document.createTextNode(part)); }); }
+  function show(el){ cur = el; tp.textContent = ""; String(el.getAttribute("data-tip")||"").split("\n").forEach(function(ln){ var d = document.createElement("div"), k = ln.indexOf("|"); if(k>0){ var b = document.createElement("b"); b.textContent = ln.slice(0,k); d.appendChild(b); addHit(d, ln.slice(k+1)); } else addHit(d, ln); tp.appendChild(d); }); tp.style.display = "block"; tp.style.left = "0px"; tp.style.top = "0px";
     var r = el.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight;
     var l = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)), t = r.bottom + 8; if(t + h > innerHeight - 8) t = Math.max(8, r.top - h - 8);
     tp.style.left = l+"px"; tp.style.top = t+"px"; }
