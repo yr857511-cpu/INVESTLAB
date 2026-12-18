@@ -3615,8 +3615,34 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .mcc-watch-ticker{width:58px !important;font-size:15px !important;font-weight:800;}
 .mcc-watch-price{font-size:16px !important;font-weight:700;width:auto !important;}
 .mcc-watch-chg{font-size:15px !important;font-weight:700;width:76px !important;}
-.mcc-watch-logo{flex:none;width:22px;height:22px;border-radius:6px;background:var(--surface-3);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.mcc-watch-logo{flex:none;width:22px;height:22px;border-radius:6px;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .mcc-watch-logo img{width:100%;height:100%;object-fit:contain;display:block;}
+/* 홈 "오늘의 특이 종목 · 주요 일정": 위아래 여백 줄이고 위·아래를 같게 */
+.mcc-panel:has(> #mccWatchlist),.mcc-panel:has(> #mccEvents){padding-bottom:5px !important;}
+.mcc-panel:has(> #mccWatchlist) > .mcc-panel-title-row,.mcc-panel:has(> #mccEvents) > .mcc-panel-title-row{margin-bottom:6px !important;}
+.mcc-watch-row{padding:7px 0 !important;}
+.mcc-event-row{padding:8px 0 !important;align-items:center !important;}
+.mcc-event-name{font-size:15px !important;font-weight:700;}
+.mcc-event-row .cal-imp-dots{font-size:10px !important;flex:none;}
+/* 로고 칸 배경 없앰(배경 없는 로고가 다른 색 네모 위에 떠 보이던 것) */
+.tsr-logo,.tsr-detail-logo{background:transparent !important;}
+/* 매수 판단(간단히): 단계 줄 + 점수, 조건은 한 줄씩 */
+.bj-top{display:flex;align-items:center;gap:8px;margin:2px 0 10px;}
+.bj-ladder2{flex:1;min-width:0;max-width:440px;display:grid !important;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px !important;margin:0 !important;}
+.bj-ladder2 .bj-step{text-align:center;padding:5px 2px !important;font-size:12px;border-radius:8px;white-space:nowrap;}
+.bj-score{flex:none;margin-right:auto;font-size:12px;color:var(--ink-2);white-space:nowrap;}
+.bj-score b{font-size:17px;font-weight:800;color:var(--ink);}
+.bj-top .tipi{flex:none;margin-left:0;}
+.bj-notes{font-size:12px;color:var(--ink-2);margin:-4px 0 8px;}
+.bj-notes b{color:var(--ink);}
+.bj-list .bj-row{display:flex !important;align-items:center !important;gap:10px;padding:9px 12px !important;}
+.bj-row .cond-mark{margin-top:0;}
+.bj-row .cond-name{flex:1;min-width:0;font-size:13px;color:var(--ink);line-height:1.35;}
+.bj-row .cond-name small{margin-left:6px;font-size:11px;color:var(--ink-muted);white-space:nowrap;}
+.bj-row .cond-val{flex:none;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.bj-row .cond-val.yes,.bj-row .cond-val.yes2{color:var(--pos);}
+.bj-row .cond-pt{flex:none;width:26px;text-align:right;font-size:12px;font-weight:700;color:var(--ink-muted);font-variant-numeric:tabular-nums;}
+.bj-row .cond-pt.p1,.bj-row .cond-pt.p2{color:var(--pos);}
 </style>
 </head>
 <body>
@@ -3933,7 +3959,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
     <div class="fx-grid-2col">
       <div class="card" id="dollarTimingCard">
         <div class="card-head">
-          <h3>🧭 달러 매수 판단<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="오늘 환율이 최근 1년 평균과 얼마나 다른지 보여 줘요.">i</span></h3>
+          <h3>🧭 달러 매수 판단</h3>
         </div>
         <div id="dollarTimingBody"><div class="empty">불러오는 중…</div></div>
       </div>
@@ -11170,18 +11196,25 @@ function renderDollarTiming(usdPoints, dxyPoints){
   function condRow(ok, headline, sub){ var p = String(sub).split(" · "); return '<div class="cond-item '+(ok?"yes":"no")+'"><span class="cond-mark '+(ok?"yes":"no")+'">'+(ok?"✓":"✗")+'</span><span class="cond-text">'+headline+'<span class="cchips"><span class="cchip cur '+(ok?"yes":"no")+'">'+p[0]+'</span>'+(p[1] ? '<span class="cchip th'+(ok?" hit1":"")+'">'+p[1]+'</span>' : '')+'</span></span></div>'; }
   var reason = tier==="buy" ? "세 조건을 모두 채웠어요. 달러를 나눠 사기 좋은 때예요." : tier==="watch" ? "조건 3개 중 <b>"+passCount+"개</b>를 채웠어요. 지켜볼 만해요." : "조건 3개 중 <b>"+passCount+"개</b>만 채웠어요. 아직 달러가 특별히 싸지 않아요.";
   var ladder = [["wait","관망"],["watch","관심"],["split","매수"]].map(function(t){ return '<span class="bj-step'+(tierClass===t[0]?" on "+t[0]:"")+'">'+t[1]+'</span>'; }).join('<span class="bj-arrow">›</span>');
+  // [2026-12] 보기 쉽게: 단계 줄 + "몇 개 충족", 조건은 한 줄씩(체크 · 이름 · 평균 대비 %). 기준·z값은 i에.
+  var fxPct = avgFx ? (curFx-avgFx)/avgFx*100 : 0, dxyPct = avgDxy ? (curDxy-avgDxy)/avgDxy*100 : 0;
+  var sg = function(v){ return (v>0?"+":"")+fmtNum(v,1); };
+  var steps = [["wait","관망"],["watch","관심"],["split","매수"]].map(function(t){ return '<span class="bj-step'+(tierClass===t[0]?" on "+t[0]:"")+'">'+t[1]+'</span>'; }).join("");
+  var tip = ["뜻|오늘 환율이 최근 1년 평균과 얼마나 다른지 보고 달러 살 때를 알려 줘요.", "단계|3개 모두면 매수 · 1~2개면 관심 · 0개면 관망",
+    "환율|1년 평균보다 평소 오르내림의 절반 이상 낮으면 ✓ (지금 z "+fmtNum(zFx,2)+", 기준 -0.5 이하)",
+    "달러 가치|달러지수가 1년 평균 이하면 ✓ (지금 z "+fmtNum(zDxy,2)+", 기준 0 이하)",
+    "유독 쌈|달러가 약해진 것보다 환율이 더 많이 내려갔으면 ✓ (지금 "+fmtNum(relZ,2)+", 기준 0.5 이상)",
+    "1년 평균|환율 "+fmtNum(avgFx,2)+" · 달러지수 "+fmtNum(avgDxy,2),
+    "참고|예측이나 매매 권유가 아니에요."].join("\n");
+  function row(ok, name, val){ var c = ok ? "yes" : "no"; return '<div class="cond-item bj-row '+c+'"><span class="cond-mark '+c+'">'+(ok?"✓":"✗")+'</span><span class="cond-name">'+name+'</span><span class="cond-val '+c+'">'+val+'</span></div>'; }
   el.innerHTML =
     '<div class="fxj">'+
-      '<div class="bj-verdict"><span class="verdict-badge '+tierClass+'">'+tierLabel+'</span><span class="bj-reason">'+reason+'</span></div>'+
-      '<div class="bj-ladder">'+ladder+'</div>'+
-      '<div class="fxj-meta">'+
-        '<div><span>현재 환율</span><b>'+fmtNum(curFx,2)+'</b><i>1년 평균 '+fmtNum(avgFx,2)+'</i></div>'+
-        '<div><span>달러지수</span><b>'+fmtNum(curDxy,2)+'</b><i>1년 평균 '+fmtNum(avgDxy,2)+'</i></div>'+
-      '</div>'+
+      '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+passCount+'</b>/3개</span>'+
+        '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></div>'+
       '<div class="bj-list">'+
-        condRow(cond1,'① 환율이 최근 1년 평균보다 눈에 띄게 낮아요','z = '+fmtNum(zFx,2)+' · 기준 -0.5 이하')+
-        condRow(cond2,'② 달러 가치 자체도 전반적으로 약세예요','z = '+fmtNum(zDxy,2)+' · 기준 0 이하')+
-        condRow(cond3,'③ 환율이 유독 더 싸요 (달러 약세만으로는 설명이 안 되는 부분)','z = '+fmtNum(relZ,2)+' · 기준 0.5 이상')+
+        row(cond1, '환율이 평소보다 낮아요<small>1년 평균 대비</small>', sg(fxPct)+'%')+
+        row(cond2, '달러 가치도 약해요<small>달러지수</small>', sg(dxyPct)+'%')+
+        row(cond3, '환율이 유독 더 싸요', sg(fxPct-dxyPct)+'%p')+
       '</div>'+
     '</div>';
 }
@@ -13435,7 +13468,7 @@ function triggerMarketSearch(q){
 // 호출하는 쪽에서 그 경우 로고 <img> 자체를 아예 그리지 않는다 — 깨진 이미지 아이콘이 보이지 않도록.
 function tsrLogoUrl(ticker, size){
   if(!state.logoDevToken || !ticker) return null;
-  return "https://img.logo.dev/ticker/"+encodeURIComponent(ticker)+"?token="+encodeURIComponent(state.logoDevToken)+"&size="+(size||64)+"&format=png&retina=true";
+  return "https://img.logo.dev/ticker/"+encodeURIComponent(ticker)+"?token="+encodeURIComponent(state.logoDevToken)+"&size="+(size||64)+"&format=png&retina=true&theme="+(document.documentElement.getAttribute("data-theme")==="light"?"light":"dark");
 }
 // 로고를 못 찾은 종목(상장폐지·소형주 등)은 이미지 요청이 실패하므로, 렌더링 후
 // wireTsrLogoErrorHandlers()가 에러 이벤트를 걸어 조용히 숨긴다 — 깨진 이미지 아이콘 대신
@@ -13967,7 +14000,13 @@ function buyJudge(points, kind){
   if(isIdx) conds.push({pt:p5, h:"⑤ 장기 추세선("+maN+"일선) 아래 (할인 구간)", sub: ma==null ? "데이터 없음" : (belowPct>0 ? maN+"일선보다 "+fmtNum(belowPct,1)+"% 아래" : maN+"일선 위")+" · 약 아래 / 강 "+R.maDeep+"% 이상 아래 · +"+(p5||0)+"점", parts: ma==null ? null : { cur:(belowPct>0 ? maN+"일선보다 "+fmtNum(belowPct,1)+"% 아래" : maN+"일선 위"), w:"약 아래", s:"강 "+R.maDeep+"% 이상 아래", pt:p5||0 }});
   conds.push({g:"안전장치", ok:!panic, h:"⑥ 투매(하락+거래량 폭증)가 아니에요", sub: volMult==null ? "거래량 데이터 없음" : "거래량 20일 평균의 "+fmtNum(volMult,1)+"배 · "+(px<prev ? "하락" : "상승")+"일 · 투매면 한 단계 낮춤", parts: volMult==null ? null : { cur:"거래량 "+fmtNum(volMult,1)+"배 · "+(px<prev ? "하락" : "상승")+"일", note:"투매면 한 단계 낮춤", ok:!panic }});
   if(!isIdx) conds.push({ok:trendOk, h:"⑦ 장기 추세는 살아 있어요 ("+maN+"일선)", sub: ma==null ? "데이터 없음" : "현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2)+" · 아래면 관심까지만", parts: ma==null ? null : { cur:"현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2), note:"아래면 관심까지만", ok:trendOk }});
-  return {tier:tier, label:BUY_TIERS[tier], reason:reason, conds:conds, contra:score, cmax:max, score:score, max:max, cut:cut, raw:{dd:dd, fg:fgS, vix:vixL, rsi:rsi, panic:panic}};
+  // 화면용 짧은 값(한 줄 오른쪽 숫자)
+  var shortV = [fgS==null ? "–" : fmtNum(fgS,0), vixL==null ? "–" : fmtNum(vixL,1), dd<0.05 ? "최고가" : "-"+fmtNum(dd,1)+"%", rsi==null ? "–" : fmtNum(rsi,0)];
+  if(isIdx) shortV.push(ma==null ? "–" : belowPct>0 ? "-"+fmtNum(belowPct,1)+"%" : "위");
+  shortV.push(volMult==null ? "–" : "거래량 "+fmtNum(volMult,1)+"배");
+  if(!isIdx) shortV.push(ma==null ? "–" : trendOk ? "위" : "아래");
+  conds.forEach(function(k,i){ k.v = shortV[i]; });
+  return {tier:tier, label:BUY_TIERS[tier], reason:reason, notes:notes, conds:conds, contra:score, cmax:max, score:score, max:max, cut:cut, raw:{dd:dd, fg:fgS, vix:vixL, rsi:rsi, panic:panic}};
 }
 // 조건 한 줄 아래 색 칩: [현재값] [약 기준] [강 기준] [+점수] — 지금 닿은 기준만 색이 켜짐
 function condChips(k, cls){
@@ -13984,19 +14023,32 @@ function condChips(k, cls){
   return h+'</span>';
 }
 function renderBuyJudge(el, res){
-  var rows = "";
+  // [2026-12] 보기 쉽게: 조건마다 "체크 · 이름 · 지금 값 · 점수" 한 줄. 기준값·설명은 위 i 하나에.
+  var rows = "", tips = [];
   res.conds.forEach(function(k, i){
     if(k.g) rows += (i ? '</div>' : '')+'<div class="bj-col"><div class="bj-group">'+escHtml(k.g)+'</div>';
-    var mark, cls;
-    if(k.pt!==undefined){ cls = k.pt==null ? "na" : k.pt>=2 ? "yes2" : k.pt===1 ? "yes" : "no"; mark = k.pt==null ? "–" : k.pt>=2 ? "✓✓" : k.pt===1 ? "✓" : "✗"; }
+    var mark, cls, scored = k.pt!==undefined;
+    if(scored){ cls = k.pt==null ? "na" : k.pt>=2 ? "yes2" : k.pt===1 ? "yes" : "no"; mark = k.pt==null ? "–" : k.pt>=2 ? "✓✓" : k.pt===1 ? "✓" : "✗"; }
     else { cls = k.ok===null ? "na" : k.ok ? "yes" : "no"; mark = k.ok===null ? "–" : k.ok ? "✓" : "✗"; }
-    rows += '<div class="cond-item '+cls+'"><span class="cond-mark '+cls+'">'+mark+'</span><span class="cond-text">'+escHtml(k.h)+condChips(k, cls)+'</span></div>';
+    var h = String(k.h||"").replace(/^[①-⑩]\s*/, ""), m = h.match(/^(.*?)\s*\(([^)]*)\)\s*$/), main = m ? m[1] : h, sub = m ? m[2] : "";
+    var mm = main.match(/^장기 추세선\((\d+)일선\) 아래/); if(mm){ main = mm[1]+"일선 아래예요"; sub = ""; }
+    if(/^투매\(/.test(main)){ main = "투매가 아니에요"; sub = ""; }
+    var P = k.parts;
+    if(P && P.w) tips.push((sub||main)+"|"+P.w+" +1점 · "+P.s+" +2점");
+    else if(P && P.note) tips.push((sub||main)+"|"+P.note+(/^투매/.test(main) ? " (투매 = 크게 떨어지면서 거래량이 평소보다 확 늘어난 날)" : ""));
+    var pt = scored ? '<span class="cond-pt p'+(k.pt||0)+'">'+(k.pt==null ? "–" : k.pt ? "+"+k.pt : "0")+'</span>' : '<span class="cond-pt none"></span>';
+    rows += '<div class="cond-item bj-row '+cls+'"><span class="cond-mark '+cls+'">'+mark+'</span>'+
+      '<span class="cond-name">'+escHtml(main)+(sub ? '<small>'+escHtml(sub)+'</small>' : '')+'</span>'+
+      '<span class="cond-val '+cls+'">'+escHtml(k.v||"–")+'</span>'+pt+'</div>';
   });
-  var c = res.cut, ladder = ["wait","watch","split","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join('<span class="bj-arrow">›</span>');
-  el.innerHTML = '<div class="bj-verdict"><span class="verdict-badge '+res.tier+'">'+res.label+'</span><span class="bj-reason">'+res.reason+'</span></div>'+
-    '<div class="bj-ladder">'+ladder+(res.tier==="hot" ? '<span class="bj-step on hot">과열 주의</span>' : '')+'<span class="bj-cuts">'+c.watch+'·'+c.split+'·'+c.strong+'점 기준</span></div>'+
-    '<div class="bj-list">'+rows+'</div></div>'+
-    '<div class="bj-note">✓ 약하게 해당(+1점) · ✓✓ 강하게 해당(+2점). 내가 정한 규칙(⚙️)에 따른 참고 신호예요. 예측이나 매매 권유가 아니에요.</div>';
+  var c = res.cut;
+  var steps = ["wait","watch","split","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join("");
+  if(res.tier==="hot") steps += '<span class="bj-step on hot">과열 주의</span>';
+  var tip = ["단계|관심 "+c.watch+"점 · 분할매수 "+c.split+"점 · 적극매수 "+c.strong+"점부터", "점수|✓ 약하게 해당 +1점 · ✓✓ 강하게 해당 +2점"].concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
+  el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span>'+
+      '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></div>'+
+    ((res.notes && res.notes.length) ? '<div class="bj-notes">'+res.notes.join(" · ")+'</div>' : '')+
+    '<div class="bj-list">'+rows+'</div></div>';
 }
 // 종목 상세 창 — 기술적 지표용으로 받아둔 1년 일봉(techLast)을 그대로 쓴다.
 function renderDetailBuyJudge(){
