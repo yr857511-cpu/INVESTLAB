@@ -3586,7 +3586,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .wc-top .risk-corner{position:absolute;top:12px;right:13px;}
 .wc-top .namecell-row,.wc-top .namecell,.wc-top .namewrap{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;}
 .wc-top .namecell-row{display:block;}
-.wc-top .name-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;width:100%;max-width:100%;line-height:1.35;height:calc(2 * 1.35em);}
+.wc-top .name-desc{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%;max-width:100%;line-height:1.35;height:1.35em;}
 @media (max-width:760px){.wc-top .risk-corner{top:10px;right:10px;}}
 @media (max-width:760px){
 .wc-top .watch-tags .chip{display:inline-flex;align-items:center;justify-content:center;height:20px;box-sizing:border-box;padding:0 8px;line-height:1;}
@@ -3680,6 +3680,59 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .jv-url{display:block;word-break:break-all;font-size:11.5px;margin:2px 0 8px;}
 .ask-acts{display:grid !important;grid-template-columns:repeat(3,1fr);gap:8px;}
 .ask-acts .btn{width:100%;justify-content:center;white-space:nowrap;}
+/* 동그라미 선택(라디오): 브라우저 기본 모양은 폰에서 안쪽 점이 가운데에서 어긋나 보여서 직접 그림 */
+input[type="radio"]{-webkit-appearance:none;appearance:none;width:18px !important;height:18px !important;margin:0;flex:none;border:2px solid var(--border-strong);border-radius:50%;background:transparent;box-sizing:border-box;cursor:pointer;vertical-align:middle;}
+input[type="radio"]:checked{border-color:var(--brand);background:radial-gradient(circle at 50% 50%, var(--brand) 0 4px, transparent 4.6px);}
+input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+/* 환율 효과(PC): 막대 줄은 가로 전체, "달러 투자금 · 지금 환율"은 제목 줄 빈자리(버튼 왼쪽)로 */
+.fxeff-meta{display:none;}
+@media (min-width:761px){
+  .fxeff-body{display:block !important;}
+  .fxeff-body .fxeff-note{display:none;}
+  .fxeff-panel .fxeff-meta{display:inline;margin-left:auto;font-size:12px;color:var(--ink-muted);white-space:nowrap;}
+  .fxeff-panel #fxBaseEditBtn{margin-left:10px !important;}
+}
+
+/* [2026-12] 매매 돌아보기 */
+.rv-seg{display:grid !important;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:12px;}
+.rv-seg button{text-align:center;}
+.rv-empty{padding:28px 8px;text-align:center;font-size:13.5px;color:var(--ink-2);line-height:1.6;}
+.rv-sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border-radius:12px;margin-bottom:6px;}
+.rv-sum > div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;}
+.rv-sum > div + div{border-left:1px solid var(--overlay-3);}
+.rv-sum span{font-size:12px;color:var(--ink-2);}
+.rv-sum b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;}
+.rv-sum i{font-style:normal;font-size:11.5px;color:var(--ink-muted);}
+.rv-sec{padding:12px 0 4px;border-top:1px solid var(--overlay-3);margin-top:8px;}
+.rv-sec h4{margin:0 0 6px;font-size:14px;font-weight:800;}
+.rv-item{display:flex;gap:10px;padding:6px 0;}
+.rv-mk{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;}
+.rv-sec.good .rv-mk{background:var(--pos);}
+.rv-sec.bad .rv-mk{background:var(--neg);}
+.rv-item b{display:block;font-size:14px;font-weight:700;line-height:1.4;}
+.rv-item div > span{display:block;font-size:12.5px;color:var(--ink-muted);margin-top:2px;}
+.rv-none{font-size:13px;color:var(--ink-muted);padding:4px 0;}
+.rv-fix{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:5px 0;}
+.rv-fix > span{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand-strong);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.rv-det{border-top:1px solid var(--overlay-3);margin-top:8px;padding-top:10px;}
+.rv-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);}
+.rv-tr{display:grid;grid-template-columns:52px 58px 34px 1fr 56px;gap:6px;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--overlay-3);}
+.rv-tr:last-child{border-bottom:0;}
+.rv-tr .d{color:var(--ink-muted);font-variant-numeric:tabular-nums;}
+.rv-tr .s{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rv-tr .k{color:var(--ink-2);}
+.rv-tr .g{display:flex;gap:4px;flex-wrap:wrap;}
+.rv-tr .g em{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;}
+.rv-tr .g em.ok{background:rgba(38,166,154,.15);color:var(--pos);}
+.rv-tr .g em.ng{background:rgba(239,83,80,.15);color:var(--neg);}
+.rv-tr .a{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;}
+.rv-note{font-size:12px;color:var(--ink-muted);line-height:1.5;padding:10px 0 0;}
+.rv-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.rv-actions .btn{width:100%;justify-content:center;height:36px;}
+
+.rv-tr{grid-template-columns:62px 54px 30px 1fr 54px !important;}
+.rv-tr.rv-th{font-size:11.5px;color:var(--ink-muted);padding:8px 0 4px;}
+.rv-tr.rv-th span:last-child{text-align:right;}
 </style>
 </head>
 <body>
@@ -3859,6 +3912,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
               <button class="btn small pf-more-btn" id="pfMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" title="더보기"><span class="bi" aria-hidden="true"></span><span class="bl">⋯</span></button>
               <div class="pf-more-pop" id="pfMorePop" hidden>
                 <button type="button" id="portfolioTradesBtn">📒 거래 기록</button>
+                <button type="button" id="reviewBtn">🔍 매매 돌아보기</button>
                 <button type="button" id="valueHistoryBtn">📈 자산 추이</button>
                 <button type="button" id="rebalanceBtn">⚖️ 리밸런싱</button>
                 <button type="button" id="stressBtn">🧪 스트레스 테스트</button>
@@ -4911,6 +4965,19 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
       <button class="btn small ghost" id="reportNextBtn" type="button">▶</button>
     </div>
     <div id="reportBody"></div>
+  </div>
+</div>
+
+<!-- 매매 돌아보기(🔍) -->
+<div class="journal-overlay" id="reviewOverlay" hidden>
+  <div class="journal-modal" id="reviewModal">
+    <div class="journal-head">
+      <span class="journal-title">🔍 매매 돌아보기<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="기준|산 날·판 날의 종가를 그 앞뒤 시세와 비교해요&#10;산 뒤 한 달|그 뒤 21거래일 등락. S&amp;P 500은 SPY로 봐요&#10;싸게 산|최근 20거래일 가격 범위의 아래 30%&#10;추격|산 날까지 5거래일 동안 12% 넘게 오름&#10;시장 공포|S&amp;P 500이 1년 고점보다 8% 넘게 빠진 때&#10;정찰병|1만 원 이하 매매는 빼고 봐요&#10;주의|레버리지 종목은 움직임이 커서 더 자주 걸려요. 사고팔라는 신호가 아니에요"></span></span>
+      <button class="journal-close" id="reviewCloseBtn" type="button" aria-label="닫기">&times;</button>
+    </div>
+    <div class="seg rv-seg" id="reviewSeg"><button type="button" data-p="all" class="active">전체</button><button type="button" data-p="365">1년</button><button type="button" data-p="90">3개월</button></div>
+    <div id="reviewBody"></div>
+    <div class="rv-actions"><button class="btn small" id="reviewAiBtn" type="button">Claude ↗</button><button class="btn small" id="reviewCopyBtn" type="button">복사</button><button class="btn small" id="reviewFileBtn" type="button">파일 저장</button></div>
   </div>
 </div>
 
@@ -10638,7 +10705,7 @@ function renderFxEffect(){
   var stockK = (val-cost)*cur, fxK = cost*(cur-base.rate), totK = stockK+fxK, costK = cost*base.rate;
   var bar = function(v){ var w = Math.min(100, Math.abs(v)/Math.max(Math.abs(stockK),Math.abs(fxK),1)*100); return '<span class="fxeff-bar '+(v>=0?"pos":"neg")+'"><i style="width:'+w.toFixed(0)+'%"></i></span>'; };
   el.classList.toggle("open", !!ui.fxEffOpen);
-  head = head.replace('<span class="meta">달러 자산 손익을 주가·환율로 나눠 보기</span>', '<span class="fold-caret"></span>');
+  head = head.replace('<span class="meta">달러 자산 손익을 주가·환율로 나눠 보기</span>', '<span class="fxeff-meta">달러 투자금 '+fmtUSD(cost,0)+' · 지금 환율 '+fmtNum(cur,1)+'원</span><span class="fold-caret"></span>');
   el.innerHTML = head+'<div class="fxeff-body"><div class="fxeff-rows">'+
     '<div class="fxeff-row"><span class="l">📈 주가 손익</span>'+bar(stockK)+'<b class="'+pctClass(stockK)+'">'+(stockK>=0?"+":"")+fmtKRW(stockK)+'</b></div>'+
     '<div class="fxeff-row"><span class="l">💱 환율 손익</span>'+bar(fxK)+'<b class="'+pctClass(fxK)+'">'+(fxK>=0?"+":"")+fmtKRW(fxK)+'</b></div>'+
@@ -14754,6 +14821,188 @@ document.getElementById("reportCloseBtn").addEventListener("click", closeReportM
 document.getElementById("reportOverlay").addEventListener("click", function(e){ if(e.target===this) closeReportModal(); });
 document.getElementById("reportPrevBtn").addEventListener("click", function(){ reportMonth = reportShiftMonth(reportMonth,-1); renderReport(); });
 document.getElementById("reportNextBtn").addEventListener("click", function(){ if(reportMonth<reportMonthNow()){ reportMonth = reportShiftMonth(reportMonth,1); renderReport(); } });
+
+/* ================= [2026-12] 매매 돌아보기(🔍) =================
+   내 매수·매도를 그 무렵 시세(종목 일봉 + S&P 500 대용 SPY)와 비교해 잘한 점·아쉬운 점·고칠 것을 뽑는다.
+   계산은 전부 브라우저에서. 시세는 워커 ?symbolChart= (없으면 기존 대체 경로). 사고팔라는 신호가 아니라 습관 돌아보기용. */
+var RV = { cache:{}, range:{}, period:"all", busy:false, prog:"" };
+var RV_TH = { chase:0.12, low:0.30, high:0.85, fear:-0.08, up:0.10, down:-0.10, early:0.15, bigLoss:-0.20, quickDays:7 };
+function rvDay(ms){ return new Date(ms).toISOString().slice(0,10); }
+function rvSeries(points){
+  var out = [], seen = {};
+  (points||[]).forEach(function(p){ if(p==null || p.c==null || isNaN(p.c)) return; var d = rvDay(p.t); if(seen[d]) return; seen[d] = 1;
+    out.push({ d:d, c:+p.c, h:p.h!=null ? +p.h : +p.c, l:p.l!=null ? +p.l : +p.c }); });
+  return out.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
+}
+function rvIdx(S, date){ var lo = 0, hi = S.length-1, ans = -1; while(lo<=hi){ var m = (lo+hi)>>1; if(S[m].d >= date){ ans = m; hi = m-1; } else lo = m+1; } return ans; }
+function rvShort(d){ var p = String(d).split("-"); return (p[0]===String(new Date().getFullYear()) ? "" : p[0].slice(2)+"년 ")+(+p[1])+"월 "+(+p[2])+"일"; }
+function rvPct(x){ return x==null||isNaN(x) ? "-" : (x>0?"+":"")+(x*100).toFixed(1)+"%"; }
+var RV_SCOUT_KRW = 10000;   // 이 금액 이하 매매는 정찰병(맛보기 1주 등)으로 보고 돌아보기에서 뺌
+function rvScopeTrades(){
+  var scope = ui.selectedAccount, cut = RV.period==="all" ? "" : new Date(Date.now()-(+RV.period)*864e5).toISOString().slice(0,10);
+  var all = (state.trades||[]).filter(function(t){ return (t.type==="buy"||t.type==="sell") && t.sym && (scope==="__ALL__" || t.account===scope) && (!cut || String(t.date)>=cut); });
+  var keep = all.filter(function(t){ return (t.qty||0)*(t.price||0)*tradeFx(t) > RV_SCOUT_KRW; });
+  RV.scouts = all.length - keep.length;
+  return keep.sort(tradeSortCmp);
+}
+async function rvLoad(syms, earliest){
+  var days = (Date.now() - Date.parse(earliest+"T00:00:00Z"))/864e5 + 45, range = pickYahooRangeForDays(days), order = ["1y","2y","5y","10y","max"];
+  var need = syms.filter(function(s){ return !(s in RV.cache) || (RV.cache[s] && order.indexOf(RV.range[s]) < order.indexOf(range)); });
+  var done = 0, total = need.length;
+  var next = async function(){ var s = need.shift(); if(!s) return;
+    try{ RV.cache[s] = rvSeries(await fetchAnySymbolHistory(s, range)); RV.range[s] = range; if(RV.cache[s].length<5) RV.cache[s] = null; }
+    catch(e){ RV.cache[s] = null; }
+    done++; RV.prog = "시세 불러오는 중… ("+done+"/"+total+")"; renderReviewBody(); await next(); };
+  await Promise.all([next(), next(), next()]);
+}
+function rvCompute(trades){
+  var spy = RV.cache.SPY || null, idx = ledgerIndex(), realizedById = {};
+  Object.keys(idx).forEach(function(k){ idx[k].timeline.forEach(function(row){ if(row.t.type==="sell" && row.t.id) realizedById[row.t.id] = { pnl: row.realizedLocal, pct: row.avgAfter>0 ? row.t.price/row.avgAfter-1 : null }; }); });
+  var spyAt = function(date){ if(!spy) return null; var i = rvIdx(spy, date); if(i<0) return null;
+    var mx = 0; for(var j=Math.max(0,i-251); j<=i; j++) if(spy[j].c>mx) mx = spy[j].c;
+    return { i:i, dd: spy[i].c/mx-1, a21: i+21<spy.length ? spy[i+21].c/spy[i].c-1 : null }; };
+  var rows = [], skipped = {};
+  trades.forEach(function(t){
+    var S = RV.cache[t.sym]; if(!S){ skipped[t.sym] = 1; return; }
+    var i = rvIdx(S, String(t.date)); if(i<0){ skipped[t.sym] = 1; return; }
+    var ref = S[i].c, lo = Infinity, hi = -Infinity;
+    for(var j=Math.max(0,i-19); j<=i; j++){ lo = Math.min(lo, S[j].l); hi = Math.max(hi, S[j].h); }
+    var m = spyAt(String(t.date));
+    var r = { t:t, pre5: i>=5 ? ref/S[i-5].c-1 : null, pos: hi>lo ? (ref-lo)/(hi-lo) : null, a21: i+21<S.length ? S[i+21].c/ref-1 : null,
+      spyA21: m ? m.a21 : null, dd: m ? m.dd : null, tags: [] };
+    if(t.type==="sell"){ var R = realizedById[t.id]; r.pnl = R ? R.pnl : null; r.pct = R ? R.pct : null; }
+    rows.push(r);
+  });
+  // 산 지 며칠 안 돼 판 것(같은 계좌·종목)
+  rows.forEach(function(r){ if(r.t.type!=="sell") return;
+    var lastBuy = null; trades.forEach(function(b){ if(b.type==="buy" && b.sym===r.t.sym && b.account===r.t.account && b.date<=r.t.date) lastBuy = b; });
+    if(lastBuy && (Date.parse(r.t.date)-Date.parse(lastBuy.date))/864e5 <= RV_TH.quickDays) r.quick = true; });
+  var T = RV_TH, buys = rows.filter(function(r){ return r.t.type==="buy"; }), sells = rows.filter(function(r){ return r.t.type==="sell"; });
+  buys.forEach(function(r){
+    if(r.pre5!=null && r.pre5>=T.chase) r.tags.push("chase");
+    if(r.pos!=null && r.pos<=T.low) r.tags.push("low");
+    if(r.pos!=null && r.pos>=T.high && r.a21!=null && r.a21<=T.down) r.tags.push("high");
+    if(r.dd!=null && r.dd<=T.fear) r.tags.push("fearBuy");
+  });
+  sells.forEach(function(r){
+    if(r.a21!=null && r.a21>=T.early) r.tags.push("early");
+    if(r.a21!=null && r.a21<=T.down) r.tags.push("goodSell");
+    if(r.dd!=null && r.dd<=T.fear && r.a21!=null && r.a21>=T.up) r.tags.push("panic");
+    if(r.pct!=null && r.pct<=T.bigLoss) r.tags.push("bigLoss");
+    if(r.quick) r.tags.push("quick");
+  });
+  var avg = function(a){ return a.length ? a.reduce(function(s,x){ return s+x; },0)/a.length : null; };
+  var bA = buys.filter(function(r){ return r.a21!=null; }), bBoth = bA.filter(function(r){ return r.spyA21!=null; });
+  var closed = sells.filter(function(r){ return r.pnl!=null; }), wins = closed.filter(function(r){ return r.pnl>0; }), losses = closed.filter(function(r){ return r.pnl<0; });
+  return { rows:rows, buys:buys, sells:sells, skipped:Object.keys(skipped),
+    winRate: closed.length ? wins.length/closed.length : null, nClosed: closed.length,
+    avgWin: avg(wins.map(function(r){ return r.pct; }).filter(function(x){ return x!=null; })), avgLoss: avg(losses.map(function(r){ return r.pct; }).filter(function(x){ return x!=null; })),
+    buyA21: avg(bBoth.map(function(r){ return r.a21; })), spyA21: avg(bBoth.map(function(r){ return r.spyA21; })), nBoth: bBoth.length, nBuyPending: buys.length - bA.length };
+}
+// 잘한 점 / 아쉬운 점 / 고칠 것
+function rvFindings(R){
+  var good = [], bad = [];
+  var ex = function(list, key, sign){ var b = list.filter(function(r){ return r[key]!=null; }).sort(function(a,b){ return sign*(b[key]-a[key]); })[0];
+    return b ? b.t.sym+" "+rvShort(b.t.date)+(b.t.type==="buy" ? " 매수" : " 매도")+" → 한 달 뒤 "+rvPct(b.a21) : ""; };
+  var tagged = function(tag){ return R.rows.filter(function(r){ return r.tags.indexOf(tag)>=0; }); };
+  var low = tagged("low"), fearBuy = tagged("fearBuy"), goodSell = tagged("goodSell");
+  var chase = tagged("chase"), high = tagged("high"), early = tagged("early"), panic = tagged("panic"), bigLoss = tagged("bigLoss"), quick = tagged("quick");
+  if(R.nBoth>=3 && R.buyA21 - R.spyA21 >= 0.02) good.push({ n:R.nBoth, t:"고른 종목이 산 뒤 한 달 동안 S&P 500보다 잘 갔어요", s:"" });
+  if(low.length) good.push({ n:low.length, t:"싸게 산 매수 "+low.length+"번", s:ex(low,"a21",1) });
+  if(fearBuy.length) good.push({ n:fearBuy.length, t:"시장이 겁먹었을 때 산 매수 "+fearBuy.length+"번", s:ex(fearBuy,"a21",1) });
+  if(goodSell.length) good.push({ n:goodSell.length, t:"팔고 나서 더 떨어진 매도 "+goodSell.length+"번", s:ex(goodSell,"a21",-1) });
+  if(R.nBoth>=3 && R.buyA21 - R.spyA21 <= -0.02){ bad.push({ n:R.nBoth, t:"고른 종목이 산 뒤 한 달 동안 S&P 500보다 못 갔어요", s:"", f:"종목을 고르기 전에 S&P 500 ETF를 샀을 때와 비교해 보기" }); }
+  if(chase.length){ bad.push({ n:chase.length, t:"급하게 오른 뒤 따라 산 매수 "+chase.length+"번", s:ex(chase,"a21",-1), f:"5일 새 12% 넘게 오른 종목은 하루 이상 기다렸다가 사기" }); }
+  if(high.length){ bad.push({ n:high.length, t:"고점 근처에서 사서 물린 매수 "+high.length+"번", s:ex(high,"a21",-1), f:"최근 한 달 고점 근처에서는 한 번에 사지 말고 나눠 사기" }); }
+  if(early.length){ bad.push({ n:early.length, t:"팔고 나서 크게 더 오른 매도 "+early.length+"번", s:ex(early,"a21",1), f:"수익이 난 종목은 한 번에 다 팔지 말고 반만 팔기" }); }
+  if(panic.length){ bad.push({ n:panic.length, t:"시장 공포에 팔았다가 반등을 놓친 매도 "+panic.length+"번", s:ex(panic,"a21",1), f:"시장이 크게 빠질 때는 팔기 전에 매수 판단부터 보기" }); }
+  if(bigLoss.length){ bad.push({ n:bigLoss.length, t:"20% 넘게 잃고 판 매도 "+bigLoss.length+"번", s: bigLoss.map(function(r){ return r.t.sym+" "+rvPct(r.pct); }).slice(0,3).join(" · "), f:"살 때 손절선(예: -10~15%)을 미리 정해 두기" }); }
+  if(quick.length>=2){ bad.push({ n:quick.length, t:"산 지 일주일 안에 판 매도 "+quick.length+"번", s: quick.map(function(r){ return r.t.sym; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).slice(0,4).join(" · "), f:"같은 종목은 사고 나서 일주일은 들고 있기" }); }
+  if(R.nClosed>=3 && R.avgWin!=null && R.avgLoss!=null && R.avgWin < -R.avgLoss){ bad.push({ n:R.nClosed, t:"벌 때보다 잃을 때가 더 커요", s:"수익 매도 평균 "+rvPct(R.avgWin)+" · 손실 매도 평균 "+rvPct(R.avgLoss), f:"수익이 난 종목은 서둘러 팔지 말고 조금 더 들고 가기" }); }
+  var by = function(a,b){ return b.n-a.n; };
+  bad = bad.sort(by).slice(0,4);
+  return { good: good.sort(by).slice(0,4), bad: bad, fix: bad.map(function(b){ return b.f; }).filter(Boolean).slice(0,3) };   // 고칠 것 = 위에 보인 아쉬운 점 순서대로
+}
+function renderReviewBody(){
+  var el = document.getElementById("reviewBody"); if(!el) return;
+  var trades = rvScopeTrades();
+  if(!trades.length){ el.innerHTML = '<div class="rv-empty">이 기간에 매수·매도 기록이 없어요'+(RV.scouts ? ' (정찰병 '+RV.scouts+'건 뺌)' : '')+'.<br>📒 거래 기록에 넣거나 토스 PDF를 가져오면 돌아볼 수 있어요.</div>'; RV.text = ""; return; }
+  var syms = trades.map(function(t){ return t.sym; }).filter(function(v,i,a){ return a.indexOf(v)===i; });
+  var missing = syms.concat(["SPY"]).filter(function(s){ return !(s in RV.cache); });
+  if(missing.length){ el.innerHTML = '<div class="rv-empty">'+(RV.prog || "시세 불러오는 중…")+'</div>';
+    if(!RV.busy){ RV.busy = true; rvLoad(syms.concat(["SPY"]), trades[0].date).then(function(){ RV.busy = false; RV.prog = ""; renderReviewBody(); }); }
+    return; }
+  var R = rvCompute(trades), F = rvFindings(R);
+  var sp = R.buyA21!=null && R.spyA21!=null;
+  var html = '<div class="rv-sum">'+
+    '<div><span>매매</span><b>'+R.buys.length+' / '+R.sells.length+'</b><i>매수 / 매도</i></div>'+
+    '<div><span>판 것 중 수익</span><b>'+(R.winRate==null ? "-" : Math.round(R.winRate*100)+"%")+'</b><i>'+R.nClosed+'번 중</i></div>'+
+    '<div><span>산 뒤 한 달</span><b class="'+(sp ? pctClass(R.buyA21-R.spyA21) : "")+'">'+(R.buyA21==null ? "-" : rvPct(R.buyA21))+'</b><i>'+(sp ? "S&amp;P "+rvPct(R.spyA21) : "비교 없음")+'</i></div></div>';
+  var sec = function(cls, title, list){ return '<div class="rv-sec '+cls+'"><h4>'+title+'</h4>'+(list.length ? list.map(function(f){
+      return '<div class="rv-item"><span class="rv-mk"></span><div><b>'+escHtml(f.t)+'</b>'+(f.s ? '<span>'+escHtml(f.s)+'</span>' : '')+'</div></div>'; }).join("") : '<div class="rv-none">눈에 띄는 게 없어요</div>')+'</div>'; };
+  html += sec("good", "잘한 점", F.good) + sec("bad", "아쉬운 점", F.bad);
+  if(F.fix.length) html += '<div class="rv-sec fix"><h4>고칠 것</h4>'+F.fix.map(function(x, i){ return '<div class="rv-fix"><span>'+(i+1)+'</span>'+escHtml(x)+'</div>'; }).join("")+'</div>';
+  var TAG = { chase:"추격", low:"싼 편", high:"고점", fearBuy:"공포 때", early:"이른 매도", goodSell:"잘 판", panic:"공포 매도", bigLoss:"큰 손실", quick:"단타" };
+  var GOOD = { low:1, fearBuy:1, goodSell:1 };
+  html += '<details class="rv-det"><summary>매매 '+R.rows.length+'건 자세히</summary><div class="rv-tr rv-th"><span>날짜</span><span>종목</span><span>구분</span><span></span><span>한 달 뒤</span></div>'+R.rows.slice().reverse().map(function(r){
+    return '<div class="rv-tr"><span class="d">'+String(r.t.date).slice(2).replace(/-/g,".")+'</span><span class="s">'+escHtml(r.t.sym)+'</span><span class="k '+(r.t.type==="buy"?"b":"x")+'">'+(r.t.type==="buy"?"매수":"매도")+'</span>'+
+      '<span class="g">'+r.tags.map(function(g){ return '<em class="'+(GOOD[g]?"ok":"ng")+'">'+TAG[g]+'</em>'; }).join("")+'</span><span class="a '+(r.t.type==="buy" ? pctClass(r.a21) : "")+'">'+(r.a21==null ? "-" : rvPct(r.a21))+'</span></div>'; }).join("")+'</details>';   // 매도 뒤 등락은 내 손익이 아니라서 색 없이
+  var notes = [];
+  if(RV.scouts) notes.push("1만 원 이하 정찰병 매매 "+RV.scouts+"건은 뺐어요");
+  if(R.nBuyPending) notes.push("산 지 한 달이 안 된 매수 "+R.nBuyPending+"건은 '산 뒤 한 달'에서 빠졌어요");
+  if(R.skipped.length) notes.push("시세를 못 찾은 종목은 빠졌어요: "+R.skipped.slice(0,5).join(", ")+(R.skipped.length>5 ? " 외 "+(R.skipped.length-5)+"개" : ""));
+  if(notes.length) html += '<div class="rv-note">'+notes.map(escHtml).join("<br>")+'</div>';
+  el.innerHTML = html;
+  // AI에 넘길 글
+  RV.text = "[INVEST LAB 매매 돌아보기 · "+(RV.period==="all" ? "전체 기간" : RV.period==="365" ? "최근 1년" : "최근 3개월")+"]\n"+
+    "매수 "+R.buys.length+"번 / 매도 "+R.sells.length+"번, 판 것 중 수익 "+(R.winRate==null ? "-" : Math.round(R.winRate*100)+"%")+
+    (sp ? ", 산 뒤 한 달 평균 "+rvPct(R.buyA21)+" (같은 기간 S&P 500 "+rvPct(R.spyA21)+")" : "")+"\n"+
+    "잘한 점:\n"+(F.good.map(function(f){ return "- "+f.t+(f.s ? " ("+f.s+")" : ""); }).join("\n") || "- 없음")+"\n"+
+    "아쉬운 점:\n"+(F.bad.map(function(f){ return "- "+f.t+(f.s ? " ("+f.s+")" : ""); }).join("\n") || "- 없음")+"\n"+
+    "매매 목록(날짜, 종목, 매수/매도, 산 날까지 5일 등락, 20일 범위 위치, 한 달 뒤 등락, S&P 1년 고점 대비):\n"+
+    R.rows.slice(-60).map(function(r){ return r.t.date+" "+r.t.sym+" "+(r.t.type==="buy"?"매수":"매도")+" 5일 "+rvPct(r.pre5)+" 위치 "+(r.pos==null ? "-" : Math.round(r.pos*100)+"%")+" 한달뒤 "+rvPct(r.a21)+" 시장 "+rvPct(r.dd)+(r.pct!=null ? " 실현 "+rvPct(r.pct) : ""); }).join("\n")+
+    "\n\n위 내용을 보고 내 매매 습관을 쉬운 말로 설명해 줘. 잘한 점 2개, 고칠 점 3개를 꼽고, 고칠 점마다 다음부터 지킬 규칙을 한 줄로 적어 줘. 특정 종목을 사라/팔라는 말은 하지 마.";
+}
+function openReviewModal(){ var pop = document.getElementById("pfMorePop"); if(pop) pop.hidden = true;
+  document.getElementById("reviewOverlay").hidden = false; rvSyncSeg(); renderReviewBody(); }
+function rvSyncSeg(){ Array.prototype.forEach.call(document.querySelectorAll("#reviewSeg button"), function(b){ b.classList.toggle("active", b.dataset.p===RV.period); }); }
+document.getElementById("reviewBtn").addEventListener("click", openReviewModal);
+document.getElementById("reviewCloseBtn").addEventListener("click", function(){ document.getElementById("reviewOverlay").hidden = true; });
+document.getElementById("reviewOverlay").addEventListener("click", function(e){ if(e.target===this) this.hidden = true; });
+Array.prototype.forEach.call(document.querySelectorAll("#reviewSeg button"), function(b){ b.addEventListener("click", function(){ RV.period = b.dataset.p; rvSyncSeg(); renderReviewBody(); }); });
+document.getElementById("reviewAiBtn").addEventListener("click", function(){
+  var text = RV.text||""; if(!text){ toast("돌아볼 매매가 아직 없어요."); return; }
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){}); }catch(e){}
+  window.open(text.length <= 3500 ? "https://claude.ai/new?q="+encodeURIComponent(text) : "https://claude.ai/new", "_blank", "noopener");
+  toast(text.length <= 3500 ? "Claude를 열었어요. 글이 안 들어가 있으면 붙여넣기 하세요." : "글이 길어서 복사해 뒀어요. 열린 Claude에 붙여넣기 하세요.");
+});
+// 자세한 분석용 파일: 매매 기록 + 종목·시장 일봉을 한 JSON으로 저장(Claude 대화창에 올려서 깊게 분석받는 용도)
+document.getElementById("reviewFileBtn").addEventListener("click", async function(){
+  var btn = this, trades = rvScopeTrades();
+  if(!trades.length){ toast("돌아볼 매매가 아직 없어요."); return; }
+  var MKT = ["SPY","QQQ","^VIX","KRW=X"];
+  var syms = trades.map(function(t){ return t.sym; }).filter(function(v,i,a){ return a.indexOf(v)===i; });
+  btn.disabled = true; btn.textContent = "모으는 중…";
+  try{ await rvLoad(syms.concat(MKT), trades[0].date); }catch(e){}
+  btn.disabled = false; btn.textContent = "파일 저장";
+  var R = rvCompute(trades), pack = function(S){ return S ? S.map(function(p){ return [p.d, p.c, p.h, p.l]; }) : null; };
+  var prices = {}; syms.forEach(function(s){ prices[s] = pack(RV.cache[s]); });
+  var market = {}; MKT.forEach(function(s){ market[s] = pack(RV.cache[s]); });
+  var hold = {}; (state.watchlist||[]).forEach(function(h){ var q = effQty(h); if(q>0) hold[multKey(h)] = { sym:h.ticker||h.name, name:h.name||"", qty:q, avg:effBuy(h), cur:h.currency||"" }; });
+  var out = { app:"INVEST LAB", kind:"trade-review", made:new Date().toISOString(), period:RV.period, account:ui.selectedAccount,
+    scoutsExcluded: RV.scouts||0, scoutRule:"1만 원 이하 매매는 정찰병이라 뺌", note:"prices/market: [날짜, 종가, 고가, 저가]. review: 앱이 계산한 태그(pre5=산 날까지 5거래일 등락, pos=20일 범위 위치, a21=21거래일 뒤 등락, dd=SPY 1년 고점 대비)",
+    trades: trades.map(function(t){ return { date:t.date, account:t.account, sym:t.sym, type:t.type, qty:t.qty, price:t.price, fee:t.fee||0, currency:t.currency||"", fx:t.fx||null, memo:t.memo||"" }; }),
+    holdings: hold, prices: prices, market: market,
+    review: R.rows.map(function(r){ return { date:r.t.date, sym:r.t.sym, type:r.t.type, pre5:r.pre5, pos:r.pos, a21:r.a21, spyA21:r.spyA21, dd:r.dd, realizedPct:r.pct==null?null:r.pct, tags:r.tags }; }) };
+  var blob = new Blob([JSON.stringify(out)], { type:"application/json" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "investlab_review_"+new Date().toISOString().slice(0,10).replace(/-/g,"")+".json";
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast("저장했어요. Claude 대화창에 이 파일을 올리면 자세히 분석해 줘요.");
+});
+document.getElementById("reviewCopyBtn").addEventListener("click", function(){
+  var text = RV.text||""; if(!text){ toast("돌아볼 매매가 아직 없어요."); return; }
+  try{ navigator.clipboard.writeText(text).then(function(){ toast("복사했어요."); }, function(){ toast("자동 복사가 안 돼요."); }); }catch(e){ toast("자동 복사가 안 돼요."); }
+});
 
 /* ================= 포트폴리오 점검(🩺) + AI에게 물어보기(🤖) =================
    점검: 내가 정한 한도(한 종목 비중, 레버리지 비중, 현금 비중, 손실률, 실적 임박)를 벗어난 항목만 알려준다.
