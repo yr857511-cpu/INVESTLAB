@@ -14830,8 +14830,9 @@ var RV_TH = { chase:0.12, low:0.30, high:0.85, fear:-0.08, up:0.10, down:-0.10, 
 function rvDay(ms){ return new Date(ms).toISOString().slice(0,10); }
 function rvSeries(points){
   var out = [], seen = {};
-  (points||[]).forEach(function(p){ if(p==null || p.c==null || isNaN(p.c)) return; var d = rvDay(p.t); if(seen[d]) return; seen[d] = 1;
-    out.push({ d:d, c:+p.c, h:p.h!=null ? +p.h : +p.c, l:p.l!=null ? +p.l : +p.c }); });
+  (points||[]).forEach(function(p){ if(p==null) return; var c = p.c!=null ? p.c : p.v;   // 워커 ?symbolChart= 는 {t, v}(종가)로 줌
+    if(c==null || isNaN(c)) return; var d = rvDay(p.t); if(seen[d]) return; seen[d] = 1;
+    out.push({ d:d, c:+c, h:p.h!=null ? +p.h : +c, l:p.l!=null ? +p.l : +c }); });
   return out.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
 }
 function rvIdx(S, date){ var lo = 0, hi = S.length-1, ans = -1; while(lo<=hi){ var m = (lo+hi)>>1; if(S[m].d >= date){ ans = m; hi = m-1; } else lo = m+1; } return ans; }
