@@ -3733,6 +3733,16 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 .rv-tr{grid-template-columns:62px 54px 30px 1fr 54px !important;}
 .rv-tr.rv-th{font-size:11.5px;color:var(--ink-muted);padding:8px 0 4px;}
 .rv-tr.rv-th span:last-child{text-align:right;}
+.tsr-partial{grid-column:1/-1;}
+@media (max-width:600px){
+  .tsr-detail-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:start;}
+  .tsr-detail-head-main{display:contents;}
+  .tsr-detail-logo{grid-column:1;grid-row:1;}
+  .tsr-detail-head-actions{grid-column:2;grid-row:1;justify-self:end;}
+  .tsr-detail-ticker{grid-column:1/-1;grid-row:2;}
+  .tsr-detail-exch{grid-column:1/-1;grid-row:3;justify-self:start;}
+}
+.tsr-detail-exch:empty{display:none;}
 </style>
 </head>
 <body>
@@ -13761,11 +13771,12 @@ async function openTickerDetail(result){
       // 없으니, 실제 에러 메시지를 그대로 보여준다(기존 프록시 경로와 같은 방식).
       if(data.level==null && data.quoteError){
         document.getElementById("tsrDetailPriceRow").className = "tsr-detail-price-row";
-        document.getElementById("tsrDetailPriceRow").innerHTML = '<span class="tsr-q-muted">시세를 불러오지 못했습니다(—)</span>';
-        document.getElementById("tsrDetailStats").innerHTML = '<div class="tsr-detail-error">핵심 지표를 불러오지 못했습니다: '+escHtml(data.quoteError)+'</div>';
+        document.getElementById("tsrDetailPriceRow").innerHTML = '<span class="tsr-q-muted">시세를 못 불러왔어요</span>';
+        document.getElementById("tsrDetailStats").innerHTML = '<div class="tsr-detail-error">Yahoo가 잠깐 막았어요. 몇 분 뒤에 다시 열어 주세요.</div>';
       }else{
         setTsrDetailPriceRow(result.symbol, data.level, data.chg);
-        document.getElementById("tsrDetailStats").innerHTML = tsrRenderStats(data);
+        document.getElementById("tsrDetailStats").innerHTML = tsrRenderStats(data)
+          + (data.partial ? '<div class="tsr-detail-empty tsr-partial">일부 지표는 잠시 후에 채워져요.</div>' : '');
       }
       return; // 백엔드로 한 번에 응답을 받았으면(부분 실패 포함) 아래 기존(프록시 경유) 방식은 쓰지 않는다.
     }catch(eBackend){
@@ -13785,8 +13796,8 @@ async function openTickerDetail(result){
   }).catch(function(e){
     if(reqId !== tsrDetailReqId) return;
     document.getElementById("tsrDetailPriceRow").className = "tsr-detail-price-row";
-    document.getElementById("tsrDetailPriceRow").innerHTML = '<span class="tsr-q-muted">시세를 불러오지 못했습니다(—)</span>';
-    document.getElementById("tsrDetailStats").innerHTML = '<div class="tsr-detail-error">핵심 지표를 불러오지 못했습니다: '+escHtml((e&&e.message)||String(e))+'</div>';
+    document.getElementById("tsrDetailPriceRow").innerHTML = '<span class="tsr-q-muted">시세를 못 불러왔어요</span>';
+    document.getElementById("tsrDetailStats").innerHTML = '<div class="tsr-detail-error">Yahoo가 잠깐 막았어요. 몇 분 뒤에 다시 열어 주세요.</div>';
   });
 }
 
