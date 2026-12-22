@@ -3743,6 +3743,19 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
   .tsr-detail-exch{grid-column:1/-1;grid-row:3;justify-self:start;}
 }
 .tsr-detail-exch:empty{display:none;}
+/* 시세 없음 · 안전 배지는 색 없이 · 이름은 남는 자리만큼 · 긴 배지는 … */
+.no-px{font-size:12px;font-weight:500;color:var(--ink-muted);}
+.chip.risk-corner.risk-안전{background:none;color:var(--ink-muted);font-weight:500;}
+.ticker-badge.tb-long{display:inline-block !important;text-align:center;line-height:20px !important;}
+@media (max-width:760px){
+  #portfolioBody.pf-list tr td.col-name,#simBody.pf-list tr td.col-name{max-width:none !important;min-width:0;}
+  #portfolioBody.pf-list tr td.col-name .name-desc,#simBody.pf-list tr td.col-name .name-desc{max-width:100% !important;flex:0 1 auto;}
+}
+#conflictRow[hidden]{display:none !important;}
+@media (max-width:760px){
+  #portfolioBody.pf-list tr:not(.total-row) td.col-name,#simBody.pf-list tr:not(.total-row) td.col-name{grid-column:1 / -1 !important;grid-row:1;padding-right:122px !important;}
+  #portfolioBody.pf-list tr:not(.total-row) td.col-val,#simBody.pf-list tr:not(.total-row) td.col-val{grid-column:1 / -1 !important;grid-row:1;justify-self:end;}
+}
 </style>
 </head>
 <body>
@@ -4263,6 +4276,10 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
         <button class="btn small" id="importSettingsBtn" type="button">가져오기</button>
         <input type="file" id="importSettingsInput" accept="application/json" hidden>
         <span class="hint" id="importSettingsHint" style="padding:0;"></span>
+      </div>
+      <div class="set-row set-backup" id="conflictRow" hidden>
+        <span class="set-row-title set-t2">🔄 바뀌기 전 내용<small class="badge" id="conflictWhen"></small></span>
+        <button class="btn small" id="conflictBtn" type="button">되돌리기</button>
       </div>
       <div class="set-row set-backup">
         <span class="set-row-title set-t2">📥 토스증권 내역</span>
@@ -6223,7 +6240,7 @@ function toKRW(amountLocal, currency){
 // ② 그 STEP에 입력된 매매수량(tradeQty)만큼 수량을 가감하며, 매수 시엔 그 STEP의 시뮬레이션 가격 기준으로 평단가를 재계산한다
 // (매도는 수량만 줄고 평단가는 그대로 유지 — 일반적인 평균매입단가 회계와 동일).
 function simChain(h, uspIdx){
-  var qty = effQty(h), avgCost = effBuy(h), price = h.price||0;
+  var qty = effQty(h), avgCost = effBuy(h), price = h.price>0 ? h.price : (avgCost||0); // 시세를 아직 못 받았으면 산 값으로 둔다(-100%로 보이지 않게)
   if(uspIdx==null || uspIdx<0) return { qty:qty, avgCost:avgCost, price:price, cashDeltaKRW:0, stepCashKRW:0, realizedGainKRW:0 };
   var mult = effMult(h);
   var cashDeltaKRW = 0, stepCashKRW = 0, realizedGainKRW = 0;
@@ -6250,9 +6267,10 @@ function rowCalc(h, uspIdx){
   var valueKRW = toKRW(valueLocal, h.currency);
   var investedLocal = qty * buy;
   var pnlLocal = buy>0 ? (price-buy)*qty : 0;
-  var pnlPct = buy>0 ? ((price-buy)/buy*100) : null;
+  var noPrice = !(h.price>0);
+  var pnlPct = buy>0 && !(noPrice && !(uspIdx>=0)) ? ((price-buy)/buy*100) : null;
   return {
-    price:price, qty:qty, buy:buy, valueLocal:valueLocal, valueKRW:valueKRW,
+    noPrice:noPrice, price:price, qty:qty, buy:buy, valueLocal:valueLocal, valueKRW:valueKRW,
     investedKRW: toKRW(investedLocal, h.currency),
     pnlKRW: toKRW(pnlLocal,h.currency), pnlPct:pnlPct,
     tradeCashDeltaKRW: sim.cashDeltaKRW, stepTradeCashKRW: sim.stepCashKRW,
@@ -8691,7 +8709,7 @@ async function fetchYahooQuoteSummary(symbol){
   // 않고 분류 판단에만 쓴다.
   return {
     level: tsrRawNum(price,"regularMarketPrice"),
-    chg: tsrRawNum(price,"regularMarketChangePercent"),
+    chg: tsrRawNum(price,"regularMarketChangePercent")==null ? null : tsrRawNum(price,"regularMarketChangePercent")*100, // 비율로 옴 → %
     volume: volume,
     marketCap: marketCap,
     per: tsrRawNum(summaryDetail,"trailingPE"),
@@ -9850,9 +9868,9 @@ function buildRows(list, uspIdx, showAccountCol, editable, mode){
       mid.map(function(key){ return midCellTd(key, h, c, editable); }).join("")+
       (showTrade ? '<td class="num col-tradeqty" data-label="매매수량"><input class="cell-input num" style="width:76px;" data-trade="'+escAttr(tradeKey(h,uspIdx))+'" type="number" step="1" placeholder="0" value="'+(tradeQtyAt(h,uspIdx)||"")+'"></td>' : '') +
       (showTrade ? '<td class="num muted col-tradecash" data-label="매매금액">'+(c.stepTradeCashKRW? fmtKRW(c.stepTradeCashKRW) : '—')+'</td>' : '') +
-      '<td class="num num-lg col-val" data-val-key="'+escAttr(multKey(h))+'" data-label="평가금액">'+dualCell(fmtKRW(c.valueKRW), usdEquiv(c.valueKRW), true)+'</td>'+
-      '<td class="num num-lg num-bold col-pnl '+pctClass(c.pnlKRW)+'" data-pnl-key="'+escAttr(multKey(h))+'" data-label="손익">'+fmtKRW(c.pnlKRW)+'</td>'+
-      '<td class="num num-lg num-bold col-pnlpct '+pctClass(c.pnlPct)+'" data-pnlpct-key="'+escAttr(multKey(h))+'" data-label="수익률"><span class="pnl-wrap">'+fmtPct(c.pnlPct)+(c.pnlPct!=null && isFinite(c.pnlPct) ? '<span class="pnl-bar '+(c.pnlPct>=0?"up":"down")+'"><i style="width:'+Math.min(100, Math.abs(c.pnlPct)).toFixed(0)+'%"></i></span>' : '')+'</span></td>'+
+      '<td class="num num-lg col-val" data-val-key="'+escAttr(multKey(h))+'" data-label="평가금액">'+(c.noPrice && c.qty>0 ? '<span class="no-px">시세 없음</span>' : dualCell(fmtKRW(c.valueKRW), usdEquiv(c.valueKRW), true))+'</td>'+
+      '<td class="num num-lg num-bold col-pnl '+(c.noPrice?"":pctClass(c.pnlKRW))+'" data-pnl-key="'+escAttr(multKey(h))+'" data-label="손익">'+(c.noPrice && !(uspIdx>=0) ? "" : fmtKRW(c.pnlKRW))+'</td>'+
+      '<td class="num num-lg num-bold col-pnlpct '+pctClass(c.pnlPct)+'" data-pnlpct-key="'+escAttr(multKey(h))+'" data-label="수익률"><span class="pnl-wrap">'+(c.pnlPct==null && c.noPrice ? "" : fmtPct(c.pnlPct))+(c.pnlPct!=null && isFinite(c.pnlPct) ? '<span class="pnl-bar '+(c.pnlPct>=0?"up":"down")+'"><i style="width:'+Math.min(100, Math.abs(c.pnlPct)).toFixed(0)+'%"></i></span>' : '')+'</span></td>'+
     '</tr>';
   });
   return rows;
@@ -11446,6 +11464,7 @@ function mccBand(val, strongMin, weakMax){
 var YEAR_AGO_TTL_MS = 20*60*60*1000; // 20시간
 var YEAR_AGO_INDEX_SYMBOLS = { sp500:"^GSPC", nasdaq:"^IXIC", dow:"^DJI", vix:"^VIX", russell2000:"^RUT", soxx:"SOXX" };
 var yearAgoLoading = {};
+var yearAgoTried = {}; // 못 받은 값은 10분 뒤에만 다시 시도(다시 그릴 때마다 요청이 끝없이 나가던 문제)
 // 첫 접속(부팅) 때 renderAll()이 홈 탭을 그리면서 이 "작년 대비" 값도 곧바로 채우려고 하는데,
 // 그러면 관심종목(구글시트) 요청과 동시에 야후·바이낸스·CORS프록시 요청까지 한꺼번에 쏘게 돼서
 // 모바일 데이터망처럼 대역폭이 좁은 환경에서 정작 중요한 시트 요청이 밀리는 원인이 됐다
@@ -11482,8 +11501,9 @@ async function fetchYearAgoViaBackend(){
 }
 function ensureYearAgoPrices(){
   if(!criticalBootDone) return;
-  var neededKeys = Object.keys(YEAR_AGO_INDEX_SYMBOLS).concat(["usdkrw","btc"]).filter(function(k){ return yearAgoStale(k) && !yearAgoLoading[k]; });
+  var neededKeys = Object.keys(YEAR_AGO_INDEX_SYMBOLS).concat(["usdkrw","btc"]).filter(function(k){ return yearAgoStale(k) && !yearAgoLoading[k] && !(Date.now()-(yearAgoTried[k]||0) < 10*60*1000); });
   if(!neededKeys.length) return;
+  neededKeys.forEach(function(k){ yearAgoTried[k] = Date.now(); });
   if(state.marketDataMirrorUrl && !yearAgoLoading.__mirror){
     yearAgoLoading.__mirror = true;
     neededKeys.forEach(function(k){ yearAgoLoading[k] = true; });
@@ -12628,7 +12648,7 @@ function renderHomePosition(){
   }
   mccHeroTweenTo(document.getElementById("mccHeroValue"), t.totalKRW);
   // 총 평가금액 최고 기록이면 꽃가루(하루 한 번, 전체 계좌 기준, 이 기기에만 기록)
-  try{ if(scope==="__ALL__" && t.totalKRW>0){ var ath = +localStorage.getItem("fxm_ath")||0, day = new Date().toISOString().slice(0,10);
+  try{ if(scope==="__ALL__" && t.totalKRW>0 && !holdingsPriceRefreshing && !state.quoteFailTickers.length && !state.holdings.some(function(h){ return effQty(h)>0 && !(h.price>0); })){ var ath = +localStorage.getItem("fxm_ath")||0, day = new Date().toISOString().slice(0,10);
     if(ath>0 && t.totalKRW>ath*1.001 && localStorage.getItem("fxm_athday")!==day && ui.tab==="home"){ localStorage.setItem("fxm_athday", day); setTimeout(function(){ fxmConfetti(); toast("🎉 총 평가금액 최고 기록이에요"); }, 600); }
     if(t.totalKRW>ath) localStorage.setItem("fxm_ath", String(Math.round(t.totalKRW))); } }catch(eA){}
 }
@@ -14355,7 +14375,7 @@ function closeTickerDetail(){
    유일한 출처이고, 조회에 실패한 종목은 값을 건드리지 않아 직전 값을 그대로 보여준다. */
 async function fetchLiveQuoteForTicker(ticker){
   var sym = (ticker||"").replace(/\./g,"-");
-  if(!sym) return {data:null, viaBackend:false};
+  if(!sym || !/^[A-Za-z0-9.\-=^]+$/.test(sym)) return {data:null, viaBackend:true}; // 티커가 아닌 이름은 물어봐도 못 받으니 바로 넘어감
   if(state.quoteBackendUrl){
     try{
       var data = await fetchTickerDetailViaBackend(sym);
@@ -14397,31 +14417,37 @@ function applyQuoteToHolding(h, q){
   }
 }
 var holdingsPriceRefreshing = false;
-async function loadHoldingsLivePrices(){
+async function loadHoldingsLivePrices(heldOnly){
   // holdings/fx 등 나머지 새로고침(ui.refreshing)과는 별개의 API(종목별 quoteBackendUrl 또는
   // Yahoo quoteSummary)를 쓰므로 서로 기다릴 필요가 없다 — refreshAll() 안에서 아직 그쪽이
   // 끝나기 전에 이 함수를 호출해도(현재 그렇게 부름) 바로 시작해야 한다. 자기 자신이 중복
   // 실행되는 것만 holdingsPriceRefreshing으로 막는다.
   if(holdingsPriceRefreshing) return;
-  if(!state.watchlist || !state.watchlist.length) return;
-  holdingsPriceRefreshing = true;
+  if(!state.watchlist || !state.watchlist.length) return { ok:0, fail:0 };
+  holdingsPriceRefreshing = true; lastLiveAt = Date.now();
+  var heldKeys = {}, got = {}; // got: 같은 종목이 여러 계좌에 있어도 한 번만 부른다
+  state.holdings.forEach(function(x){ if(effQty(x)>0) heldKeys[multKey(x)] = true; });
+  var list = heldOnly ? state.watchlist.filter(function(w){ return heldKeys[multKey(w)]; }) : state.watchlist.slice();
   var failTickers = [], gotAny = false, lastPaint = 0;
   // 시세가 하나씩 들어올 때마다(최대 1초에 한 번) 위쪽 숫자를 바로 다시 그린다 — 전에는 전부 받은
   // 뒤에만 그려서, 처음 열면 한동안 예전 가격으로 계산한 총 평가금액이 보였다(계좌를 바꿔야 맞게 보임).
-  var paint = function(force){ var now = Date.now(); if(!force && now-lastPaint<1000) return; lastPaint = now;
+  var paintT = null;
+  var paint = function(force){ var now = Date.now(); if(!force && now-lastPaint<1000){ if(!paintT) paintT = setTimeout(function(){ paintT = null; paint(true); }, 1000-(now-lastPaint)); return; } lastPaint = now;
     try{ invalidateLedger(); syncPortfolioFromWatchlist(); }catch(e0){}
     try{ renderSummary(); }catch(e1){} try{ renderHomePosition(); }catch(e2){} };
   try{
-    for(var i=0;i<state.watchlist.length;i++){
-      var h = state.watchlist[i];
+    for(var i=0;i<list.length;i++){
+      var h = list[i];
       if(!h.ticker) continue;
-      var res = await fetchLiveQuoteForTicker(h.ticker);
+      var again = got.hasOwnProperty(h.ticker), res = again ? got[h.ticker] : (got[h.ticker] = await fetchLiveQuoteForTicker(h.ticker));
+      if(again && !res.data) continue;
       if(res.data){ applyQuoteToHolding(h, res.data); gotAny = true; paint(false); } else failTickers.push(h.ticker);
       // 백엔드(서버 대 서버) 없이 CORS 프록시로 넘어간 종목 다음에만, 섹터 ETF와 같은 이유로
       // 레이트리밋을 피하려고 2초 쉰다. 백엔드로 받은 경우는 쉴 필요가 없다.
-      if(i < state.watchlist.length-1 && !res.viaBackend) await sleep(2000);
+      if(i < list.length-1 && !res.viaBackend && !again) await sleep(2000);
     }
     state.quoteFailTickers = failTickers;
+    if(gotAny && !state.usingSample) lsSet("manualWatchlist", state.manualWatchlist); // 다음에 열 때 마지막 시세부터 보이게 저장
     try{ syncPortfolioFromWatchlist(); }catch(e3){ console.warn(e3); }
     try{ rebuildAssetGroupSnapshot(); }catch(e4){ console.warn(e4); }
     try{ recordValueSnapshot(failTickers); }catch(e5){ console.warn(e5); } // 자산 추이 — 시세를 다 받아온 지금 값으로 오늘 칸을 기록
@@ -14433,14 +14459,22 @@ async function loadHoldingsLivePrices(){
     // 중간에 오류가 나도 받아온 시세로는 꼭 다시 그린다(전에는 오류가 나면 화면이 예전 값에 멈춰 있었다)
     if(gotAny){ try{ renderAll(); }catch(e7){ console.warn(e7); } }
   }
+  return { ok:Object.keys(got).length-failTickers.length, fail:failTickers.length };
 }
-var holdingsPriceTimer = null;
+var holdingsPriceTimer = null, lastLiveAt = 0, liveTick = 0;
+// 화면을 보고 있고 미국 장이 열려 있을 때만: 보유종목 1분마다, 관심종목까지 전체는 5분마다.
+function liveTickRun(){ if(document.hidden || isUsMarketOpenNow()===false) return; liveTick++; loadHoldingsLivePrices(liveTick%5!==0); }
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden || !state.autoRefresh) return;
+  if(Date.now()-(state.lastUpdated||0) > 10*60*1000) refreshAll();
+  else if(Date.now()-lastLiveAt > 60*1000) liveTickRun();
+});
 // 자동갱신 스위치(state.autoRefresh)를 다른 1분/10분 타이머들과 그대로 공유한다 — 스위치를
 // 끄면 이 1분 주기 조회도 같이 멈춘다.
 function setupHoldingsPriceTimer(){
   clearInterval(holdingsPriceTimer);
   holdingsPriceTimer = null;
-  if(state.autoRefresh){ holdingsPriceTimer = setInterval(loadHoldingsLivePrices, 60*1000); }
+  if(state.autoRefresh){ holdingsPriceTimer = setInterval(liveTickRun, 60*1000); }
 }
 function renderTickerSearchResults(q){
   var wrap = document.getElementById("tickerSearchResults");
@@ -16025,12 +16059,23 @@ function syncApply(data, updated, msg){
   toast(msg || "다른 기기에서 바뀐 내용을 불러왔어요. 새로고침합니다…");
   setTimeout(function(){ location.reload(); }, 700);
 }
+// 덮어쓰기 전 내용을 이 기기에 한 벌 남긴다(설정 › 백업 아래에서 되돌리기)
+function saveConflictBak(data){ try{ if(data) localStorage.setItem(LS_PREFIX+"conflictBak", JSON.stringify({ t:Date.now(), data:data })); }catch(e){} renderConflictBak(); }
+function renderConflictBak(){ var row = document.getElementById("conflictRow"), b = lsGet("conflictBak", null); if(!row) return; row.hidden = !b; if(b){ var d = new Date(b.t); document.getElementById("conflictWhen").textContent = (d.getMonth()+1)+"월 "+d.getDate()+"일 저장"; } }
+document.getElementById("conflictBtn").addEventListener("click", function(){
+  var b = lsGet("conflictBak", null); if(!b || !confirm("바뀌기 전 내용으로 되돌릴까요?\n지금 내용은 사본으로 남아요.")) return;
+  var now = syncCollect(); syncApply(b.data, lsGet("syncUpdated",0), "되돌렸어요. 새로고침합니다…");
+  saveConflictBak(now); lsSet("syncFp", ""); lsSet("syncDirty", true);
+});
+renderConflictBak();
 async function syncResolveConflict(){
   var r = await api("GET","/api/data");
   if(!r.ok) return;
   if(confirm("이 기기와 다른 기기 양쪽에서 내용이 바뀌었어요.\n\n[확인] 다른 기기(서버) 내용으로 바꾸기\n[취소] 이 기기 내용으로 서버를 덮어쓰기")){
+    saveConflictBak(syncCollect());
     syncApply(r.j.data||{}, r.j.updated, "서버 내용으로 바꿨어요. 새로고침합니다…");
   }else{
+    saveConflictBak(r.j.data);
     await syncPush(true);
   }
 }
@@ -16086,8 +16131,10 @@ async function syncAfterLogin(){
   var hasLocal = (state.holdings||[]).length>0 || (state.trades||[]).length>0 || (state.cash||[]).length>0;
   if(r.j.data){
     if(!hasLocal || confirm("서버에 이 계정의 데이터가 있어요.\n\n[확인] 서버 데이터로 바꾸기 (이 기기 내용은 사라져요)\n[취소] 이 기기 데이터를 서버에 올리기")){
+      if(hasLocal) saveConflictBak(syncCollect());
       syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…"); return;
     }
+    saveConflictBak(r.j.data);
     lsSet("syncUpdated", r.j.updated); await syncPush(true);
   }else{
     lsSet("syncUpdated", 0); await syncPush(true);
@@ -16309,8 +16356,7 @@ async function refreshAll(){
     // 실시간 시세를 새로 받아오는 동안 나머지 새로고침 흐름이 멈춰 보이면 안 된다. 끝나면
     // 그 값을 반영해 화면을 한 번 더 그린다 — 1분 자동 타이머(setupHoldingsPriceTimer)가
     // 도는 것과 완전히 같은 함수라 로직이 두 벌로 나뉘지 않는다.
-    loadHoldingsLivePrices();
-    toast("갱신 완료");
+    loadHoldingsLivePrices().then(function(r){ if(r) toast(r.fail ? "시세를 못 받은 종목이 "+r.fail+"개 있어요" : "갱신 완료"); });
   }catch(e){ console.warn(e); toast("갱신 중 오류가 발생했습니다."); }
   finally{
     ui.refreshing = false;
@@ -16363,7 +16409,7 @@ document.getElementById("fxExcelBtn").addEventListener("click", fxCsvExport);
 var autoTimer=null;
 function setupAutoTimer(){
   clearInterval(autoTimer);
-  if(state.autoRefresh){ autoTimer = setInterval(refreshAll, 10*60*1000); }
+  if(state.autoRefresh){ autoTimer = setInterval(function(){ if(!document.hidden) refreshAll(); }, 10*60*1000); }
 }
 
 /* ================= boot ================= */
