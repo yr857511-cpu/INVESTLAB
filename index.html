@@ -1892,7 +1892,7 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 .mktj-tools .seg button{padding:3px 10px;}
 #mktJudgePanel .bj-list{display:grid;grid-template-columns:1fr;}
 @media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(3,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
-@media (max-width:420px){ .mktj-title-txt{display:none;} .mktj-go{font-size:0;} .mktj-go::after{content:"▾";font-size:13px;} .mktj-row[aria-expanded="true"] .mktj-go::after{content:"▴";} .mktj-pills{gap:8px;} }
+@media (max-width:420px){ .mktj-title-txt{display:none;} .mktj-go{font-size:0;} .mktj-go::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);} .mktj-row[aria-expanded="true"] .mktj-go::after{transform:translateY(2px) rotate(-135deg);} .mktj-pills{gap:8px;} }
 
 /* ===== 계정 · 동기화 · 텔레그램 알림 ===== */
 .acct-card{padding:14px;}
@@ -3745,7 +3745,6 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 .tsr-detail-exch:empty{display:none;}
 /* 시세 없음 · 안전 배지는 색 없이 · 이름은 남는 자리만큼 · 긴 배지는 … */
 .no-px{font-size:12px;font-weight:500;color:var(--ink-muted);}
-.chip.risk-corner.risk-안전{background:none;color:var(--ink-muted);font-weight:500;}
 .ticker-badge.tb-long{display:inline-block !important;text-align:center;line-height:20px !important;}
 @media (max-width:760px){
   #portfolioBody.pf-list tr td.col-name,#simBody.pf-list tr td.col-name{max-width:none !important;min-width:0;}
@@ -3756,6 +3755,10 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
   #portfolioBody.pf-list tr:not(.total-row) td.col-name,#simBody.pf-list tr:not(.total-row) td.col-name{grid-column:1 / -1 !important;grid-row:1;padding-right:122px !important;}
   #portfolioBody.pf-list tr:not(.total-row) td.col-val,#simBody.pf-list tr:not(.total-row) td.col-val{grid-column:1 / -1 !important;grid-row:1;justify-self:end;}
 }
+/* 종목 창 가격 줄: 아래 상자들과 시작·끝 줄 맞춤 */
+.tsr-detail-price-row{margin-left:0;margin-right:0;}
+.tsr-detail-price-row:not(.pos):not(.neg){padding-left:0;padding-right:0;}
+.acct-indicator svg{vertical-align:-2px;}
 </style>
 </head>
 <body>
@@ -8797,7 +8800,7 @@ var MCC_EXTRA_INDEX_CONFIGS = [
 var SECTOR_ETF_CONFIGS = [
   { key:"tech", symbol:"XLK", label:"기술", weight:35.8 },
   { key:"financials", symbol:"XLF", label:"금융", weight:12.4 },
-  { key:"comm", symbol:"XLC", label:"커뮤니케이션서비스", weight:10.0 },
+  { key:"comm", symbol:"XLC", label:"통신", weight:10.0 },
   { key:"discretionary", symbol:"XLY", label:"임의소비재", weight:9.4 },
   { key:"health", symbol:"XLV", label:"헬스케어", weight:9.2 },
   { key:"industrials", symbol:"XLI", label:"산업재", weight:8.7 },
@@ -9588,7 +9591,7 @@ function renderSummary(){
   // 지금 보고 있는 계좌 이름("전체"면 전체)을 붙여서 지금 어느 계좌를 보고 있는지 항상 보이게 한다.
   var acctLabel = ui.selectedAccount==="__ALL__" ? "전체" : ui.selectedAccount;
   el.innerHTML =
-    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' ▾</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
+    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
     '<div class="stat stat-total '+(btc?pctClass(btc.chg24h):"")+'"><span class="label">🪙 BTC</span><span class="value num" id="summaryBtcValue">'+(btc?fmtUSD(btc.usd,0):"-")+'</span><span class="sub '+(btc?pctClass(btc.chg24h):"")+'">'+(btc?fmtPct(btc.chg24h)+' (24h)':'불러오는 중')+'</span>'+(btc?yearAgoChgHtml("btc", btc.usd, 0, "$"):'')+'</div>'+
     perfCompareStatHtml()+
     '<div class="stat'+(taxKRW>0?' stat-warn':'')+'"><span class="label">🧾 예상 양도세<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></span><span class="value num">'+fmtKRW(taxKRW)+'</span><span class="sub">'+taxSub+'</span></div>';
@@ -9786,7 +9789,7 @@ function midCellTd(key, h, c, editable){
     // 칸만 골라 "직전 가격과 실제로 달라졌을 때만" flashOnValueChange로 반짝이게 하기 위한
     // 표식이다(사용자 요청 — 1분마다 실시간으로 받아오는 현재가가 바뀌는 걸 애니메이션으로
     // 보여달라는 것). 값 자체·계산식은 전혀 안 바뀐다.
-    case "price": return '<td class="num num-lg" data-price-key="'+escAttr(multKey(h))+'"'+lbl+'>'+(h.currency==="USD"?fmtUSD(c.price):fmtNum(c.price,2))+'</td>';
+    case "price": return '<td class="num num-lg" data-price-key="'+escAttr(multKey(h))+'"'+lbl+'>'+(c.noPrice ? '—' : h.currency==="USD"?fmtUSD(c.price):fmtNum(c.price,2))+'</td>';
     case "tradeValue":
       var tradeValueLocal = (c.price||0) * (h.volume||0);
       var tradeValueKRW = toKRW(tradeValueLocal, h.currency);
@@ -16814,7 +16817,7 @@ function tossFetchQuotes(){
   setCat(CATS.some(function(c){ return c[0]===saved; }) ? saved : "guide");
 })();
 </script>
-<script>window.MI_SEL=".analysis-sub,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,#help-ck i";window.MI_INIT="#help-gu";
+<script>window.MI_SEL=".analysis-sub,.fxeff-row .l,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,#help-ck i";window.MI_INIT="#help-gu";
 /* ===== 단색 선 아이콘: 제목 앞 이모지를 탭 아이콘과 같은 선 아이콘으로 바꾼다 (포인트색) ===== */
 (function(){
   var P={
