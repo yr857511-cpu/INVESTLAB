@@ -2022,6 +2022,8 @@ input[type=text],input[type=number],input[type=password],input[type=date],select
 .cmd-tile{appearance:none;position:relative;text-align:left;cursor:pointer;background:var(--card-bg);border:1px solid var(--card-border);box-shadow:var(--card-shadow);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;color:var(--ink);overflow:hidden;}
 .cmd-tile .n{font-size:12px;color:var(--ink-2);font-weight:700;}
 .cmd-tile b{font-size:17px;font-weight:800;}
+.cmd-tile b small{font-size:11px;font-weight:600;color:var(--ink-muted);margin-left:2px;}
+#view-commodities .price-head > .meta,#view-crypto .price-head > .meta{display:none !important;} /* 위쪽 칸에 같은 값이 있음 */
 .cmd-tile .c{font-size:12px;font-weight:700;}
 .cmd-tile .c.pos{color:var(--pos);} .cmd-tile .c.neg{color:var(--neg);}
 .cmd-tile .sp{position:absolute;right:10px;top:10px;width:34%;height:22px;opacity:.9;}
@@ -4191,11 +4193,11 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     <div class="commodity-cols">
       <div class="commodity-col">
         <div class="card">
-          <div class="card-head price-head"><h3><svg class="ingot-icon" viewBox="0 0 22 14" width="18" height="12" aria-hidden="true"><path d="M4 11 L18 11 L16 6 L6 6 Z" fill="#caa23d" stroke="#8a6d1f" stroke-width="0.5"/><path d="M6 6 L16 6 L14 3 L8 3 Z" fill="#f4d160" stroke="#8a6d1f" stroke-width="0.5"/></svg> 금 차트 <span class="chart-basis" title="최근 1년 · 하루에 점 하나(종가)">1년 · 일봉</span></h3><span class="meta" id="goldPriceMeta"></span><div class="ma-btn-row" id="goldMaBtns"></div></div>
+          <div class="card-head price-head"><h3><span class="mi-wrap"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18l-3-8H6z"/><path d="M6 10l2.5-4h7L18 10"/></svg></span>금 차트 <span class="chart-basis" title="최근 1년 · 하루에 점 하나(종가)">1년 · 일봉</span></h3><span class="meta" id="goldPriceMeta"></span><div class="ma-btn-row" id="goldMaBtns"></div></div>
           <div id="goldPriceChart" class="curve-chart-wrap"><div class="empty">불러오는 중…</div></div>
         </div>
         <div class="card">
-          <div class="card-head price-head"><h3><svg class="ingot-icon" viewBox="0 0 22 14" width="18" height="12" aria-hidden="true"><path d="M4 11 L18 11 L16 6 L6 6 Z" fill="#9aa1ab" stroke="#5f6670" stroke-width="0.5"/><path d="M6 6 L16 6 L14 3 L8 3 Z" fill="#e5e9ee" stroke="#5f6670" stroke-width="0.5"/></svg> 은 차트 <span class="chart-basis" title="최근 1년 · 하루에 점 하나(종가)">1년 · 일봉</span></h3><span class="meta" id="silverPriceMeta"></span><div class="ma-btn-row" id="silverMaBtns"></div></div>
+          <div class="card-head price-head"><h3><span class="mi-wrap"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18l-3-8H6z"/><path d="M6 10l2.5-4h7L18 10"/></svg></span>은 차트 <span class="chart-basis" title="최근 1년 · 하루에 점 하나(종가)">1년 · 일봉</span></h3><span class="meta" id="silverPriceMeta"></span><div class="ma-btn-row" id="silverMaBtns"></div></div>
           <div id="silverPriceChart" class="curve-chart-wrap"><div class="empty">불러오는 중…</div></div>
         </div>
         <div class="card">
@@ -4454,7 +4456,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <tr><td>자산군 막대</td><td>내 돈이 레버리지ETF·본주·배당주·코인·현금에 얼마씩 나뉘어 있는지 색깔 막대로 보여줘요.</td></tr>
           <tr><td>💾 백업 알림 줄</td><td>로그인하지 않았고 오래 백업하지 않았을 때만 한 줄로 떠요. 누르면 설정 탭 내보내기로 이동해요. (포트폴리오 점검은 📊 포트폴리오 탭 맨 아래에서 봐요.)</td></tr>
           <tr><td>🏭 섹터별 오늘 등락</td><td>업종별 등락을 네모 크기·색깔로 보여줘요 (클수록 비중↑, <span style="color:var(--pos);font-weight:700;">초록=상승</span>).</td></tr>
-          <tr><td>📈 시장 시세</td><td>지수·비트코인·금리·원유·금·VIX를 한 줄씩, 1년 전 대비까지 보여줘요. 칸 오른쪽 위 작은 차트는 최근 1개월 흐름이에요.</td></tr>
+          <tr><td>📈 시장 시세</td><td>지수·비트코인·금리·원유·금·VIX예요. 큰 %는 하루 등락, 아랫줄은 1년 등락이에요. 칸 오른쪽 위 작은 차트는 최근 1개월 흐름이에요.</td></tr>
           
           <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단을 <b>적극매수 · 분할매수 · 관심 · 관망 · 과열 주의</b> 5단계로 보여주고, 누르면 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI, 200일선 아래(할인 구간)마다 약하게 해당하면 +1점, 강하게 해당하면 +2점을 더해 2점↑ 관심, 4점↑ 분할매수, 7점↑ 적극매수예요. 투매 중이면 한 단계 낮추고, 시장이 들떠 있으면 과열 주의예요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창에도 같은 판단이 있는데, 개별 종목은 6점↑ 적극매수이고 200일선 아래면 관심까지만이에요.</td></tr>
           <tr><td>✨ 오늘의 특이 종목</td><td>오늘 미국 시장에서 거래가 가장 많았던 종목 3개예요.</td></tr>
@@ -8316,8 +8318,9 @@ function renderTrendLineChart(el, points, opts, err){
   var monthAxisHtml = monthTicks.map(function(mt){
     return '<span style="left:'+mt.leftPct.toFixed(2)+'%;">'+mt.label+'</span>';
   }).join("");
-  var legendItemsHtml = (opts.showLegend===false) ? '' :
-    '<span class="rate-trend-legend-item"><i style="background:'+pointColor(last)+';"></i>'+(opts.legendFmt?opts.legendFmt(last):yFmt(last.v))+'</span>'+
+  // hideLast: 위쪽 칸에 이미 같은 값이 있는 차트. 이동평균선을 켰을 때만 어느 선인지 보여준다
+  var legendItemsHtml = (opts.showLegend===false || (opts.hideLast && !extraLines.length)) ? '' :
+    '<span class="rate-trend-legend-item"><i style="background:'+pointColor(last)+';"></i>'+(opts.hideLast?'가격':opts.legendFmt?opts.legendFmt(last):yFmt(last.v))+'</span>'+
     extraLines.map(function(l){
       if(!l.label) return '';
       return '<span class="rate-trend-legend-item"><i style="background:'+l.color+';"></i>'+l.label+'</span>';
@@ -8433,7 +8436,7 @@ function renderCryptoSummary(){
   el.innerHTML =
     tile("btc","₿ 비트코인", btc ? fmtUSD(btc.v,0) : null, btc ? fmtPct(btc.chg)+(krw ? ' <span class="krw">· ₩'+fmtNum(btc.v*krw/1e6,0)+'백만</span>' : '') : "", btc ? pctClass(btc.chg) : "", sp(d.btcHistory), "btcPriceChart") +
     tile("eth","Ξ 이더리움", eth ? fmtUSD(eth.v,0) : null, eth ? fmtPct(eth.chg)+(krw ? ' <span class="krw">· ₩'+fmtNum(eth.v*krw/1e4,0)+'만</span>' : '') : "", eth ? pctClass(eth.chg) : "", sp(d.ethHistory), "ethPriceChart") +
-    tile("fg","😨 공포·탐욕", fg ? fmtNum(fg.v,0) : (d.fearGreedHistory ? "—" : null), fg ? (FEAR_GREED_KO[(fg.classification||"").toLowerCase()]||fg.classification||"")+(fgPrev ? " · 전일 "+fmtNum(fgPrev.v,0) : "") : "", fg ? (fg.v<=25 ? "neg" : fg.v>=75 ? "pos" : "") : "", sp(d.fearGreedHistory), "cryptoFearGreedChart") +
+    tile("fg","공포·탐욕", fg ? fmtNum(fg.v,0) : (d.fearGreedHistory ? "—" : null), fg ? (FEAR_GREED_KO[(fg.classification||"").toLowerCase()]||fg.classification||"")+(fgPrev ? " · 전일 "+fmtNum(fgPrev.v,0) : "") : "", fg ? (fg.v<=25 ? "neg" : fg.v>=75 ? "pos" : "") : "", sp(d.fearGreedHistory), "cryptoFearGreedChart") +
     tile("ma","BTC 200일선", bGap==null ? (d.btcHistory ? "—" : null) : (bGap>=0?"+":"")+fmtNum(bGap,1)+"%", bm ? (bGap>=0 ? "200일선 위 · " : "200일선 아래 · ")+fmtUSD(bm,0) : "", bGap==null ? "" : pctClass(bGap), "", "btcPriceChart") +
     tile("ratio","ETH / BTC", ratio ? fmtNum(ratio,4) : (d.btcHistory ? "—" : null), ratio ? "이더리움 상대 강도" : "", "", "", "ethPriceChart");
   el.querySelectorAll("[data-cr]").forEach(function(b){ b.addEventListener("click", function(){ var c = document.getElementById(b.getAttribute("data-cr")); var card = c && c.closest(".card"); if(card) flashTargetCard(card); }); });
@@ -8456,7 +8459,7 @@ function renderBtcPriceChart(history, fullHistory){
     color: "#f7931a", // 비트코인 브랜드 색 — BITX 등 보유종목 라벨에도 이미 쓰는 색과 통일
     yFmt: function(v){ return fmtUSDCompact(v,1); },
     tooltipFmt: function(p){ return fmtUSD(p.v,0); },
-    legendFmt: function(p){ return "BTC "+fmtUSD(p.v,0); },
+    hideLast: true,
     extraLines: activeMaExtraLines("btc", maHistory, displayStartT)
   });
   var btnRow = document.getElementById("btcMaBtns");
@@ -8484,7 +8487,7 @@ function renderEthPriceChart(history, fullHistory){
     color: "#627eea", // 이더리움 브랜드 색 — 보유종목 라벨(ETH/이더리움)에도 이미 쓰는 색과 통일
     yFmt: function(v){ return fmtUSDCompact(v,1); },
     tooltipFmt: function(p){ return fmtUSD(p.v, p.v<10?4:2); },
-    legendFmt: function(p){ return "ETH "+fmtUSD(p.v, p.v<10?4:2); },
+    hideLast: true,
     extraLines: activeMaExtraLines("eth", maHistory, displayStartT)
   });
   var btnRow = document.getElementById("ethMaBtns");
@@ -8514,7 +8517,7 @@ function renderCryptoFearGreedChart(history){
     // alternative.me 값도 표시는 반올림해서 소수점 없이 보여준다(사용자 요청) — 원본 값(p.v)
     // 자체는 그대로 저장·계산에 쓰이고, 화면에 찍는 텍스트만 반올림한다.
     tooltipFmt: function(p){ return fmtNum(p.v,0)+" · "+(FEAR_GREED_KO[(p.classification||"").toLowerCase()]||p.classification); },
-    legendFmt: function(p){ return "현재 "+fmtNum(p.v,0)+" · "+(FEAR_GREED_KO[(p.classification||"").toLowerCase()]||p.classification); }
+    hideLast: true
   });
   if(meta && history && history.length){
     var last = history[history.length-1];
@@ -8820,14 +8823,15 @@ var SECTOR_ETF_CONFIGS = [
 // 않고 예전과 동일하게 동작한다 — 200일선이 최근 몇 개월에서만 보이는 것도 그대로다.
 var COMMODITY_CHART_DISPLAY_DAYS = 365;
 // 원자재 탭 맨 위 요약 격자 — 6개 원자재의 현재가·전일 대비를 한눈에, 누르면 그 차트로 이동
-var CMD_NAMES = { gold:"🥇 금", silver:"🥈 은", copper:"🟤 구리", oil:"🛢️ WTI유", brent:"⛽ 브렌트유", natgas:"🔥 천연가스" };
+var CMD_NAMES = { gold:"금", silver:"은", copper:"구리", oil:"WTI유", brent:"브렌트유", natgas:"천연가스" };
+var CMD_UNITS = { gold:"oz", silver:"oz", copper:"lb", oil:"bbl", brent:"bbl", natgas:"MMBtu" };
 var cmdSummaryData = {};
 function renderCommoditySummary(){
   var el = document.getElementById("cmdSummary"); if(!el) return;
   el.innerHTML = Object.keys(CMD_NAMES).map(function(k){
     var d = cmdSummaryData[k];
     var cls = d && d.chg!=null ? pctClass(d.chg) : "";
-    return '<button type="button" class="cmd-tile '+cls+'" data-cmd="'+k+'"><span class="n">'+CMD_NAMES[k]+'</span><b>'+(d ? fmtUSD(d.v, d.v<50?2:0) : '<span class="skel" style="display:inline-block;width:60px">불러오는 중</span>')+'</b><span class="c '+cls+'">'+(d && d.chg!=null ? fmtPct(d.chg) : "")+'</span>'+(d && d.spark ? '<span class="sp" title="최근 1개월">'+d.spark+'</span>' : '')+'</button>';
+    return '<button type="button" class="cmd-tile '+cls+'" data-cmd="'+k+'"><span class="n">'+CMD_NAMES[k]+'</span><b>'+(d ? fmtUSD(d.v, d.v<50?2:0)+'<small>/'+CMD_UNITS[k]+'</small>' : '<span class="skel" style="display:inline-block;width:60px">불러오는 중</span>')+'</b><span class="c '+cls+'">'+(d && d.chg!=null ? fmtPct(d.chg) : "")+'</span>'+(d && d.spark ? '<span class="sp" title="최근 1개월">'+d.spark+'</span>' : '')+'</button>';
   }).join("");
   el.querySelectorAll("[data-cmd]").forEach(function(b){ b.addEventListener("click", function(){ var c = document.getElementById(b.getAttribute("data-cmd")+"PriceChart"); var card = c && c.closest(".card"); if(card) flashTargetCard(card); }); });
 }
@@ -8854,7 +8858,7 @@ function renderCommodityPriceChart(elId, metaId, fullHistory, color, unitLabel, 
     color: color,
     yFmt: function(v){ return fmtUSD(v,axisDecimals); },
     tooltipFmt: function(p){ return fmtUSD(p.v,2); },
-    legendFmt: function(p){ return fmtUSD(p.v,2)+(unitLabel?" / "+unitLabel:""); },
+    hideLast: true,
     extraLines: chartKey ? activeMaExtraLines(chartKey, fullHistory, displayStartT) : []
   });
   if(chartKey){
@@ -12454,26 +12458,20 @@ function lastTwoChg(hist){
   return { v: last.v, chg: prev.v ? (last.v-prev.v)/prev.v*100 : null };
 }
 function econSubHtml(text){ return text ? '<div class="mcc-snap-yoy">'+escHtml(text)+'</div>' : ""; }
-// 위 지수 칸(S&P500 등)과 같은 시각적 구조(값 옆 색깔 배지 + 그 밑 보조줄, 카드 전체 배경 틴트)를
-// 맞추기 위해 "1년 대비"를 배지(%, 색깔)·보조줄(절대값 차이)·카드 방향 클래스 3개로 나눠 돌려준다
-// (사용자 요청 — 전일 대비를 없앤 뒤로 색·높이가 위 칸과 달라져서 다시 맞췄다). 계산 자체는 그대로
-// 국채금리(rates 탭)·원자재(commodities 탭)가 이미 받아둔 1년치 시계열(hist[0]=1년 전 근처,
-// 마지막=최신)의 첫/마지막 값만 그 자리에서 비교한다 — 별도 조회 없음.
-function histYearAgoParts(hist, decimals, prefix){
-  var na = { badge:"", cls:"", sub:'<div class="mcc-snap-yoy na">1년 확인중…</div>' };
-  if(!hist || hist.length<2) return na;
-  var first = hist[0].v, last = hist[hist.length-1].v;
-  if(first==null || isNaN(first) || !first || last==null || isNaN(last)) return na;
-  var diff = last-first;
-  var chg = diff/first*100;
-  var cls = pctClass(chg);
-  var diffTxt = fmtSignedNum(diff, decimals==null?2:decimals, prefix);
-  return {
-    badge: '<span class="'+cls+'">'+fmtPct(chg)+'</span>',
-    cls: cls,
-    sub: '<div class="mcc-snap-yoy">1년 전 대비 '+diffTxt+'</div>'
-  };
+// 국채·원자재의 "1년" 줄. 시계열이 2년치일 수 있어(원자재는 이동평균선 때문에 2년치) 맨 앞 값이 아니라
+// 날짜로 1년 전 값을 찾는다. 1년치가 안 되면 "확인중"으로 둔다. 모양은 yearAgoChgHtml(지수 칸)과 같다.
+function histYearAgoHtml(hist, decimals, prefix){
+  var na = '<div class="mcc-snap-yoy na">1년 확인중…</div>';
+  var h = (hist||[]).filter(function(p){ return p && p.t && p.v!=null && !isNaN(p.v); });
+  if(h.length<2) return na;
+  var last = h[h.length-1], target = last.t - 365*86400000, base = null;
+  for(var i=0;i<h.length;i++){ if(h[i].t>target) break; base = h[i]; }
+  if(!base && h[0].t-target <= 31*86400000) base = h[0];
+  if(!base || !base.v) return na;
+  var diff = last.v-base.v, chg = diff/base.v*100;
+  return '<div class="mcc-snap-yoy">1년 <span class="'+pctClass(chg)+'">'+fmtSignedNum(diff, decimals, prefix)+' ('+fmtPct(chg)+')</span></div>';
 }
+function dayChgHtml(chg){ return chg==null || isNaN(chg) ? "" : '<span class="'+pctClass(chg)+'">'+fmtPct(chg)+'</span>'; }
 // [2026-09] 사용자 요청으로 순서·구성을 바꿨다: S&P/나스닥/다우/러셀2000/SOXX/BTC →
 // 미 기준금리/미국 2년물/미국 10년물/WTI유/금/VIX. USD/KRW·브렌트유는 패널에서 뺐다(둘 다
 // 각자의 탭(환율·원자재)에서는 그대로 보인다 — 이 패널에서만 안 보일 뿐 데이터·계산은 그대로).
@@ -12487,9 +12485,7 @@ function renderHomeSnapshot(){
   // "시장 시세" 바로 뒤에 이어 붙는 정책금리·국채금리·원자재 요약 — 미국금리·원자재 탭이 이미
   // 계산해 캐시해 둔 값(lastEconSnapshot·lastCommoditiesData·lastRatesData.history)을 그대로
   // 재사용할 뿐, 새 계산이나 새 데이터 소스는 없다. 미 기준금리처럼 그 자체로 "기준일"이 있는
-  // 값은 그 날짜를, 2년물·10년물 국채금리·WTI·금은 맨 밑줄에 전일 대비 대신 1년 대비
-  // 증감을 보여준다(사용자 요청) — histYearAgoParts가 이미 받아둔 1년치 시계열의 첫/마지막 값만
-  // 그 자리에서 비교한다. 위 지수 칸과 배지·색깔·높이를 맞추려고 배지(%)·보조줄(절대값)로 나눴다.
+  // 값은 그 날짜를 보여준다. [2026-12] 큰 %는 모든 칸이 하루 등락, 아랫줄은 1년 등락으로 통일(사용자 결정).
   var us = lastEconSnapshot.usRate, t2 = lastEconSnapshot.treasury2y, t10 = lastEconSnapshot.treasury10y;
   var oil = lastTwoChg(lastCommoditiesData.oilHistory), gold = lastTwoChg(lastCommoditiesData.goldHistory);
   var usValue = us ? (fmtNum(us.ratePct-0.125,2)+"~"+fmtNum(us.ratePct+0.125,2)+"%") : "불러오는 중";
@@ -12501,10 +12497,10 @@ function renderHomeSnapshot(){
   var t10Hist = lastRatesData.history && lastRatesData.history.BC_10YEAR;
   var histPts = function(h){ return (h||[]).filter(function(x){ return x && x.v!=null && !isNaN(x.v); }).map(function(x){ return {c:+x.v}; }); };
   HOME_SPARK_PTS.mccEconT2 = histPts(t2Hist); HOME_SPARK_PTS.mccEconT10 = histPts(t10Hist);
-  var t2Yoy = histYearAgoParts(t2Hist, 2, "");
-  var t10Yoy = histYearAgoParts(t10Hist, 2, "");
-  var oilYoy = histYearAgoParts(lastCommoditiesData.oilHistory, 2, "$");
-  var goldYoy = histYearAgoParts(lastCommoditiesData.goldHistory, 2, "$");
+  var t2Yoy = histYearAgoHtml(t2Hist, 2, "");
+  var t10Yoy = histYearAgoHtml(t10Hist, 2, "");
+  var oilYoy = histYearAgoHtml(lastCommoditiesData.oilHistory, 2, "$");
+  var goldYoy = histYearAgoHtml(lastCommoditiesData.goldHistory, 2, "$");
   el.innerHTML =
     mccSnapItem("mccSnapSp500","S&P 500", sp&&sp.level!=null?fmtNum(sp.level,2):"불러오는 중", sp&&sp.chg!=null?('<span class="'+pctClass(sp.chg)+'">'+fmtPct(sp.chg)+'</span>'):"", sp&&sp.chg!=null?pctClass(sp.chg):"", yearAgoChgHtml("sp500", sp&&sp.level, 2, ""), {chart:"sp500"}) +
     mccSnapItem("mccSnapNasdaq","나스닥", nd&&nd.level!=null?fmtNum(nd.level,2):"불러오는 중", nd&&nd.chg!=null?('<span class="'+pctClass(nd.chg)+'">'+fmtPct(nd.chg)+'</span>'):"", nd&&nd.chg!=null?pctClass(nd.chg):"", yearAgoChgHtml("nasdaq", nd&&nd.level, 2, ""), {chart:"nasdaq"}) +
@@ -12513,10 +12509,10 @@ function renderHomeSnapshot(){
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
     mccSnapItem("mccSnapBtc","BTC", btc&&btc.usd!=null?fmtUSD(btc.usd,0):"불러오는 중", btc&&btc.chg24h!=null?('<span class="'+pctClass(btc.chg24h)+'">'+fmtPct(btc.chg24h)+'</span>'):"", btc&&btc.chg24h!=null?pctClass(btc.chg24h):"", yearAgoChgHtml("btc", btc&&btc.usd, 0, "$"), {tab:"crypto"}) +
     mccSnapItem("mccEconFed","미 기준금리 (Fed)", usValue, "", "", econSubHtml(us?us.asOf+" 기준":""), {tab:"rates"}) +
-    mccSnapItem("mccEconT2","미국 2년물 국채", t2Value, t2Yoy.badge, t2Yoy.cls, t2Yoy.sub, {tab:"rates"}) +
-    mccSnapItem("mccEconT10","미국 10년물 국채", t10Value, t10Yoy.badge, t10Yoy.cls, t10Yoy.sub, {tab:"rates"}) +
-    mccSnapItem("mccEconOil","WTI유", oilValue, oilYoy.badge, oilYoy.cls, oilYoy.sub, {tab:"commodities"}) +
-    mccSnapItem("mccEconGold","금", goldValue, goldYoy.badge, goldYoy.cls, goldYoy.sub, {tab:"commodities"}) +
+    mccSnapItem("mccEconT2","미국채 2년물", t2Value, dayChgHtml(t2&&t2.chg), pctClass(t2&&t2.chg), t2Yoy, {tab:"rates"}) +
+    mccSnapItem("mccEconT10","미국채 10년물", t10Value, dayChgHtml(t10&&t10.chg), pctClass(t10&&t10.chg), t10Yoy, {tab:"rates"}) +
+    mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
+    mccSnapItem("mccEconGold","금", goldValue, dayChgHtml(gold&&gold.chg), pctClass(gold&&gold.chg), goldYoy, {tab:"commodities"}) +
     mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"});
   // 다른 탭·요약칸과 같은 값이라도 화면 위치가 다르므로 "home:" 접두 캐시 키로 분리해
   // 서로의 반짝임(flash) 판정에 영향을 주지 않게 한다(기존 flashOnValueChange 재사용).
