@@ -14197,7 +14197,7 @@ function isSolidStock(sym, q){
   else if(suf) return false; // 다른 나라 거래소는 통화를 몰라서 제외
   return cap>=SOLID_CAP_USD;
 }
-function buyJudge(points, kind, mktKey, solid){
+function buyJudge(points, kind, mktKey, solid, sizeUnknown){
   var R = buyRules(), isIdx = kind==="index";
   var c = points.map(function(p){ return p.c; }), v = points.map(function(p){ return p.v; });
   var n = c.length, last = n-1, px = c[last], prev = c[last-1];
@@ -14227,7 +14227,7 @@ function buyJudge(points, kind, mktKey, solid){
   var notes = [];
   if(!isIdx && !solid && trendOk===false && tier!=="wait"){
     var rawTier = tier; tier = "wait";
-    notes.push("점수로는 "+BUY_TIERS[rawTier]+", "+maN+"일선 아래라 <b>신호 끔</b>");
+    notes.push("점수로는 "+BUY_TIERS[rawTier]+", "+maN+"일선 아래라 <b>신호 끔</b>"+(sizeUnknown ? "<br>시가총액을 받으면 다시 판단해요" : ""));
   }
   if(panic && tier!=="wait"){ tier = tier==="strong" ? "split" : "wait"; notes.push("<b>투매 진행 중</b>이라 한 단계 낮춤"); }
   var nextTxt = notes.length ? "" : tier==="wait" ? " · "+cut.split+"점부터 분할매수" : tier==="split" ? " · "+cut.strong+"점부터 적극매수" : "";
@@ -14299,11 +14299,29 @@ function renderBuyJudge(el, res){
 }
 // 종목 상세 창 — 기술적 지표용으로 받아둔 1년 일봉(techLast)을 그대로 쓴다.
 var tsrQuoteLast = null; // {reqId, sym, q} 지금 열린 종목의 시총·EPS
+// Yahoo가 잠깐 막히면 시총·EPS가 비어 온다 → 마지막으로 받은 값(60일 안)을 기억해 두고 쓴다. 없으면 관심종목 표의 값.
+var solidMem = lsGet("solidQuotes", {}) || {};
+function solidQuoteOf(sym, q){
+  if(q && q.marketCap!=null && q.eps!=null) return q;
+  var m = solidMem[sym]; if(m && Date.now()-m.t < 60*86400000) return { marketCap:m.c, eps:m.e, quoteType:m.k };
+  var w = (state.watchlist||[]).filter(function(x){ return String(x.ticker||"").toUpperCase().replace(/\.([A-Z])$/,"-$1")===sym && x.marketCap!=null && x.eps!=null; })[0];
+  return w ? { marketCap:w.marketCap, eps:w.eps, quoteType:(q && q.quoteType)||null } : null;
+}
 function detailBuyJudge(){
   var Q = tsrQuoteLast && tsrQuoteLast.reqId===tsrDetailReqId ? tsrQuoteLast : null;
-  return buyJudge(techLast.points, "stock", null, !!Q && isSolidStock(Q.sym, Q.q));
+  var sym = Q ? Q.sym : String((tsrDetailLastResult && tsrDetailLastResult.symbol)||"").replace(/\.([A-Z])$/,"-$1"), k = solidQuoteOf(sym, Q && Q.q);
+  var unknown = !k && (!Q || !Q.q || !!Q.q.partial); // 아직 못 받은 것(ETF처럼 원래 없는 것과 구분)
+  return buyJudge(techLast.points, "stock", null, !!k && isSolidStock(sym, k), unknown);
 }
-function setTsrQuote(reqId, sym, q){ tsrQuoteLast = { reqId:reqId, sym:sym, q:q }; if(techLast) renderDetailBuyJudge(); }
+function setTsrQuote(reqId, sym, q){
+  tsrQuoteLast = { reqId:reqId, sym:sym, q:q };
+  if(q && q.marketCap!=null && q.eps!=null){
+    solidMem[sym] = { c:q.marketCap, e:q.eps, k:q.quoteType||null, t:Date.now() };
+    var ks = Object.keys(solidMem); if(ks.length>200) ks.sort(function(a,b){ return solidMem[a].t-solidMem[b].t; }).slice(0, ks.length-200).forEach(function(x){ delete solidMem[x]; });
+    lsSet("solidQuotes", solidMem);
+  }
+  if(techLast) renderDetailBuyJudge();
+}
 function renderDetailBuyJudge(){
   var el = document.getElementById("bjBody"); if(!el) return;
   if(!techLast){ el.innerHTML = '<div class="tsr-detail-loading">판단 계산 중…</div>'; return; }
