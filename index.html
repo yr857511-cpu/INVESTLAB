@@ -827,7 +827,7 @@ a{color:inherit;}
 .mcc-snap-item.clickable:hover{box-shadow:inset 0 0 0 1px var(--border-strong);}
 @media (max-width:900px){.mcc-snapshot{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (max-width:480px){.mcc-snapshot{grid-template-columns:repeat(2,minmax(0,1fr));}}
-/* 오늘의 특이 종목(상위 3) — 관심종목 전체 표 대신 등락폭 상위 3개만. */
+/* 오늘의 특이종목(상위 3) — 관심종목 전체 표 대신 등락폭 상위 3개만. */
 .mcc-watchlist,.mcc-events{display:flex;flex-direction:column;}
 .mcc-watch-row{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;border-bottom:1px solid var(--overlay-3);border-radius:10px;}
 .mcc-watch-row:last-child{border-bottom:none;}
@@ -1907,6 +1907,7 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 .acct-form input{width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:16px;}
 .acct-form .row{display:flex;gap:8px;flex-wrap:wrap;}
 .acct-form .row .btn{flex:1;justify-content:center;min-height:40px;}
+#view-settings .acct-form{max-width:none;}
 .acct-tabs{display:flex;gap:6px;margin-bottom:10px;}
 .acct-tabs button{flex:1;}
 .acct-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
@@ -2518,6 +2519,8 @@ tr.merge-child td.col-name .name-desc{color:var(--ink-2);}
 .fxeff-panel .mcc-panel-title-row{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:4px 8px;flex-wrap:wrap;text-align:left;}
 .fxeff-panel .mcc-panel-title-row .meta{flex-basis:100%;order:3;}
 .fxeff-panel #fxBaseEditBtn{order:2;}
+#fxEffPanel.fxeff-panel:not(:has(.fxeff-meta)) #fxBaseEditBtn{margin-left:auto !important;}
+#fxEffPanel.fxeff-panel:not(:has(.fxeff-meta)) .mcc-panel-title-row{flex-wrap:wrap !important;}
 .fxeff-rows{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
 .fxeff-row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;font-size:13px;}
 .fxeff-row .l{color:var(--ink-2);font-weight:700;}
@@ -3627,23 +3630,26 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .cal-evt-meta{align-items:center !important;}
 .cal-evt-meta > span,.cal-evt-meta > a{display:inline-flex;align-items:center;gap:4px;line-height:1.4;}
 .cal-evt-meta .cal-imp-dots{line-height:1;}
-/* 홈 "오늘의 특이 종목·주요 일정" 줄: 구분선이 둥글게 휘지 않게(둥근 모서리 제거), 값은 오른쪽 끝선에 맞춤 */
+/* 홈 "오늘의 특이종목·주요 일정" 줄: 구분선이 둥글게 휘지 않게(둥근 모서리 제거), 값은 오른쪽 끝선에 맞춤 */
 .mcc-watch-row,.mcc-event-row{border-radius:0 !important;}
 .mcc-watch-price{margin-left:auto;}
 .mcc-watch-status{text-align:right !important;}
-/* 오늘의 특이 종목: "상승" 칸 빼고 숫자 크게, 티커는 배지로 */
+/* 오늘의 특이종목: "상승" 칸 빼고 숫자 크게, 티커는 배지로 */
 .mcc-watch-ticker{width:58px !important;font-size:15px !important;font-weight:800;}
 .mcc-watch-price{font-size:16px !important;font-weight:700;width:auto !important;}
 .mcc-watch-chg{font-size:15px !important;font-weight:700;width:76px !important;}
 .mcc-watch-logo{flex:none;width:22px;height:22px;border-radius:6px;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .mcc-watch-logo img{width:100%;height:100%;object-fit:contain;display:block;}
-/* 홈 "오늘의 특이 종목 · 주요 일정": 위아래 여백 줄이고 위·아래를 같게 */
+/* 홈 "오늘의 특이종목 · 주요 일정": 위아래 여백 줄이고 위·아래를 같게 */
 .mcc-panel:has(> #mccWatchlist),.mcc-panel:has(> #mccEvents){padding-bottom:5px !important;}
 .mcc-panel:has(> #mccWatchlist) > .mcc-panel-title-row,.mcc-panel:has(> #mccEvents) > .mcc-panel-title-row{margin-bottom:6px !important;}
 .mcc-watch-row{padding:7px 0 !important;}
 .mcc-event-row{padding:8px 0 !important;align-items:center !important;}
 .mcc-event-name{font-size:15px !important;font-weight:700;}
 .mcc-event-row .cal-imp-dots{font-size:10px !important;flex:none;}
+/* 오늘의 주요 일정: 옆 칸(특이종목 3줄) 높이에 맞추고, 더 있으면 칸 안에서 넘긴다 */
+.mcc-events{max-height:calc(var(--ev-row) * 3);overflow-y:auto;--ev-row:37px;}
+.mcc-events .mcc-event-row{flex:none;height:var(--ev-row);box-sizing:border-box;}
 /* 로고 칸 배경 없앰(배경 없는 로고가 다른 색 네모 위에 떠 보이던 것) */
 .tsr-logo,.tsr-detail-logo{background:transparent !important;}
 /* 매수 판단(간단히): 단계 줄 + 점수, 조건은 한 줄씩 */
@@ -3666,14 +3672,22 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .mktj-slot .bj-top{margin:0;}
 .mktj-slot .bj-ladder2{display:none !important;}
 .mktj-slot .bj-score{margin-right:0;}
+.bj-sc{display:contents;}
+.mktj-slot .bj-sc{display:flex;align-items:baseline;gap:8px;min-width:0;}
+.mktj-slot .bj-sc .bj-score, .mktj-slot .bj-sc .bj-cut{line-height:20px;}
 .bj-cut{display:none;font-size:12px;color:var(--ink-muted);white-space:nowrap;}
 .mktj-slot .bj-cut{display:inline;}
-@media (max-width:420px){ .mktj-slot .bj-top{gap:5px;} .mktj-slot .bj-cut{font-size:11px;} .mktj-tools{gap:6px;} .mktj-tools .seg button{padding:0 7px !important;} }
+@media (max-width:420px){ .mktj-slot .bj-sc{gap:5px;} .mktj-slot .bj-top{gap:5px;} .mktj-slot .bj-cut{font-size:11px;} .mktj-tools{gap:6px;} .mktj-tools .seg button{padding:0 7px !important;} }
 @media (max-width:375px){ .mktj-tools{gap:3px;} .mktj-slot .bj-top{gap:3px;} .mktj-tools .seg button{padding:0 5px !important;} .mktj-slot .bj-cut{font-size:10.5px;} }
 .mcc-hero-delta,.mcc-stat-row .mcc-stat-tile-value{white-space:nowrap;}
 @media (min-width:761px) and (max-width:1023px){
   .mcc-hero:not(:has(#mccTrend[hidden])){grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "trend" "alloc";}
   .mcc-hero .mcc-trend{justify-self:start;margin-top:18px !important;}
+}
+@media (min-width:1024px){
+  .mcc-hero .mcc-trend-head{min-height:29px;}
+  .mcc-hero .mcc-trend-more{height:29px;display:flex;align-items:center;}
+  .mcc-hero .mcc-trend-foot2{min-height:27px;margin-top:0;}
 }
 .bj-row .cond-pt.p1,.bj-row .cond-pt.p2{color:var(--pos);}
 /* 종목 상세: 옵션 풋/콜 비율 */
@@ -3911,11 +3925,11 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 
     <div class="mcc-grid">
       <div class="mcc-panel">
-        <div class="mcc-panel-title-row"><span class="mcc-panel-title">✨ 오늘의 특이 종목</span><span class="meta">거래대금 상위 3개 · 미국시장</span></div>
+        <div class="mcc-panel-title-row"><span class="mcc-panel-title">✨ 오늘의 특이종목</span><span class="meta">거래대금 상위 3개 · 미국시장</span></div>
         <div class="mcc-watchlist" id="mccWatchlist"></div>
       </div>
       <div class="mcc-panel">
-        <div class="mcc-panel-title-row"><span class="mcc-panel-title">📅 오늘의 주요 일정</span></div>
+        <div class="mcc-panel-title-row"><span class="mcc-panel-title">📅 오늘의 주요 일정</span><span class="meta" id="mccEventsCount" hidden></span></div>
         <div class="mcc-events" id="mccEvents"></div>
       </div>
     </div>
@@ -4490,7 +4504,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <tr><td>📈 시장 시세</td><td>지수·비트코인·금리·원유·금·VIX예요. 큰 %는 하루 등락, 아랫줄은 1년 등락이에요. 칸 오른쪽 위 작은 차트는 최근 1개월 흐름이에요.</td></tr>
           
           <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단을 <b>신호 없음 / 적극매수</b>로 보여주고, 누르면 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI를 보고 약하면 +1점, 강하면 +2점을 더해 8점 만점에 6점부터 적극매수예요. 신호 없음은 사지 말라는 뜻이 아니라 하던 대로 하면 된다는 뜻이에요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창도 같은 규칙이에요. 작은 회사, 적자 회사, ETF는 200일선 아래면 신호를 꺼요.</td></tr>
-          <tr><td>✨ 오늘의 특이 종목</td><td>오늘 미국 시장에서 거래가 가장 많았던 종목 3개예요.</td></tr>
+          <tr><td>✨ 오늘의 특이종목</td><td>오늘 미국 시장에서 거래가 가장 많았던 종목 3개예요.</td></tr>
           <tr><td>📅 오늘의 주요 일정</td><td>오늘의 경제 일정을 미리 보여줘요. 누르면 📅 캘린더로 이동해요.</td></tr>
         </table>
         <p><b>🩺 포트폴리오 점검</b><br>내가 정한 기준(한 종목 최대 비중, 레버리지 합계, 현금 최소 비중, 손실 경고, 실적 임박)을 벗어난 항목만 알려줘요. "⚙️ 기준 바꾸기"에서 숫자를 고칠 수 있고, 사라·팔라는 신호는 아니에요. <b>🤖 AI</b> 버튼은 종목별 비중·수익률과 내 기준만 글로 정리해 복사해 줘요. Claude 같은 AI 앱에 붙여넣으면 포트폴리오 점검 의견을 들어볼 수 있어요. 앱이 어디로 보내지는 않아요.</p>
@@ -5467,7 +5481,7 @@ var state = {
   indexTicker: lsGet("lastIndexTicker", {}),   // 상단 "주요 지수" 티커(나스닥/S&P 500/다우) 캐시 — 이것도 순수 참고용 표시 지표라 보유종목·손익 계산에는 전혀 관여하지 않는다.
   sectorEtf: lsGet("lastSectorEtf", {}),   // 홈 탭 "섹터별 오늘 등락" 패널용 — 내 보유종목이 아니라 미국 시장 전체(S&P 500) 기준. SECTOR_ETF_CONFIGS의 SPDR 섹터 ETF(XLK/XLF/... 11개) 실시간 등락(%)을 지수 티커와 동일한 방식(fetchIndexQuote)으로 캐시. key -> {level,chg}.
   sectorTopHoldings: lsGet("lastSectorTopHoldings", {}),   // 섹터맵 블록에 마우스를 올렸을 때 보여줄 "이 섹터 대표 종목 상위 5개" — fetchYahooTopHoldings(cfg.symbol)로 그 섹터 ETF가 실제로 담고 있는 종목·비중을 가져와 처음 호버할 때만 지연 로딩하고 캐시한다. key -> [{symbol,name,pct}, ...].
-  marketMostActive: lsGet("lastMarketMostActive", []),   // 홈 탭 "오늘의 특이 종목"용 — 내 관심종목이 아니라 미국 시장 전체 거래대금(가격×거래량) 상위 종목(사용자 요청). 백엔드(Worker) ?mostActive=1 전용 — [{symbol,name,exch,price,changePct,volume,tradeValue}, ...], 이미 거래대금 내림차순으로 정렬돼 온다.
+  marketMostActive: lsGet("lastMarketMostActive", []),   // 홈 탭 "오늘의 특이종목"용 — 내 관심종목이 아니라 미국 시장 전체 거래대금(가격×거래량) 상위 종목(사용자 요청). 백엔드(Worker) ?mostActive=1 전용 — [{symbol,name,exch,price,changePct,volume,tradeValue}, ...], 이미 거래대금 내림차순으로 정렬돼 온다.
   scenarioRates: lsGet("scenarioRates", DEFAULT_RATES.slice()),
   scenarioPresets: lsGet("scenarioPresets", [{id:"preset-default", name:"기본값", rates: DEFAULT_RATES.slice()}]),
   activePresetName: lsGet("activePresetName", "기본값"),
@@ -7082,7 +7096,7 @@ async function loadSectorEtfQuotes(){
     if(i < remaining.length-1) await sleep(2000);
   }
 }
-// 홈 탭 "오늘의 특이 종목" — 미국 시장 전체 거래대금(가격×거래량) 상위(사용자 요청으로
+// 홈 탭 "오늘의 특이종목" — 미국 시장 전체 거래대금(가격×거래량) 상위(사용자 요청으로
 // 내 관심종목 등락폭 상위 3개에서 바꿈). Yahoo 스크리너 조회에 crumb 인증이 필요해서
 // (quoteSummary와 같은 이유) 무료 CORS 프록시로는 안정적으로 받을 수 없다 — 그래서
 // 다른 항목들과 달리 브라우저 직접 조회 대체 경로 없이 백엔드(Worker) 전용이다.
@@ -7099,7 +7113,7 @@ async function loadMarketMostActive(){
     lsSet("lastMarketMostActive", state.marketMostActive);
     if(ui.tab==="home") renderHomeNotableStocks();
   }catch(e){
-    console.warn("오늘의 특이 종목(거래대금 상위) 조회 실패", e);
+    console.warn("오늘의 특이종목(거래대금 상위) 조회 실패", e);
   }
 }
 
@@ -9644,9 +9658,9 @@ function renderSummary(){
   if(taxBasisKRW<=0){
     taxSub = "과세대상 이익 없음";
   } else if(taxBasisKRW<=CAPITAL_GAINS_DEDUCTION_KRW){
-    taxSub = "손익 "+fmtKRW(taxBasisKRW)+" · 기본공제 250만원 이하";
+    taxSub = "기본공제 250만원 이하";
   } else {
-    taxSub = "손익 "+fmtKRW(taxBasisKRW)+" · 공제후 "+fmtKRW(taxBasisKRW-CAPITAL_GAINS_DEDUCTION_KRW);
+    taxSub = "과세 대상 "+fmtKRW(taxBasisKRW-CAPITAL_GAINS_DEDUCTION_KRW);
   }
   // 총 평가금액·총 손익이 칸 두 개로 나뉘어 있던 걸 한 칸에 합쳤다(값·계산은 그대로, 배치만
   // 통일) — 다만 손익 배지를 홈 히어로카드처럼 숫자 아래 별도 줄로 두면 이 칸만 세로로 길어져
@@ -12921,7 +12935,7 @@ function ensureSectorTopHoldings(cfg, tt){
       }
     });
 }
-// 오늘의 특이 종목 — 원래는 내 관심종목 중 전일대비(%) 절대값 상위 3개였지만, 사용자
+// 오늘의 특이종목 — 원래는 내 관심종목 중 전일대비(%) 절대값 상위 3개였지만, 사용자
 // 요청으로 "미국 시장 전체 거래대금(가격×거래량) 상위 3개"로 바꿨다. state.marketMostActive는
 // loadMarketMostActive()가 백엔드에서 이미 거래대금 내림차순으로 정렬해서 받아온 값이라
 // 여기서는 새 계산 없이 상위 3개만 잘라 보여준다.
@@ -12967,7 +12981,11 @@ function renderHomeEvents(){
   var now = new Date();
   var todayStr = calDateStr(now.getFullYear(), now.getMonth(), now.getDate());
   calAllCache = null;
-  var todaysEvents = calAllEvents().filter(function(e){ return e.date===todayStr; });
+  var todaysEvents = calAllEvents().filter(function(e){ return e.date===todayStr; })
+    .sort(function(a,b){ return (b.importance||0)-(a.importance||0); });   // 중요한 일정이 위로
+  var cnt = document.getElementById("mccEventsCount");
+  if(cnt){ cnt.textContent = todaysEvents.length+"개"; cnt.hidden = todaysEvents.length<=3; }
+  el.scrollTop = 0;
   if(!todaysEvents.length){ el.innerHTML = '<span class="empty">오늘 예정된 일정이 없습니다.</span>'; return; }
   el.innerHTML = todaysEvents.map(function(e){
     return '<div class="mcc-event-row"><span class="cal-imp-dots '+calImportanceClass(e.importance)+'">●</span><span class="mcc-event-name">'+escHtml(e.name)+'</span></div>';
@@ -14285,7 +14303,7 @@ function renderBuyJudge(el, res){
     '<div class="desc"><span>'+escHtml((res.tier==="wait" && res.mean) || BUY_MEAN.wait)+'</span><span>'+escHtml(BUY_MEAN.strong)+'</span></div>'+
     '<div class="calc"><h5>점수 계산 기준</h5><table><tr><th>항목</th><th>+1점</th><th>+2점</th></tr>'+tips.join("")+'</table></div>'+
     '<div class="foot">'+notes+'내가 정한 규칙(설정)에 따른 신호예요.<br>예측이나 매매 권유가 아니에요.</div>';
-  el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span><span class="bj-cut">'+BUY_CUT+'점부터 적극매수</span>'+
+  el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-sc"><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span><span class="bj-cut">'+BUY_CUT+'점부터 적극매수</span></span>'+
       '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-html data-tip="'+escAttr(tip)+'">i</span></div>'+
     ((res.notes && res.notes.length) ? '<div class="bj-notes">'+res.notes.join(" · ")+'</div>' : '')+
     '<div class="bj-list">'+rows+'</div></div>';
@@ -16406,7 +16424,7 @@ async function refreshAll(){
     // 그 탭 로드가 따로 진행 중이면 loadRatesSummary가 알아서 아무것도 하지 않는다.
     loadRatesSummary().then(function(){ renderHomeSnapshot(); });
     loadCommoditiesSummary().then(function(){ renderHomeSnapshot(); });
-    // 홈 탭 "오늘의 특이 종목"(거래대금 상위, 미국 시장 전체)도 같은 이유로 독립적으로
+    // 홈 탭 "오늘의 특이종목"(거래대금 상위, 미국 시장 전체)도 같은 이유로 독립적으로
     // 돌린다 — 백엔드 전용 조회라 실패해도 이전 캐시값이 그대로 보이므로 나머지 새로고침
     // 흐름을 막지 않는다.
     if(!ui.mostActiveRefreshing){
