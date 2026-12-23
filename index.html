@@ -1862,6 +1862,10 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 .cond-mark.na{background:var(--surface-3);color:var(--ink-muted);}
 .bj-group{font-size:10.5px;font-weight:700;color:var(--ink-muted);letter-spacing:.03em;padding:6px 11px 4px;background:var(--surface-2);}
 .bj-note{font-size:10.5px;color:var(--ink-muted);margin-top:6px;}
+#mktJudgePanel .seg button{padding:3px 10px;}
+@media (max-width:760px){ #mktJudgePanel .chk-title-row .meta{display:none;} }
+#mktJudgePanel .bj-list{display:grid;grid-template-columns:1fr;}
+@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(2,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
 .bj-col{display:flex;flex-direction:column;}
 
 .bj-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;}
@@ -1883,6 +1887,11 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 .mktj-pill .verdict-badge{font-size:12px;padding:2px 9px;border-radius:99px;font-family:var(--font-sans);}
 .mktj-go{flex:none;margin-left:auto;font-size:12px;color:var(--ink-2);}
 .mktj-detail{padding:0 12px 12px;border-top:1px solid var(--border);}
+.mktj-tools{display:flex;align-items:center;gap:8px;padding:10px 0 0;}
+.mktj-tools .meta{flex:1;min-width:0;font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mktj-tools .seg button{padding:3px 10px;}
+#mktJudgePanel .bj-list{display:grid;grid-template-columns:1fr;}
+@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(2,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
 @media (max-width:420px){ .mktj-title-txt{display:none;} .mktj-go{font-size:0;} .mktj-go::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);} .mktj-row[aria-expanded="true"] .mktj-go::after{transform:translateY(2px) rotate(-135deg);} .mktj-pills{gap:8px;} }
 
 /* ===== 계정 · 동기화 · 텔레그램 알림 ===== */
@@ -3635,35 +3644,13 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .bj-row .cond-val{flex:none;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .bj-row .cond-val.yes,.bj-row .cond-val.yes2{color:var(--pos);}
 .bj-row .cond-pt{flex:none;width:26px;text-align:right;font-size:12px;font-weight:700;color:var(--ink-muted);font-variant-numeric:tabular-nums;}
-.mktj-head{display:flex;align-items:center;}
-.mktj-head .mktj-row{flex:1;min-width:0;}
-.mktj-gear{display:none !important;flex:none;margin-right:12px;width:28px !important;height:28px !important;min-height:0 !important;min-width:0 !important;padding:0 !important;align-items:center;justify-content:center;}
-.mktj-row[aria-expanded="true"] + .mktj-gear{display:inline-flex !important;}
-.mktj-score{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
-.mktj-score small{font-size:11px;font-weight:500;color:var(--ink-muted);}
-.mktj-detail{padding:0 !important;}
-.mj{display:grid;grid-template-columns:1fr;}
-.mj-h,.mj-row{display:flex;align-items:center;gap:8px;padding:9px 12px;}
-.mj-h{font-size:11px;font-weight:700;color:var(--ink-muted);padding:8px 12px 4px;}
-.mj-n{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--ink);}
-.mj-h .mj-n{font-size:11px;color:var(--ink-muted);}
-.mj-n small{margin-left:6px;font-size:11px;color:var(--ink-muted);white-space:nowrap;}
-.mj-c{flex:none;width:84px;display:flex;justify-content:flex-end;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.mj-c b{font-size:13px;font-weight:700;color:var(--ink-2);}
-.mj-c i{width:20px;text-align:right;font-style:normal;font-size:12px;font-weight:700;color:var(--ink-muted);}
-.mj-c.on b,.mj-c.on i{color:var(--pos);}
-@media (min-width:900px){ .mj{grid-template-columns:1fr 1fr;} .mj-col+.mj-col{border-left:1px solid var(--border);} }
-@media (max-width:899px){ .mj-col+.mj-col{border-top:1px solid var(--border);} }
-@media (max-width:420px){
-  .mktj-score small{display:none;}
-  .mktj-head{position:relative;}
-  .mktj-gear{position:absolute;top:100%;right:10px;margin:4px 0 0;width:24px !important;height:24px !important;z-index:1;}
-  .mktj-row{gap:6px !important;padding:9px 10px !important;}
-  .mktj-pills{flex-wrap:nowrap !important;gap:8px !important;}
-  .mktj-pill{font-size:11.5px !important;gap:4px;}
-  .mktj-pill .verdict-badge{font-size:11px !important;padding:1px 7px;}
-  .mj-h,.mj-row{gap:6px;}
-  .mj-c{width:74px;gap:4px;} .mj-c i{width:18px;} .mj-w{display:none;}
+.mktj-tools .meta{flex:none !important;}
+.mktj-slot{flex:1;min-width:0;}
+.mktj-slot .bj-top{margin:0;}
+@media (max-width:700px){
+  .mktj-tools{flex-wrap:wrap;}
+  .mktj-tools .meta{flex:1 !important;}
+  .mktj-slot{order:1;flex:1 0 100%;}
 }
 .mcc-hero-delta,.mcc-stat-row .mcc-stat-tile-value{white-space:nowrap;}
 @media (min-width:761px) and (max-width:1023px){
@@ -3689,6 +3676,10 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 #fxJournalSummary .fxs-row .market-sub.pos{color:var(--pos);} #fxJournalSummary .fxs-row .market-sub.neg{color:var(--neg);}
 @media (max-width:420px){#fxJournalSummary .fxs-row .market-value{font-size:15px;}#fxJournalSummary .fxs-row .market-sub{font-size:11px;}}
 /* 시장 매수 판단: 위 도구 줄(지수 고르기 · 설정) 작게, 단계 줄과 간격 */
+.mktj-tools{margin-bottom:12px;}
+.mktj-tools .seg{height:28px !important;padding:2px !important;box-sizing:border-box;align-items:center;}
+.mktj-tools .seg button{height:24px !important;min-height:0 !important;padding:0 10px !important;font-size:12px !important;line-height:24px !important;}
+.mktj-tools > button.btn{width:28px !important;height:28px !important;min-height:0 !important;min-width:0 !important;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;}
 /* i 아이콘: 옆 글자의 가운데 높이에 맞춤(제목처럼 큰 글자 옆에서 아래로 처지던 것) */
 .tipi{vertical-align:middle !important;top:-2px;}
 .stat .label .tipi,.bj-top .tipi{top:0;} .tsr-detail-section-label .tipi{top:-1px;}
@@ -3878,15 +3869,13 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div class="mcc-trend" id="mccTrend" role="button" tabindex="0" hidden></div>
     </div>
     <div class="mktj" id="mktJudgePanel">
-      <div class="mktj-head">
-        <button type="button" class="mktj-row" id="mktJudgeToggle" aria-expanded="false">
-          <span class="mktj-title">🧭 <span class="mktj-title-txt">시장 매수 판단</span></span>
-          <span class="mktj-pills" id="mktJudgePills"></span>
-          <span class="mktj-go" id="mktJudgeGo">자세히 ▾</span>
-        </button>
-        <button class="btn small mktj-gear" id="buyRulesBtnHome" type="button" title="판단 기준 바꾸기" aria-label="판단 기준 바꾸기">⚙️</button>
-      </div>
+      <button type="button" class="mktj-row" id="mktJudgeToggle" aria-expanded="false">
+        <span class="mktj-title">🧭 <span class="mktj-title-txt">시장 매수 판단</span></span>
+        <span class="mktj-pills" id="mktJudgePills"></span>
+        <span class="mktj-go" id="mktJudgeGo">자세히 ▾</span>
+      </button>
       <div class="mktj-detail" id="mktJudgeDetail" hidden>
+        <div class="mktj-tools"><span class="meta" id="mktJudgeMeta"></span><span class="mktj-slot" id="mktJudgeSlot"></span><span class="seg" id="mktJudgeSeg"><button type="button" data-k="sp500" class="active">S&amp;P 500</button><button type="button" data-k="nasdaq">나스닥</button></span><button class="btn small" id="buyRulesBtnHome" type="button" title="판단 기준 바꾸기" aria-label="판단 기준 바꾸기">⚙️</button></div>
         <div id="mktJudgeBody"><div class="empty">불러오는 중…</div></div>
       </div>
     </div>
@@ -4482,7 +4471,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <tr><td>🏭 섹터별 오늘 등락</td><td>업종별 등락을 네모 크기·색깔로 보여줘요 (클수록 비중↑, <span style="color:var(--pos);font-weight:700;">초록=상승</span>).</td></tr>
           <tr><td>📈 시장 시세</td><td>지수·비트코인·금리·원유·금·VIX예요. 큰 %는 하루 등락, 아랫줄은 1년 등락이에요. 칸 오른쪽 위 작은 차트는 최근 1개월 흐름이에요.</td></tr>
           
-          <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단과 점수를 <b>신호 없음 / 적극매수</b>로 보여주고, 누르면 두 지수의 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI를 보고 약하면 +1점, 강하면 +2점을 더해 8점 만점에 6점부터 적극매수예요. 신호 없음은 사지 말라는 뜻이 아니라 하던 대로 하면 된다는 뜻이에요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창도 같은 규칙이에요. 작은 회사, 적자 회사, ETF는 200일선 아래면 신호를 꺼요.</td></tr>
+          <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단을 <b>신호 없음 / 적극매수</b>로 보여주고, 누르면 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI를 보고 약하면 +1점, 강하면 +2점을 더해 8점 만점에 6점부터 적극매수예요. 신호 없음은 사지 말라는 뜻이 아니라 하던 대로 하면 된다는 뜻이에요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창도 같은 규칙이에요. 작은 회사, 적자 회사, ETF는 200일선 아래면 신호를 꺼요.</td></tr>
           <tr><td>✨ 오늘의 특이 종목</td><td>오늘 미국 시장에서 거래가 가장 많았던 종목 3개예요.</td></tr>
           <tr><td>📅 오늘의 주요 일정</td><td>오늘의 경제 일정을 미리 보여줘요. 누르면 📅 캘린더로 이동해요.</td></tr>
         </table>
@@ -14311,7 +14300,7 @@ function renderDetailBuyJudge(){
 }
 // 홈 — 시장(지수) 매수 판단. 지수 1년 일봉은 1시간 동안 재사용한다.
 var MKT_JUDGE_SYMS = { sp500:{sym:"^GSPC", label:"S&P 500"}, nasdaq:{sym:"^IXIC", label:"나스닥"} };
-var mktJudgeCache = {}, mktJudgeLoading = {};
+var mktJudgeCache = {}, mktJudgeKey = lsGet("mktJudgeKey", "sp500"), mktJudgeLoading = {};
 function mktJudgeResult(k){
   var h = mktJudgeCache[k];
   if(!h){ var c = techCacheGet(MKT_JUDGE_SYMS[k].sym); if(c) h = mktJudgeCache[k] = {points:c.points, t:c.t}; }
@@ -14331,34 +14320,29 @@ function renderMktJudgePills(){
   el.innerHTML = Object.keys(MKT_JUDGE_SYMS).map(function(k){
     var r = mktJudgeResult(k), h = mktJudgeCache[k];
     var badge = r ? '<span class="verdict-badge '+r.tier+'">'+r.label+'</span>' : '<span class="verdict-badge wait">'+(h && h.error ? "—" : "…")+'</span>';
-    return '<span class="mktj-pill">'+escHtml(k==="sp500" ? "S&P 500" : MKT_JUDGE_SYMS[k].label)+' '+badge+(r ? '<b class="mktj-score">'+r.score+'<small>/'+r.max+'점</small></b>' : '')+'</span>';
+    return '<span class="mktj-pill">'+escHtml(k==="sp500" ? "S&P 500" : MKT_JUDGE_SYMS[k].label)+' '+badge+'</span>';
   }).join("");
   try{ renderBuffettTip(); }catch(eB){}
 }
-// 홈은 두 지수를 한 표에: 시장 분위기는 똑같으니 한 번, 지수 가격만 S&P 500 / 나스닥 두 칸. 단계와 점수는 제목줄에만.
-function mktJudgeTable(a, b){
-  var A = (a||b).conds, B = b ? b.conds : null, tips = [];
-  function nm(k){ var m = k.h.match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? [m[1], m[2]] : [k.h, ""]; }
-  function cell(k){
-    var p = k ? k.pt : null;
-    return '<span class="mj-c'+(p ? " on" : "")+'"><b>'+escHtml(k ? k.v : "–")+'</b><i>'+(p==null ? "–" : p ? "+"+p : "0")+'</i></span>';
-  }
-  function row(i, two){
-    var n = nm(A[i]), P = A[i].parts;
-    if(P && P.w) tips.push((n[1]||"고점 대비")+"|"+P.w+" +1점 / "+P.s+" +2점");
-    return '<div class="mj-row"><span class="mj-n">'+escHtml(n[0]).replace(/^52주 /, '<span class="mj-w">52주 </span>')+(n[1] ? '<small>'+escHtml(n[1])+'</small>' : '')+'</span>'+(two ? cell(a ? A[i] : null)+cell(B ? B[i] : null) : cell(A[i]))+'</div>';
-  }
-  var left = row(0)+row(1), right = row(2, true)+row(3, true);
-  var tip = ["점수|"+BUY_MAX+"점 만점에 "+BUY_CUT+"점부터 적극매수", "신호 없음|"+BUY_MEAN.wait, "적극매수|"+BUY_MEAN.strong].concat(tips, ["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
-  return '<div class="mj"><div class="mj-col"><div class="mj-h"><span class="mj-n">시장 분위기<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></span></div>'+left+'</div>'+
-    '<div class="mj-col"><div class="mj-h"><span class="mj-n">지수 가격</span><span class="mj-c">S&amp;P 500</span><span class="mj-c">나스닥</span></div>'+right+'</div></div>';
+function paintMktJudge(el, res){
+  renderBuyJudge(el, res);
+  document.getElementById("mktJudgeSlot").replaceChildren(el.querySelector(".bj-top"));
 }
 function renderMktJudge(){
   var el = document.getElementById("mktJudgeBody"); if(!el) return;
-  var a = mktJudgeResult("sp500"), b = mktJudgeResult("nasdaq");
-  if(a || b) el.innerHTML = mktJudgeTable(a, b);
-  else if(mktJudgeCache.sp500 && mktJudgeCache.sp500.error && mktJudgeCache.nasdaq && mktJudgeCache.nasdaq.error) el.innerHTML = '<div class="empty">지수 차트를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
-  else el.innerHTML = '<div class="empty">불러오는 중…</div>';
+  if(!MKT_JUDGE_SYMS[mktJudgeKey]) mktJudgeKey = "sp500";
+  Array.prototype.forEach.call(document.querySelectorAll("#mktJudgeSeg button"), function(b){ b.classList.toggle("active", b.getAttribute("data-k")===mktJudgeKey); });
+  var key = mktJudgeKey, res = mktJudgeResult(key), hit = mktJudgeCache[key];
+  if(res){
+    paintMktJudge(el, res);
+    document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉";
+  }else if(hit && hit.error){
+    document.getElementById("mktJudgeSlot").replaceChildren();
+    el.innerHTML = '<div class="empty">지수 차트를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
+  }else{
+    document.getElementById("mktJudgeSlot").replaceChildren();
+    el.innerHTML = '<div class="empty">불러오는 중…</div>';
+  }
   renderMktJudgePills();
   // 두 지수 모두 미리(동시에) 받아 둬서 한 줄 요약에 둘 다 바로 보이게 한다.
   Object.keys(MKT_JUDGE_SYMS).forEach(function(k){
@@ -14379,15 +14363,20 @@ function loadMktJudge(key){
   getTechHistory(MKT_JUDGE_SYMS[key].sym, function(pts, fresh){
     mktJudgeCache[key] = {points:pts, t: fresh ? Date.now() : (mktJudgeCache[key] && mktJudgeCache[key].t) || 0};
     if(fresh) mktJudgeLoading[key] = false;
-    renderMktJudge();
+    if(key===mktJudgeKey){ var el = document.getElementById("mktJudgeBody"); if(el){ paintMktJudge(el, buyJudge(pts, "index")); document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉"; } }
+    renderMktJudgePills();
   }, function(e, hadCache){
     mktJudgeLoading[key] = false;
     var prev = mktJudgeCache[key];
     if(hadCache && prev && prev.points){ prev.t = Date.now()-3300000; return; } // 저장본은 그대로 두고 5분 뒤 다시 시도
     mktJudgeCache[key] = {error:String(e&&e.message||e), t:Date.now()-3300000}; // 실패하면 5분 뒤 다시 시도
-    renderMktJudge();
+    if(key===mktJudgeKey) renderMktJudge(); else renderMktJudgePills();
   });
 }
+document.getElementById("mktJudgeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-k]"); if(!b) return;
+  mktJudgeKey = b.getAttribute("data-k"); lsSet("mktJudgeKey", mktJudgeKey); renderMktJudge();
+});
 function renderBuyRulesModal(){
   var R = buyRules();
   document.getElementById("buyRulesBody").innerHTML = '<div class="chk-rule-row" style="font-size:11px;color:var(--ink-2);"><span></span><span>약(+1점) / 강(+2점)</span></div>'+BUY_LABELS.map(function(l){
