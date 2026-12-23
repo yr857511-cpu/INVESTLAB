@@ -8925,6 +8925,19 @@ async function fetchCommoditiesViaBackend(){
   if(!data || typeof data!=="object") throw new Error("원자재 백엔드 응답 형식 오류");
   return data;
 }
+// 홈의 WTI유·금 칸: 원자재 탭을 열지 않아도 앱을 켤 때와 새로고침할 때 받아 둔다(느린 대체 경로는 안 씀)
+var commoditiesSummaryBusy = false;
+async function loadCommoditiesSummary(){
+  if(commoditiesSummaryBusy || ui.commoditiesRefreshing) return;
+  commoditiesSummaryBusy = true;
+  try{
+    var need = COMMODITY_CONFIGS.map(function(c){ return c.key; }), got = false;
+    var take = function(data){ need = need.filter(function(k){ var h = data && data[k]; if(!Array.isArray(h) || h.length<2) return true; lastCommoditiesData[k+"History"] = h; got = true; return false; }); };
+    if(state.quoteBackendUrl){ try{ take(await fetchCommoditiesViaBackend()); }catch(e){ console.warn("원자재(홈) 백엔드 조회 실패", e); } }
+    if(need.length && state.marketDataMirrorUrl){ try{ var m = await fetchMarketDataMirror(); take(m && m.commodities); }catch(e2){ console.warn("원자재(홈) 미러 조회 실패", e2); } }
+    if(got) lsSet("lastCommoditiesData", lastCommoditiesData);
+  } finally { commoditiesSummaryBusy = false; }
+}
 async function loadCommoditiesDashboard(){
   if(ui.commoditiesRefreshing) return;
   ui.commoditiesRefreshing = true;
@@ -16348,6 +16361,7 @@ async function refreshAll(){
     // 새로고침할 때마다 가벼운 조회로 미리 채워 둔다. 미국금리 탭에 이미 들어가 있었거나
     // 그 탭 로드가 따로 진행 중이면 loadRatesSummary가 알아서 아무것도 하지 않는다.
     loadRatesSummary().then(function(){ renderHomeSnapshot(); });
+    loadCommoditiesSummary().then(function(){ renderHomeSnapshot(); });
     // 홈 탭 "오늘의 특이 종목"(거래대금 상위, 미국 시장 전체)도 같은 이유로 독립적으로
     // 돌린다 — 백엔드 전용 조회라 실패해도 이전 캐시값이 그대로 보이므로 나머지 새로고침
     // 흐름을 막지 않는다.
