@@ -6579,8 +6579,8 @@ async function fetchFearGreedCnn(){
    한 번에 반환하는 historic API를 한 번만 불러서, 그 배열의 첫 값(현재가)과 마지막 값(약 24시간 전)
    으로 변동률까지 함께 계산한다 — 호출 횟수를 절반으로 줄여 속도와 안정성을 동시에 개선한다.
    그래도 혹시 이 API가 막힌 네트워크가 있을 수 있어 CoinGecko → Yahoo 순으로 백업을 남겨둔다. */
-async function fetchBtcPriceCoinbase(){
-  var text = await fetchTextResilient("https://api.coinbase.com/v2/prices/BTC-USD/historic?period=day");
+async function fetchBtcPriceCoinbase(pair){
+  var text = await fetchTextResilient("https://api.coinbase.com/v2/prices/"+(pair||"BTC-USD")+"/historic?period=day");
   var json = JSON.parse(text);
   var prices = json && json.data && json.data.prices;
   if(!prices || !prices.length) throw new Error("no btc price (coinbase historic)");
@@ -6606,6 +6606,23 @@ async function fetchBtcPrice(){
     console.warn("CoinGecko btc fetch failed, falling back to Yahoo Finance", e);
     return await fetchBtcPriceYahoo();
   }
+}
+// 암호화폐 탭의 ETH 24시간 등락. 홈의 BTC와 같은 출처(Coinbase, 안 되면 CoinGecko)라 기준이 같다.
+// 못 받으면 다른 기준의 %를 대신 보여주지 않고 비워 둔다.
+var eth24h = null, eth24hBusy = false;
+async function loadEth24h(){
+  if(eth24hBusy) return;
+  eth24hBusy = true;
+  try{
+    try{ eth24h = await fetchBtcPriceCoinbase("ETH-USD"); }
+    catch(e0){
+      var p = JSON.parse(await fetchTextResilient("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true")).ethereum;
+      if(!p || p.usd==null) throw new Error("no eth price");
+      eth24h = { usd:p.usd, chg24h:p.usd_24h_change };
+    }
+  }catch(e){ console.warn("ETH 24시간 시세 조회 실패", e); }
+  finally{ eth24hBusy = false; }
+  renderCryptoSummary();
 }
 async function fetchBtcPriceYahoo(){
   var url = "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD";
@@ -8420,10 +8437,12 @@ function flashTargetCard(card){
 function renderCryptoSummary(){
   var el = document.getElementById("cryptoSummary"); if(!el) return;
   var d = lastCryptoData || {};
-  function last2(h){ if(!h || h.length<2) return null; var L = h[h.length-1].v, P = h[h.length-2].v; return { v:L, chg: P ? (L/P-1)*100 : null }; }
+  // 값과 %는 홈의 BTC와 같은 24시간 기준. 아직 못 받았으면 일봉 마지막 값만 보여주고 %는 비운다
+  function live(q, h){ if(q && q.usd!=null) return { v:q.usd, chg:q.chg24h }; return h && h.length ? { v:h[h.length-1].v, chg:null } : null; }
+  function chgTxt(c, krwTxt){ return [c==null || isNaN(c) ? "" : fmtPct(c), krwTxt ? '<span class="krw">'+krwTxt+'</span>' : ""].filter(Boolean).join(' <span class="krw">·</span> '); }
   function sp(h){ return h && h.length>5 ? sparkSvg(h.slice(-40).map(function(x){ return {c:x.v, t:x.t}; }), 30) : ""; }
   function ma(h, n){ if(!h || h.length<n) return null; var s=0; for(var i=h.length-n;i<h.length;i++) s+=h[i].v; return s/n; }
-  var btc = last2(d.btcHistoryFull || d.btcHistory), eth = last2(d.ethHistoryFull || d.ethHistory);
+  var btc = live(state.marketPulse.btc, d.btcHistoryFull || d.btcHistory), eth = live(eth24h, d.ethHistoryFull || d.ethHistory);
   var fg = d.fearGreedHistory && d.fearGreedHistory.length ? d.fearGreedHistory[d.fearGreedHistory.length-1] : null;
   var fgPrev = d.fearGreedHistory && d.fearGreedHistory.length>1 ? d.fearGreedHistory[d.fearGreedHistory.length-2] : null;
   var bm = ma(d.btcHistoryFull, 200), bGap = (btc && bm) ? (btc.v/bm-1)*100 : null;
@@ -8434,8 +8453,8 @@ function renderCryptoSummary(){
   }
   var krw = state.fx && state.fx.usdkrw;
   el.innerHTML =
-    tile("btc","₿ 비트코인", btc ? fmtUSD(btc.v,0) : null, btc ? fmtPct(btc.chg)+(krw ? ' <span class="krw">· ₩'+fmtNum(btc.v*krw/1e6,0)+'백만</span>' : '') : "", btc ? pctClass(btc.chg) : "", sp(d.btcHistory), "btcPriceChart") +
-    tile("eth","Ξ 이더리움", eth ? fmtUSD(eth.v,0) : null, eth ? fmtPct(eth.chg)+(krw ? ' <span class="krw">· ₩'+fmtNum(eth.v*krw/1e4,0)+'만</span>' : '') : "", eth ? pctClass(eth.chg) : "", sp(d.ethHistory), "ethPriceChart") +
+    tile("btc","₿ 비트코인", btc ? fmtUSD(btc.v,0) : null, btc ? chgTxt(btc.chg, krw ? "₩"+fmtNum(btc.v*krw/1e6,0)+"백만" : "") : "", btc ? pctClass(btc.chg) : "", sp(d.btcHistory), "btcPriceChart") +
+    tile("eth","Ξ 이더리움", eth ? fmtUSD(eth.v,0) : null, eth ? chgTxt(eth.chg, krw ? "₩"+fmtNum(eth.v*krw/1e4,0)+"만" : "") : "", eth ? pctClass(eth.chg) : "", sp(d.ethHistory), "ethPriceChart") +
     tile("fg","공포·탐욕", fg ? fmtNum(fg.v,0) : (d.fearGreedHistory ? "—" : null), fg ? (FEAR_GREED_KO[(fg.classification||"").toLowerCase()]||fg.classification||"")+(fgPrev ? " · 전일 "+fmtNum(fgPrev.v,0) : "") : "", fg ? (fg.v<=25 ? "neg" : fg.v>=75 ? "pos" : "") : "", sp(d.fearGreedHistory), "cryptoFearGreedChart") +
     tile("ma","BTC 200일선", bGap==null ? (d.btcHistory ? "—" : null) : (bGap>=0?"+":"")+fmtNum(bGap,1)+"%", bm ? (bGap>=0 ? "200일선 위 · " : "200일선 아래 · ")+fmtUSD(bm,0) : "", bGap==null ? "" : pctClass(bGap), "", "btcPriceChart") +
     tile("ratio","ETH / BTC", ratio ? fmtNum(ratio,4) : (d.btcHistory ? "—" : null), ratio ? "이더리움 상대 강도" : "", "", "", "ethPriceChart");
@@ -8499,10 +8518,7 @@ function renderEthPriceChart(history, fullHistory){
     if(meta) meta.textContent = "";
     return;
   }
-  // 현재가·24시간 변동률은 새 호출 없이 이 히스토리의 마지막 두 종가로 계산한다.
-  var last = history[history.length-1], prev = history[history.length-2];
-  var chg24h = prev.v ? (last.v-prev.v)/prev.v*100 : 0;
-  if(meta) renderPriceChangeMeta(meta, fmtUSD(last.v, last.v<10?4:2), chg24h, "24시간");
+  if(meta) meta.textContent = ""; // 현재가와 24시간 등락은 위쪽 칸에 있음
 }
 function renderCryptoFearGreedChart(history){
   if(history && history.length){ lastCryptoData.fearGreedHistory = history; setTimeout(renderCryptoSummary, 0); }
@@ -8572,6 +8588,7 @@ async function loadCryptoDashboard(){
   // 실행 순서만 병렬로 바꿨을 뿐이다.
   var tasks = [];
   renderCryptoSummary();
+  loadEth24h();
 
   if(backendData && Array.isArray(backendData.btcHistory) && backendData.btcHistory.length>1){
     var fullBtcHist = backendData.btcHistory;
@@ -16337,7 +16354,7 @@ async function refreshAll(){
     // 대체되든) 그 값을 쓰는 곳만(요약칸 BTC, Market Pulse 카드) 다시 그린다.
     if(!ui.marketPulseRefreshing){
       ui.marketPulseRefreshing = true;
-      loadMarketPulse().then(function(){ renderSummary(); renderMarketPulse(); renderHomeSnapshot(); try{ renderMktJudge(); if(!document.getElementById("tsrDetailOverlay").hidden) renderDetailBuyJudge(); }catch(e){} })
+      loadMarketPulse().then(function(){ renderSummary(); renderMarketPulse(); renderHomeSnapshot(); if(ui.cryptoLoaded){ renderCryptoSummary(); loadEth24h(); } try{ renderMktJudge(); if(!document.getElementById("tsrDetailOverlay").hidden) renderDetailBuyJudge(); }catch(e){} })
         .finally(function(){ ui.marketPulseRefreshing = false; });
     }
     // 상단 주요 지수 티커도 같은 이유로 독립적으로 돌린다 — 3개를 순서대로 가져오다 보니
