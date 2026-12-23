@@ -1865,7 +1865,7 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 #mktJudgePanel .seg button{padding:3px 10px;}
 @media (max-width:760px){ #mktJudgePanel .chk-title-row .meta{display:none;} }
 #mktJudgePanel .bj-list{display:grid;grid-template-columns:1fr;}
-@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(3,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
+@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(2,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
 .bj-col{display:flex;flex-direction:column;}
 
 .bj-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 2px;}
@@ -1891,7 +1891,7 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 .mktj-tools .meta{flex:1;min-width:0;font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .mktj-tools .seg button{padding:3px 10px;}
 #mktJudgePanel .bj-list{display:grid;grid-template-columns:1fr;}
-@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(3,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
+@media (min-width:900px){ #mktJudgePanel .bj-list{grid-template-columns:repeat(2,1fr);} #mktJudgePanel .bj-col+.bj-col{border-left:1px solid var(--border);} }
 @media (max-width:420px){ .mktj-title-txt{display:none;} .mktj-go{font-size:0;} .mktj-go::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);} .mktj-row[aria-expanded="true"] .mktj-go::after{transform:translateY(2px) rotate(-135deg);} .mktj-pills{gap:8px;} }
 
 /* ===== 계정 · 동기화 · 텔레그램 알림 ===== */
@@ -4458,7 +4458,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <tr><td>🏭 섹터별 오늘 등락</td><td>업종별 등락을 네모 크기·색깔로 보여줘요 (클수록 비중↑, <span style="color:var(--pos);font-weight:700;">초록=상승</span>).</td></tr>
           <tr><td>📈 시장 시세</td><td>지수·비트코인·금리·원유·금·VIX예요. 큰 %는 하루 등락, 아랫줄은 1년 등락이에요. 칸 오른쪽 위 작은 차트는 최근 1개월 흐름이에요.</td></tr>
           
-          <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단을 <b>신호 없음 · 분할매수 · 적극매수</b> 3단계로 보여주고, 누르면 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI, 200일선 아래(할인 구간)마다 약하게 해당하면 +1점, 강하게 해당하면 +2점을 더해 4점↑ 분할매수, 7점↑ 적극매수예요. 신호 없음은 사지 말라는 뜻이 아니라 하던 대로 하면 된다는 뜻이에요. 투매 중이면 한 단계 낮춰요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창에도 같은 판단이 있는데, 개별 종목은 6점↑ 적극매수이고 200일선 아래면 신호를 꺼요. 시총 200억 달러 이상이고 흑자인 회사는 끄지 않아요.</td></tr>
+          <tr><td>🧭 시장 매수 판단</td><td>총 평가금액 카드 바로 아래 한 줄로 S&amp;P 500·나스닥의 판단을 <b>신호 없음 / 적극매수</b>로 보여주고, 누르면 근거가 펼쳐져요. 공포·탐욕지수, VIX, 52주 고점 대비 하락, RSI를 보고 약하면 +1점, 강하면 +2점을 더해 8점 만점에 6점부터 적극매수예요. 신호 없음은 사지 말라는 뜻이 아니라 하던 대로 하면 된다는 뜻이에요. ⚙️에서 약·강 기준을 바꿀 수 있어요. 종목 상세 창도 같은 규칙이에요. 작은 회사, 적자 회사, ETF는 200일선 아래면 신호를 꺼요.</td></tr>
           <tr><td>✨ 오늘의 특이 종목</td><td>오늘 미국 시장에서 거래가 가장 많았던 종목 3개예요.</td></tr>
           <tr><td>📅 오늘의 주요 일정</td><td>오늘의 경제 일정을 미리 보여줘요. 누르면 📅 캘린더로 이동해요.</td></tr>
         </table>
@@ -4885,7 +4885,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <button class="btn small ghost" id="buyRulesResetBtn" type="button">기본값으로</button>
       <button class="btn small primary" id="buyRulesSaveBtn" type="button">저장</button>
     </div>
-    <div class="hint" style="padding:0;">지표마다 약하게 해당하면 +1점, 강하게 해당하면 +2점이에요. 점수가 <b>4점↑ 분할매수 · 지수 7점↑/종목 6점↑ 적극매수</b>. 투매 중이면 한 단계 낮추고, <b>개별 종목</b>은 장기선 아래면 신호를 꺼요. 시총 200억 달러 이상이고 흑자인 회사는 끄지 않아요(지수는 장기선 아래를 오히려 할인으로 봐서 점수에 더해요). 신호 없음은 사지 말라는 뜻이 아니에요. 내가 정한 규칙에 따른 참고 신호이고, 매매 권유가 아니에요.</div>
+    <div class="hint" style="padding:0;">약한 기준이면 +1점, 강한 기준이면 +2점이에요. 8점 만점에 <b>6점부터 적극매수</b>예요. 작은 회사, 적자 회사, ETF는 장기선 아래면 신호를 꺼요. 시총 200억 달러 이상이고 흑자인 회사는 끄지 않아요. 내가 정한 규칙에 따른 참고 신호이고, 매매 권유가 아니에요.</div>
   </div>
 </div>
 <div class="journal-overlay" id="techRulesOverlay" hidden style="z-index:90;">
@@ -14144,49 +14144,32 @@ document.getElementById("techRulesSaveBtn").addEventListener("click", function()
   toast("기준을 저장했어요.");
 });
 
-/* ===== 매수 판단(시장·종목) — 역발상, 3단계(신호 없음 / 분할매수 / 적극매수) =====
-   역발상 지표마다 약하게 해당하면 1점, 강하게 해당하면 2점을 준다.
-   ① 공포·탐욕지수 ② VIX ③ 52주 고점 대비 하락 ④ RSI (+ 지수만 ⑤ 200일선 아래, 풋/콜)
-   [2026-12] 5단계 → 3단계. S&P 500(1989~2025)·나스닥(1999~2018)으로 되짚어 보니 '관심'과 '관망'은 1년 뒤 결과로
-   구분이 안 됐고 '과열 주의' 뒤에도 평균보다 올랐다. 그래서 둘을 없애고 '신호 없음'으로 합쳤다(점수 기준은 그대로).
-   안전장치: 투매 중이면 한 단계 낮추고, 개별 종목은 200일선 아래면 신호를 끈다.
-   단, 시총 200억 달러 이상이고 흑자(EPS>0)인 종목은 200일선으로 깎지 않는다(isSolidStock). 4점 분할매수, 6점 적극매수 그대로.
-   S&P 500 종목 약 480개의 2003~2014년 자료에서 200일선 아래 6점 이상은 1년 뒤 80% 넘게 올랐고, 4~5점은 1년은 약했지만
-   3년 뒤엔 63~82%가 올랐다(2008~2009년 비중이 큼). */
-var BUY_DEFAULTS = { fg1:45, fg2:25, vix1:20, vix2:30, ddI1:7, ddI2:15, ddS1:15, ddS2:30, rsi1:40, rsi2:30, pcr1:1.4, pcr2:1.8, maDays:200, maDeep:5, panicVol:2 };
+/* ===== 매수 판단(시장·종목) — 역발상, 2단계(신호 없음 / 적극매수) =====
+   지수와 종목이 같은 규칙이다. 네 가지를 보고 약하면 1점, 강하면 2점(8점 만점), 6점부터 적극매수.
+   ① 공포·탐욕지수 ② VIX ③ 52주 고점 대비 하락(지수는 기준이 더 얕음) ④ RSI
+   [2026-12] 과거 자료로 되짚어 보고 줄였다.
+   · 중간 단계(분할매수) 삭제: 지수 4~6점, 종목 4~5점은 아무 날이나 산 것보다 낫지 않았다.
+   · 지수의 200일선 점수 삭제: 빼고 6점으로 본 쪽이 1년 뒤 결과가 같거나 나았다.
+   · 풋/콜 비율(공포·탐욕지수에 이미 들어 있고 검증 못 함)과 투매 예외(그런 날 사도 결과가 나쁘지 않음) 삭제.
+   안전장치: 개별 종목은 200일선 아래면 신호를 끈다. 시총 200억 달러 이상이고 흑자(EPS>0)면 끄지 않는다(isSolidStock). */
+var BUY_DEFAULTS = { fg1:45, fg2:25, vix1:20, vix2:30, ddI1:7, ddI2:15, ddS1:15, ddS2:30, rsi1:40, rsi2:30, maDays:200 };
 var BUY_LABELS = [
-  ["fg1","fg2","① 공포·탐욕지수","이하"],
-  ["vix1","vix2","② VIX","이상"],
-  ["pcr1","pcr2","옵션 풋/콜 비율 (S&P 500은 SPY, 나스닥은 QQQ)","이상"],
-  ["ddI1","ddI2","③ 고점 대비 하락 (지수)","% 이상"],
-  ["ddS1","ddS2","③ 고점 대비 하락 (종목)","% 이상"],
-  ["rsi1","rsi2","④ RSI(14)","이하"],
-  ["maDays","maDeep","⑤ 장기선(일) · 지수가 그 아래로 몇 % 이상이면 강",""],
-  ["panicVol",null,"⑥ 투매 판단 거래량(평소의 몇 배)","배"]
+  ["fg1","fg2","공포·탐욕지수","이하"],
+  ["vix1","vix2","VIX","이상"],
+  ["ddI1","ddI2","고점 대비 하락 (지수)","% 이상"],
+  ["ddS1","ddS2","고점 대비 하락 (종목)","% 이상"],
+  ["rsi1","rsi2","RSI(14)","이하"],
+  ["maDays",null,"장기선 (작은 회사·적자 회사·ETF만)","일"]
 ];
-var BUY_TIERS = { strong:"적극매수", split:"분할매수", wait:"신호 없음" };
-var BUY_MEAN = { strong:"많이 싸진 구간이에요. 그래도 한 번에 다 사지는 마세요.", split:"더 빠질 수 있어요. 여러 달에 나눠 사는 구간이에요.", wait:"사지 말라는 뜻이 아니에요. 하던 대로 하면 돼요." };
+var BUY_CUT = 6, BUY_MAX = 8;
+var BUY_TIERS = { strong:"적극매수", wait:"신호 없음" };
+var BUY_MEAN = { strong:"많이 싸진 구간이에요. 그래도 한 번에 다 사지는 마세요.", wait:"사지 말라는 뜻이 아니에요. 하던 대로 하면 돼요." };
 function buyRules(){
   var r = Object.assign({}, BUY_DEFAULTS), u = state.buyRules || {};
   var legacy = { fgMax:"fg1", vixMin:"vix1", ddIndex:"ddI1", ddStock:"ddS1", rsiMax:"rsi1" };   // 예전 한 단계 기준값 이어받기
   Object.keys(legacy).forEach(function(k){ if(u[k]!=null && !isNaN(u[k]) && u[legacy[k]]==null) r[legacy[k]] = +u[k]; });
   Object.keys(BUY_DEFAULTS).forEach(function(k){ if(u[k]!=null && !isNaN(u[k])) r[k] = +u[k]; });
   return r;
-}
-// 시장 매수 판단용 옵션 풋/콜 비율 — S&P 500은 SPY, 나스닥은 QQQ 옵션(가까운 만기 3개 거래량). 30분마다 새로.
-var MKT_PCR_SYM = { sp500:"SPY", nasdaq:"QQQ" }, MKT_PCR = lsGet("mktPcr", {}) || {}, mktPcrBusy = false;
-function mktPcrOf(k){ var e = MKT_PCR[k]; return (e && e.r!=null && Date.now()-e.t < 86400000) ? e.r : null; }
-function loadMktPcr(){
-  if(mktPcrBusy || !state.quoteBackendUrl) return;
-  var need = Object.keys(MKT_PCR_SYM).filter(function(k){ var e = MKT_PCR[k]; return !e || Date.now()-e.t > 1800000; });
-  if(!need.length) return;
-  mktPcrBusy = true;
-  Promise.all(need.map(function(k){
-    return fetchText(state.quoteBackendUrl+"?options="+MKT_PCR_SYM[k], 15000).then(function(t){
-      var j = JSON.parse(t);
-      MKT_PCR[k] = (j && !j.error && j.callVol>0) ? { r: j.putVol/j.callVol, t: Date.now() } : { r: null, t: Date.now() };
-    }).catch(function(){ MKT_PCR[k] = { r: null, t: Date.now() }; });
-  })).then(function(){ mktPcrBusy = false; lsSet("mktPcr", MKT_PCR); try{ renderMktJudge(); }catch(e){} });
 }
 // 규모가 크고 흑자인 종목인지. 시총이나 EPS를 못 받았거나 ETF면 false(엄격한 규칙 그대로)
 var SOLID_CAP_USD = 2e10;
@@ -14197,63 +14180,40 @@ function isSolidStock(sym, q){
   else if(suf) return false; // 다른 나라 거래소는 통화를 몰라서 제외
   return cap>=SOLID_CAP_USD;
 }
-function buyJudge(points, kind, mktKey, solid, sizeUnknown){
+function buyJudge(points, kind, solid, sizeUnknown){
   var R = buyRules(), isIdx = kind==="index";
-  var c = points.map(function(p){ return p.c; }), v = points.map(function(p){ return p.v; });
-  var n = c.length, last = n-1, px = c[last], prev = c[last-1];
+  var c = points.map(function(p){ return p.c; }), n = c.length, last = n-1, px = c[last];
   var fg = state.marketPulse && state.marketPulse.fearGreed, vix = state.marketPulse && state.marketPulse.vix;
   var fgS = fg && fg.score!=null ? +fg.score : null, vixL = vix && vix.level!=null ? +vix.level : null;
-  var hi = Math.max.apply(null,c), dd = (hi-px)/hi*100;
-  var rsi = rsiOf(c,14);
-  var maN = Math.min(R.maDays, n), ma = smaAt(c,last,maN), belowPct = ma ? (ma-px)/ma*100 : null;
-  var vols = v.slice(Math.max(0,last-20), last).filter(function(x){ return x>0; });
-  var volMult = (v[last]>0 && vols.length>=10) ? v[last]/(vols.reduce(function(a,b){return a+b;},0)/vols.length) : null;
+  var hi = Math.max.apply(null,c), dd = (hi-px)/hi*100, rsi = rsiOf(c,14);
   var dd1 = isIdx ? R.ddI1 : R.ddS1, dd2 = isIdx ? R.ddI2 : R.ddS2;
   function lv(val, t1, t2, low){ if(val==null) return null; return low ? (val<=t2 ? 2 : val<=t1 ? 1 : 0) : (val>=t2 ? 2 : val>=t1 ? 1 : 0); }
   var p1 = lv(fgS, R.fg1, R.fg2, true), p2 = lv(vixL, R.vix1, R.vix2, false), p3 = lv(dd, dd1, dd2, false), p4 = lv(rsi, R.rsi1, R.rsi2, true);
-  var p5 = isIdx ? (belowPct==null ? null : belowPct>=R.maDeep ? 2 : belowPct>0 ? 1 : 0) : null;
-  var pcr = isIdx && mktKey ? mktPcrOf(mktKey) : null, pP = lv(pcr, R.pcr1, R.pcr2, false);
-  var trendOk = ma==null ? null : px>=ma;                  // 종목 안전장치
-  var panic = volMult!=null && px<prev && volMult>=R.panicVol;
-  // 지수: 풋/콜 비율을 받아 왔으면 6개 조건(만점 12), 못 받았으면 5개(만점 10)로 센다
-  var pts = [p1,p2,p3,p4].concat(isIdx ? [p5] : []).concat(isIdx && pcr!=null ? [pP] : []);
-  var score, max;
-  if(isIdx){
-    var moodRaw = (p1||0)+(p2||0)+(pcr!=null ? (pP||0) : 0);
-    score = Math.min(4, moodRaw)+(p3||0)+(p4||0)+(p5||0); max = 10;   // 분위기 신호들은 서로 겹쳐서 합쳐 최대 4점
-  } else { score = pts.reduce(function(a,x){ return a+(x||0); },0); max = pts.length*2; }
-  var cut = isIdx ? {strong:7, split:4} : {strong:6, split:4};
-  var tier = score>=cut.strong ? "strong" : score>=cut.split ? "split" : "wait";
-  var notes = [];
-  if(!isIdx && !solid && trendOk===false && tier!=="wait"){
-    var rawTier = tier; tier = "wait";
-    notes.push("점수로는 "+BUY_TIERS[rawTier]+", "+maN+"일선 아래라 <b>신호 끔</b>"+(sizeUnknown ? "<br>시가총액을 받으면 다시 판단해요" : ""));
-  }
-  if(panic && tier!=="wait"){ tier = tier==="strong" ? "split" : "wait"; notes.push("<b>투매 진행 중</b>이라 한 단계 낮춤"); }
-  var nextTxt = notes.length ? "" : tier==="wait" ? " · "+cut.split+"점부터 분할매수" : tier==="split" ? " · "+cut.strong+"점부터 적극매수" : "";
+  var score = [p1,p2,p3,p4].reduce(function(a,x){ return a+(x||0); },0);
+  var tier = score>=BUY_CUT ? "strong" : "wait", notes = [];
+  // 안전장치는 작은 회사·적자 회사·ETF에만
+  var useTrend = !isIdx && !solid, maN = Math.min(R.maDays, n), ma = useTrend ? smaAt(c,last,maN) : null, trendOk = ma==null ? null : px>=ma;
+  var off = trendOk===false && tier==="strong";
+  if(off){ tier = "wait"; notes.push("점수로는 적극매수, "+maN+"일선 아래라 <b>신호 끔</b>"+(sizeUnknown ? "<br>시가총액을 받으면 다시 판단해요" : "")); }
   if(n<60) notes.push("상장 <b>"+n+"거래일</b>째라 신호가 적어요");
-  var reason = "역발상 점수 <b>"+score+"/"+max+"</b>"+(notes.length ? " · "+notes.join(" · ") : nextTxt);
-  function sub(cur, unit, t1, t2, cmp, pt){ return cur+" · 약 "+t1+unit+" "+cmp+" / 강 "+t2+unit+" "+cmp+(pt!=null ? " · +"+pt+"점" : ""); }
-  // 화면용(색 칩): 현재값 · 약/강 기준 · 점수를 따로 담아 둔다
+  function sub(cur, unit, t1, t2, cmp, pt){ return cur+" · 약 "+t1+unit+" "+cmp+" / 강 "+t2+unit+" "+cmp+" · +"+(pt||0)+"점"; }
   function parts(cur, unit, t1, t2, cmp, pt){ return { cur:cur, w:("약 "+t1+unit+" "+cmp).trim(), s:("강 "+t2+unit+" "+cmp).trim(), pt:pt }; }
+  function cond(g, pt, h, has, v, cur, unit, t1, t2, cmp){
+    var o = { pt:has ? pt : null, h:h, v:has ? v : "–", sub:has ? sub(cur, unit, t1, t2, cmp, pt) : "데이터 없음", parts:has ? parts(cur, unit, t1, t2, cmp, pt) : null };
+    if(g) o.g = g; return o;
+  }
+  var ddCur = dd<0.05 ? "지금이 52주 최고가" : "고점 대비 -"+fmtNum(dd,1)+"%";
   var conds = [
-    {g:"시장 분위기", pt:p1, h:"① 시장이 겁먹었어요 (공포·탐욕지수)", sub: fgS==null ? "데이터 없음" : sub("현재 "+fmtNum(fgS,0), "", R.fg1, R.fg2, "이하", p1), parts: fgS==null ? null : parts("현재 "+fmtNum(fgS,0), "", R.fg1, R.fg2, "이하", p1)},
-    {pt:p2, h:"② 변동성이 커졌어요 (VIX)", sub: vixL==null ? "데이터 없음" : sub("현재 "+fmtNum(vixL,1), "", R.vix1, R.vix2, "이상", p2), parts: vixL==null ? null : parts("현재 "+fmtNum(vixL,1), "", R.vix1, R.vix2, "이상", p2)},
-  ].concat(isIdx ? [{pt:pcr==null ? null : pP, h:"옵션은 풋이 많아요 ("+(MKT_PCR_SYM[mktKey]||"SPY")+" 풋/콜)", sub: pcr==null ? "데이터 없음" : sub("현재 "+fmtNum(pcr,2), "", R.pcr1, R.pcr2, "이상", pP), parts: pcr==null ? null : parts("현재 "+fmtNum(pcr,2), "", R.pcr1, R.pcr2, "이상", pP)}] : []).concat([
-    {g:(isIdx ? "지수" : "종목")+" 가격", pt:p3, h:"③ 52주 고점보다 많이 빠졌어요", sub: sub(dd<0.05 ? "지금이 52주 최고가" : "고점 대비 -"+fmtNum(dd,1)+"%", "%", "-"+dd1, "-"+dd2, "", p3).replace(/  /g," "), parts: parts(dd<0.05 ? "지금이 52주 최고가" : "고점 대비 -"+fmtNum(dd,1)+"%", "%", "-"+dd1, "-"+dd2, "", p3)},
-    {pt:p4, h:"④ 단기 과매도 근처예요 (RSI)", sub: rsi==null ? "데이터 없음" : sub("RSI "+fmtNum(rsi,0), "", R.rsi1, R.rsi2, "이하", p4), parts: rsi==null ? null : parts("RSI "+fmtNum(rsi,0), "", R.rsi1, R.rsi2, "이하", p4)}
-  ]);
-  if(isIdx) conds.push({pt:p5, h:"⑤ 장기 추세선("+maN+"일선) 아래 (할인 구간)", sub: ma==null ? "데이터 없음" : (belowPct>0 ? maN+"일선보다 "+fmtNum(belowPct,1)+"% 아래" : maN+"일선 위")+" · 약 아래 / 강 "+R.maDeep+"% 이상 아래 · +"+(p5||0)+"점", parts: ma==null ? null : { cur:(belowPct>0 ? maN+"일선보다 "+fmtNum(belowPct,1)+"% 아래" : maN+"일선 위"), w:"약 아래", s:"강 "+R.maDeep+"% 이상 아래", pt:p5||0 }});
-  conds.push({g:"안전장치", ok:!panic, h:"⑥ 투매(하락+거래량 폭증)가 아니에요", sub: volMult==null ? "거래량 데이터 없음" : "거래량 20일 평균의 "+fmtNum(volMult,1)+"배 · "+(px<prev ? "하락" : "상승")+"일 · 투매면 한 단계 낮춤", parts: volMult==null ? null : { cur:"거래량 "+fmtNum(volMult,1)+"배 · "+(px<prev ? "하락" : "상승")+"일", note:"투매면 한 단계 낮춤", ok:!panic }});
-  if(!isIdx && !solid) conds.push({ok:trendOk, h:"⑦ 장기 추세는 살아 있어요 ("+maN+"일선)", sub: ma==null ? "데이터 없음" : "현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2)+" · 아래면 신호 끔", parts: ma==null ? null : { cur:"현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2), note:"아래면 신호 끔", ok:trendOk }});
-  // 화면용 짧은 값(한 줄 오른쪽 숫자)
-  var shortV = [fgS==null ? "–" : fmtNum(fgS,0), vixL==null ? "–" : fmtNum(vixL,1)].concat(isIdx ? [pcr==null ? "–" : fmtNum(pcr,2)] : []).concat([dd<0.05 ? "최고가" : "-"+fmtNum(dd,1)+"%", rsi==null ? "–" : fmtNum(rsi,0)]);
-  if(isIdx) shortV.push(ma==null ? "–" : belowPct>0 ? "-"+fmtNum(belowPct,1)+"%" : "위");
-  shortV.push(volMult==null ? "–" : "거래량 "+fmtNum(volMult,1)+"배");
-  if(!isIdx && !solid) shortV.push(ma==null ? "–" : trendOk ? "위" : "아래");
-  conds.forEach(function(k,i){ k.v = shortV[i]; });
-  var mean = !isIdx && tier==="wait" ? (score>=cut.split && !panic && !solid ? "오래 내려가는 중이라 신호를 껐어요. 왜 빠졌는지 먼저 확인하세요." : "많이 싸졌다는 신호가 아직 약해요. 사지 말라는 뜻은 아니에요.") : null;
-  return {tier:tier, label:BUY_TIERS[tier], mean:mean, reason:reason, notes:notes, conds:conds, moodCap: isIdx ? {raw:moodRaw, cap:4} : null, contra:score, cmax:max, score:score, max:max, cut:cut, raw:{dd:dd, fg:fgS, vix:vixL, rsi:rsi, panic:panic}};
+    cond("시장 분위기", p1, "시장이 겁먹었어요 (공포·탐욕지수)", fgS!=null, fmtNum(fgS,0), "현재 "+fmtNum(fgS,0), "", R.fg1, R.fg2, "이하"),
+    cond(null, p2, "변동성이 커졌어요 (VIX)", vixL!=null, fmtNum(vixL,1), "현재 "+fmtNum(vixL,1), "", R.vix1, R.vix2, "이상"),
+    cond((isIdx ? "지수" : "종목")+" 가격", p3, "52주 고점보다 많이 빠졌어요", true, dd<0.05 ? "최고가" : "-"+fmtNum(dd,1)+"%", ddCur, "%", "-"+dd1, "-"+dd2, ""),
+    cond(null, p4, "단기 과매도 근처예요 (RSI)", rsi!=null, fmtNum(rsi,0), "RSI "+fmtNum(rsi,0), "", R.rsi1, R.rsi2, "이하")
+  ];
+  if(useTrend) conds.push({ g:"안전장치", ok:trendOk, h:"장기 추세는 살아 있어요 ("+maN+"일선)", v:ma==null ? "–" : trendOk ? "위" : "아래",
+    sub: ma==null ? "데이터 없음" : "현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2)+" · 아래면 신호 끔",
+    parts: ma==null ? null : { cur:"현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2), note:"아래면 신호 끔", ok:trendOk } });
+  var mean = isIdx || tier!=="wait" ? null : off ? "오래 내려가는 중이라 신호를 껐어요. 왜 빠졌는지 먼저 확인하세요." : "많이 싸졌다는 신호가 아직 약해요. 사지 말라는 뜻은 아니에요.";
+  return { tier:tier, label:BUY_TIERS[tier], mean:mean, notes:notes, conds:conds, score:score, max:BUY_MAX };
 }
 // 조건 한 줄 아래 색 칩: [현재값] [약 기준] [강 기준] [+점수] — 지금 닿은 기준만 색이 켜짐
 function condChips(k, cls){
@@ -14278,20 +14238,16 @@ function renderBuyJudge(el, res){
     if(scored){ cls = k.pt==null ? "na" : k.pt>=2 ? "yes2" : k.pt===1 ? "yes" : "no"; mark = k.pt==null ? "–" : k.pt>=2 ? "✓✓" : k.pt===1 ? "✓" : "✗"; }
     else { cls = k.ok===null ? "na" : k.ok ? "yes" : "no"; mark = k.ok===null ? "–" : k.ok ? "✓" : "✗"; }
     var h = String(k.h||"").replace(/^[①-⑩]\s*/, ""), m = h.match(/^(.*?)\s*\(([^)]*)\)\s*$/), main = m ? m[1] : h, sub = m ? m[2] : "";
-    var mm = main.match(/^장기 추세선\((\d+)일선\) 아래/); if(mm){ main = mm[1]+"일선 아래예요"; sub = ""; }
-    if(/^투매\(/.test(main)){ main = "투매가 아니에요"; sub = ""; }
     var P = k.parts;
     if(P && P.w){ var w1 = P.w+" +1점", s2 = P.s+" +2점"; tips.push((sub||main)+"|"+(k.pt===1 ? "[["+w1+"]]" : w1)+" / "+(k.pt>=2 ? "[["+s2+"]]" : s2)); }
-    else if(P && P.note) tips.push((sub||main)+"|"+P.note+(/^투매/.test(main) ? " (투매 = 크게 떨어지면서 거래량이 평소보다 확 늘어난 날)" : ""));
+    else if(P && P.note) tips.push((sub||main)+"|"+P.note);
     var pt = scored ? '<span class="cond-pt p'+(k.pt||0)+'">'+(k.pt==null ? "–" : k.pt ? "+"+k.pt : "0")+'</span>' : '<span class="cond-pt none"></span>';
     rows += '<div class="cond-item bj-row '+cls+'"><span class="cond-mark '+cls+'">'+mark+'</span>'+
       '<span class="cond-name">'+escHtml(main)+(sub ? '<small>'+escHtml(sub)+'</small>' : '')+'</span>'+
       '<span class="cond-val '+cls+'">'+escHtml(k.v||"–")+'</span>'+pt+'</div>';
   });
-  var c = res.cut;
-  var steps = ["wait","split","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join("");
-  var hs = function(t, txt){ return res.tier===t ? "[["+txt+"]]" : txt; };
-  var tip = [BUY_TIERS[res.tier]+"|"+(res.mean||BUY_MEAN[res.tier]), "단계|"+hs("split","분할매수 "+c.split+"점")+" / "+hs("strong","적극매수 "+c.strong+"점부터")].concat(res.moodCap ? ["시장 분위기|공포·탐욕, VIX, 풋/콜은 같은 걸 보는 신호라 합쳐서 최대 4점"+(res.moodCap.raw>4 ? " (지금 "+res.moodCap.raw+"점 → 4점)" : "")] : []).concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
+  var steps = ["wait","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join("");
+  var tip = [BUY_TIERS[res.tier]+"|"+(res.mean||BUY_MEAN[res.tier]), "점수|"+BUY_MAX+"점 만점에 "+BUY_CUT+"점부터 적극매수"].concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
   el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span>'+
       '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></div>'+
     ((res.notes && res.notes.length) ? '<div class="bj-notes">'+res.notes.join(" · ")+'</div>' : '')+
@@ -14311,7 +14267,7 @@ function detailBuyJudge(){
   var Q = tsrQuoteLast && tsrQuoteLast.reqId===tsrDetailReqId ? tsrQuoteLast : null;
   var sym = Q ? Q.sym : String((tsrDetailLastResult && tsrDetailLastResult.symbol)||"").replace(/\.([A-Z])$/,"-$1"), k = solidQuoteOf(sym, Q && Q.q);
   var unknown = !k && (!Q || !Q.q || !!Q.q.partial); // 아직 못 받은 것(ETF처럼 원래 없는 것과 구분)
-  return buyJudge(techLast.points, "stock", null, !!k && isSolidStock(sym, k), unknown);
+  return buyJudge(techLast.points, "stock", !!k && isSolidStock(sym, k), unknown);
 }
 function setTsrQuote(reqId, sym, q){
   tsrQuoteLast = { reqId:reqId, sym:sym, q:q };
@@ -14335,7 +14291,7 @@ var mktJudgeCache = {}, mktJudgeKey = lsGet("mktJudgeKey", "sp500"), mktJudgeLoa
 function mktJudgeResult(k){
   var h = mktJudgeCache[k];
   if(!h){ var c = techCacheGet(MKT_JUDGE_SYMS[k].sym); if(c) h = mktJudgeCache[k] = {points:c.points, t:c.t}; }
-  return (h && h.points) ? buyJudge(h.points, "index", k) : null;
+  return (h && h.points) ? buyJudge(h.points, "index") : null;
 }
 function renderMktJudgePills(){
   var el = document.getElementById("mktJudgePills"); if(!el) return;
@@ -14344,7 +14300,7 @@ function renderMktJudgePills(){
     var panel = document.getElementById("mktJudgePanel"); if(!panel) return;
     var a = mktJudgeResult("sp500"), b = mktJudgeResult("nasdaq");
     var ta = a ? a.tier : "", tb = b ? b.tier : "";
-    var rank = {strong:3, split:2, wait:1};
+    var rank = {strong:2, wait:1};
     var edge = (rank[ta]||0) >= (rank[tb]||0) ? ta : tb;
     panel.className = "mktj"+(ta?" a-"+ta:"")+(tb?" b-"+tb:"")+(edge?" e-"+edge:"");
   })();
@@ -14356,7 +14312,6 @@ function renderMktJudgePills(){
   try{ renderBuffettTip(); }catch(eB){}
 }
 function renderMktJudge(){
-  loadMktPcr();
   var el = document.getElementById("mktJudgeBody"); if(!el) return;
   if(!MKT_JUDGE_SYMS[mktJudgeKey]) mktJudgeKey = "sp500";
   Array.prototype.forEach.call(document.querySelectorAll("#mktJudgeSeg button"), function(b){ b.classList.toggle("active", b.getAttribute("data-k")===mktJudgeKey); });
@@ -14386,11 +14341,10 @@ document.getElementById("mktJudgeToggle").addEventListener("click", function(){
 (function(){ if(lsGet("mktJudgeOpen", false)){ document.getElementById("mktJudgeDetail").hidden = false; document.getElementById("mktJudgeToggle").setAttribute("aria-expanded","true"); document.getElementById("mktJudgeGo").textContent = "접기 ▴"; } })();
 function loadMktJudge(key){
   mktJudgeLoading[key] = true;
-  loadMktPcr();
   getTechHistory(MKT_JUDGE_SYMS[key].sym, function(pts, fresh){
     mktJudgeCache[key] = {points:pts, t: fresh ? Date.now() : (mktJudgeCache[key] && mktJudgeCache[key].t) || 0};
     if(fresh) mktJudgeLoading[key] = false;
-    if(key===mktJudgeKey){ var el = document.getElementById("mktJudgeBody"); if(el){ renderBuyJudge(el, buyJudge(pts, "index", key)); document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉"; } }
+    if(key===mktJudgeKey){ var el = document.getElementById("mktJudgeBody"); if(el){ renderBuyJudge(el, buyJudge(pts, "index")); document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉"; } }
     renderMktJudgePills();
   }, function(e, hadCache){
     mktJudgeLoading[key] = false;
