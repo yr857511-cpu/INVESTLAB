@@ -3567,6 +3567,24 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .tipi::before{content:"";position:absolute;inset:-9px;}
 #tipPop{position:fixed;z-index:99999;max-width:270px;background:var(--surface-3);color:var(--ink);border:1px solid var(--card-border,var(--line));border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.45;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;pointer-events:none;word-break:keep-all;}
 #tipPop > div + div{margin-top:7px;}
+#tipPop.bjp{width:340px;max-width:calc(100vw - 16px);box-sizing:border-box;border-radius:12px;padding:14px;}
+#tipPop.bjp > div + div{margin-top:0;}
+.bjp .bar{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;}
+.bjp .bar div{padding:6px 0;border-radius:8px;background:var(--surface);color:var(--ink-muted);font-weight:700;font-size:13px;line-height:1.3;}
+.bjp .bar div.on{background:var(--ink-muted);color:#fff;}
+.bjp .bar div.on:last-child{background:var(--pos);}
+.bjp .bar small{display:block;font-size:11px;font-weight:500;opacity:.85;}
+#tipPop.bjp .desc{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;text-align:center;font-size:12px;}
+.bjp .desc span{padding:0 4px;}
+#tipPop.bjp .calc{border-top:1px solid var(--border-strong);margin-top:12px;}
+.bjp h5{margin:10px 0 6px;font-size:12px;font-weight:700;color:var(--ink-muted);}
+.bjp table{width:100%;min-width:0 !important;margin:0 !important;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.bjp table th,.bjp table td{text-align:right !important;white-space:nowrap;background:none !important;border:0 !important;position:static !important;height:auto !important;line-height:1.4;}
+.bjp table th{font-size:11px !important;color:var(--ink-muted);padding:0 0 3px !important;}
+.bjp table td{font-size:12px !important;padding:4px 0 !important;border-top:1px solid var(--border) !important;}
+.bjp table th:first-child,.bjp table td:first-child{text-align:left !important;}
+.bjp table tr:last-child td{padding-bottom:0 !important;}
+#tipPop.bjp .foot{margin-top:8px;font-size:11px;color:var(--ink-muted);}
 #tipPop b{display:block;font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-bottom:1px;}
 .tipi{font-size:0 !important;line-height:0 !important;border:0 !important;background:none !important;box-sizing:border-box;}
 .tipi::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='5' cy='3.1' r='.8'/%3E%3Crect x='4.3' y='4.4' width='1.4' height='3.4' rx='.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.4' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='5' cy='3.1' r='.8'/%3E%3Crect x='4.3' y='4.4' width='1.4' height='3.4' rx='.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
@@ -3644,14 +3662,14 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 .bj-row .cond-val{flex:none;font-size:13px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .bj-row .cond-val.yes,.bj-row .cond-val.yes2{color:var(--pos);}
 .bj-row .cond-pt{flex:none;width:26px;text-align:right;font-size:12px;font-weight:700;color:var(--ink-muted);font-variant-numeric:tabular-nums;}
-.mktj-tools .meta{flex:none !important;}
 .mktj-slot{flex:1;min-width:0;}
 .mktj-slot .bj-top{margin:0;}
-@media (max-width:700px){
-  .mktj-tools{flex-wrap:wrap;}
-  .mktj-tools .meta{flex:1 !important;}
-  .mktj-slot{order:1;flex:1 0 100%;}
-}
+.mktj-slot .bj-ladder2{display:none !important;}
+.mktj-slot .bj-score{margin-right:0;}
+.bj-cut{display:none;font-size:12px;color:var(--ink-muted);white-space:nowrap;}
+.mktj-slot .bj-cut{display:inline;}
+@media (max-width:420px){ .mktj-slot .bj-top{gap:5px;} .mktj-slot .bj-cut{font-size:11px;} .mktj-tools{gap:6px;} .mktj-tools .seg button{padding:0 7px !important;} }
+@media (max-width:375px){ .mktj-tools{gap:3px;} .mktj-slot .bj-top{gap:3px;} .mktj-tools .seg button{padding:0 5px !important;} .mktj-slot .bj-cut{font-size:10.5px;} }
 .mcc-hero-delta,.mcc-stat-row .mcc-stat-tile-value{white-space:nowrap;}
 @media (min-width:761px) and (max-width:1023px){
   .mcc-hero:not(:has(#mccTrend[hidden])){grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "trend" "alloc";}
@@ -3875,7 +3893,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
         <span class="mktj-go" id="mktJudgeGo">자세히 ▾</span>
       </button>
       <div class="mktj-detail" id="mktJudgeDetail" hidden>
-        <div class="mktj-tools"><span class="meta" id="mktJudgeMeta"></span><span class="mktj-slot" id="mktJudgeSlot"></span><span class="seg" id="mktJudgeSeg"><button type="button" data-k="sp500" class="active">S&amp;P 500</button><button type="button" data-k="nasdaq">나스닥</button></span><button class="btn small" id="buyRulesBtnHome" type="button" title="판단 기준 바꾸기" aria-label="판단 기준 바꾸기">⚙️</button></div>
+        <div class="mktj-tools"><span class="seg" id="mktJudgeSeg"><button type="button" data-k="sp500" class="active">S&amp;P 500</button><button type="button" data-k="nasdaq">나스닥</button></span><span class="mktj-slot" id="mktJudgeSlot"></span><button class="btn small" id="buyRulesBtnHome" type="button" title="판단 기준 바꾸기" aria-label="판단 기준 바꾸기">⚙️</button></div>
         <div id="mktJudgeBody"><div class="empty">불러오는 중…</div></div>
       </div>
     </div>
@@ -14176,7 +14194,7 @@ var BUY_LABELS = [
 ];
 var BUY_CUT = 6, BUY_MAX = 8;
 var BUY_TIERS = { strong:"적극매수", wait:"신호 없음" };
-var BUY_MEAN = { strong:"많이 싸진 구간이에요. 그래도 한 번에 다 사지는 마세요.", wait:"사지 말라는 뜻이 아니에요. 하던 대로 하면 돼요." };
+var BUY_MEAN = { strong:"많이 싸진 구간이에요. 한 번에 다 사지는 마세요.", wait:"사지 말라는 뜻이 아니에요. 하던 대로 하면 돼요." };
 function buyRules(){
   var r = Object.assign({}, BUY_DEFAULTS), u = state.buyRules || {};
   var legacy = { fgMax:"fg1", vixMin:"vix1", ddIndex:"ddI1", ddStock:"ddS1", rsiMax:"rsi1" };   // 예전 한 단계 기준값 이어받기
@@ -14244,7 +14262,7 @@ function condChips(k, cls){
 }
 function renderBuyJudge(el, res){
   // [2026-12] 보기 쉽게: 조건마다 "체크 · 이름 · 지금 값 · 점수" 한 줄. 기준값·설명은 위 i 하나에.
-  var rows = "", tips = [];
+  var rows = "", tips = [], notes = "";
   res.conds.forEach(function(k, i){
     if(k.g) rows += (i ? '</div>' : '')+'<div class="bj-col"><div class="bj-group">'+escHtml(k.g)+'</div>';
     var mark, cls, scored = k.pt!==undefined;
@@ -14252,17 +14270,23 @@ function renderBuyJudge(el, res){
     else { cls = k.ok===null ? "na" : k.ok ? "yes" : "no"; mark = k.ok===null ? "–" : k.ok ? "✓" : "✗"; }
     var h = String(k.h||"").replace(/^[①-⑩]\s*/, ""), m = h.match(/^(.*?)\s*\(([^)]*)\)\s*$/), main = m ? m[1] : h, sub = m ? m[2] : "";
     var P = k.parts;
-    if(P && P.w){ var w1 = P.w+" +1점", s2 = P.s+" +2점"; tips.push((sub||main)+"|"+(k.pt===1 ? "[["+w1+"]]" : w1)+" / "+(k.pt>=2 ? "[["+s2+"]]" : s2)); }
-    else if(P && P.note) tips.push((sub||main)+"|"+P.note);
+    if(P && P.w){
+      var cut = function(t){ t = String(t).replace(/^[약강] /, ""); return /^-.*%$/.test(t) ? t.slice(1)+" 이상" : t; };
+      tips.push('<tr><td>'+escHtml(sub||"52주 고점보다 하락")+'</td><td>'+escHtml(cut(P.w))+'</td><td>'+escHtml(cut(P.s))+'</td></tr>');
+    } else if(P && P.note) notes += escHtml(sub||"200일선")+" "+escHtml(P.note)+"<br>";
     var pt = scored ? '<span class="cond-pt p'+(k.pt||0)+'">'+(k.pt==null ? "–" : k.pt ? "+"+k.pt : "0")+'</span>' : '<span class="cond-pt none"></span>';
     rows += '<div class="cond-item bj-row '+cls+'"><span class="cond-mark '+cls+'">'+mark+'</span>'+
       '<span class="cond-name">'+escHtml(main)+(sub ? '<small>'+escHtml(sub)+'</small>' : '')+'</span>'+
       '<span class="cond-val '+cls+'">'+escHtml(k.v||"–")+'</span>'+pt+'</div>';
   });
   var steps = ["wait","strong"].map(function(t){ return '<span class="bj-step'+(res.tier===t?" on "+t:"")+'">'+BUY_TIERS[t]+'</span>'; }).join("");
-  var tip = [BUY_TIERS[res.tier]+"|"+(res.mean||BUY_MEAN[res.tier]), "점수|"+BUY_MAX+"점 만점에 "+BUY_CUT+"점부터 적극매수"].concat(tips).concat(["참고|내가 정한 규칙(설정)에 따른 신호예요. 예측이나 매매 권유가 아니에요."]).join("\n");
-  el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span>'+
-      '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(tip)+'">i</span></div>'+
+  var on = function(t){ return res.tier===t ? ' class="on"' : ''; };
+  var tip = '<div class="bar"><div'+on("wait")+'>'+BUY_TIERS.wait+'<small>0~'+(BUY_CUT-1)+'점</small></div><div'+on("strong")+'>'+BUY_TIERS.strong+'<small>'+BUY_CUT+'~'+BUY_MAX+'점</small></div></div>'+
+    '<div class="desc"><span>'+escHtml((res.tier==="wait" && res.mean) || BUY_MEAN.wait)+'</span><span>'+escHtml(BUY_MEAN.strong)+'</span></div>'+
+    '<div class="calc"><h5>점수 계산 기준</h5><table><tr><th>항목</th><th>+1점</th><th>+2점</th></tr>'+tips.join("")+'</table></div>'+
+    '<div class="foot">'+notes+'내가 정한 규칙(설정)에 따른 신호예요.<br>예측이나 매매 권유가 아니에요.</div>';
+  el.innerHTML = '<div class="bj-top"><div class="bj-ladder bj-ladder2">'+steps+'</div><span class="bj-score"><b>'+res.score+'</b>/'+res.max+'점</span><span class="bj-cut">'+BUY_CUT+'점부터 적극매수</span>'+
+      '<span class="tipi" tabindex="0" role="button" aria-label="설명" data-html data-tip="'+escAttr(tip)+'">i</span></div>'+
     ((res.notes && res.notes.length) ? '<div class="bj-notes">'+res.notes.join(" · ")+'</div>' : '')+
     '<div class="bj-list">'+rows+'</div></div>';
 }
@@ -14335,7 +14359,6 @@ function renderMktJudge(){
   var key = mktJudgeKey, res = mktJudgeResult(key), hit = mktJudgeCache[key];
   if(res){
     paintMktJudge(el, res);
-    document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉";
   }else if(hit && hit.error){
     document.getElementById("mktJudgeSlot").replaceChildren();
     el.innerHTML = '<div class="empty">지수 차트를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
@@ -14363,7 +14386,7 @@ function loadMktJudge(key){
   getTechHistory(MKT_JUDGE_SYMS[key].sym, function(pts, fresh){
     mktJudgeCache[key] = {points:pts, t: fresh ? Date.now() : (mktJudgeCache[key] && mktJudgeCache[key].t) || 0};
     if(fresh) mktJudgeLoading[key] = false;
-    if(key===mktJudgeKey){ var el = document.getElementById("mktJudgeBody"); if(el){ paintMktJudge(el, buyJudge(pts, "index")); document.getElementById("mktJudgeMeta").textContent = MKT_JUDGE_SYMS[key].label+" · 지난 1년 일봉"; } }
+    if(key===mktJudgeKey){ var el = document.getElementById("mktJudgeBody"); if(el){ paintMktJudge(el, buyJudge(pts, "index")); } }
     renderMktJudgePills();
   }, function(e, hadCache){
     mktJudgeLoading[key] = false;
@@ -16975,7 +16998,7 @@ function tossFetchQuotes(){
   var cur = null;
   // [[...]]로 감싼 부분 = 지금 해당되는 조건 → 색으로 표시
   function addHit(d, txt){ String(txt).split(/(\[\[[^\]]*\]\])/).forEach(function(part){ if(!part) return; var m = part.match(/^\[\[([^\]]*)\]\]$/); if(m){ var sp = document.createElement("span"); sp.className = "tip-hit"; sp.textContent = m[1]; d.appendChild(sp); } else d.appendChild(document.createTextNode(part)); }); }
-  function show(el){ cur = el; tp.textContent = ""; String(el.getAttribute("data-tip")||"").split("\n").forEach(function(ln){ var d = document.createElement("div"), k = ln.indexOf("|"); if(k>0){ var b = document.createElement("b"); b.textContent = ln.slice(0,k); d.appendChild(b); addHit(d, ln.slice(k+1)); } else addHit(d, ln); tp.appendChild(d); }); tp.style.display = "block"; tp.style.left = "0px"; tp.style.top = "0px";
+  function show(el){ cur = el; tp.textContent = ""; var html = el.hasAttribute("data-html"); tp.className = html ? "bjp" : ""; if(html) tp.innerHTML = el.getAttribute("data-tip"); else String(el.getAttribute("data-tip")||"").split("\n").forEach(function(ln){ var d = document.createElement("div"), k = ln.indexOf("|"); if(k>0){ var b = document.createElement("b"); b.textContent = ln.slice(0,k); d.appendChild(b); addHit(d, ln.slice(k+1)); } else addHit(d, ln); tp.appendChild(d); }); tp.style.display = "block"; tp.style.left = "0px"; tp.style.top = "0px";
     var r = el.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight;
     var l = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)), t = r.bottom + 8; if(t + h > innerHeight - 8) t = Math.max(8, r.top - h - 8);
     tp.style.left = l+"px"; tp.style.top = t+"px"; }
