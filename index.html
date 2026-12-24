@@ -601,7 +601,7 @@ a{color:inherit;}
 .cal-evt-tag.cat-holiday{background:var(--surface-3);color:var(--ink-muted);}
 .cal-evt-tag.cat-earnings{background:rgba(56,189,248,0.16);color:#38bdf8;}
 .cal-evt-tag.cat-dividend{background:rgba(163,230,53,0.16);color:#a3e635;}
-.cal-div-summary{font-size:12px;color:var(--ink-2);padding:6px 2px 2px;line-height:1.5;}
+.cal-div-summary{font-size:12px;color:var(--ink-2);padding:12px 2px 0;line-height:1.5;}
 .cal-div-summary b{color:var(--ink);font-family:var(--font-mono);}
 .rep-sec{border-top:1px solid var(--border);padding:10px 0;}
 .rep-sec:first-child{border-top:none;}
@@ -2603,10 +2603,11 @@ tr.merge-child td.col-name .name-desc{color:var(--ink-2);}
   .fxeff-panel .fold-caret{order:5;margin-left:4px;}
   .fxeff-row{grid-template-columns:86px 1fr auto;}
   .fxeff-panel{padding:14px 16px !important;}
-  #calDivSummary:not(.open) .div-bars,#calDivSummary:not(.open) .div-foot{display:none;}
-  #calDivSummary .div-bars-title{cursor:pointer;margin-bottom:0;}
-  #calDivSummary.open .div-bars-title{margin-bottom:8px;}
 }
+#calDivSummary:not(.open) .div-bars,#calDivSummary:not(.open) .div-foot{display:none;}
+#calDivSummary .div-bars-title{display:flex;align-items:center;cursor:pointer;margin-bottom:0;}
+#calDivSummary.open .div-bars-title{margin-bottom:8px;}
+#calDivSummary .fold-caret{display:block;margin-right:6px;}
 
 /* 시뮬레이션 제목 줄(모바일): 버튼을 아이콘으로 줄여 한 줄에 */
 @media (max-width:760px){
@@ -3879,10 +3880,12 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
   #jvPost.jv-wide .jv-deck{flex:1;min-height:0;} #jvPost.jv-wide .jv-c{min-height:0;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:16px 17px 14px;} #jvPost.jv-wide .jv-c::-webkit-scrollbar{display:none;}
   #jvPost.jv-wide .jv-nav{order:-1;margin:0 0 8px;} #jvPost.jv-wide .jv-nav button{display:none;} #jvPost.jv-wide .jv-dots{flex:1;gap:4px;} #jvPost.jv-wide .jv-dots i{flex:1;width:auto;height:3px;} #jvPost.jv-wide .jv-top{order:-2;}
   #jvPost .jv-c h2{margin:7px 0 9px;font-size:21px;}
+}
+/* 넘치는 카드 줄이기(폰, 태블릿, PC 모두) */
   .jv-c.t1 .jv-tx{margin-top:8px;font-size:15px;line-height:1.5;} .jv-c.t1 .jv-nt{padding:9px 12px;} .jv-c.t1 .jv-pts{gap:8px;margin-top:10px;} .jv-c.t1 .jv-pt{padding:8px 11px;gap:11px;} .jv-c.t1 .jv-pn{width:74px;font-size:25px;} .jv-c.t1 .jv-pn.s{font-size:20px;} .jv-c.t1 .jv-pt b{font-size:15px;} .jv-c.t1 .jv-pt div>span{font-size:13px;margin-top:2px;line-height:1.42;} .jv-c.t1 .jv-tr{gap:6px 10px;font-size:13.5px;} .jv-c.t1 .jv-t3{font-size:12.5px;} .jv-c.t1 .jv-t3>*{padding:4px 9px;} .jv-c.t1 .jv-t3>b{padding:4px 9px;font-size:11.5px;} .jv-c.t1 .jv-t3 em.neg{font-size:14px;} .jv-c.t1 .jv-kc{gap:6px;margin-top:9px;} .jv-c.t1 .jv-kc>div{padding:6px 11px;font-size:13px;line-height:1.42;} .jv-c.t1[data-c="trend"] .jv-sh{margin:9px 0 6px !important;} .jv-c.t2 .jv-tr{gap:4px 10px;} .jv-c.t2 .jv-tr small{display:inline;margin-left:5px;} .jv-c.t2 .jv-tr{grid-template-columns:auto minmax(0,1fr);} .jv-c.t2 .jv-tr>i{display:none;} .jv-c.t2[data-c="trend"] .jv-sh{margin:6px 0 4px !important;} .jv-c.t2[data-c="trend"] .jv-p{display:none;} .jv-c.t2 .jv-t3>*{padding:3px 9px;} .jv-c.t2 .jv-t3 span{white-space:nowrap;letter-spacing:-.03em;} .jv-c.t3 .jv-kc small{display:inline;margin-right:6px;} .jv-c.t3 .jv-kc>div{padding:4px 10px;} .jv-c.t2 .jv-kc{gap:5px;margin-top:7px;} .jv-c.t2 .jv-kc>div{padding:5px 10px;} .jv-c.t1 .jv-r{padding:7px 0;} .jv-c.t1 .jv-ra{margin-bottom:5px;font-size:15px;} .jv-c.t1 .jv-ra b{font-size:16px;} .jv-c.t1 .jv-w{margin-top:5px;font-size:13px;line-height:1.42;} .jv-c.t1 .jv-r .jv-b{height:8px;} .jv-c.t1 .jv-big{font-size:46px;} .jv-c.t1 .jv-ch{min-height:80px;margin:8px 0 2px;} .jv-c.t1 .jv-cl,.jv-c.t1 .jv-lg{margin-bottom:8px;} .jv-c.t1 .jv-dn svg{width:108px;height:108px;} .jv-c.t1 .jv-dn li{padding:1px 0;font-size:13.5px;} .jv-c.t1 .jv-ps>div{padding:9px 12px;} .jv-c.t1 .jv-ps b{font-size:20px;} .jv-c.t1 .jv-q{padding:11px 13px;} .jv-c.t1 .jv-q>b{font-size:16px;} .jv-c.t1 .jv-q>b+span{font-size:13px;} .jv-c.t1 .jv-o{padding:9px 0;} .jv-c.t1 .jv-o>b{margin-bottom:6px;font-size:15px;} .jv-c.t1 .jv-o p{margin-top:5px;font-size:13px;} .jv-c.t1 .jv-tip{padding:7px 0;} .jv-c.t1 .jv-tip b{font-size:15px;} .jv-c.t1 .jv-tip span{font-size:13px;} .jv-c.t1 .jv-tb2{padding:11px;} .jv-c.t1 .jv-dt i{width:16px;height:16px;} .jv-c.t1 .jv-p{margin-top:8px;font-size:12px;} .jv-c.t1 .jv-nf textarea{min-height:76px;}
   .jv-c.t2 .jv-p,.jv-c.t2[data-c="miss"] .jv-w,.jv-c.t2 .jv-lg{display:none;} .jv-c.t2 .jv-tx{margin-top:6px;font-size:14.5px;line-height:1.45;} .jv-c.t2 .jv-tb2>small{margin-bottom:7px;} .jv-c.t2 .jv-dn svg{width:92px;height:92px;} .jv-c.t2 .jv-r{padding:6px 0;}
   .jv-c.t3 .jv-tx{font-size:14px;} .jv-c.t3 .jv-w{font-size:12.5px;} .jv-c.t3 .jv-tip i{width:22px;height:22px;font-size:12.5px;border-radius:7px;} .jv-c.t3 .jv-ch{min-height:64px;}
-}
+@media (min-width:761px){ #jvPost.jv-wide .jv-c{height:var(--jvH,auto);min-height:0;overflow-y:auto;scrollbar-width:none;} #jvPost.jv-wide .jv-c::-webkit-scrollbar{display:none;} .jv-c.t1{padding:20px 24px;} .jv-c.t1 h2{margin:8px 0 9px;font-size:23px;} .jv-c.t1 .jv-big{font-size:54px;} .jv-c.t3{padding:15px 22px;} .jv-c.t3 h2{margin:5px 0 6px;font-size:21px;} }
 /* 주간, 월간, 종목별 */
 .jx-seg{display:flex;margin:12px 16px;} .jx-seg button{flex:1;position:relative;white-space:nowrap;} .jx-seg .has-new::after{content:"";position:absolute;top:5px;margin-left:3px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
 .jx-row .jv-main small{position:relative;display:inline-block;margin-bottom:2px;font-size:12.5px;color:var(--ink-muted);}
@@ -4400,10 +4403,10 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <span class="cal-legend-item"><span class="cal-imp-dots imp-high">●●●</span>높음 <span class="cal-imp-dots imp-mid" style="margin-left:6px;">●●○</span>중간 <span class="cal-imp-dots imp-low" style="margin-left:6px;">●○○</span>낮음</span>
           <span class="cal-legend-note">미국 일정만 보여요</span>
         </div>
-        <div class="cal-div-summary" id="calDivSummary" hidden></div>
         <div class="cal-data-note" id="calDataNote" hidden></div>
         <div class="cal-weekdays" id="calWeekdays"></div>
         <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-div-summary" id="calDivSummary" hidden></div>
       </div>
       <div class="cal-daylist" id="calDayList"></div>
     </div>
@@ -7567,8 +7570,8 @@ function renderDivSummary(){
   if(!any){ el.hidden = true; return; }
   el.hidden = false;
   el.classList.toggle("open", !!ui.divOpen);
-  if(!el._w){ el._w = true; el.addEventListener("click", function(e){ if(!e.target.closest(".div-bars-title") || !window.matchMedia("(max-width:760px)").matches) return; ui.divOpen = !ui.divOpen; el.classList.toggle("open", ui.divOpen); }); }
-  el.innerHTML = divMonthlyHtml().replace('<small>(세전 · 월)</small></div>', '<small>연 '+fmtKRWCompact(totalKRW)+' · 월 '+fmtKRWCompact(totalKRW/12)+'</small><span class="fold-caret"></span></div>') + '<div class="div-foot">연 <b>'+fmtKRW(totalKRW)+'</b> · 월평균 <b>'+fmtKRW(totalKRW/12)+'</b> <span style="color:var(--ink-muted);">· 주당 연 배당 × 수량, 분기 지급 가정(월배당 종목은 매달) · 실제와 다를 수 있어요</span>';
+  if(!el._w){ el._w = true; el.addEventListener("click", function(e){ if(!e.target.closest(".div-bars-title")) return; ui.divOpen = !ui.divOpen; el.classList.toggle("open", ui.divOpen); }); }
+  el.innerHTML = divMonthlyHtml().replace('<small>(세전 · 월)</small></div>', '<small>연 '+fmtKRWCompact(totalKRW)+' · 월 '+fmtKRWCompact(totalKRW/12)+'</small><span class="fold-caret"></span></div>') + '<div class="div-foot"><span style="color:var(--ink-muted);">주당 연 배당 × 수량, 분기 지급 가정(월배당 종목은 매달) · 실제와 다를 수 있어요</span>';
 }
 async function loadEarningsDates(){
   if(earningsLoading) return;
@@ -16517,7 +16520,11 @@ function jvShow(d, p, sel, keep){
   P.querySelectorAll("[data-jva]").forEach(function(b){ b.addEventListener("click", function(){ var D = P.querySelector(".jv-deck"), c = D.children[jvAt(D)]; jvShow(d, p, +b.getAttribute("data-jva"), c && c.getAttribute("data-c")); }); });
 }
 // 폰에서 카드가 화면보다 길면 간격과 글자를 한 단계씩 줄인다
-function jvFit(){ if(window.innerWidth>760) return; document.querySelectorAll("#jvPost .jv-c").forEach(function(c){ c.classList.remove("t1","t2","t3"); for(var k=1; k<=3 && c.scrollHeight>c.clientHeight+1; k++) c.classList.add("t"+k); }); }
+function jvFit(){
+  var P = document.getElementById("jvPost"), D = P && P.querySelector(".jv-deck"); if(!D) return;
+  // 태블릿과 PC: 위 메뉴와 아래 넘기기 버튼을 뺀 만큼을 카드 높이로 쓴다
+  if(window.innerWidth>760){ var N = P.querySelector(".jv-nav"); P.style.setProperty("--jvH", Math.max(440, Math.min(900, window.innerHeight-(D.getBoundingClientRect().top+window.scrollY)-(N ? N.offsetHeight+12 : 0)-(navigator.standalone ? 34 : 18)))+"px"); }
+  document.querySelectorAll("#jvPost .jv-c").forEach(function(c){ c.classList.remove("t1","t2","t3"); for(var k=1; k<=3 && c.scrollHeight>c.clientHeight+1; k++) c.classList.add("t"+k); }); }
 window.addEventListener("resize", function(){ clearTimeout(ui.jvFitT); ui.jvFitT = setTimeout(jvFit, 150); });
 function jvStep(D){ return D.children.length>1 ? D.children[1].offsetLeft-D.children[0].offsetLeft : D.clientWidth; }
 function jvAt(D){ return Math.round(D.scrollLeft/jvStep(D)); }
