@@ -3813,9 +3813,9 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 .jv-tab{position:relative;} .jv-tab.has-new::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;margin-left:2px;}
 .jv-row{appearance:none;display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}
 .jv-row:last-child{border-bottom:0;} .jv-row:hover{background:var(--overlay-1);}
-.jv-date{min-width:28px;flex:none;text-align:left;font-size:11.5px;color:var(--ink-muted);line-height:1.35;} .jv-date b{position:relative;display:block;width:max-content;font-size:19px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;}
-.jv-main{flex:1;min-width:0;} .jv-main b{display:block;font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all;} .jv-main span{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px;font-size:13.5px;color:var(--ink-2);white-space:nowrap;}
-.jv-chg{flex:none;font-style:normal;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;} .jvp .pos{color:var(--pos);} .jvp .neg{color:var(--neg);}
+.jv-date{min-width:28px;flex:none;text-align:left;font-size:11.5px;color:var(--ink-muted);line-height:18px;} .jv-date b{position:relative;display:block;width:max-content;margin-bottom:3px;font-size:19px;line-height:21px;color:var(--ink);font-variant-numeric:tabular-nums;}
+.jv-main{flex:1;min-width:0;} .jv-main b{display:block;font-size:15px;font-weight:700;line-height:21px;word-break:keep-all;} .jv-main span{line-height:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px;font-size:13.5px;color:var(--ink-2);white-space:nowrap;}
+.jv-row{align-items:flex-start;} .jv-amt{flex:none;text-align:right;font-size:13px;line-height:18px;color:var(--ink-2);font-variant-numeric:tabular-nums;} .jv-amt b{display:block;min-height:21px;margin-bottom:3px;font-size:15px;font-weight:700;line-height:21px;} .jvp .pos{color:var(--pos);} .jvp .neg{color:var(--neg);}
 .jv-new{position:absolute;right:-8px;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
 .jv-mon{padding:10px 16px 6px;font-size:12.5px;font-weight:700;color:var(--ink-muted);border-bottom:1px solid var(--line);}
 .jv-empty{padding:34px 16px;text-align:center;font-size:14px;color:var(--ink-2);line-height:1.6;}
@@ -3888,10 +3888,11 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 @media (min-width:761px){ #jvPost.jv-wide .jv-c{height:var(--jvH,auto);min-height:0;overflow-y:auto;scrollbar-width:none;} #jvPost.jv-wide .jv-c::-webkit-scrollbar{display:none;} .jv-c.t1{padding:20px 24px;} .jv-c.t1 h2{margin:8px 0 9px;font-size:23px;} .jv-c.t1 .jv-big{font-size:54px;} .jv-c.t3{padding:15px 22px;} .jv-c.t3 h2{margin:5px 0 6px;font-size:21px;} }
 /* 주간, 월간, 종목별 */
 .jx-seg{display:flex;margin:12px 16px;} .jx-seg button{flex:1;position:relative;white-space:nowrap;} .jx-seg .has-new::after{content:"";position:absolute;top:5px;margin-left:3px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
-.jx-row .jv-main small{position:relative;display:inline-block;margin-bottom:2px;font-size:12.5px;color:var(--ink-muted);}
-.jx-pk{padding:4px 16px 16px;border-bottom:1px solid var(--line);} .jx-ph{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;} .jx-ph span{color:var(--ink-muted);} .jx-ch{display:flex;flex-wrap:wrap;gap:7px;}
-.jx-ch>*{appearance:none;display:inline-flex;align-items:center;height:32px;padding:0 12px;box-sizing:border-box;border-radius:16px;border:1px solid var(--card-border);background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;} .jx-ch>button{cursor:pointer;} .jx-ch>button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 20%,transparent);border-color:transparent;color:var(--accent);}
-.jx-ad{display:flex;gap:8px;margin-top:11px;} .jx-ad input{flex:1;min-width:0;height:38px;box-sizing:border-box;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg,transparent);color:var(--ink);font:inherit;font-size:16px;} .jx-ad .btn{height:38px;white-space:nowrap;}
+.jx-row .jv-main small{position:relative;display:inline-block;font-size:13px;line-height:18px;color:var(--ink-muted);}
+.jx-pk{padding:0 16px 2px;border-bottom:1px solid var(--line);} .jx-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;margin-bottom:10px;font-size:13px;} .jx-ch{display:flex;flex-wrap:wrap;gap:7px;} .jx-no{font-size:13px;color:var(--ink-muted);}
+.jx-ch>*{appearance:none;position:relative;display:block;padding:0;border:0;background:none;font:inherit;} .jx-ch>button{cursor:pointer;} .jx-ch .jx-mk{width:36px;height:36px;border-radius:10px;font-size:12px;} .jx-ch .jx-mk.s{font-size:10.5px;}  .jx-ch i{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ink-2);color:var(--surface);font-style:normal;font-size:13px;font-weight:700;line-height:1;} #jxCand i{background:var(--accent);} .jx-pk.open .jx-ch{gap:11px;} .jx-pk:not(.open) .jx-ph{min-height:28px;} .jx-pk:not(.open) .jx-mk{width:28px;height:28px;border-radius:8px;font-size:9px;} .jx-pk:not(.open) .jx-mk.s{font-size:8.5px;} .jx-pk:not(.open) .jx-sb{position:relative;width:28px;height:28px;border-radius:8px;} .jx-pk:not(.open) .jx-sb::after{content:"";position:absolute;inset:-9px;} .jx-pk:not(.open) .jx-sb svg{width:15px;height:15px;} .jx-pk.open .jx-mk{width:32px;height:32px;border-radius:9px;font-size:10.5px;} .jx-pk.open .jx-mk.s{font-size:9.5px;} .jx-ch i{width:15px;height:15px;font-size:12px;}
+.jx-sb{appearance:none;flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--card-border);border-radius:10px;background:none;color:var(--ink-2);cursor:pointer;} .jx-sb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.jx-ad{flex:1;min-width:0;display:flex;justify-content:flex-end;} .jx-ad input{width:100%;min-width:0;height:36px;box-sizing:border-box;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg,transparent);color:var(--ink);font:inherit;font-size:16px;} .jx-ad input:focus{outline:none !important;box-shadow:none !important;border-color:var(--accent);} .jx-pk.open{padding-bottom:16px;} .jx-pk.open .jx-ph{margin-bottom:14px;} .jx-pk.in .jx-ad input{animation:jxIn .22s ease-out;} @keyframes jxIn{from{width:36px;opacity:.3;}} #jxCand>small{display:block;margin:14px 0 8px;font-size:12.5px;color:var(--ink-muted);} @media (prefers-reduced-motion:reduce){ .jx-pk.in .jx-ad input{animation:none;} }
 .jx-bx{flex:1;display:flex;flex-direction:column;gap:9px;} .jx-bx>*{flex:1 1 auto;max-height:175px;box-sizing:border-box;align-items:center !important;padding:9px 14px !important;border:1px solid var(--line) !important;border-radius:14px;background:var(--overlay-1);}
 .jx-dy{flex:1;display:flex;gap:10px;min-height:150px;margin:12px 0;} .jx-dy>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;} .jx-dy i{position:relative;flex:1;width:100%;max-width:46px;border-radius:9px;background:var(--overlay-2);overflow:hidden;} .jx-dy i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink-muted);} .jx-dy u{position:absolute;left:0;right:0;min-height:3px;} .jx-dy u.pos{background:var(--pos);} .jx-dy u.neg{background:var(--neg);} .jx-dy b{margin-top:3px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;} .jx-dy span{color:var(--ink-muted);}
 .jx-sg{display:flex;gap:12px;} .jx-sg em{flex:none;width:56px;padding:4px 0;border-radius:9px;background:var(--overlay-2);font-style:normal;font-size:12.5px;font-weight:800;text-align:center;color:var(--ink-muted);} .jx-sg em.on{background:var(--accent);color:#17102b;} [data-theme="light"] .jx-sg em.on{color:#fff;} .jx-sg b{display:block;font-size:15px;line-height:1.4;} .jx-sg div>span{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--ink-2);}
@@ -16237,11 +16238,25 @@ var JX_SEG = [["","매일"],["W","주간"],["M","월간"],["S","종목별"]];
 function jvNew(p){ var k = p.d[0]; return /[WMS]/.test(k) && !p.draft && p.d > ((lsGet("jvReadX",{})||{})[k]||""); }
 function jxWeekName(d){ var a = new Date(d.slice(1)+"T12:00:00Z"), m = new Date(a-6*864e5), f = function(x){ return (x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일"; }; return f(m)+"~"+(m.getUTCMonth()===a.getUTCMonth() ? a.getUTCDate()+"일" : f(a)); }
 function jxSeg(){ return '<div class="seg jx-seg">'+JX_SEG.map(function(x){ var nw = x[0] && (ui.jvMore||[]).some(function(p){ return p.d[0]===x[0] && jvNew(p); }); return '<button type="button" data-jx="'+x[0]+'" class="'+((ui.jxTab||"")===x[0]?"active":"")+(nw?" has-new":"")+'">'+x[1]+'</button>'; }).join("")+'</div>'; }
+// 평소에는 고른 종목만 보인다. 돋보기를 누르면 검색칸이 펼쳐지고 내 종목이 후보로 나온다
+function jxCand(){
+  var P = ui.jvPicks||[], B = ["QQQ","SPY","SOXX","IWM"], C = [], q = String(ui.jxQ||"").toUpperCase().trim().replace(/\./g,"-");
+  state.holdings.forEach(function(h){ if(!h.ticker || !(effQty(h)>0)) return; var u = null; try{ u = leveragedUnderlyingOf(h); }catch(e){} u = String(u||h.ticker).toUpperCase().replace(/\./g,"-"); if(/^[A-Z][A-Z-]{0,9}$/.test(u) && B.indexOf(u)<0 && P.indexOf(u)<0 && C.indexOf(u)<0) C.push(u); });
+  if(q) C = C.filter(function(x){ return x.indexOf(q)===0; });
+  if(/^[A-Z][A-Z0-9-]{0,9}$/.test(q) && P.indexOf(q)<0 && C.indexOf(q)<0) C.unshift(q);
+  return C;
+}
+// 로고 타일. ETF는 회사 로고가 다 같아서(TQQQ, QLD, SSO) 구별이 안 되니 글자로 둔다. 로고를 못 받아도 글자가 남는다
+function jxTile(x, bd){ var c = earningsCache[x], etf = (c && c.type==="ETF") || /^(TQQQ|SQQQ|QLD|QID|SSO|SDS|UPRO|SPXL|SPXS|SOXL|SOXS|USD|BITX|TNA|TZA|FNGU|TECL|LABU|TMF|TLT|SCHD|VOO|VTI|IVV|SMH|GLD|SLV|IBIT)$/.test(x); return '<span class="jx-mk'+(x.length>3?" s":"")+'">'+escHtml(x)+(etf ? "" : tsrLogoImgHtml(x,64,"jx-lg"))+'</span>'+(bd ? '<i>'+bd+'</i>' : ""); }
+function jxCandHtml(){ var C = jxCand(); return C.length ? '<small>'+(ui.jxQ ? "눌러서 더하기" : "내 종목에서 더하기")+'</small><div class="jx-ch">'+C.map(function(x){ return '<button type="button" data-jxp="'+escAttr(x)+'" aria-label="'+escAttr(x)+' 더하기">'+jxTile(x,"+")+'</button>'; }).join("")+'</div>' : ""; }
 function jxPickHtml(){
   if(!ui.jvPicks) return "";
-  var P = ui.jvPicks, B = ["QQQ","SPY","SOXX","IWM"], C = P.slice();
-  state.holdings.forEach(function(h){ if(!h.ticker || !(effQty(h)>0)) return; var u = null; try{ u = leveragedUnderlyingOf(h); }catch(e){} u = String(u||h.ticker).toUpperCase().replace(/\./g,"-"); if(/^[A-Z][A-Z-]{0,9}$/.test(u) && B.indexOf(u)<0 && C.indexOf(u)<0) C.push(u); });
-  return '<div class="jx-pk"><div class="jx-ph"><b>받아 볼 종목</b><span>'+P.length+'/8</span></div><div class="jx-ch">'+C.map(function(x){ var on = P.indexOf(x)>=0; return '<button type="button" data-jxp="'+escAttr(x)+'" aria-pressed="'+on+'">'+escHtml(x)+'</button>'; }).join("")+'</div><form class="jx-ad"><input type="text" id="jxAdd" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="더할 종목 티커" placeholder="다른 종목 티커 (예: NVDA)"><button type="submit" class="btn small">더하기</button></form></div>';
+  var P = ui.jvPicks, o = !!ui.jxOpen, sv = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; };
+  var picks = P.length ? '<div class="jx-ch" aria-label="받아 볼 종목">'+P.map(function(x){ return o ? '<button type="button" data-jxp="'+escAttr(x)+'" aria-label="'+escAttr(x)+' 빼기">'+jxTile(x,"×")+'</button>' : '<span role="img" aria-label="'+escAttr(x)+'" title="'+escAttr(x)+'">'+jxTile(x)+'</span>'; }).join("")+'</div>' : '<div class="jx-no">돋보기를 눌러 종목을 골라 보세요.</div>';
+  return '<div class="jx-pk'+(o?" open":"")+'"><div class="jx-ph">'+(o ? '<form class="jx-ad"><input type="text" id="jxAdd" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="더할 종목 티커" placeholder="티커로 찾기 (예: AAPL)" value="'+escAttr(ui.jxQ||"")+'"></form>' :  picks)+
+    '<button type="button" class="jx-sb" data-jxo="1" aria-expanded="'+o+'" aria-label="'+(o?"닫기":"종목 찾기")+'">'+(o ? sv('<path d="M6 6l12 12M18 6L6 18"/>') : sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'))+'</button></div>'+
+    (o && P.length ? picks : "")+
+    (o ? '<div id="jxCand">'+jxCandHtml()+'</div>' : "")+'</div>';
 }
 async function jxPickSave(a){ var old = ui.jvPicks; ui.jvPicks = a; jvDrawList(); var r = null; try{ r = await api("PUT","/api/jarvis/picks",{ picks:a }); }catch(e){} if(r && r.ok){ ui.jvPicks = r.j.picks; } else { ui.jvPicks = old; toast("저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요."); } jvDrawList(); }
 function jxDrawList(k){
@@ -16249,15 +16264,17 @@ function jxDrawList(k){
   var none = { W:"매주 일요일 아침에 올라와요.", M:"매달 1일 아침에 지난달 글이 올라와요.", S:(ui.jvPicks||[]).length ? "일요일 아침과 실적이 나온 다음 날에 올라와요." : "위에서 종목을 고르면 일요일 아침부터 올라와요." }[k];
   document.getElementById("jvList").innerHTML = jvCard(JV_ICO+"리포트", jxSeg()+(k==="S"?jxPickHtml():"")+(list.length ? list.map(function(p){
     var nm = k==="W" ? jxWeekName(p.d) : k==="M" ? p.d.slice(1,5)+"년 "+(+p.d.slice(6))+"월" : (+p.d.slice(6,8))+"월 "+(+p.d.slice(9))+"일 "+jvDow(p.d.slice(1))+"요일";
-    return '<button type="button" class="jv-row jx-row" data-jv="'+escAttr(p.d)+'"><span class="jv-main"><small>'+nm+(jvNew(p)?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</small><b>'+escHtml(p.title||"")+'</b><span>'+escHtml(k==="S" ? String(p.line||"").split(", ").slice(0,2).join(", ")+(String(p.line||"").split(", ").length>2 ? " 등 "+String(p.line).split(", ").length+"개" : "") : p.line||"")+'</span></span>'+(p.me!=null ? '<em class="jv-chg '+jvCls(p.me)+'">'+jvPct(p.me)+'</em>' : "")+'</button>'; }).join("") : '<div class="jv-empty">아직 글이 없어요.<br>'+none+'</div>'));
+    return '<button type="button" class="jv-row jx-row" data-jv="'+escAttr(p.d)+'"><span class="jv-main"><b>'+escHtml(p.title||"")+'</b><span><small>'+nm+(jvNew(p)?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</small></span></span>'+jvAmt(p.me, k==="S" ? String(p.line||"").split(", ").slice(0,2).join(", ")+(String(p.line||"").split(", ").length>2 ? " 등 "+String(p.line).split(", ").length+"개" : "") : p.line||"")+'</button>'; }).join("") : '<div class="jv-empty">아직 글이 없어요.<br>'+none+'</div>'));
+  wireTsrLogoErrorHandlers(document.getElementById("jvList"));
 }
+function jvAmt(me, line){ return '<span class="jv-amt">'+(me!=null ? '<b class="'+jvCls(me)+'">'+jvPct(me)+'</b>' : "<b></b>")+(me!=null ? '<span class="'+jvCls(me)+'">'+escHtml(line)+'</span>' : escHtml(line))+'</span>'; }
 function jvDrawList(){
   if(ui.jxTab) return jxDrawList(ui.jxTab);
   var L = document.getElementById("jvList"), list = ui.jvPosts||[], read = lsGet("jvRead",""), mon = "", h = jxSeg();
   if(!list.length){ L.innerHTML = jvCard(JV_ICO+"리포트", h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
   list.forEach(function(p){
     var m = p.d.slice(0,7); if(m!==mon){ mon = m; h += '<div class="jv-mon">'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</div>'; }
-    h += '<button type="button" class="jv-row" data-jv="'+escAttr(p.d)+'"><span class="jv-date"><b>'+(+p.d.slice(8))+(p.d>read?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</b>'+jvDow(p.d)+'</span><span class="jv-main"><b>'+escHtml(p.title||"")+'</b><span>'+escHtml(String(p.line||"").split(" / ")[0])+'</span></span>'+(p.me!=null ? '<em class="jv-chg '+jvCls(p.me)+'">'+jvPct(p.me)+'</em>' : "")+'</button>';
+    h += '<button type="button" class="jv-row" data-jv="'+escAttr(p.d)+'"><span class="jv-date"><b>'+(+p.d.slice(8))+(p.d>read?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</b>'+jvDow(p.d)+'</span><span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+jvAmt(p.me, String(p.line||"").split(" / ")[0])+'</button>';
   });
   L.innerHTML = jvCard(JV_ICO+"리포트", h);
 }
@@ -16563,16 +16580,18 @@ async function jvOpenPost(d){
   else if(d > lsGet("jvRead","")){ lsSet("jvRead", d); jvTabs(); }
 }
 document.getElementById("view-jarvis").addEventListener("click", function(e){
-  var sg = e.target.closest("[data-jx]"); if(sg){ ui.jxTab = sg.getAttribute("data-jx"); jvDrawList(); return; }
-  var pk = e.target.closest("[data-jxp]"); if(pk){ var y = pk.getAttribute("data-jxp"), a = ui.jvPicks||[]; if(a.indexOf(y)<0 && a.length>=8) toast("8개까지 고를 수 있어요."); else jxPickSave(a.indexOf(y)<0 ? a.concat([y]) : a.filter(function(v){ return v!==y; })); return; }
+  var sg = e.target.closest("[data-jx]"); if(sg){ ui.jxTab = sg.getAttribute("data-jx"); ui.jxOpen = false; ui.jxQ = ""; jvDrawList(); return; }
+  if(e.target.closest("[data-jxo]")){ ui.jxOpen = !ui.jxOpen; ui.jxQ = ""; jvDrawList(); if(ui.jxOpen){ var pn = document.querySelector(".jx-pk"); pn.classList.add("in"); document.getElementById("jxAdd").focus({ preventScroll:true }); } return; }
+  var pk = e.target.closest("[data-jxp]"); if(pk){ var y = pk.getAttribute("data-jxp"), a = ui.jvPicks||[]; if(a.indexOf(y)<0 && a.length>=8) toast("8개까지 고를 수 있어요."); else (ui.jxQ = "", jxPickSave)(a.indexOf(y)<0 ? a.concat([y]) : a.filter(function(v){ return v!==y; })); return; }
   var r = e.target.closest("[data-jv]"); if(r){ jvOpenPost(r.getAttribute("data-jv")); return; }
   if(e.target.closest(".jv-back")){ document.getElementById("jvPost").hidden = true; document.getElementById("jvList").hidden = false; jvDrawList(); window.scrollTo(0,0); }
 });
 document.getElementById("view-jarvis").addEventListener("submit", function(e){
   if(!e.target.closest(".jx-ad")) return; e.preventDefault();
   var y = document.getElementById("jxAdd").value.toUpperCase().trim().replace(/\./g,"-"), a = ui.jvPicks||[];
-  if(!/^[A-Z][A-Z0-9-]{0,9}$/.test(y)) toast("미국 종목 티커를 영어로 적어 주세요."); else if(a.indexOf(y)>=0) toast("이미 고른 종목이에요."); else if(a.length>=8) toast("8개까지 고를 수 있어요."); else jxPickSave(a.concat([y]));
+  if(!/^[A-Z][A-Z0-9-]{0,9}$/.test(y)) toast("미국 종목 티커를 영어로 적어 주세요."); else if(a.indexOf(y)>=0) toast("이미 고른 종목이에요."); else if(a.length>=8) toast("8개까지 고를 수 있어요."); else { ui.jxQ = ""; jxPickSave(a.concat([y])); }
 });
+document.getElementById("view-jarvis").addEventListener("input", function(e){ if(e.target.id!=="jxAdd") return; ui.jxQ = e.target.value; document.getElementById("jxCand").innerHTML = jxCandHtml(); wireTsrLogoErrorHandlers(document.getElementById("jxCand")); });
 document.getElementById("jvSheet").addEventListener("click", function(e){ if(e.target===this || e.target.closest(".journal-close")){ this.hidden = true; return; } var b = e.target.closest(".jv-mo"); if(b){ b.previousElementSibling.hidden = false; b.remove(); } });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") document.getElementById("jvSheet").hidden = true; });
 setTimeout(function(){ jvTabs(); jvLoad(); }, 1500);
