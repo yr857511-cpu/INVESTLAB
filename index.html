@@ -787,6 +787,7 @@ a{color:inherit;}
 .mcc-stat-tile{background:var(--overlay-1);border-radius:14px;padding:8px 12px;min-width:0;}
 .mcc-stat-tile-label{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .mcc-stat-tile-value{font-family:var(--font-mono);font-size:15px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mcc-hero-value{white-space:nowrap;} @media (min-width:481px) and (max-width:640px){.mcc-hero-value{font-size:6.6vw;}}
 @media (max-width:420px){.mcc-hero-value{font-size:34px;} .mcc-stat-tile-label{font-size:11px;}}
 @media (max-width:480px){
   .mcc-hero-top{flex-direction:column;align-items:stretch;}
@@ -8125,6 +8126,10 @@ async function getRatesData(){
       }
     }catch(eB){ console.warn("금리 백엔드 조회 실패", eB); }
   }
+  // 기준금리 서버(BIS)가 쉬는 날에도 비지 않게: 마지막으로 받은 값을 이 기기에 두고, 못 받으면 그걸 쓴다(기준일이 같이 보임)
+  var good = lsGet("goodRates", {})||{};
+  ["usRate","krRate","fedRateHistory"].forEach(function(k){ var v = d && d[k]; if(Array.isArray(v) ? v.length : v) good[k] = v; else if(good[k]){ d = d||{}; d[k] = good[k]; } });
+  lsSet("goodRates", good);
   return d;
 }
 async function fetchRatesViaBackend(){

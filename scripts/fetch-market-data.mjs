@@ -14,7 +14,7 @@
 // CORS 프록시)으로 넘어가도록 만들어져 있으므로, 이 스크립트가 어쩌다 실패해도 대시보드가
 // 더 나빠지는 일은 없다.
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const UA = {
@@ -386,6 +386,11 @@ export async function main(outPath) {
 
   if (ratesResult.status === "fulfilled") out.rates = ratesResult.value;
   else console.warn("금리 전체 조회 실패", ratesResult.reason);
+  // 기준금리는 1년에 여덟 번쯤만 바뀐다. BIS가 점검 중이면 비워 두지 말고 지난번에 받은 값을 그대로 이어 쓴다(기준일도 같이 남음)
+  try {
+    const old = JSON.parse(await readFile(OUT, "utf8")).rates || {};
+    ["usRate", "krRate", "fedRateHistory"].forEach((k) => { if (old[k] && !(out.rates && out.rates[k])) { out.rates = out.rates || {}; out.rates[k] = old[k]; } });
+  } catch (e) { console.warn("지난 금리 읽기 실패", e.message); }
 
   if (fxResult.status === "fulfilled") out.fx = fxResult.value;
   else console.warn("환율 조회 실패", fxResult.reason);
