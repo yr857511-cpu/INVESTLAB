@@ -3070,7 +3070,7 @@ body .mcc-hero.pos,body .mcc-hero:not(.neg){border-left-color:var(--accent) !imp
 .ck-box .ck-parts b{color:var(--ink-2);font-weight:700;}
 .ck-box .ck-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--surface-2);font-size:13px;line-height:1.55;color:var(--ink-2);}
 .ck-box .ck-row > i{font-style:normal;text-align:center;}
-.ck-box .ck-row b{color:var(--ink);}
+.ck-box .ck-row b:not(.neg){color:var(--ink);}
 .ck-box .ck-row.warn{background:color-mix(in srgb,var(--warn,#e0a83f) 11%,transparent);}
 .ck-box .ck-row.warn b:not(.neg){color:var(--warn,#e0a83f);}
 .ck-box .ck-row.ok{grid-template-columns:22px 1fr;color:var(--ink-muted);}
@@ -3937,7 +3937,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 .hp-mon{display:flex;justify-content:space-between;border-top:1px solid var(--line);} .hp-mon span{font-weight:500;}
 #hpList .jx-mk svg{width:22px;height:22px;} .hp-n{font-size:18px !important;} .hp-y{font-size:14px !important;} .hp-ok{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pos);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:1;box-shadow:0 0 0 2px var(--surface);}
 #hpHits{border-top:1px solid var(--line);} #hpHits mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;}
-.hp-ck{padding:14px 16px 16px;}
+.hp-ck{padding:14px 16px 16px;} .ck-box .ck-row > i{display:grid;place-items:center;height:20px;color:var(--accent);} .ck-box .ck-row > i svg{width:18px;height:18px;}
 .jx-sy:not(:has(.pc)) .nm small{margin-top:1px;}
 @media (min-width:600px){ #hpList .jx-sy button{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:12px;padding:12px;} #hpList .jx-sy .nm{grid-row:1;grid-column:2;align-self:center;} #hpList .jx-sy{grid-template-columns:repeat(2,minmax(0,1fr));} #hpList .hp-hit{grid-template-columns:1fr;} }
 #hpPost .hp-s{margin:-4px 0 0;font-size:calc(14.5px*var(--k,1));line-height:1.5;color:var(--ink-muted);}
@@ -4514,6 +4514,10 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div class="set-row set-backup" id="conflictRow" hidden>
         <span class="set-row-title set-t2">🔄 바뀌기 전 내용<small class="badge" id="conflictWhen"></small></span>
         <button class="btn small" id="conflictBtn" type="button">되돌리기</button>
+      </div>
+      <div class="set-row set-backup">
+        <span class="set-row-title set-t2">🧹 내 기록 모두 지우기</span>
+        <button class="btn small" style="color:var(--loss,#ef5350);border-color:color-mix(in srgb,var(--loss,#ef5350) 50%,transparent);" id="resetAllBtn" type="button">초기화</button>
       </div>
     </div>
     <div id="admBox" hidden></div>
@@ -5170,7 +5174,9 @@ function lsGet(key, fallback){ try{ var v = localStorage.getItem(LS_PREFIX+key);
 // 거의 동시에 여러 lsSet이 실패하는 경우(저장소 자체가 막힌 상태) 토스트가 수십 번 겹쳐
 // 뜨지 않도록 최근에 이미 띄웠으면 짧게(4초) 건너뛴다.
 var lsSetLastFailToast = 0;
+var lsFrozen = false; // 계정을 바꾸고 새로고침하기 직전: 화면에 남은 옛 기록이 다시 저장되지 않게
 function lsSet(key, val){
+  if(lsFrozen) return;
   try{ if(typeof syncMarkDirty==="function" && typeof BACKUP_KEYS!=="undefined" && BACKUP_KEYS.indexOf(key)>=0) syncMarkDirty(); }catch(e){}
   try{ localStorage.setItem(LS_PREFIX+key, JSON.stringify(val)); }
   catch(e){
@@ -13104,12 +13110,12 @@ function renderBuffettTip(){ // (이름은 예전 그대로 — 호출하는 곳
   if(rows.length && rows[0].v/all>=0.35) L.push(['🎯', nm(rows[0].h)+' 한 종목이 <b>'+fmtNum(rows[0].v/all*100,0)+'%</b>에요. 이게 흔들리면 전체가 흔들려요.']);
   var coin = (cls["코인"]||0)/all*100; if(coin>=15) L.push(['🪙', '코인이 <b>'+fmtNum(coin,0)+'%</b>에요. 반토막이 자주 나는 자산이라 잃어도 되는 만큼만.']);
   var lose = rows.filter(function(r){ return r.pct!=null && r.pct<=-30; }).sort(function(a,b){ return a.pct-b.pct; })[0];
-  if(lose) L.push(['🧊', nm(lose.h)+' 수익률이 <b class="neg">'+fmtNum(lose.pct,0)+'%</b>에요. 산 값 말고 "지금 처음이라면 살까?"로 다시 봐요.']);
+  if(lose) L.push(['📉', nm(lose.h)+' 수익률이 <b class="neg">'+fmtNum(lose.pct,0)+'%</b>에요. 산 값 말고 "지금 처음이라면 살까?"로 다시 봐요.']);
   var since = new Date(Date.now()-30*86400000).toISOString().slice(0,10);
   var nt = (state.trades||[]).filter(function(t){ return (t.type==="buy"||t.type==="sell") && (scope==="__ALL__" || t.account===scope) && String(t.date||"")>=since; }).length;
-  if(nt>=10) L.push(['🔁', '최근 30일에 <b>'+nt+'번</b> 사고팔았어요. 자주 할수록 수수료·세금이 쌓여요.']);
+  if(nt>=10) L.push(['🔄', '최근 30일에 <b>'+nt+'번</b> 사고팔았어요. 자주 할수록 수수료·세금이 쌓여요.']);
   var cp = cash/all*100;
-  if(cp<3) L.push(['💧', '현금이 <b>'+fmtNum(cp,1)+'%</b>에요. 급하게 돈이 필요하면 손해 보고 팔아야 할 수도 있어요.']);
+  if(cp<3) L.push(['💵', '현금이 <b>'+fmtNum(cp,1)+'%</b>에요. 급하게 돈이 필요하면 손해 보고 팔아야 할 수도 있어요.']);
   var h3 = L.length ? L.slice(0,3).map(function(x){ return '<div class="ck-row warn"><i>'+x[0]+'</i><span>'+x[1]+'</span></div>'; }).join("") + (L.length ? '<div class="ck-act"><button type="button" class="ck-go" data-ckgo="portfolio">비중 보기 ›</button></div>' : '')
     : '<div class="ck-row ok"><i>✓</i><span>그 밖에 걸리는 건 없어요.</span></div>';
   el.innerHTML = h1+h2+h3+'<div class="ck-note">자산 종류별로 대략 계산한 참고값이에요.<br>레버리지 2~3배 · 코인 1.7배 · 배당주 0.75배로 셈해요.<br>'+(scope==="__ALL__" ? "전체 계좌" : escHtml(scope))+' 기준이에요(홈에서 고른 계좌).</div>';
@@ -16049,7 +16055,7 @@ function jvHabits(R, scope){
 }
 // 매매가 바뀌었거나 일주일이 지나면 옛 시세로 다시 계산해서 서버에 올린다(다음 글에서 쓰임)
 async function jvHabSync(){
-  if(ui.jvHabBusy || !(acct() && acct().admin)) return; ui.jvHabBusy = true;
+  if(ui.jvHabBusy || !(acct() && acct().admin) || !syncOwnerOk()) return; ui.jvHabBusy = true;
   try{
     var T = dropSplitTrades(state.trades||[]).filter(function(t){ return (t.type==="buy"||t.type==="sell") && t.sym && (t.qty||0)*(t.price||0)*tradeFx(t) > RV_SCOUT_KRW; }).sort(tradeSortCmp), old = lsGet("jvHab",null), fp = acct().id+"|4|"+T.length+"|"+(T.length?T[T.length-1].date:"");
     ui.jvHab = old && String(old.fp).indexOf(acct().id+"|")===0 ? old.by : null;
@@ -16384,6 +16390,21 @@ async function renderJarvisBox(){
 var ACCT_KEY = "acct";           // {id, token, admin}
 var syncTimer = null, syncBusy = false, syncApplying = false, syncReady = false, syncLastErr = "", syncLastCheck = 0;
 function acct(){ var a = lsGet(ACCT_KEY, null); return (a && a.token) ? a : null; }
+/* 이 기기에 담긴 기록의 주인(계정 이름). 로그인한 계정과 다르면 절대 서버에 올리지 않는다.
+   (로그아웃해도 기록이 기기에 남아서, 다른 계정으로 로그인하면 앞사람 기록이 섞여 올라가던 문제) */
+var dataOwner = lsGet("dataOwner", null);
+function setDataOwner(id){ dataOwner = id; lsSet("dataOwner", id); }
+if(!dataOwner){ if(acct()) setDataOwner(acct().id); else if(lsGet("syncUpdated",0)) setDataOwner("?"); }
+function syncOwnerOk(){ var a = acct(); return !!a && dataOwner===a.id; }
+var SHARED_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoDevToken","autoRefresh"]; // 사람과 상관없는 설정
+function wipeLocal(){
+  clearTimeout(syncTimer);
+  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
+  try{ localStorage.removeItem("fxm_ath"); localStorage.removeItem("fxm_athday"); }catch(e){}
+}
+function reloadFrozen(msg){ syncApplying = true; lsFrozen = true; toast(msg); setTimeout(function(){ location.reload(); }, 700); }
+// 다른 탭에서 계정을 바꿨으면 이 탭의 옛 기록을 버리고 새로 연다
+window.addEventListener("storage", function(e){ if(e.key===LS_PREFIX+"dataOwner" && !lsFrozen && lsGet("dataOwner",null)!==dataOwner){ lsFrozen = true; syncApplying = true; location.reload(); } });
 function syncKeys(){ return (typeof BACKUP_KEYS!=="undefined" ? BACKUP_KEYS : []); }
 function apiBase(){ return String(state.quoteBackendUrl||"").replace(/\/+$/,""); }
 async function api(method, path, body){
@@ -16432,20 +16453,24 @@ function syncMarkDirty(){
   syncTimer = setTimeout(function(){ syncPush(false); }, 4000);
 }
 function syncIsDirty(){ return lsGet("syncDirty", false)===true; }
-function syncApply(data, updated, msg){
+function syncApply(data, updated, msg, dirty){
   syncApplying = true;
+  if(!Object.prototype.hasOwnProperty.call(data, "trades")) wipeLocal();   // 다른 기기에서 초기화한 계정
   syncKeys().forEach(function(k){ if(Object.prototype.hasOwnProperty.call(data, k)){ state[k] = data[k]; lsSet(k, data[k]); } });
-  lsSet("syncUpdated", updated); lsSet("syncDirty", false); lsSet("syncFp", syncFingerprint(data));
+  lsSet("syncUpdated", updated); lsSet("syncDirty", !!dirty); lsSet("syncFp", dirty ? "" : syncFingerprint(data));
   toast(msg || "다른 기기에서 바뀐 내용을 불러왔어요. 새로고침합니다…");
+  lsFrozen = true;
   setTimeout(function(){ location.reload(); }, 700);
 }
 // 덮어쓰기 전 내용을 이 기기에 한 벌 남긴다(설정 › 백업 아래에서 되돌리기)
-function saveConflictBak(data){ try{ if(data) localStorage.setItem(LS_PREFIX+"conflictBak", JSON.stringify({ t:Date.now(), data:data })); }catch(e){} renderConflictBak(); }
-function renderConflictBak(){ var row = document.getElementById("conflictRow"), b = lsGet("conflictBak", null); if(!row) return; row.hidden = !b; if(b){ var d = new Date(b.t); document.getElementById("conflictWhen").textContent = (d.getMonth()+1)+"월 "+d.getDate()+"일 저장"; } }
+function bakKey(){ return "conflictBak_"+(dataOwner||""); }
+try{ if(localStorage.getItem(LS_PREFIX+"conflictBak")!=null){ if(acct() && acct().admin && lsGet(bakKey(),null)==null) localStorage.setItem(LS_PREFIX+bakKey(), localStorage.getItem(LS_PREFIX+"conflictBak")); localStorage.removeItem(LS_PREFIX+"conflictBak"); } }catch(e){}
+function saveConflictBak(data){ var ok = true; try{ if(data) localStorage.setItem(LS_PREFIX+bakKey(), JSON.stringify({ t:Date.now(), data:data })); }catch(e){ ok = false; } renderConflictBak(); return ok; }
+function renderConflictBak(){ var row = document.getElementById("conflictRow"), b = lsGet(bakKey(), null); if(!row) return; row.hidden = !b; if(b){ var d = new Date(b.t); document.getElementById("conflictWhen").textContent = (d.getMonth()+1)+"월 "+d.getDate()+"일 저장"; } }
 document.getElementById("conflictBtn").addEventListener("click", function(){
-  var b = lsGet("conflictBak", null); if(!b || !confirm("바뀌기 전 내용으로 되돌릴까요?\n지금 내용은 사본으로 남아요.")) return;
-  var now = syncCollect(); syncApply(b.data, lsGet("syncUpdated",0), "되돌렸어요. 새로고침합니다…");
-  saveConflictBak(now); lsSet("syncFp", ""); lsSet("syncDirty", true);
+  var b = lsGet(bakKey(), null); if(!b || !confirm("바뀌기 전 내용으로 되돌릴까요?\n지금 내용은 사본으로 남아요.")) return;
+  var now = syncCollect(); if(!saveConflictBak(now) && !confirm("저장 공간이 모자라서 지금 내용의 사본을 못 남겨요. 그래도 되돌릴까요?")) return;
+  syncApply(b.data, lsGet("syncUpdated",0), "되돌렸어요. 새로고침합니다…", true);
 });
 renderConflictBak();
 // 이 기기에 내가 넣은 게 하나도 없나(기본으로 들어 있는 현금 0원 줄은 빈 것으로 본다)
@@ -16454,6 +16479,7 @@ function syncIsBlank(d){
   return !some(d.trades, Boolean) && !some(d.manualWatchlist, Boolean) && !some(d.portfolioKeys, Boolean) && !some(d.journal, Boolean) && !some(d.fxJournal, Boolean) && !some(d.cash, function(c){ return c && Number(c.amount); });
 }
 async function syncResolveConflict(){
+  if(!syncOwnerOk() || syncApplying) return;
   var r = await api("GET","/api/data");
   if(!r.ok) return;
   // 빈 기기가 서버 기록을 덮어쓰는 일은 없어야 한다: 묻지 않고 서버 것을 가져온다
@@ -16474,7 +16500,7 @@ function syncSnapFp(snap){
   return String(x);
 }
 async function syncPush(force){
-  if(!acct() || syncBusy) return;
+  if(!syncOwnerOk() || syncBusy || syncApplying) return;
   var data = syncCollect(), fp = syncFingerprint(data), snap = syncSnapshot(), sfp = syncSnapFp(snap);
   // 데이터가 그대로여도 텔레그램 리포트용 요약(계좌별 보유·현금)이 서버 것과 다르면 다시 올린다
   if(!force && fp===lsGet("syncFp","") && lsGet("syncUpdated",0)){
@@ -16495,7 +16521,8 @@ async function syncPush(force){
   syncBusy = false; renderAcctSyncLine();
 }
 async function syncCheck(){
-  if(!acct() || syncBusy) return;
+  if(!acct() || syncBusy || syncApplying || syncEntering) return;
+  if(!syncOwnerOk()){ await syncAfterLogin(false); return; }
   syncLastCheck = Date.now();
   try{
     var me = await api("GET","/api/me");
@@ -16511,22 +16538,54 @@ async function syncCheck(){
     }
   }catch(e){ syncLastErr = "서버에 연결하지 못했어요"; renderAcctSyncLine(); }
 }
-// 처음 로그인한 기기: 서버에 데이터가 있으면 가져올지 묻고, 없으면 이 기기 데이터를 올린다.
-async function syncAfterLogin(){
-  var r = await api("GET","/api/data");
-  if(!r.ok) return;
-  var hasLocal = !syncIsBlank(syncCollect());
-  if(r.j.data){
-    if(!hasLocal || confirm("서버에 이 계정의 데이터가 있어요.\n\n[확인] 서버 데이터로 바꾸기 (이 기기 내용은 사라져요)\n[취소] 이 기기 데이터를 서버에 올리기")){
-      if(hasLocal) saveConflictBak(syncCollect());
-      syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…"); return;
+// 로그인한 직후. 기기 기록의 주인이 다른 계정이면 섞지 않고 비운 뒤 이 계정 것만 쓴다.
+var syncEntering = false;
+async function syncAfterLogin(created){
+  var a = acct(); if(!a || syncEntering || syncApplying) return;
+  syncEntering = true; clearTimeout(syncTimer);
+  try{
+    var hasLocal = !syncIsBlank(syncCollect()), other = !!dataOwner && (created || dataOwner!==a.id);
+    var r = created ? { ok:true, j:{ data:null, updated:0 } } : await api("GET","/api/data");
+    if(!r.ok) return;
+    if(!other && !dataOwner && hasLocal && !r.j.data && !confirm("로그인하기 전에 이 기기에 적어 둔 기록이 있어요.\n\n[확인] 이 계정에 넣기\n[취소] 빈 계정으로 시작하기")) other = true;
+    if(other){
+      if(hasLocal && (syncIsDirty() || !dataOwner || dataOwner==="?") && !saveConflictBak(syncCollect()) && !confirm("앞서 쓰던 기록에 아직 서버에 안 올라간 내용이 있어요. 지우고 계속할까요?")) return;
+      wipeLocal(); setDataOwner(a.id);
+      if(created) try{ localStorage.setItem("lifelab_owner", '"?"'); }catch(e){}   // LIFE LAB도 빈 계정으로 시작
+      if(r.j.data) syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…");
+      else reloadFrozen("빈 계정으로 시작해요. 새로고침합니다…");
+      return;
     }
-    saveConflictBak(r.j.data);
-    lsSet("syncUpdated", r.j.updated); await syncPush(true);
-  }else{
-    lsSet("syncUpdated", 0); await syncPush(true);
-  }
+    if(r.j.data){
+      if(!hasLocal || confirm("서버에 이 계정의 데이터가 있어요.\n\n[확인] 서버 데이터로 바꾸기 (이 기기 내용은 사라져요)\n[취소] 이 기기 데이터를 서버에 올리기")){
+        if(hasLocal) saveConflictBak(syncCollect());
+        setDataOwner(a.id); syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…"); return;
+      }
+      setDataOwner(a.id); saveConflictBak(r.j.data);
+      lsSet("syncUpdated", r.j.updated); await syncPush(true);
+    }else{
+      setDataOwner(a.id); lsSet("syncUpdated", 0); await syncPush(true);
+    }
+  }finally{ syncEntering = false; }
 }
+// 설정 › 초기화: 이 계정의 기록만 비운다. 지우기 전 내용은 사본으로 남아 '되돌리기'로 살릴 수 있다.
+document.getElementById("resetAllBtn").addEventListener("click", async function(){
+  var a = acct(), btn = this, now = syncCollect();
+  if(a && !syncOwnerOk()){ toast("계정 데이터를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요."); return; }
+  if(!confirm((a ? '"'+a.id+'" 계정' : "이 기기")+"의 기록을 모두 지울까요?\n\n종목, 거래, 현금, 환전, 일지, 자산 추이가 지워져요."+(a ? "\n이 계정으로 쓰는 다른 기기에서도 지워져요." : "")+"\nLIFE LAB 기록은 그대로에요.")) return;
+  if(!syncIsBlank(now) && !saveConflictBak(now) && !confirm("저장 공간이 모자라서 사본을 못 남겨요. 지우면 되돌릴 수 없어요. 그래도 지울까요?")) return;
+  btn.disabled = true;
+  var upd = 0;
+  if(a){
+    clearTimeout(syncTimer);
+    var keep = {}; SHARED_KEYS.forEach(function(k){ keep[k] = state[k]; });
+    var r = null; try{ r = await api("PUT","/api/data",{ data:keep, snap:null, base:0, force:true }); }catch(e){}
+    if(!r || !r.ok){ btn.disabled = false; toast("서버에 연결하지 못해서 지우지 않았어요. 잠시 뒤 다시 해 주세요."); return; }
+    upd = r.j.updated;
+  }
+  wipeLocal(); if(upd) lsSet("syncUpdated", upd);
+  reloadFrozen("모두 지웠어요. 새로고침합니다…");
+});
 var acctMe = null, acctMode = "login", acctAdmin = null;
 // LIFE LAB과 같게: 로그인 안 됐거나 동기화 오류면 ☰(모바일)·설정 탭에 주황 점
 function syncWarnDot(){ var bad = !acct() || !!syncLastErr;
@@ -16592,7 +16651,7 @@ function renderAcct(){ jvTabs();
   renderAcctSyncLine();
   var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
   on("acctSyncNow", function(){ syncCheck().then(function(){ if(!syncIsDirty()) syncPush(false); }); });
-  on("acctLogout", async function(){ if(!confirm("로그아웃할까요? 이 기기의 데이터는 그대로 남아요.")) return; try{ await api("POST","/api/logout"); }catch(e){} lsSet(ACCT_KEY, null); acctMe = null; renderAcct(); renderBackupStatus(); toast("로그아웃했어요."); });
+  on("acctLogout", async function(){ if(!confirm("로그아웃할까요?")) return; clearTimeout(syncTimer); if(syncIsDirty()) await syncPush(false); if(syncApplying) return; try{ await api("POST","/api/logout"); }catch(e){} lsSet(ACCT_KEY, null); acctMe = null; renderAcct(); renderBackupStatus(); toast("로그아웃했어요."); });
   on("acctPwBtn", async function(){
     var old = me.mustChange ? "" : prompt("지금 비밀번호"); if(old===null) return;
     var nw = prompt("새 비밀번호 (숫자 4자리)"); if(!nw) return;
@@ -16639,7 +16698,7 @@ async function acctSubmit(e){
     toast(r.j.created ? r.j.id+" 님, 계정을 만들었어요!" : r.j.id+" 님, 반가워요!");
     var w = document.getElementById("welcomeOverlay"); if(w) w.hidden = true;
     renderAcct(); renderBackupStatus();
-    await syncAfterLogin();
+    await syncAfterLogin(!!r.j.created);
     syncCheck();
   }catch(err){ toast("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."); }
   finally{ btn.disabled = false; }
@@ -16986,7 +17045,13 @@ function tossImportFiles(files){
     var rows = [].concat.apply([], sets), b = tossBuild(rows);
     var isins = {}; b.ev.forEach(function(e){ if(e.isin) isins[e.isin] = 1; });
     toast("종목코드로 종목 찾는 중…");
-    return tossResolveIsins(Object.keys(isins)).then(function(map){ b.map = map; tossApply(b); });
+    return tossResolveIsins(Object.keys(isins)).then(function(map){ b.map = map;
+      var K = ["trades","manualWatchlist","portfolioKeys","qtyOverrides","buyOverrides","assetClassOverrides","riskOverrides"], old = {}; K.forEach(function(k){ old[k] = JSON.stringify(state[k]); });
+      var oldFx = JSON.stringify(getFxJournalEntries());
+      try{ tossApply(b); }catch(e){
+        K.forEach(function(k){ state[k] = JSON.parse(old[k]); lsSet(k, state[k]); }); saveFxJournalEntries(JSON.parse(oldFx));
+        state.watchlist = state.manualWatchlist.slice(); syncPortfolioFromWatchlist(); invalidateLedger(); throw e;
+      } });
   }).catch(function(e){
     console.error(e);
     toast(e && e.message==="load" ? "PDF 읽는 도구를 못 불러왔어요. 인터넷 연결을 확인해 주세요." : "PDF를 읽지 못했어요. 토스증권 거래내역서가 맞는지 확인해 주세요.");
@@ -17134,7 +17199,7 @@ function tossFetchQuotes(){
 })();
 </script>
 
-<script>window.MI_SEL=".analysis-sub,.fxeff-row .l,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,#help-ck i";window.MI_INIT="#help-gu";
+<script>window.MI_SEL=".analysis-sub,.fxeff-row .l,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,.ck-box .ck-row > i";window.MI_INIT="#help-gu";
 /* ===== 단색 선 아이콘: 제목 앞 이모지를 탭 아이콘과 같은 선 아이콘으로 바꾼다 (포인트색) ===== */
 (function(){
   var P={
