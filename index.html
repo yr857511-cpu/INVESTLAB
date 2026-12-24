@@ -4401,7 +4401,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
           <span class="cal-legend-item"><span class="cal-evt-tag cat-earnings">실적</span></span>
           <span class="cal-legend-item"><span class="cal-evt-tag cat-dividend">배당</span></span>
           <span class="cal-legend-item"><span class="cal-imp-dots imp-high">●●●</span>높음 <span class="cal-imp-dots imp-mid" style="margin-left:6px;">●●○</span>중간 <span class="cal-imp-dots imp-low" style="margin-left:6px;">●○○</span>낮음</span>
-          <span class="cal-legend-note">미국 일정만 보여요</span>
+          <span class="cal-legend-note">미국 일정을 한국 날짜로 보여요</span>
         </div>
         <div class="cal-data-note" id="calDataNote" hidden></div>
         <div class="cal-weekdays" id="calWeekdays"></div>
@@ -7437,7 +7437,9 @@ async function calRefresh(){
     calLive = c; lsSet("calLive", c); calApply(c); renderHomeEvents(); if(calState.year){ renderCalendarGrid(); renderCalDayList(); }
   }catch(e){ ui.calAt = 0; }
 }
-function calAllEvents(){ if(!calAllCache) calAllCache = CALENDAR_EVENTS.concat(earningsEvents(), dividendEvents()); return calAllCache; }
+// 자료는 미국 날짜로 저장돼 있다. 화면에서는 한국 날짜와 시간으로 바꿔서 보여준다(현지 10시, 14시 발표는 한국에서 다음 날)
+function calKst(e){ var m = String(e.time||"").match(/(?:익일|한국 \d+\/\d+)\s*(\d\d:\d\d)/), k = e.date ? "date" : "d"; if(!m) return e; var d = new Date(e[k]+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+1); var o = Object.assign({}, e, { time:m[1] }); o[k] = d.toISOString().slice(0,10); return o; }
+function calAllEvents(){ if(!calAllCache) calAllCache = CALENDAR_EVENTS.concat(earningsEvents(), dividendEvents()).map(calKst); return calAllCache; }
 function calEventsOn(dateStr){ return calAllEvents().filter(function(e){ return e.date===dateStr; }); }
 
 /* ===== 실적 캘린더 (사용자 요청) =====
@@ -13123,14 +13125,15 @@ function renderHomeEvents(){
   var now = new Date();
   var todayStr = calDateStr(now.getFullYear(), now.getMonth(), now.getDate());
   calAllCache = null; calRefresh();
-  var todaysEvents = calAllEvents().filter(function(e){ return e.date===todayStr; })
+  var tm = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1), tmStr = calDateStr(tm.getFullYear(), tm.getMonth(), tm.getDate()), dawn = function(e){ return e.date===tmStr && /^0[0-5]:/.test(e.time||""); };   // 오늘 밤 자정을 넘겨 나오는 것도 같이
+  var todaysEvents = calAllEvents().filter(function(e){ return e.date===todayStr || dawn(e); })
     .sort(function(a,b){ return (b.importance||0)-(a.importance||0); });   // 중요한 일정이 위로
   var cnt = document.getElementById("mccEventsCount");
   if(cnt){ cnt.textContent = todaysEvents.length+"개"; cnt.hidden = todaysEvents.length<=3; }
   el.scrollTop = 0;
   if(!todaysEvents.length){ el.innerHTML = '<span class="empty">오늘 예정된 일정이 없습니다.</span>'; return; }
   el.innerHTML = todaysEvents.map(function(e){
-    return '<div class="mcc-event-row"><span class="cal-imp-dots '+calImportanceClass(e.importance)+'">●</span><span class="mcc-event-name">'+escHtml(e.name)+'</span></div>';
+    return '<div class="mcc-event-row"><span class="cal-imp-dots '+calImportanceClass(e.importance)+'">●</span><span class="mcc-event-name">'+(dawn(e)?"내일 새벽 "+(+e.time.slice(0,2))+"시 ":"")+escHtml(e.name)+'</span></div>';
   }).join("");
   el.querySelectorAll(".mcc-event-row").forEach(function(row){
     row.addEventListener("click", function(){ switchToTab("calendar"); });
@@ -16464,7 +16467,7 @@ function jxCards(p, f, own, me, K){
       K("signs", "다시 볼 때가 왔나", S.length ? (came ? "신호 "+came+"개가 왔어요" : "아직 신호는 안 왔어요") : jvTrendTitle(F.trend), (F.trend.length ? '<div class="jv-sh" style="margin:4px 0 8px">최근 200일 평균 가격과 비교하면</div><div class="jv-tr">'+F.trend.map(function(x){ var c = x.d200<0?"neg":"pos"; return '<span>'+escHtml(x.sym)+'<small>'+escHtml(x.name)+'</small></span><i><u class="'+c+'" style="width:'+(Math.abs(x.d200)/tm*50).toFixed(1)+'%;'+(x.d200<0?"right":"left")+':50%"></u></i><b class="'+c+'">'+Math.abs(x.d200).toFixed(1)+'% '+(x.d200<0?"낮아요":"높아요")+(x.was!=null?'<small>주 초에는 '+Math.abs(x.was).toFixed(1)+'% '+(x.was<0?"낮았어요":"높았어요")+'</small>':"")+'</b>'; }).join("")+'</div>' : "")+(S.length ? '<div class="jx-bx" style="margin-top:14px">'+S.map(function(x){ return '<div class="jx-sg"><em class="'+(x.came?"on":"")+'">'+(x.came?"왔어요":"아직")+'</em><div><b>'+escHtml(x.text)+'</b>'+(x.why?'<span>'+jvRich(x.why)+'</span>':"")+'</div></div>'; }).join("")+'</div>' : "")); }
     if(root.past) K("past", "비슷한 과거", (p.past&&p.past.title)||("지금은 "+jvYm(root.past.near[0].d)+"이랑 제일 비슷해요"), jvPastHtml(root.past, p.past));
     if(F.range) K("range", "석 달 뒤 내다보기", "석 달 동안 이만큼 움직일 수 있어요", jvRangeHtml(F, root.to, me));
-    if(own) K("next", "다음 주 일정", (p.next&&p.next.title)||(root.next.length?"다음 주에 나올 발표에요":"다음 주에는 큰 발표가 없어요"), (p.next?'<p class="jv-tx jv-nt" style="margin:0 0 8px">'+jvRich(p.next.text)+'</p>':"")+'<div class="jx-bx">'+root.next.map(function(e){ var t = /^\d/.test(e.time||"") ? jvClock(e.time) : (String(e.time||"").match(/익일 (\d\d:\d\d)/)||[])[1] ? (/익일 00/.test(e.time)?"":"다음 날 ")+jvClock(e.time.match(/익일 (\d\d:\d\d)/)[1]) : ""; return '<div class="jx-ev"><span><b>'+jvDow(e.d)+'</b>'+(+e.d.slice(5,7))+'/'+(+e.d.slice(8))+'</span><div><b>'+escHtml(calEasy(e.name))+'</b>'+(t?'<small>'+t.trim()+'</small>':"")+'</div>'+(e.imp>2?'<em>중요</em>':"")+'</div>'; }).join("")+'</div>');
+    if(own) K("next", "다음 주 일정", (p.next&&p.next.title)||(root.next.length?"다음 주에 나올 발표에요":"다음 주에는 큰 발표가 없어요"), (p.next?'<p class="jv-tx jv-nt" style="margin:0 0 8px">'+jvRich(p.next.text)+'</p>':"")+'<div class="jx-bx">'+root.next.map(calKst).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:String(a.time||"")<String(b.time||"")?-1:1; }).map(function(e){ var t = /^00:00/.test(e.time||"") ? "새벽 0시" : /^\d/.test(e.time||"") ? jvClock(e.time) : ""; return '<div class="jx-ev"><span><b>'+jvDow(e.d)+'</b>'+(+e.d.slice(5,7))+'/'+(+e.d.slice(8))+'</span><div><b>'+escHtml(calEasy(e.name))+'</b>'+(t?'<small>'+t.trim()+'</small>':"")+'</div>'+(e.imp>2?'<em>중요</em>':"")+'</div>'; }).join("")+'</div>');
   }
   if(p.r==="month"){
     var mo = (+root.ym.slice(5))+"월", G = F.path && F.path.length>2 ? F.path : null, d = F.me!=null && F.sp!=null ? F.me-F.sp : null, all = G ? G.map(function(x){ return x[1]; }).concat(G.map(function(x){ return x[2]; })) : [], lo = Math.min.apply(null,all), hi = Math.max.apply(null,all);
