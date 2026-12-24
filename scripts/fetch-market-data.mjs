@@ -85,6 +85,15 @@ async function fetchChartHistory(symbol, range) {
   if (!Array.isArray(timestamps) || !Array.isArray(closes) || !timestamps.length) {
     throw new Error("시세 이력 없음 (" + symbol + ")");
   }
+  const m = result.meta || {};
+  // 야후가 전날 종가를 비워 두면 이틀 치가 하루 등락으로 나온다. 따로 주는 하루 등락률로 전날 값을 되살린다.
+  const p = m.regularMarketPrice, g = m.regularMarketChangePercent;
+  let k = timestamps.length - 1;
+  while (k >= 0 && !(m.regularMarketTime >= timestamps[k])) k--;
+  if (k >= 0 && typeof p === "number" && p > 0) {
+    if (closes[k] == null && k === timestamps.length - 1) closes[k] = p;
+    if (k > 0 && closes[k] != null && closes[k - 1] == null && typeof g === "number" && isFinite(g) && g > -100) closes[k - 1] = p / (1 + g / 100);
+  }
   const out = [];
   for (let i = 0; i < timestamps.length; i++) {
     const v = closes[i];

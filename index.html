@@ -8801,6 +8801,14 @@ async function fetchYahooChartHistory(symbol, range){
   var timestamps = result && result.timestamp;
   var closes = result && result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close;
   if(!Array.isArray(timestamps) || !Array.isArray(closes) || !timestamps.length) throw new Error("no price history ("+symbol+")");
+  var m = result.meta || {};
+  // 야후가 전날 종가를 비워 두면 이틀 치가 하루 등락으로 나온다. 따로 주는 하루 등락률로 전날 값을 되살린다.
+  var p = m.regularMarketPrice, g = m.regularMarketChangePercent, k = timestamps.length - 1;
+  while (k >= 0 && !(m.regularMarketTime >= timestamps[k])) k--;
+  if (k >= 0 && typeof p === "number" && p > 0) {
+    if (closes[k] == null && k === timestamps.length - 1) closes[k] = p;
+    if (k > 0 && closes[k] != null && closes[k - 1] == null && typeof g === "number" && isFinite(g) && g > -100) closes[k - 1] = p / (1 + g / 100);
+  }
   var out = [];
   for(var i=0;i<timestamps.length;i++){
     var v = closes[i];
