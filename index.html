@@ -3931,6 +3931,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 /* [2026-12] 도움말: 읽을거리와 사용법 카드 */
 .hp-bulb{appearance:none;position:fixed;z-index:29;left:max(18px,calc(50vw - 590px));bottom:18px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:2.5px solid #f5c451;border-radius:50%;background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 8px 24px -8px rgba(0,0,0,.6);color:#f5c451;cursor:pointer;transition:transform .25s,opacity .25s;} .hp-bulb[hidden]{display:none;} .hp-bulb svg{width:21px;height:21px;} .hp-bulb svg path:last-child{fill:color-mix(in srgb,currentColor 30%,transparent);} [data-theme="light"] .hp-bulb{color:#b7791f;border-color:#b7791f;} .hp-bulb:hover{background:var(--surface-3);}
 @media (max-width:1000px){ .hp-bulb{left:14px;bottom:calc(88px + env(safe-area-inset-bottom));} body.nav-hide .hp-bulb{transform:translateY(120px);opacity:0;pointer-events:none;} }
+#view-help:has(#hpPost:not([hidden])){animation:none !important;transform:none !important;}
 .hp-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;} .hp-bar .seg{flex:1;display:flex;} .hp-bar .seg button{flex:1;white-space:nowrap;} .hp-bar .jx-ad{justify-content:stretch;}
 .hp-hero{appearance:none;display:block;width:calc(100% - 32px);margin:0 16px 14px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);border-radius:16px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer;word-break:keep-all;} .hp-hero small{display:block;font-size:12.5px;font-weight:700;color:var(--accent);} .hp-hero b{display:block;margin:5px 0 3px;font-size:19px;font-weight:800;line-height:1.35;} .hp-hero span{font-size:13.5px;color:var(--ink-2);}
 .hp-mon{display:flex;justify-content:space-between;border-top:1px solid var(--line);} .hp-mon span{font-weight:500;}
@@ -16342,7 +16343,9 @@ function hpOpen(id){
   P.innerHTML = jvWrap(A.map(hpCard), null, 0); L.hidden = true; P.hidden = false; window.scrollTo(0,0);
   if(ds) P.querySelector(".jv-top").insertAdjacentHTML("beforeend", '<div class="jv-ac" aria-label="연대">'+ds.map(function(d){ return '<button type="button" data-hp="y'+HP.letters.find(function(a){ return Math.floor(a.y/10)*10===d; }).y+'" aria-pressed="'+(d===Math.floor(+id.slice(1)/10)*10)+'">'+d+'</button>'; }).join("")+'</div>');
   P.querySelector(".jv-deck").setAttribute("aria-label", "도움말 카드");
-  hpFit(); setTimeout(hpFit, 350); jvBindDeck(id, "hpPost");
+  hpFit(); setTimeout(hpFit, 350);
+  // 탭이 바뀌는 움직임이 끝나면 카드 높이가 달라진다. 그때 글자 크기를 다시 맞춘다
+  if(window.ResizeObserver){ if(ui.hpRO) ui.hpRO.disconnect(); var hs = 0; ui.hpRO = new ResizeObserver(function(E){ var v = Math.round(E[0].contentRect.height); if(Math.abs(v-hs)<2) return; hs = v; hpFit(); }); ui.hpRO.observe(P.querySelector(".jv-deck")); } jvBindDeck(id, "hpPost");
   var D = P.querySelector(".jv-deck"), seen = function(){ clearTimeout(ui.hpT); ui.hpT = setTimeout(function(){ if(P.hidden || ui.tab!=="help") return; var c = D.children[jvAt(D)], r = hpRead(), k = c && c.getAttribute("data-c"); if(k===hpToday().id) lsSet("helpDone", hpDay()); if(k && k[0]!=="u" && !r[k]){ r[k] = 1; lsSet("helpRead", r); } }, 2500); };
   D.addEventListener("scroll", seen, { passive:true }); seen();
 }
