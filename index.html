@@ -16206,7 +16206,7 @@ function jvTabs(){
 }
 async function jvLoad(){
   if(!(acct() && acct().admin)) return null;
-  try{ var r = await api("GET","/api/jarvis/posts"); if(r.ok && Array.isArray(r.j.posts)){ ui.jvPosts = jvYo(r.j.posts); ui.jvMore = jvYo(r.j.more||[]); ui.jvPicks = r.j.picks||null; jvTabs(); return true; } return r.status===404 ? "old" : false; }catch(e){ return false; }
+  try{ var r = await api("GET","/api/jarvis/posts"); if(r.ok && Array.isArray(r.j.posts)){ ui.jvPosts = jvYo(r.j.posts); ui.jvMore = jvYo(r.j.more||[]).filter(function(p){ return !p.draft; }); ui.jvPicks = r.j.picks||null; jvTabs(); return true; } return r.status===404 ? "old" : false; }catch(e){ return false; }
 }
 async function jvOpenList(){
   var L = document.getElementById("jvList"), P = document.getElementById("jvPost"); if(!L) return;
@@ -16575,7 +16575,9 @@ function jarvisTaskText(k){
   "- 아래 주소에 리포트와 같은 방법으로 올려. 고칠 게 없으면 건너뛰어.",
   apiBase()+"/api/jarvis/cal?k="+k,
   "",
-  "6. 마지막 답은 제목과 가장 큰 이유 한 줄만 써. 올리지 못했으면 왜 못 했는지와 JSON을 남겨.",
+  "6. 요약의 [실적 종목]에 종목이 적혀 있을 때만, 요약 주소 뒤에 &r=sym&s=종목 을 붙여 열고 종목 글을 써서 올리기 주소 뒤에 &r=sym 을 붙인 곳에 올려. 없으면 건너뛰어.",
+  "",
+  "7. 마지막 답은 제목과 가장 큰 이유 한 줄만 써. 올리지 못했으면 왜 못 했는지와 JSON을 남겨.",
   "",
   "규칙:",
   "- 직접 열어 본 기사에서 확인한 것만 sure를 true로 하고 url을 꼭 넣어. 이유를 못 찾았으면 '뚜렷한 소식은 없어요'라고 쓰고 sure는 false.",
