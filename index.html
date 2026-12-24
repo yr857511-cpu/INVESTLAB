@@ -16718,9 +16718,16 @@ document.getElementById("conflictBtn").addEventListener("click", function(){
   saveConflictBak(now); lsSet("syncFp", ""); lsSet("syncDirty", true);
 });
 renderConflictBak();
+// 이 기기에 내가 넣은 게 하나도 없나(기본으로 들어 있는 현금 0원 줄은 빈 것으로 본다)
+function syncIsBlank(d){
+  function some(a, f){ return Array.isArray(a) && a.some(f); }
+  return !some(d.trades, Boolean) && !some(d.manualWatchlist, Boolean) && !some(d.portfolioKeys, Boolean) && !some(d.journal, Boolean) && !some(d.fxJournal, Boolean) && !some(d.cash, function(c){ return c && Number(c.amount); });
+}
 async function syncResolveConflict(){
   var r = await api("GET","/api/data");
   if(!r.ok) return;
+  // 빈 기기가 서버 기록을 덮어쓰는 일은 없어야 한다: 묻지 않고 서버 것을 가져온다
+  if(r.j.data && !syncIsBlank(r.j.data) && syncIsBlank(syncCollect())){ syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…"); return; }
   if(confirm("이 기기와 다른 기기 양쪽에서 내용이 바뀌었어요.\n\n[확인] 다른 기기(서버) 내용으로 바꾸기\n[취소] 이 기기 내용으로 서버를 덮어쓰기")){
     saveConflictBak(syncCollect());
     syncApply(r.j.data||{}, r.j.updated, "서버 내용으로 바꿨어요. 새로고침합니다…");
@@ -16778,7 +16785,7 @@ async function syncCheck(){
 async function syncAfterLogin(){
   var r = await api("GET","/api/data");
   if(!r.ok) return;
-  var hasLocal = (state.holdings||[]).length>0 || (state.trades||[]).length>0 || (state.cash||[]).length>0;
+  var hasLocal = !syncIsBlank(syncCollect());
   if(r.j.data){
     if(!hasLocal || confirm("서버에 이 계정의 데이터가 있어요.\n\n[확인] 서버 데이터로 바꾸기 (이 기기 내용은 사라져요)\n[취소] 이 기기 데이터를 서버에 올리기")){
       if(hasLocal) saveConflictBak(syncCollect());
