@@ -10602,7 +10602,7 @@ function mergeSameTicker(pb, uspIdx){
         m.querySelectorAll("[data-val-key],[data-pnl-key],[data-pnlpct-key]").forEach(function(td){ td.removeAttribute("data-val-key"); td.removeAttribute("data-pnl-key"); td.removeAttribute("data-pnlpct-key"); });
         var td = function(lbl){ return m.querySelector('td[data-label="'+lbl+'"]'); };
         if(td("계좌")) td("계좌").innerHTML = '<span class="chip merge-chip">'+items.length+'개 계좌 ▾</span>';
-        if(td("수량")) td("수량").innerHTML = '<span class="mono">'+fmtNum(qty, qty%1 ? 4 : 0)+'</span>';
+        if(td("수량")) td("수량").innerHTML = '<span class="mono">'+fmtQty(qty)+'</span>';
         if(td("매입단가")) td("매입단가").innerHTML = '<span class="mono">'+(usd ? fmtUSD(avg,2) : fmtKRW(avg))+'</span>';
         if(td("평가금액")) td("평가금액").innerHTML = dualCell(fmtKRW(valK), usdEquiv(valK), true);
         if(td("손익")){ td("손익").textContent = fmtKRW(pnlK); td("손익").className = td("손익").className.replace(/\b(pos|neg)\b/g,"")+" "+pctClass(pnlK); }
