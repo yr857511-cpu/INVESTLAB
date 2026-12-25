@@ -3620,6 +3620,27 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 #riskPage:has(.rl:nth-child(3)) .riskexp-legend{gap:3px !important;}
 #riskPage:has(.rl:nth-child(3)) .riskexp-legend .rl{line-height:17px;padding-top:0 !important;padding-bottom:0 !important;}
 .mcc-stat-row.mcc-start{display:flex !important;flex-direction:column;align-items:stretch;gap:8px;} .mcc-start .btn{height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;} .mcc-start small{font-size:12px;color:var(--ink-muted);text-align:center;}
+/* 포트폴리오 편집 줄 · 고른 종목 막대 */
+.pf-topbar{margin:0 !important;padding:0 !important;display:block !important;} .pf-topbar:not(:has(#portfolioDeleteControls:empty)){border-bottom:1px solid var(--border);}
+#portfolioDeleteControls:not(:empty){display:flex !important;align-items:center;gap:8px;padding:8px 14px;margin:0 !important;width:100% !important;max-width:none !important;box-sizing:border-box;}
+#portfolioDeleteControls .btn{flex:none !important;width:auto !important;height:34px;margin:0;} .pf-sp{flex:1;}
+.pf-all{display:inline-flex;align-items:center;gap:9px;min-height:34px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;} .pf-all[hidden]{display:none;}
+#view-portfolio .del-check{width:19px;height:19px;accent-color:var(--accent);} #pfValsBtn{display:none;}
+.sel-acc{display:none;}
+.act-bar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:22px;width:min(440px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-radius:18px;border:1px solid var(--accent);background:var(--surface-2,var(--surface));box-shadow:0 14px 34px -10px rgba(0,0,0,.6);font-size:14px;}
+.act-bar[hidden]{display:none;} .act-bar .btn,.act-bar select{height:38px;padding:0 14px;font-size:13px;font-weight:700;border-radius:10px;margin:0;} .act-bar select{background:var(--surface);color:var(--ink);border:1px solid var(--border);max-width:130px;}
+.act-bar .pf-del{background:var(--neg);border-color:var(--neg);color:#fff;} body.pf-act-on .hp-bulb,body:not(:has(#view-portfolio.active)) #pfActBar,body:not(:has(#view-watchlist.active)) #wlActBar{display:none !important;}
+@media (max-width:760px){ #pfValsBtn{display:inline-flex;align-items:center;} .act-bar{bottom:calc(86px + env(safe-area-inset-bottom));} body.nav-hide .act-bar{bottom:calc(16px + env(safe-area-inset-bottom));} #portfolioDeleteControls .btn{padding:0 11px;font-size:12.5px;}
+  #portfolioBody.pf-select .del-check-wrap{display:flex;align-items:center;gap:10px;min-width:0;} #portfolioBody.pf-select .del-check-wrap .namecell{min-width:0;flex:0 1 auto;} #portfolioBody.pf-select tr td[data-label="수량"]{padding-left:29px !important;} #portfolioBody.pf-select tr:has(.del-check:checked){background:color-mix(in srgb,var(--accent) 13%,transparent) !important;} #portfolioBody.pf-select tr td[data-acc]::after{content:"주 · " attr(data-acc) !important;} }
+.pf-more-g{font-size:11.5px;font-weight:700;color:var(--ink-muted);padding:8px 10px 3px;} .pf-more-g:not(:first-child){border-top:1px solid var(--border);margin-top:5px;padding-top:10px;}
+.wl-bar{display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--border);} .wl-bar small{font-size:12px;color:var(--ink-muted);}
+#wlEditBtn{height:32px;order:10;} .wl-check{width:19px;height:19px;flex:none;accent-color:var(--accent);margin:1px 8px 0 0;} #wlSelAll{width:19px;height:19px;accent-color:var(--accent);}
+.namecell-row:has(.wl-check){display:flex;align-items:flex-start;} .wc-card:has(.wl-check:checked){border-color:var(--accent) !important;background:color-mix(in srgb,var(--accent) 13%,var(--surface)) !important;} #watchlistBody tr:has(.wl-check:checked) td{background:color-mix(in srgb,var(--accent) 13%,var(--surface)) !important;}
+#watchlistBody:has(.wl-bar) :is([data-assetclass-cycle],[data-risk-cycle]){outline:1px dashed var(--accent);outline-offset:1px;}
+@media (max-width:760px){
+  #view-portfolio.active{display:flex;flex-direction:column;} #view-portfolio>.ws-main-full{display:contents;} #view-portfolio .mainbox{order:1;} #view-portfolio>.workspace-grid-top{order:2;} #view-portfolio .mcc-panel{order:3;}
+  .wc-52{display:none;} #calPrevBtn,#calNextBtn{width:38px !important;height:36px !important;} #simScenarioAddBtn{width:32px !important;height:32px !important;} #watchViewSeg{display:none !important;} #wlEditBtn{margin-left:auto;}
+}
 /* 좁은 노트북 창·아이패드: 네모 버튼에는 아이콘만(글자가 세로로 꺾이던 것) */
 @media (min-width:761px) and (max-width:1000px){ :is(#addHoldingBtn,#pfEditBtn,#simCompareBtn,#simDcaBtn,#simEditRatesBtn){padding:0 !important;} :is(#addHoldingBtn,#pfEditBtn,#simCompareBtn,#simDcaBtn,#simEditRatesBtn) .bl{display:none !important;} :is(#addHoldingBtn,#pfEditBtn,#simCompareBtn,#simDcaBtn,#simEditRatesBtn) .bi{margin:0 !important;} }
 /* 관심종목 카드: 종목명은 카드 가로 전체를 쓰고, 최대 2줄(1줄이어도 2줄 높이)로 맞춰 카드마다 칸이 같게 */
@@ -3965,6 +3986,48 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 #hpPost .t1 .hp-p{margin:7px 0;} #hpPost .t1 .hp-p>div{padding:5px 0;} #hpPost .t1 .hp-p b:first-child{font-size:15.5px;} #hpPost .t1 .hp-p span{font-size:14.5px;line-height:1.5;} #hpPost .t1 .hp-v{margin-bottom:10px;padding:10px 13px;gap:5px 10px;} #hpPost .t1 .hp-me{padding:10px 13px;font-size:14px;} #hpPost .t1 .hp-p.plain>div{padding:11px 13px;} #hpPost .t1 .hp-p.many>div{padding:3px 0;}
 #hpPost .t2 .hp-p>div{padding:3px 0;} #hpPost .t2 .hp-p b:first-child{margin:0;font-size:14.5px;} #hpPost .t2 .hp-p span{font-size:13.5px;line-height:1.45;} #hpPost .t2 .hp-s{font-size:13px;} #hpPost .t2 .hp-v i{height:8px;} #hpPost .t2 .hp-bk{margin-top:7px;font-size:12px;}
 #hpPost .t3 .hp-p{margin:4px 0;} #hpPost .t3 .hp-p>div{padding:2px 0;} #hpPost .t3 .hp-p span{font-size:13px;line-height:1.4;} #hpPost .t3 .hp-v,#hpPost .t3 .hp-me{padding:8px 12px;font-size:13px;}
+/* 폰 규칙(두 사이트 공통): 카드 간격 10 · 카드 모서리 16 · 제목 14.5/800 · 머리줄 46 · 머리줄 버튼 34(모서리 10) · 고르기 줄 34 · 글줄은 아랫선 맞춤 */
+@media (max-width:760px){
+  #view-home>.mcc-hero,#view-home .mcc-panel,#mktJudgePanel,#view-home>*{margin-bottom:10px !important;} #view-portfolio .mcc-panel{margin:10px 0 0 !important;} #view-portfolio>.workspace-grid-top{margin-bottom:0 !important;} .cal-wrap{gap:10px !important;}
+  #mktJudgePanel{border-radius:16px !important;} #backupHomeChip{border-radius:16px !important;}
+  .ctrlbar-title h3{font-size:14.5px !important;font-weight:800 !important;} .ctrlbar-title h3 :is(.ico,.ico-wrap,svg){width:15.7px !important;height:15.7px !important;}
+  .mcc-panel>.mcc-panel-title-row .mcc-panel-title{position:relative;top:-1px;}
+  :is(#pfEditBtn,#pfMoreBtn,#portfolioViewOptsBtn,#simViewOptsBtn,#simCompareBtn,#simDcaBtn,#simEditRatesBtn){width:34px !important;height:34px !important;min-height:34px !important;border-radius:10px !important;}
+  :is(.card-head,.ctrlbar,.mcc-panel-title-row) :is(.btn.small,.btn.sm){height:34px !important;min-height:34px !important;border-radius:10px !important;} :is(#chkRulesBtn){width:34px !important;}
+  #mccHeroAcct,.acct-pill{min-height:32px;} .set-row .btn.small{height:34px !important;border-radius:10px !important;}
+  .card-head:not(.collapsible .card-head):not(#view-settings .card-head),.ctrlbar,.mcc-panel>.mcc-panel-title-row{height:46px !important;min-height:46px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box;align-items:center;}
+  #summaryGrid{margin-top:14px !important;}
+  #view-home>*>.mcc-panel{margin-bottom:0 !important;} #view-home>*:has(>.mcc-panel){row-gap:10px !important;} #view-portfolio #fxEffPanel.mcc-panel{margin-top:8px !important;}
+  .wc-card .watch-tags .chip{font-size:10.5px !important;}
+  .mcc-alloc-legend{align-items:baseline !important;row-gap:5px !important;} .mcc-alloc-legend>*{line-height:18px !important;white-space:nowrap;} .mcc-stat-tile-value,.mcc-stat-tile-value *{line-height:20px !important;}
+  .wc-stats{align-items:baseline !important;} .wc-stats span,.wc-stats b{line-height:16px !important;} .simstrip>*{line-height:15px !important;}
+  .cal-legend{align-items:center;} .cal-evt-tag{line-height:14px !important;} .pf-list .namewrap{line-height:18px;}
+  .cal-head{grid-template-columns:62px minmax(0,1fr) 62px !important;} .cal-head>a.btn{height:34px !important;min-height:34px;width:62px;box-sizing:border-box;padding:0 4px !important;font-size:12px !important;} .cal-head .cal-nav{padding:1px !important;} #calPrevBtn,#calNextBtn{width:34px !important;height:34px !important;} #calMonthLabel{font-size:15px !important;padding:0 6px;}
+  #chkMoreBtn{min-height:36px;} .ck-go{display:inline-flex;align-items:center;min-height:34px;}
+  :is(.tipi,.info-i,#fxJournalTip){position:relative;} :is(.tipi,.info-i,#fxJournalTip)::before{content:"";position:absolute;inset:-14px;}   /* 작은 i는 보이는 크기 그대로, 눌리는 자리만 넓게 */
+}
+/* 폰 창(뜨는 창): 넓게 쓰고, 단위·금액·버튼 글자가 꺾이거나 잘리지 않게 */
+@media (max-width:760px){
+  .journal-overlay,.tsr-detail-overlay,.idx-chart-overlay{padding:10px !important;} .journal-modal,.tsr-detail-modal,.idx-chart-modal{width:100% !important;padding:16px 14px !important;box-sizing:border-box;}
+  :is(.journal-modal,.tsr-detail-modal,.idx-chart-modal) .btn{white-space:nowrap;}
+  .chk-rule-row>span:first-child{flex:1;min-width:0;} .chk-rule-row>span:last-child{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;} #buyRulesBody .chk-rule-row input{width:56px;} .chk-rule-row input{width:68px;}
+  .rep-row{gap:12px;} .rep-row>span:last-child{white-space:nowrap;flex:none;text-align:right;}
+  .sp-row{display:grid !important;grid-template-columns:auto 1.35fr 1fr;gap:8px !important;align-items:end !important;} .sp-row label{min-width:0;} .sp-row input{width:100% !important;box-sizing:border-box;} .sp-row select{height:38px;}
+  .sp-sum{gap:6px;} .sp-sum>div{padding:7px 8px;} .sp-sum .v{font-size:13.5px;overflow:visible;} .sp-sum .sp-pct{display:none;}
+  .sp-tbl{width:100%;table-layout:auto;} .sp-tbl td,.sp-tbl th{padding:6px 3px !important;font-size:12.5px;} .journal-modal .sp-tbl td input[type=number]{width:46px !important;min-width:0 !important;padding:0 3px !important;text-align:center;}
+  :is(.journal-modal,.idx-chart-modal,.tsr-detail-modal,#portfolioBody) input[type=number]{appearance:textfield;-moz-appearance:textfield;} :is(.journal-modal,.idx-chart-modal,.tsr-detail-modal,#portfolioBody) input[type=number]::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none;margin:0;}
+  #buyRulesBody .chk-rule-row input{padding:6px 4px !important;text-align:center;} .sp-row #spBudget{padding:0 8px !important;} .sp-h{flex-wrap:wrap;row-gap:1px;} #spReset{flex:none;}
+  #fxJournalModal .journal-form-row:first-of-type,.journal-modal:has(#fxJournalTypeSelect) .journal-form-row{display:grid;grid-template-columns:1fr;gap:8px;}
+  .dca-row:has(#dcaTo){display:grid;grid-template-columns:64px 1fr 1fr;} .dca-row:has(#dcaTo) select{width:100%;}
+  .tsr-detail-head-actions{gap:6px;} .tsr-detail-head-actions .btn{padding:0 9px !important;font-size:12px !important;height:34px;}
+  .vh-toolbar{flex-wrap:nowrap !important;justify-content:space-between;padding-left:0 !important;padding-right:0 !important;} .vh-toolbar .seg button{padding:0 8px !important;} .vh-change:empty{display:none;}
+  #portfolioBody.pf-editing .cell-input.num{width:104px !important;}
+  #view-portfolio .pf-list .namewrap,#view-sim .pf-list .namewrap{display:flex !important;align-items:center;gap:7px;min-width:0;} .pf-list .namewrap .ticker-badge{flex:none;}
+  .pf-list .namewrap .name-desc,.wc-card .name-desc{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;max-width:none !important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25 !important;letter-spacing:-.02em;}
+  #portfolioBody.pf-select .name-desc{display:none !important;}   /* 고를 때는 티커와 수량·계좌만 */
+  #portfolioDeleteControls:not(:empty){gap:6px;padding:8px 12px 8px 14px;} #portfolioDeleteControls .btn{padding:0 10px;} #portfolioCtrlTitle .meta{overflow:visible !important;text-overflow:clip !important;} .m-cash{display:none;}
+}
+@media (max-width:375px){ #calPrevBtn,#calNextBtn{width:30px !important;} #calMonthLabel{font-size:14px !important;padding:0 2px;} }
 </style>
 </head>
 <body>
@@ -4097,6 +4160,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     </div>
   </div>
 
+  <div id="wlActBar" class="act-bar" hidden></div>
   <div class="view" id="view-portfolio">
     <div class="workspace-grid-top">
       <div class="card treemap-card">
@@ -4146,14 +4210,16 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
             <div class="pf-more-wrap" id="pfMoreWrap">
               <button class="btn small pf-more-btn" id="pfMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" title="더보기"><span class="bi" aria-hidden="true"></span><span class="bl">⋯</span></button>
               <div class="pf-more-pop" id="pfMorePop" hidden>
+                <div class="pf-more-g">기록</div>
                 <button type="button" id="portfolioTradesBtn">📒 거래 기록</button>
                 <button type="button" id="reviewBtn">🔍 매매 돌아보기</button>
                 <button type="button" id="valueHistoryBtn">📈 자산 추이</button>
-                <button type="button" id="rebalanceBtn">⚖️ 리밸런싱</button>
-                <button type="button" id="stressBtn">🧪 스트레스 테스트</button>
-                <button type="button" id="splitPlanBtn">🎯 분할매매 플래너</button>
-                <button type="button" id="crashCmpBtn">📉 과거 폭락 비교</button>
                 <button type="button" id="reportBtn">📆 월간 리포트</button>
+                <div class="pf-more-g">계산해 보기</div>
+                <button type="button" id="rebalanceBtn">⚖️ 리밸런싱</button>
+                <button type="button" id="splitPlanBtn">🎯 분할매매 플래너</button>
+                <button type="button" id="stressBtn">🧪 스트레스 테스트</button>
+                <button type="button" id="crashCmpBtn">📉 과거 폭락 비교</button>
                 <div class="pf-more-sep"></div>
                 <button type="button" id="clearOverridesBtn" class="danger-txt" title="수량 · 매입단가 입력 값 초기화">🧹 입력값 초기화</button>
               </div>
@@ -4180,12 +4246,13 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
             </div>
           </div>
         </div>
+        <div class="bottom-actions-row pf-topbar">
+          <div class="portfolio-delete-controls" id="portfolioDeleteControls"></div>
+          <div id="addHoldingSection"></div>
+        </div>
         <div id="portfolioBody"></div>
       </div>
-      <div class="bottom-actions-row">
-        <div id="addHoldingSection"></div>
-        <div class="portfolio-delete-controls" id="portfolioDeleteControls"></div>
-      </div>
+      <div id="pfActBar" class="act-bar" hidden></div>
     <div class="mcc-panel fxeff-panel" id="fxEffPanel" hidden></div>
     <div class="mcc-panel chk-panel" id="chkPanel">
       <div class="mcc-panel-title-row chk-title-row"><span class="mcc-panel-title">🩺 포트폴리오 점검</span><span class="meta" id="chkMeta"></span>
@@ -4673,7 +4740,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <span class="vh-change" id="valueHistoryChange"></span>
     </div>
     <div class="curve-chart-wrap vh-chart" id="valueHistoryBody"></div>
-    <div class="hint">앱을 열어 시세를 다 받아온 날에만, 하루 한 번(그날 마지막 값으로) 기록돼요. 이 기기에 저장되고, 설정 탭 "내보내기" 백업에도 들어가요.</div>
+    <div class="hint">앱을 열어 시세를 다 받아온 날에만, 하루 한 번(그날 마지막 값으로) 기록돼요. 이 기기에 저장되고, 설정의 "파일로 저장"에도 들어가요.</div>
   </div>
 </div>
 
@@ -4911,8 +4978,8 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     <div class="journal-form-row">
       <label class="journal-inline-field">날짜<input type="date" id="fxJournalDateInput"></label>
       <select id="fxJournalTypeSelect">
-        <option value="매수">매수 (원화→달러)</option>
-        <option value="매도">매도 (달러→원화)</option>
+        <option value="매수">달러 사기</option>
+        <option value="매도">달러 팔기</option>
       </select>
     </div>
     <div class="journal-form-row">
@@ -7429,7 +7496,7 @@ function renderCalDayList(){
       : '<div class="cal-evt-desc">'+escHtml(e.desc||"—")+'</div>';
     var srcHtml = e.url ? '<a href="'+escAttr(e.url)+'" target="_blank" rel="noopener">출처: '+escHtml(e.source||"—")+'</a>' : '<span>출처: '+escHtml(e.source||"—")+'</span>';
     return '<div class="cal-evt-row">'+
-      '<div class="cal-evt-time">'+escHtml(e.time||"—")+'</div>'+
+      (e.time && e.time!=="—" ? '<div class="cal-evt-time">'+escHtml(e.time)+'</div>' : '')+
       '<div class="cal-evt-main">'+
         '<div class="cal-evt-name"><span class="cal-evt-tag cat-'+e.cat+'">'+calCatLabel(e.cat)+'</span>'+escHtml(e.name)+'</div>'+
         body+
@@ -9536,12 +9603,13 @@ function tickerBadgeHtml(h){
   var reset = '';   // 되돌리기(↺) 버튼은 사용자 요청으로 없앴다 — 색은 배지를 눌러 다시 고르면 된다
   return '<span class="ticker-badge-wrap"><span class="ticker-badge'+(badgeLabel.length>5?' tb-long':'')+'" data-ticker-color-key="'+escAttr(key)+'" style="background:'+color.bg+';color:'+color.text+'" title="눌러서 배지 색 바꾸기">'+escHtml(badgeLabel)+'</span>'+reset+'</span>';
 }
+function phoneName(n){ n = String(n||""); if(!window.matchMedia("(max-width:760px)").matches) return n; return n.replace(/\s*\([A-Z.\-]{1,6}\)/,"").replace(/\s+ETF$/i,"") || n; }
 function nameCell(h, withExtras){
   var badge = tickerBadgeHtml(h);
   // title(사용자 요청) — 관심종목 표에서 종목명이 칸 폭에 잘려 말줄임(…)으로 보일 때, 마우스를
   // 올리면 브라우저 기본 툴팁으로 전체 이름이 뜨게 한다. 안 잘리는 곳(포트폴리오/시뮬레이션)에
   // 붙어도 그냥 평소처럼 오래 올려두면 뜨는 툴팁이라 해될 게 없다.
-  var desc = h.name ? '<span class="name-desc"'+(h.ticker ? ' data-detail-sym="'+escAttr(h.ticker)+'" data-detail-name="'+escAttr(h.name)+'"' : '')+' title="'+escAttr(h.name)+(h.ticker ? ' · 눌러서 차트 지표·뉴스 보기' : '')+'">'+escHtml(h.name)+'</span>' : '';
+  var desc = h.name ? '<span class="name-desc"'+(h.ticker ? ' data-detail-sym="'+escAttr(h.ticker)+'" data-detail-name="'+escAttr(h.name)+'"' : '')+' title="'+escAttr(h.name)+(h.ticker ? ' · 눌러서 차트 지표·뉴스 보기' : '')+'">'+escHtml(phoneName(h.name))+'</span>' : '';
   var extra = "";
   return '<div class="namecell"><div class="namewrap">'+badge+desc+extra+'</div></div>';
 }
@@ -9554,23 +9622,24 @@ function watchlistNameCell(h){
   // title(사용자 요청) — 관심종목 표에서 종목명이 칸 폭에 잘려 말줄임(…)으로 보일 때, 마우스를
   // 올리면 브라우저 기본 툴팁으로 전체 이름이 뜨게 한다. 안 잘리는 곳(포트폴리오/시뮬레이션)에
   // 붙어도 그냥 평소처럼 오래 올려두면 뜨는 툴팁이라 해될 게 없다.
-  var desc = h.name ? '<span class="name-desc"'+(h.ticker ? ' data-detail-sym="'+escAttr(h.ticker)+'" data-detail-name="'+escAttr(h.name)+'"' : '')+' title="'+escAttr(h.name)+(h.ticker ? ' · 눌러서 차트 지표·뉴스 보기' : '')+'">'+escHtml(h.name)+'</span>' : '';
+  var desc = h.name ? '<span class="name-desc"'+(h.ticker ? ' data-detail-sym="'+escAttr(h.ticker)+'" data-detail-name="'+escAttr(h.name)+'"' : '')+' title="'+escAttr(h.name)+(h.ticker ? ' · 눌러서 차트 지표·뉴스 보기' : '')+'">'+escHtml(phoneName(h.name))+'</span>' : '';
   var effClass = effAssetClass(h);
   var eff = effRisk(h);
   // 예전엔 구글시트 연동 종목은 "시트가 정본"이라 여기서 못 지우게 막아뒀는데, 시트 연동
   // 자체를 완전히 없앤 뒤로는 그 구분이 의미가 없어져서(사용자 지적) 삭제 버튼을 막던 조건을
   // 없앴다 — 샘플 데이터(관심종목을 하나도 안 넣었을 때 보여주는 안내용 placeholder)만 빼고
   // 관심종목에 실제로 들어있는 종목은 전부 지울 수 있다.
-  var removeBtn = state.usingSample ? '' : '<button type="button" class="watch-manual-remove" data-manual-remove-key="'+escAttr(multKey(h))+'" title="관심종목에서 삭제">&times;</button>';
-  var assetChip = '<span class="chip" data-assetclass-cycle="'+escAttr(multKey(h))+'" title="눌러서 자산군 변경">'+escHtml(effClass||"—")+'</span>';
+  var wk = multKey(h), ed = !!ui.wlEdit;   // 편집 중일 때만 칩을 눌러 바꾼다(그냥 보다가 스쳐서 바뀌지 않게)
+  var chk = ed ? '<input type="checkbox" class="del-check wl-check" data-wlkey="'+escAttr(wk)+'"'+(ui.wlSel && ui.wlSel[wk] ? ' checked' : '')+' aria-label="고르기">' : '';
+  var assetChip = '<span class="chip"'+(ed ? ' data-assetclass-cycle="'+escAttr(wk)+'" title="눌러서 자산군 바꾸기"' : '')+'>'+escHtml(effClass||"—")+'</span>';
   var symKey = (h.ticker||h.name||"").toUpperCase();
   var dupAcct = (state.watchlist||[]).filter(function(w){ return (w.ticker||w.name||"").toUpperCase()===symKey; }).length>1;
   var acctChip = dupAcct ? '<span class="chip" title="같은 종목이 여러 계좌에 있어요">'+escHtml(h.account||"")+'</span>' : '';
-  var tags = '<span class="watch-tags">'+assetChip+acctChip+removeBtn+'</span>';
+  var tags = '<span class="watch-tags">'+assetChip+acctChip+'</span>';
   // 안전/주의/위험 배지는 종목명 옆에 나란히 두지 않고, 셀 우측 상단에 고정 위치로 뺀다
   // (namecell-row가 항상 열 전체 너비로 늘어나므로 종목명 길이와 무관하게 모든 행에서 위치가 같다).
-  var riskChip = '<span class="chip risk-corner'+(eff?' risk-'+escAttr(eff):'')+'" data-risk-cycle="'+escAttr(multKey(h))+'" title="눌러서 위험도 변경">'+escHtml(eff||"—")+'</span>';
-  return '<div class="namecell-row"><div class="namecell"><div class="namewrap">'+badge+desc+tags+'</div></div>'+riskChip+'</div>';
+  var riskChip = '<span class="chip risk-corner'+(eff?' risk-'+escAttr(eff):'')+'"'+(ed ? ' data-risk-cycle="'+escAttr(wk)+'" title="눌러서 위험도 바꾸기"' : '')+'>'+escHtml(eff||"—")+'</span>';
+  return '<div class="namecell-row">'+chk+'<div class="namecell"><div class="namewrap">'+badge+desc+tags+'</div></div>'+riskChip+'</div>';
 }
 
 var ASSET_CLASS_OPTIONS = ["본주","배당주","ETF","레버리지ETF","코인","원자재"];
@@ -9751,10 +9820,10 @@ function buildRows(list, uspIdx, showAccountCol, editable, mode){
   var rows="";
   list.forEach(function(h){
     var c = rowCalc(h, uspIdx);
-    var showDelCheck = editable && (ui.deleteMode || ui.moveMode);
+    var showDelCheck = !!ui._selRows;
     rows += '<tr>'+
       '<td class="left col-name">'+(showDelCheck?
-        '<label class="del-check-wrap"><input type="checkbox" class="del-check" data-delkey="'+escAttr(multKey(h))+'">'+nameCell(h,editable)+'</label>' :
+        '<label class="del-check-wrap"><input type="checkbox" class="del-check" data-delkey="'+escAttr(multKey(h))+'"'+(ui.pfSel && ui.pfSel[multKey(h)] ? ' checked' : '')+'>'+nameCell(h,editable)+'</label>' :
         nameCell(h,editable))+'</td>'+
       (showAccountCol?'<td class="left" data-label="계좌"><span class="chip">'+escHtml(h.account)+'</span></td>':'')+
       mid.map(function(key){ return midCellTd(key, h, c, editable); }).join("")+
@@ -9833,7 +9902,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
       if(list.length>1) body += '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":all:"+cls)+'"></tr>';
     });
     var cashV = scopedCashKRW(ui.selectedAccount)||0, cashS = Math.abs(cashV)>=1e4 ? Math.round(cashV/1e4).toLocaleString("ko-KR")+"만" : fmtKRW(cashV);
-    var headHtml = (ui.selectedAccount && ui.selectedAccount!=="__ALL__" ? '<h3>📁 '+escHtml(ui.selectedAccount)+'</h3>' : '<h3>📁 <span class="ph-full">전체 </span>포트폴리오</h3>')+'<span class="meta" title="보유 '+holdings.length+'개 종목 · 현금 '+escAttr(fmtKRW(cashV))+'">'+holdings.length+'종목 · 현금 '+cashS+'</span>';
+    var headHtml = (ui.selectedAccount && ui.selectedAccount!=="__ALL__" ? '<h3>📁 '+escHtml(ui.selectedAccount)+'</h3>' : '<h3>📁 <span class="ph-full">전체 </span>포트폴리오</h3>')+'<span class="meta" title="보유 '+holdings.length+'개 종목 · 현금 '+escAttr(fmtKRW(cashV))+'">'+holdings.length+'종목<span class="m-cash"> · 현금 '+cashS+'</span></span>';
     var allInvOverride = investedOverrideForScope(uspIdx);
     if(titleEl){
       titleEl.innerHTML = headHtml;
@@ -9865,7 +9934,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
           accBody += groupTotalRow(list, uspIdx, labelColCount(true,uspIdx,mode), accCash, state.investedOverrides.hasOwnProperty(acc) ? state.investedOverrides[acc] : null);
         }
       });
-      titleEl.innerHTML = '<h3>🗂️ 계좌별 포트폴리오</h3><span class="meta">보유 '+holdings.length+'개 종목 · 현금 '+fmtKRW(scopedCashKRW(ui.selectedAccount))+'</span>';
+      titleEl.innerHTML = '<h3>🗂️ 계좌별 포트폴리오</h3><span class="meta">보유 '+holdings.length+'개 종목<span class="m-cash"> · 현금 '+fmtKRW(scopedCashKRW(ui.selectedAccount))+'</span></span>';
       el.innerHTML = '<div class="card"><div class="tbl-scroll"><table class="responsive-tbl">'+tableHead(true,uspIdx,mode,sortable)+'<tbody>'+accBody+'</tbody></table></div></div>';
     } else {
       // 시뮬레이션 탭(컨트롤바 타이틀 슬롯이 없음): 기존 방식 그대로 — 계좌마다 별도 카드.
@@ -9873,7 +9942,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
       (ui.selectedAccount==="__ALL__" ? accounts() : [ui.selectedAccount]).forEach(function(acc){
         var list = sortedList(holdings.filter(function(h){return h.account===acc;}));
         var accCash = state.cash.filter(function(c){return c.account===acc;}).reduce(function(s,c){return s+toKRW(c.amount||0,c.currency);},0);
-        html += '<div class="card"><div class="card-head"><h3>🗂️ '+escHtml(acc)+'</h3><span class="meta">보유 '+list.length+'개 종목 · 현금 '+fmtKRW(accCash)+'</span></div>';
+        html += '<div class="card"><div class="card-head"><h3>🗂️ '+escHtml(acc)+'</h3><span class="meta">보유 '+list.length+'개 종목<span class="m-cash"> · 현금 '+fmtKRW(accCash)+'</span></span></div>';
         if(!list.length && !accCash){ html += '<div class="empty">이 계좌에는 아직 데이터가 없습니다.</div>'; }
         else {
           var navRowHtml = list.length>1 ? '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":acct:"+acc)+'"></tr>' : "";
@@ -9903,7 +9972,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
         if(list.length>1) curBody += '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":currency:"+cur)+'"></tr>';
         curBody += groupTotalRow(list, uspIdx, labelColCount(showAcctCol,uspIdx,mode), curCash);
       });
-      titleEl.innerHTML = '<h3>💱 통화별 포트폴리오</h3><span class="meta">보유 '+holdings.length+'개 종목 · 현금 '+fmtKRW(scopedCashKRW(ui.selectedAccount))+'</span>';
+      titleEl.innerHTML = '<h3>💱 통화별 포트폴리오</h3><span class="meta">보유 '+holdings.length+'개 종목<span class="m-cash"> · 현금 '+fmtKRW(scopedCashKRW(ui.selectedAccount))+'</span></span>';
       el.innerHTML = '<div class="card"><div class="tbl-scroll"><table class="responsive-tbl">'+tableHead(showAcctCol,uspIdx,mode,sortable)+'<tbody>'+curBody+'</tbody></table></div></div>';
     } else {
       // 시뮬레이션 탭(컨트롤바 타이틀 슬롯이 없음): 기존 방식 그대로 — 통화마다 별도 카드.
@@ -9915,7 +9984,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
         var list = sortedList(byCur2[cur]);
         var curCash = state.cash.filter(function(c){return c.currency===cur && cashInScope(c);}).reduce(function(s,c){return s+toKRW(c.amount||0,c.currency);},0);
         var curNavRowHtml = list.length>1 ? '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":cur:"+cur)+'"></tr>' : "";
-        html2 += '<div class="card"><div class="card-head"><h3>💱 '+cur+'</h3><span class="meta">보유 '+list.length+'개 종목 · 현금 '+fmtKRW(curCash)+'</span></div>'+
+        html2 += '<div class="card"><div class="card-head"><h3>💱 '+cur+'</h3><span class="meta">보유 '+list.length+'개 종목<span class="m-cash"> · 현금 '+fmtKRW(curCash)+'</span></span></div>'+
           '<div class="tbl-scroll"><table class="responsive-tbl">'+tableHead(showAcctCol,uspIdx,mode,sortable)+'<tbody>'+buildRows(list,uspIdx,showAcctCol,editable,mode)+curNavRowHtml+groupTotalRow(list,uspIdx,labelColCount(showAcctCol,uspIdx,mode),curCash)+'</tbody></table></div></div>';
       });
       el.innerHTML = html2;
@@ -10652,15 +10721,20 @@ function renderPortfolioBody(){
     return;
   }
   // 평소엔 깔끔한 보기 화면, "✏️ 편집"을 눌렀을 때(또는 삭제·계좌 이동 중)만 입력칸이 나온다
-  var pfEditable = !!ui.pfEdit || !!ui.deleteMode || !!ui.moveMode;
+  // 폰: 편집을 켜면 한 줄 목록에서 고르고, "수량·단가"를 눌렀을 때만 입력칸. 넓은 화면: 체크칸과 입력칸을 같이
+  var pfPhone = window.matchMedia("(max-width:760px)").matches;
+  var pfEditable = !!ui.pfEdit && (!pfPhone || !!ui.pfVals), pfSelect = !!ui.pfEdit && !(pfPhone && ui.pfVals);
   // [2026-12] 한 계좌만 볼 땐 '전체/계좌별/통화별' 고르기가 필요 없어서 숨기고 '전체'로 보여 줌
   var oneAcct = ui.selectedAccount && ui.selectedAccount!=="__ALL__";
   var vw = document.getElementById("portfolioViewOptsWrap"); if(vw) vw.style.display = oneAcct ? "none" : "";
-  renderGroupedBody("portfolioBody", oneAcct ? "all" : ui.groupPortfolio, -1, pfEditable, "position", "portfolioCtrlTitle", true);
+  ui._selRows = pfSelect;
+  try{ renderGroupedBody("portfolioBody", oneAcct ? "all" : ui.groupPortfolio, -1, pfEditable, "position", "portfolioCtrlTitle", true); }finally{ ui._selRows = false; }
   var eb = document.getElementById("pfEditBtn");
   if(eb){ var ebl = eb.querySelector(".bl"); if(ebl) ebl.textContent = ui.pfEdit ? "완료" : "편집"; else eb.textContent = ui.pfEdit ? "완료" : "편집"; eb.classList.toggle("primary", !!ui.pfEdit); }
-  var pb = document.getElementById("portfolioBody"); if(pb) pb.classList.toggle("pf-editing", pfEditable);
-  if(!pfEditable && ui.groupPortfolio==="all" && ui.selectedAccount==="__ALL__") mergeSameTicker(pb);
+  var pb = document.getElementById("portfolioBody"); if(pb){ pb.classList.toggle("pf-editing", pfEditable); pb.classList.toggle("pf-select", pfSelect);
+    // 폰에서 고를 때: 같은 종목이 계좌마다 있을 수 있어 수량 옆에 계좌 이름을 붙인다
+    if(pfSelect && ui.selectedAccount==="__ALL__" && accounts().length>1) pb.querySelectorAll("tr .del-check").forEach(function(c){ var q = c.closest("tr").querySelector('td[data-label="수량"]'); if(q) q.setAttribute("data-acc", c.getAttribute("data-delkey").split("||")[0]); }); }
+  if(!pfEditable && !pfSelect && ui.groupPortfolio==="all" && ui.selectedAccount==="__ALL__") mergeSameTicker(pb);
   pfListify(pb, !pfEditable);
 }
 // 종목 정보(배율·수량·매입단가·자산군·위험도) 수동 수정은 포트폴리오/시뮬레이션 양쪽 계산에 모두 영향을 주므로
@@ -10710,6 +10784,7 @@ function wireWatchViewSeg(){
 }
 function renderWatchlistBody(){
   var el = document.getElementById("watchlistBody");
+  setTimeout(renderWlAct, 0);
   if(!state.watchlist.length){
     el.innerHTML = '<div class="card"><div class="empty">관심종목이 없습니다. 종목검색에서 "관심종목에 추가"로 종목을 넣어보세요.</div></div>';
     return;
@@ -10734,7 +10809,8 @@ function renderWatchlistBody(){
     if(w.highDiffPct!=null && !isNaN(w.highDiffPct)) maxHighDiffAbs = Math.max(maxHighDiffAbs, Math.abs(w.highDiffPct));
   });
   var viewSeg = '<span class="seg wv-seg" id="watchViewSeg" style="margin-left:auto;"><button type="button" data-wv="card" class="'+(ui.watchView!=="table"?"active":"")+'">카드</button><button type="button" data-wv="table" class="'+(ui.watchView==="table"?"active":"")+'">표</button></span>';
-  if(ui.watchView!=="table"){
+  // 폰에서는 표가 한 종목씩 넘겨 보는 모양이라 늘 카드로 보여 준다(고르기 버튼도 숨김)
+  if(ui.watchView!=="table" || window.matchMedia("(max-width:760px)").matches){
     // 카드 보기: 종목마다 현재가·등락·한 달 흐름(미니 차트)·52주 범위 위치를 한 장에
     var cards = list.map(function(w){
       var sym = String(w.ticker||"").replace(/\.([A-Z])$/,"-$1"), tc = (w.ticker && typeof techCacheGet==="function") ? techCacheGet(sym) : null;
@@ -10746,11 +10822,11 @@ function renderWatchlistBody(){
           '<div class="wc-price"><b data-price-key="'+escAttr(multKey(w))+'">'+(w.price ? priceCell(w.price, w) : "—")+'</b><span class="wc-chg '+cls+'">'+(w.changePct!=null ? fmtPct(w.changePct) : "")+'</span></div>'+
           '<span class="mcc-spark wc-spark" data-spark="'+escAttr(sym)+'">'+(sparkMem[sym] ? sparkSvg(sparkMem[sym],30) : tc ? sparkSvg(tc.points, 30) : "")+'</span>'+
         '</div>'+
-        (pos52!=null ? '<div class="wc-range"><span>'+priceCell(w.low52, w)+'</span><span class="wc-bar"><i style="left:'+pos52.toFixed(0)+'%"></i></span><span>'+priceCell(w.high52, w)+'</span></div><div class="wc-range-lbl">52주 범위 · 고점 대비 '+(w.highDiffPct!=null ? fmtPct(w.highDiffPct) : "—")+'</div>' : '')+
+        (pos52!=null ? '<div class="wc-range"><span>'+priceCell(w.low52, w)+'</span><span class="wc-bar"><i style="left:'+pos52.toFixed(0)+'%"></i></span><span>'+priceCell(w.high52, w)+'</span></div><div class="wc-range-lbl"><span class="wc-52">52주 범위 · </span>고점 대비 '+(w.highDiffPct!=null ? fmtPct(w.highDiffPct) : "—")+'</div>' : '')+
         '<div class="wc-stats"><span>시총 <b>'+fmtUSDCompact(w.marketCap)+'</b></span><span>PER <b>'+fmtNum(w.per,1)+'</b></span><span>거래대금 <b>'+fmtUSDCompact(w.tradeValue,0)+'</b></span></div>'+
       '</div>';
     }).join("");
-    el.innerHTML = '<div class="card"><div class="card-head" style="justify-content:flex-start;gap:10px;"><h3>⭐ 관심종목</h3><span class="meta">총 '+state.watchlist.length+'개</span>'+viewSeg+'</div><div class="wc-grid">'+cards+'</div></div>';
+    el.innerHTML = '<div class="card"><div class="card-head" style="justify-content:flex-start;gap:10px;"><h3>⭐ 관심종목</h3><span class="meta">총 '+state.watchlist.length+'개</span>'+viewSeg+wlEditBtnHtml()+'</div>'+wlBarHtml()+'<div class="wc-grid">'+cards+'</div></div>';
     wireWatchViewSeg();
     if(typeof fillHomeSparks==="function") fillHomeSparks();
     return;
@@ -10771,7 +10847,7 @@ function renderWatchlistBody(){
     '</tr>';
   }).join("");
   el.innerHTML =
-    '<div class="card"><div class="card-head" style="justify-content:flex-start;gap:10px;"><h3>⭐ 관심종목</h3>'+viewSeg.replace('style="margin-left:auto;"','style="margin-left:auto;order:9;"')+'<span class="meta">총 '+state.watchlist.length+'개 · 포트폴리오에 '+state.holdings.length+'개 추가됨</span></div>'+
+    '<div class="card"><div class="card-head" style="justify-content:flex-start;gap:10px;"><h3>⭐ 관심종목</h3>'+viewSeg.replace('style="margin-left:auto;"','style="margin-left:auto;order:9;"')+'<span class="meta">총 '+state.watchlist.length+'개 · 포트폴리오에 '+state.holdings.length+'개 추가됨</span>'+wlEditBtnHtml()+'</div>'+wlBarHtml()+
     '<div class="tbl-scroll"><table class="watch-tbl responsive-tbl">'+
       // 오른쪽 칸(가격~밸류에이션 10개)이 내용 길이에 따라 폭이 제각각이던 걸(사용자 요청) colgroup으로
       // 폭을 못박아 전부 똑같이 맞춘다 — table-layout:fixed와 같이 써야 colgroup 폭이 실제로 지켜진다.
@@ -10809,14 +10885,33 @@ function renderWatchlistBody(){
     });
   });
   // 수동 추가 종목의 "×" 삭제 버튼 — 행 클릭(있다면) 등 다른 동작으로 안 번지도록 stopPropagation.
-  el.querySelectorAll("[data-manual-remove-key]").forEach(function(btn){
-    btn.addEventListener("click", function(e){
-      e.stopPropagation();
-      var key = btn.getAttribute("data-manual-remove-key");
-      removeManualWatchlistItem(key);
-    });
-  });
 }
+// 관심종목 편집: 전체 선택 · 고른 것 지우기
+function wlSelKeys(){ var on = {}; state.watchlist.forEach(function(w){ on[multKey(w)] = 1; }); return Object.keys(ui.wlSel||{}).filter(function(k){ return ui.wlSel[k] && on[k]; }); }
+function wlEditBtnHtml(){ return state.usingSample ? "" : '<button type="button" class="btn small'+(ui.wlEdit ? ' primary' : '')+'" id="wlEditBtn">'+(ui.wlEdit ? '완료' : '편집')+'</button>'; }
+function wlBarHtml(){ return ui.wlEdit ? '<div class="wl-bar"><label class="pf-all"><input type="checkbox" class="del-check" id="wlSelAll"><span>전체 선택</span></label><span class="pf-sp"></span><small>자산군·위험도는 눌러서 바꿔요</small></div>' : ""; }
+function renderWlAct(){
+  var bar = document.getElementById("wlActBar"), keys = ui.wlEdit ? wlSelKeys() : [], all = document.getElementById("wlSelAll"), tot = state.watchlist.length;
+  if(all){ all.checked = tot>0 && keys.length===tot; all.indeterminate = keys.length>0 && keys.length<tot; }
+  bar.hidden = !keys.length;
+  bar.innerHTML = keys.length ? '<b>'+keys.length+'개 선택</b><span class="pf-sp"></span><button class="btn small pf-del" id="wlDelBtn" type="button">삭제</button>' : "";
+}
+document.getElementById("wlActBar").addEventListener("click", function(e){
+  if(!e.target.closest("#wlDelBtn")) return;
+  var keys = wlSelKeys(), held = keys.filter(function(k){ return (state.portfolioKeys||[]).indexOf(k)>=0; }).length;
+  if(!confirm("고른 "+keys.length+"개를 관심종목에서 지울까요?"+(held ? "\n\n⚠️ 이 중 "+held+"개는 갖고 있는 종목이라 포트폴리오에서도 빠져요." : ""))) return;
+  ui.wlSel = {}; keys.forEach(removeManualWatchlistItem);
+  if(!state.watchlist.length) ui.wlEdit = false;
+  renderWatchlistBody(); toast(keys.length+"개를 관심종목에서 지웠어요.");
+});
+document.getElementById("watchlistBody").addEventListener("click", function(e){
+  if(e.target.closest("#wlEditBtn")){ ui.wlEdit = !ui.wlEdit; ui.wlSel = {}; renderWatchlistBody(); return; }
+  if(e.target.id==="wlSelAll"){ var on = e.target.checked; ui.wlSel = {}; if(on) state.watchlist.forEach(function(w){ ui.wlSel[multKey(w)] = 1; }); this.querySelectorAll(".wl-check").forEach(function(c){ c.checked = on; }); renderWlAct(); return; }
+  if(!ui.wlEdit || e.target.closest("[data-assetclass-cycle],[data-risk-cycle],button,a,.wl-bar,thead")) return;
+  var box = e.target.closest("[data-watch-key]"), c = box && box.querySelector(".wl-check"); if(!c) return;
+  e.stopPropagation(); if(e.target!==c){ e.preventDefault(); c.checked = !c.checked; }
+  ui.wlSel = ui.wlSel||{}; ui.wlSel[c.getAttribute("data-wlkey")] = c.checked ? 1 : 0; renderWlAct();
+}, true);
 function renderTradeCashRow(){
   var row = document.getElementById("tradeCashRow");
   if(ui.uspIndex<0){ row.style.display="none"; return; }
@@ -10892,6 +10987,7 @@ function renderCashTable(){
   });
   list.querySelectorAll("[data-cash-del]").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if(!confirm("이 현금 잔액을 지울까요?")) return;
       state.cash.splice(parseInt(btn.getAttribute("data-cash-del"),10),1);
       lsSet("cash", state.cash); renderAll();
     });
@@ -15252,7 +15348,7 @@ document.getElementById("dcaClearBtn").addEventListener("click", function(){
   toast((h.ticker||h.name)+"의 매매수량을 모두 지웠어요.");
 });
 document.getElementById("portfolioTradesBtn").addEventListener("click", function(){ openTradesModal(); });
-document.getElementById("pfEditBtn").addEventListener("click", function(){ ui.pfEdit = !ui.pfEdit; ui.deleteMode = false; ui.moveMode = false; renderPortfolioDeleteControls(); renderPortfolioBody(); if(ui.pfEdit) toast("편집 모드에요. 종목 추가·계좌 이동·삭제는 아래에서 할 수 있어요."); });
+document.getElementById("pfEditBtn").addEventListener("click", function(){ ui.pfEdit = !ui.pfEdit; ui.pfVals = false; ui.pfSel = {}; renderPortfolioDeleteControls(); renderPortfolioBody(); });
 // ⋯ 더보기 메뉴: 자주 안 쓰는 도구를 한곳에
 (function(){
   var btn = document.getElementById("pfMoreBtn"), pop = document.getElementById("pfMorePop");
@@ -15300,15 +15396,15 @@ function renderSplitModal(){
     '<div class="sp-row"><select id="spSym">'+C.map(function(h){ return '<option value="'+escAttr(h.ticker)+'"'+(h.ticker===splitSym?" selected":"")+'>'+escHtml(h.ticker)+'</option>'; }).join("")+'</select>'+
       '<label>총 투자금(원)<input type="number" inputmode="numeric" id="spBudget" value="'+P.budget+'" style="width:130px;"></label>'+
       '<label>기준가 ('+(P.base?"직접":"52주 최고")+')<input type="number" inputmode="decimal" step="any" id="spBase" value="'+(P.base||"")+'" placeholder="'+(I.high52||I.price||"")+'" style="width:100px;"></label></div>'+
-    '<div class="sp-sum"><div><div class="t">현재가</div><div class="v">'+(now!=null?splitMoney(now,I.cur):"—")+'</div></div><div><div class="t">기준가 대비</div><div class="v '+(now!=null&&base?(now<base?"neg":"pos"):"")+'">'+(now!=null&&base?fmtPct((now/base-1)*100):"—")+'</div></div><div><div class="t">다음 매수</div><div class="v">'+(nr?splitMoney(nr.price,I.cur)+' <span style="font-size:11px;color:var(--ink-muted)">('+fmtPct((nr.price/now-1)*100)+')</span>':(buyRows.length?"전부 도달":"—"))+'</div></div></div>'+
-    '<div class="sp-h">🔻 내려가면 나눠 사기 <span style="font-weight:400;font-size:11.5px;color:var(--ink-muted)">비중 합계 '+wsum+'%'+(wsum!==100?'. 100%로 맞추면 투자금을 다 써요.':'')+'</span></div>'+
+    '<div class="sp-sum"><div><div class="t">현재가</div><div class="v">'+(now!=null?splitMoney(now,I.cur):"—")+'</div></div><div><div class="t">기준가 대비</div><div class="v '+(now!=null&&base?(now<base?"neg":"pos"):"")+'">'+(now!=null&&base?fmtPct((now/base-1)*100):"—")+'</div></div><div><div class="t">다음 매수</div><div class="v">'+(nr?splitMoney(nr.price,I.cur)+' <span class="sp-pct">('+fmtPct((nr.price/now-1)*100)+')</span>':(buyRows.length?"전부 도달":"—"))+'</div></div></div>'+
+    '<div class="sp-h">내려가면 나눠 사기 <span style="font-weight:400;font-size:11.5px;color:var(--ink-muted)">비중 합계 '+wsum+'%'+(wsum!==100?'. 100%로 맞추면 투자금을 다 써요.':'')+'</span></div>'+
     '<table class="sp-tbl"><thead><tr><th>단계</th><th>하락 %</th><th>비중 %</th><th>매수가</th><th>금액</th><th class="m-hide">수량</th><th class="m-hide">평균단가</th></tr></thead><tbody>'+
-      buyRows.map(function(r){ return '<tr class="'+(r.hit?"hit":r.i===nextIdx?"next":"")+'"><td>'+(r.hit?"✅ ":r.i===nextIdx?"👉 ":"")+(r.i+1)+'차</td><td><input type="number" step="any" data-sp="buy" data-i="'+r.i+'" data-k="0" value="'+r.d+'"></td><td><input type="number" step="any" data-sp="buy" data-i="'+r.i+'" data-k="1" value="'+r.w+'"></td><td>'+splitMoney(r.price,I.cur)+'</td><td>'+fmtKRWCompact(r.amt)+'</td><td class="m-hide">'+(r.q>=10?Math.floor(r.q):r.q.toFixed(2))+'</td><td class="m-hide">'+splitMoney(r.avg,I.cur)+'</td></tr>'; }).join("")+
+      buyRows.map(function(r){ return '<tr class="'+(r.hit?"hit":r.i===nextIdx?"next":"")+'"><td>'+(r.hit?"✓ ":r.i===nextIdx?"› ":"")+(r.i+1)+'차</td><td><input type="number" step="any" data-sp="buy" data-i="'+r.i+'" data-k="0" value="'+r.d+'"></td><td><input type="number" step="any" data-sp="buy" data-i="'+r.i+'" data-k="1" value="'+r.w+'"></td><td>'+splitMoney(r.price,I.cur)+'</td><td>'+fmtKRWCompact(r.amt)+'</td><td class="m-hide">'+(r.q>=10?Math.floor(r.q):r.q.toFixed(2))+'</td><td class="m-hide">'+splitMoney(r.avg,I.cur)+'</td></tr>'; }).join("")+
     '</tbody></table>'+
     '<div class="hint" style="padding:0 0 8px;">지금 가격 기준으로 '+buyRows.filter(function(r){ return r.hit; }).length+'단계까지 도달. 계획대로면 '+fmtKRWCompact(hitAmt)+' 투입, 남은 현금 '+fmtKRWCompact(P.budget-hitAmt)+'</div>'+
-    '<div class="sp-h">🔺 올라가면 나눠 팔기 <span style="font-weight:400;font-size:11.5px;color:var(--ink-muted)">'+(I.qty?'보유 '+(I.qty>=10?Math.round(I.qty):I.qty.toFixed(2))+'주 · 평균 '+splitMoney(I.avg,I.cur)+' 기준':'보유 수량이 없어 금액만 계산돼요')+'</span></div>'+
+    '<div class="sp-h">올라가면 나눠 팔기 <span style="font-weight:400;font-size:11.5px;color:var(--ink-muted)">'+(I.qty?'보유 '+(I.qty>=10?Math.round(I.qty):I.qty.toFixed(2))+'주 · 평균 '+splitMoney(I.avg,I.cur)+' 기준':'보유 수량이 없어 금액만 계산돼요')+'</span></div>'+
     '<table class="sp-tbl"><thead><tr><th>단계</th><th>수익 %</th><th>매도 %</th><th>매도가</th><th class="m-hide">수량</th><th>예상 수익</th></tr></thead><tbody>'+
-      sellRows.map(function(r,i){ return '<tr class="'+(r.hit?"hit":"")+'"><td>'+(r.hit?"✅ ":"")+(i+1)+'차</td><td><input type="number" step="any" data-sp="sell" data-i="'+i+'" data-k="0" value="'+r.g+'"></td><td><input type="number" step="any" data-sp="sell" data-i="'+i+'" data-k="1" value="'+r.p+'"></td><td>'+(r.price?splitMoney(r.price,I.cur):"—")+'</td><td class="m-hide">'+(r.q>=10?Math.floor(r.q):r.q.toFixed(2))+'</td><td class="pos">'+(r.profit!=null?fmtKRWCompact(r.profit):"—")+'</td></tr>'; }).join("")+
+      sellRows.map(function(r,i){ return '<tr class="'+(r.hit?"hit":"")+'"><td>'+(r.hit?"✓ ":"")+(i+1)+'차</td><td><input type="number" step="any" data-sp="sell" data-i="'+i+'" data-k="0" value="'+r.g+'"></td><td><input type="number" step="any" data-sp="sell" data-i="'+i+'" data-k="1" value="'+r.p+'"></td><td>'+(r.price?splitMoney(r.price,I.cur):"—")+'</td><td class="m-hide">'+(r.q>=10?Math.floor(r.q):r.q.toFixed(2))+'</td><td class="pos">'+(r.profit!=null?fmtKRWCompact(r.profit):"—")+'</td></tr>'; }).join("")+
     '</tbody></table>'+
     '<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;"><span class="hint" style="padding:0;">계획은 종목별로 저장돼요. 내가 정한 규칙을 계산해 주는 도구이고, 매수·매도 추천이 아니에요.</span><button class="btn small" id="spReset" type="button">기본값</button></div>';
   var saveP = function(mut){ var all = splitPlans(), cur = Object.assign(JSON.parse(JSON.stringify(SPLIT_DEF)), all[splitSym]||{}); mut(cur); all[splitSym] = cur; lsSet("splitPlans", all); renderSplitModal(); };
@@ -15348,7 +15444,7 @@ async function renderCrashModal(){
   var chips = '<div class="cr-chips">'+syms.map(function(x){ return '<button type="button" data-cr="'+escAttr(x[0])+'" class="'+(x[0]===crashSym?"on":"")+'">'+escHtml(x[1])+'</button>'; }).join("")+'</div>';
   var bind = function(){ body.querySelectorAll("[data-cr]").forEach(function(b){ b.onclick = function(){ crashSym = b.getAttribute("data-cr"); renderCrashModal(); }; }); };
   if(!crashCache[crashSym]){ body.innerHTML = chips+'<div class="empty">'+escHtml(crashSym)+' 10년 가격을 불러오는 중…</div>'; bind();
-    try{ crashCache[crashSym] = await fetchYahooChartHistory(crashSym, "10y"); }catch(e){ body.innerHTML = chips+'<div class="empty">불러오지 못했어요 ('+escHtml(String(e.message||e))+')</div>'; bind(); return; } }
+    try{ crashCache[crashSym] = await fetchYahooChartHistory(crashSym, "10y"); }catch(e){ body.innerHTML = chips+'<div class="empty">지금은 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'+'</div>'; bind(); return; } }
   var pts = crashCache[crashSym], thr = crashThreshold(crashSym), eps = crashEpisodes(pts, thr);
   var ath = pts.reduce(function(m,p){ return p.v>m.v?p:m; }, pts[0]), last = pts[pts.length-1], cur = (last.v/ath.v-1)*100;
   var past = eps.filter(function(e){ return e.rec; }), deeper = past.filter(function(e){ return e.dd<=cur; }).length;
@@ -15399,6 +15495,7 @@ document.getElementById("tradeFilterType").addEventListener("click", function(e)
 });
 document.getElementById("tradeList").addEventListener("click", function(e){
   var btn = e.target.closest("[data-trade-del]"); if(!btn) return;
+  if(!confirm("이 거래를 지울까요?")) return;
   deleteTradeEntry(btn.getAttribute("data-trade-del"));
 });
 document.getElementById("tradeList").addEventListener("change", function(e){
@@ -15419,6 +15516,7 @@ document.getElementById("fxJournalSaveBtn").addEventListener("click", saveFxJour
 document.getElementById("fxJournalList").addEventListener("click", function(e){
   var btn = e.target.closest("button[data-fxjdel]");
   if(!btn) return;
+  if(!confirm("이 환전 기록을 지울까요?")) return;
   deleteFxJournalEntry(btn.getAttribute("data-fxjdel"));
 });
 document.addEventListener("keydown", function(e){
@@ -15507,86 +15605,66 @@ function clearQtyBuyOverrides(){
   refreshAfterHoldingEdit();
   toast("수량·매입단가 수동 입력값을 모두 초기화했습니다.");
 }
-// 포트폴리오 탭의 "종목 삭제" 모드: 누르면 종목명 옆에 체크박스가 나타나고,
-// 체크한 종목들을 "선택 삭제"로 한 번에 포트폴리오에서 뺄 수 있다(관심종목 자체는 그대로 남는다).
+// 포트폴리오 편집 줄(표 바로 위): 전체 선택 · 종목 추가 · (폰) 수량·단가.
+// 종목을 고르면 화면 아래에 "계좌 이동 · 삭제" 막대가 뜬다. 삭제해도 관심종목과 거래 기록은 남는다.
+function pfSelKeys(){ var on = {}; scopedHoldings(ui.selectedAccount).forEach(function(h){ on[multKey(h)] = 1; }); return Object.keys(ui.pfSel||{}).filter(function(k){ return ui.pfSel[k] && on[k]; }); }
 function renderPortfolioDeleteControls(){
   var el = document.getElementById("portfolioDeleteControls");
-  if(ui.deleteMode){
-    el.innerHTML = '<button class="btn small danger" id="confirmDeleteBtn">선택 삭제</button><button class="btn small ghost" id="cancelDeleteBtn">취소</button>';
-    document.getElementById("confirmDeleteBtn").addEventListener("click", function(){
-      var keys = Array.prototype.map.call(document.querySelectorAll("#portfolioBody .del-check:checked"), function(cb){ return cb.getAttribute("data-delkey"); });
-      if(keys.length){
-        ensurePortfolioKeysArray();
-        keys.forEach(function(k){ var idx=state.portfolioKeys.indexOf(k); if(idx>=0) state.portfolioKeys.splice(idx,1); });
-        lsSet("portfolioKeys", state.portfolioKeys);
-        syncPortfolioFromWatchlist();
-      }
-      ui.deleteMode = false;
-      renderPortfolioDeleteControls();
-      refreshAfterHoldingEdit();
-      renderWatchlistBody();
-      if(keys.length) toast(keys.length+"개 종목을 포트폴리오에서 삭제했습니다.");
-    });
-    document.getElementById("cancelDeleteBtn").addEventListener("click", function(){
-      ui.deleteMode = false;
-      renderPortfolioDeleteControls();
-      renderPortfolioBody();
-    });
-  } else if(ui.moveMode){
-    // "계좌 이동" 모드(사용자 요청) — 삭제 모드와 같은 체크박스를 그대로 쓰고, 옮겨갈 계좌만 고른다.
-    var targets = accounts();
-    el.innerHTML = '<span class="move-mode-label">체크한 종목 →</span><select id="moveTargetSel" class="move-target-sel">'+
-      targets.map(function(a){ return '<option value="'+escAttr(a)+'">'+escHtml(a)+'</option>'; }).join("")+
-      '</select><button class="btn small primary" id="confirmMoveBtn">이동</button><button class="btn small ghost" id="cancelMoveBtn">취소</button>';
-    document.getElementById("confirmMoveBtn").addEventListener("click", function(){
-      var target = document.getElementById("moveTargetSel").value;
-      var keys = Array.prototype.map.call(document.querySelectorAll("#portfolioBody .del-check:checked"), function(cb){ return cb.getAttribute("data-delkey"); });
-      if(!keys.length){ toast("옮길 종목을 먼저 체크하세요."); return; }
-      var moved = 0, skipped = [];
-      keys.forEach(function(k){
-        var w = state.manualWatchlist.find(function(x){ return multKey(x)===k; });
-        if(w && w.account===target) return; // 이미 그 계좌에 있는 종목은 조용히 건너뜀
-        if(moveHoldingToAccount(k, target)) moved++; else if(w) skipped.push(w.ticker||w.name);
-      });
-      state.watchlist = state.manualWatchlist.slice();
-      syncPortfolioFromWatchlist();
-      rebuildAssetGroupSnapshot();
-      ui.moveMode = false;
-      renderPortfolioDeleteControls();
-      renderAll();
-      if(skipped.length) toast((moved?moved+"개 이동 · ":"")+skipped.join(", ")+"은(는) \""+target+"\"에 이미 있어서 옮기지 않았어요.");
-      else if(moved) toast(moved+"개 종목을 \""+target+"\"(으)로 옮겼어요.");
-      else toast("옮길 종목이 없어요 (이미 그 계좌에 있어요).");
-    });
-    document.getElementById("cancelMoveBtn").addEventListener("click", function(){
-      ui.moveMode = false;
-      renderPortfolioDeleteControls();
-      renderPortfolioBody();
-    });
-  } else if(!ui.pfEdit){
-    el.innerHTML = "";   // 평소엔 버튼 없음(계좌 이동·삭제는 ✏️ 편집 안에서)
-  } else {
-    el.innerHTML = '<span class="pf-edit-label">편집 중</span>'+
-      '<button class="btn small" id="pfAddInEditBtn" type="button">＋ 종목 추가</button>'+
-      '<button class="btn small" id="moveModeBtn" type="button">↔ 계좌 이동</button>'+
-      '<button class="btn small danger-ghost" id="deleteModeBtn" type="button">🗑 종목 삭제</button>';
-    // [2026-12] 아래 '완료'는 뺌 — 맨 위 ✏️ 버튼이 편집 중엔 '✓ 완료'로 바뀌어서 같은 일을 함. 세 버튼이 한 줄에 딱 맞게
-    // [2026-12] '+ 추가'를 머리줄에서 빼고 편집 안으로(추가·이동·삭제를 한곳에). 기존 추가 창을 그대로 엶
-    document.getElementById("pfAddInEditBtn").addEventListener("click", function(){ document.getElementById("addHoldingBtn").click(); });
-    document.getElementById("moveModeBtn").addEventListener("click", function(){
-      if(accounts().length<2){ toast("옮길 다른 계좌가 없어요. 맨 위 \"총 평가금액\" 박스에서 계좌를 먼저 추가하세요."); return; }
-      if(!scopedHoldings(ui.selectedAccount).length){ toast("옮길 종목이 없어요."); return; }
-      ui.moveMode = true;
-      renderPortfolioDeleteControls();
-      renderPortfolioBody();
-    });
-    document.getElementById("deleteModeBtn").addEventListener("click", function(){
-      ui.deleteMode = true;
-      renderPortfolioDeleteControls();
-      renderPortfolioBody();
-    });
-  }
+  if(!ui.pfEdit){ el.innerHTML = ""; renderPfAct(); return; }
+  el.innerHTML = '<label class="pf-all"'+(ui.pfVals ? ' hidden' : '')+'><input type="checkbox" class="del-check" id="pfSelAll"><span>전체 선택</span></label><span class="pf-sp"></span>'+
+    '<button class="btn small pf-vals'+(ui.pfVals ? ' primary' : '')+'" id="pfValsBtn" type="button">'+(ui.pfVals ? '‹ 종목 고르기' : '수량·단가')+'</button>'+
+    '<button class="btn small" id="pfAddInEditBtn" type="button">＋ 종목 추가</button>';
+  document.getElementById("pfAddInEditBtn").addEventListener("click", function(){ document.getElementById("addHoldingBtn").click(); });
+  document.getElementById("pfValsBtn").addEventListener("click", function(){ ui.pfVals = !ui.pfVals; ui.pfSel = {}; renderPortfolioDeleteControls(); renderPortfolioBody(); });
+  document.getElementById("pfSelAll").addEventListener("change", function(){
+    var on = this.checked; ui.pfSel = {};
+    if(on) scopedHoldings(ui.selectedAccount).forEach(function(h){ ui.pfSel[multKey(h)] = 1; });
+    document.querySelectorAll("#portfolioBody .del-check").forEach(function(c){ c.checked = on; });
+    renderPfAct();
+  });
+  renderPfAct();
 }
+function renderPfAct(){
+  var bar = document.getElementById("pfActBar"), keys = ui.pfEdit ? pfSelKeys() : [], all = document.getElementById("pfSelAll"), tot = scopedHoldings(ui.selectedAccount).length;
+  if(all){ all.checked = tot>0 && keys.length===tot; all.indeterminate = keys.length>0 && keys.length<tot; }
+  bar.hidden = !keys.length; document.body.classList.toggle("pf-act-on", !!keys.length);
+  if(!keys.length){ bar.innerHTML = ""; return; }
+  var ac = accounts();
+  bar.innerHTML = '<b>'+keys.length+'개 선택</b><span class="pf-sp"></span>'+
+    (ac.length>1 ? '<select id="pfMoveSel" aria-label="계좌 이동"><option value="">계좌 이동</option>'+ac.map(function(a){ return '<option value="'+escAttr(a)+'">'+escHtml(a)+'</option>'; }).join("")+'</select>' : '')+
+    '<button class="btn small pf-del" id="pfDelBtn" type="button">삭제</button>';
+  var done = function(){ ui.pfSel = {}; renderPortfolioDeleteControls(); };
+  document.getElementById("pfDelBtn").addEventListener("click", function(){
+    if(!confirm("고른 "+keys.length+"개 종목을 포트폴리오에서 뺄까요?\n관심종목과 거래 기록은 그대로 남아요.")) return;
+    ensurePortfolioKeysArray();
+    state.portfolioKeys = state.portfolioKeys.filter(function(k){ return keys.indexOf(k)<0; });
+    lsSet("portfolioKeys", state.portfolioKeys);
+    syncPortfolioFromWatchlist(); done(); refreshAfterHoldingEdit(); renderWatchlistBody();
+    toast(keys.length+"개 종목을 포트폴리오에서 뺐어요.");
+  });
+  var mv = document.getElementById("pfMoveSel");
+  if(mv) mv.addEventListener("change", function(){
+    var target = mv.value; if(!target) return;
+    var moved = 0, skipped = [];
+    keys.forEach(function(k){
+      var w = state.manualWatchlist.find(function(x){ return multKey(x)===k; });
+      if(!w || w.account===target) return; // 이미 그 계좌에 있는 종목은 건너뜀
+      if(moveHoldingToAccount(k, target)) moved++; else skipped.push(w.ticker||w.name);
+    });
+    state.watchlist = state.manualWatchlist.slice();
+    syncPortfolioFromWatchlist(); rebuildAssetGroupSnapshot(); done(); renderAll();
+    if(skipped.length) toast((moved?moved+"개 이동 · ":"")+skipped.join(", ")+"은(는) \""+target+"\"에 이미 있어서 옮기지 않았어요.");
+    else toast(moved ? moved+"개 종목을 \""+target+"\"(으)로 옮겼어요." : "이미 그 계좌에 있어요.");
+  });
+}
+// 고르는 중: 폰은 줄 어디를 눌러도, 넓은 화면은 종목 칸을 누르면 체크된다
+document.getElementById("portfolioBody").addEventListener("click", function(e){
+  if(!this.classList.contains("pf-select")) return;
+  var tr = e.target.closest("tbody tr"), c = tr && tr.querySelector(".del-check"); if(!c) return;
+  if(!window.matchMedia("(max-width:760px)").matches && !e.target.closest(".del-check-wrap")) return;
+  e.stopPropagation(); if(e.target!==c){ e.preventDefault(); c.checked = !c.checked; }
+  ui.pfSel = ui.pfSel||{}; ui.pfSel[c.getAttribute("data-delkey")] = c.checked ? 1 : 0; renderPfAct();
+}, true);
 renderPortfolioDeleteControls();
 /* 설정 탭: 자주 안 쓰는 입력 카드는 제목만 보이게 접어 둔다(눌러서 펼침) */
 Array.prototype.forEach.call(document.querySelectorAll("#view-settings .card.set-card"), function(card){
@@ -16606,6 +16684,15 @@ async function logoutClean(a){
   try{ ["dataOwner","welcomeSkip"].forEach(function(k){ localStorage.removeItem(LS_PREFIX+k); }); }catch(e){}
   lsSet(ACCT_KEY, null); reloadFrozen("로그아웃했어요.");
 }
+// LIFE LAB 설정의 "로그아웃"은 여기로 와서 같은 순서(저장 확인 → 기기 비우기)로 처리하고 돌아간다
+if(location.hash==="#logout"){
+  history.replaceState(null, "", location.pathname);
+  setTimeout(async function(){
+    var a = acct(); if(!a) return;
+    if(!confirm("로그아웃할까요?\n\n이 기기에서는 INVEST LAB과 LIFE LAB 기록이 모두 지워져요. 다시 로그인하면 그대로 나와요.")){ history.back(); return; }
+    await logoutClean(a);
+  }, 1200);
+}
 // 설정 › 초기화: 이 계정의 기록만 비운다. 지우기 전 내용은 사본으로 남아 '되돌리기'로 살릴 수 있다.
 document.getElementById("resetAllBtn").addEventListener("click", async function(){
   var a = acct(), btn = this, now = syncCollect();
@@ -17201,7 +17288,7 @@ function tossFetchQuotes(){
 })();
 </script>
 
-<script>window.MI_SEL=".analysis-sub,.fxeff-row .l,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,.ck-box .ck-row > i";window.MI_INIT="#help-gu";
+<script>window.MI_SEL=".idx-chart-title,.analysis-sub,.fxeff-row .l,#summaryGrid .stat > .label,#summaryGrid .stat-total-label-row > span:first-child,h3,h4,.mcc-panel-title,.mcc-hero-label,.mktj-title,#backupHomeChip span,.set-row-title,.pcv-t,.mkt-head,.div-bars-title,.section-title,.help-goto,.pf-more-pop > button,.alloc-sub > span:first-child,.journal-title,#view-help td:first-child,#view-help li > b:first-child,#view-help .help-jump a";window.MI_ROW=".gu > summary > i,.bf-core > i,.chk-ico,.ck-box .ck-row > i";window.MI_INIT="#help-gu";
 /* ===== 단색 선 아이콘: 제목 앞 이모지를 탭 아이콘과 같은 선 아이콘으로 바꾼다 (포인트색) ===== */
 (function(){
   var P={
