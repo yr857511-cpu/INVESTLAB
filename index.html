@@ -2643,6 +2643,7 @@ tr.merge-child td.col-name .name-desc{color:var(--ink-2);}
 @media (max-width:760px){
   .mcc-panel-title-row .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 }
+@media (max-width:760px){ .mktj-row[aria-expanded="true"] .mktj-pills{display:none;} }   /* 펼치면 아래에 같은 내용이 있어요 */
 @media (max-width:380px){
   .mktj-pills{flex-wrap:nowrap !important;gap:6px !important;min-width:0;}
   .mktj-pill{font-size:11.5px;gap:4px;}
@@ -4020,7 +4021,8 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
   #fxJournalModal .journal-form-row:first-of-type,.journal-modal:has(#fxJournalTypeSelect) .journal-form-row{display:grid;grid-template-columns:1fr;gap:8px;}
   .dca-row:has(#dcaTo){display:grid;grid-template-columns:64px 1fr 1fr;} .dca-row:has(#dcaTo) select{width:100%;}
   .tsr-detail-head-actions{gap:6px;} .tsr-detail-head-actions .btn{padding:0 9px !important;font-size:12px !important;height:34px;}
-  .vh-toolbar{flex-wrap:nowrap !important;justify-content:space-between;padding-left:0 !important;padding-right:0 !important;} .vh-toolbar .seg button{padding:0 8px !important;} .vh-change:empty{display:none;}
+  .vh-toolbar{flex-wrap:wrap !important;justify-content:space-between;padding-left:0 !important;padding-right:0 !important;} .vh-toolbar .seg button{padding:0 8px !important;} .vh-change:empty{display:none;} .vh-change{flex:1 1 100%;font-size:12px;}
+  .journal-modal .journal-list{max-height:none !important;overflow:visible !important;}   /* 창 안에 또 스크롤이 생기지 않게 */
   #portfolioBody.pf-editing .cell-input.num{width:104px !important;}
   #view-portfolio .pf-list .namewrap,#view-sim .pf-list .namewrap{display:flex !important;align-items:center;gap:7px;min-width:0;} .pf-list .namewrap .ticker-badge{flex:none;}
   .pf-list .namewrap .name-desc,.wc-card .name-desc{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;max-width:none !important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25 !important;letter-spacing:-.02em;}
@@ -5705,6 +5707,7 @@ function dualCell(krwText, usdVal, bold, alignLeft){
 function dualCellUSDMain(usdVal, krwText){
   return '<div class="cell-dual"><span>'+(usdVal!=null?fmtUSD(usdVal,0):"-")+'</span><span class="sub-usd">'+krwText+'</span></div>';
 }
+function fmtQty(q){ return q==null||isNaN(q) ? "-" : Number(q).toLocaleString("en-US",{maximumFractionDigits:4}); }   // 주식 수: 끝에 붙는 0은 안 보이게
 function fmtNum(n,d){ if(n==null||isNaN(n)) return "-"; return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d}); }
 function fmtPct(n){ if(n==null||isNaN(n)) return "-"; return (n>0?"+":"")+n.toFixed(2)+"%"; }
 // BTC·ETH·원자재 차트 헤더의 "현재가 · 등락률 (기간)" 표시를 한곳에 모았다. 가격·등락률을
@@ -7259,7 +7262,7 @@ function dividendEvents(){
     if(!d) return;
     var q = held.qty[sym]||0, cur = held.cur[sym]||"USD";
     var money = function(n){ return cur==="USD" ? fmtUSD(n) : fmtNum(n,2); };
-    var perShare = d.rate!=null ? "주당 연 배당 "+money(d.rate)+(q>0 ? " × "+fmtNum(q,q%1?4:0)+"주 = 연 약 "+money(d.rate*q) : "")+" (세전, 분기 지급이면 1회 약 1/4)" : "주당 배당금 정보 없음";
+    var perShare = d.rate!=null ? "주당 연 배당 "+money(d.rate)+(q>0 ? " × "+fmtQty(q)+"주 = 연 약 "+money(d.rate*q) : "")+" (세전, 분기 지급이면 1회 약 1/4)" : "주당 배당금 정보 없음";
     [["ex","배당락일","이 날 전날까지 보유해야 배당을 받아요(미국 기준 배당락일 이전 매수)."],["pay","배당 지급일","배당금이 계좌로 들어오는 날이에요."]].forEach(function(k){
       var date = d[k[0]];
       if(!date || date<minStr) return;
@@ -9603,7 +9606,7 @@ function tickerBadgeHtml(h){
   var reset = '';   // 되돌리기(↺) 버튼은 사용자 요청으로 없앴다 — 색은 배지를 눌러 다시 고르면 된다
   return '<span class="ticker-badge-wrap"><span class="ticker-badge'+(badgeLabel.length>5?' tb-long':'')+'" data-ticker-color-key="'+escAttr(key)+'" style="background:'+color.bg+';color:'+color.text+'" title="눌러서 배지 색 바꾸기">'+escHtml(badgeLabel)+'</span>'+reset+'</span>';
 }
-function phoneName(n){ n = String(n||""); if(!window.matchMedia("(max-width:760px)").matches) return n; return n.replace(/\s*\([A-Z.\-]{1,6}\)/,"").replace(/\s+ETF$/i,"") || n; }
+function phoneName(n){ n = String(n||""); if(!window.matchMedia("(max-width:760px)").matches) return n; return n.replace(/\s*\([A-Z.\-]{1,6}\)/,"").replace(/\s+ETF$/i,"").replace(/\s+-\s+.*Common Stock$/i,"").replace(/,? (Corporation|Inc\.?|PBC)$/i,"") || n; }
 function nameCell(h, withExtras){
   var badge = tickerBadgeHtml(h);
   // title(사용자 요청) — 관심종목 표에서 종목명이 칸 폭에 잘려 말줄임(…)으로 보일 때, 마우스를
@@ -9736,9 +9739,9 @@ function midCellTd(key, h, c, editable){
     // 거래 내역이 있는 종목은 수량·매입단가가 거래에서 자동 계산되므로 직접 고치는 입력칸 대신
     // 눌러서 거래 내역을 여는 버튼으로 보여준다(여기서 숫자를 고치면 거래 기록과 어긋나기 때문).
     case "qty": return '<td class="num"'+lbl+'>'+(editable?
-      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="거래 내역에서 자동 계산된 값이에요. 눌러서 거래 내역 보기">'+fmtNum(c.qty, c.qty%1?4:0)+'</button>' :
+      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="거래 내역에서 자동 계산된 값이에요. 눌러서 거래 내역 보기">'+fmtQty(c.qty)+'</button>' :
       '<input class="cell-input num" style="width:70px;" data-qty="'+escAttr(multKey(h))+'" type="number" step="any" value="'+effQty(h)+'">') :
-      '<span class="mono">'+fmtNum(c.qty, c.qty%1?4:0)+'</span>')+'</td>';
+      '<span class="mono">'+fmtQty(c.qty)+'</span>')+'</td>';
     case "buy": return '<td class="num"'+lbl+'>'+(editable?
       (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="거래 내역에서 자동 계산된 평균단가에요. 눌러서 거래 내역 보기">'+(h.currency==="USD"?fmtUSD(c.buy):fmtNum(c.buy,2))+'</button>' :
       '<input class="cell-input num" style="width:78px;" data-buy="'+escAttr(multKey(h))+'" type="number" step="any" value="'+effBuy(h)+'">') :
@@ -12016,11 +12019,11 @@ function updateTradeFormUi(){
     var q0 = effQty(h), a0 = effBuy(h);
     if(f.type==="buy"){
       var q1 = q0+f.qty;
-      parts.push("매수 후 "+fmtNum(q1, q1%1?4:0)+"주 · 평단 "+journalPriceFmt((q0*a0+gross+(f.fee||0))/q1, cur));
+      parts.push("매수 후 "+fmtQty(q1)+"주 · 평단 "+journalPriceFmt((q0*a0+gross+(f.fee||0))/q1, cur));
     } else {
       var rl = (f.price-a0)*f.qty-(f.fee||0);
       parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+journalPriceFmt(rl,cur)+'</span>');
-      if(f.qty > q0+1e-9) parts.push('<span class="neg">보유 '+fmtNum(q0, q0%1?4:0)+'주보다 많아요</span>');
+      if(f.qty > q0+1e-9) parts.push('<span class="neg">보유 '+fmtQty(q0)+'주보다 많아요</span>');
     }
   }
   hintEl.innerHTML = parts.length ? parts.join(" · ") : "&nbsp;";
@@ -12137,13 +12140,13 @@ function tradeEntryHtml(row){
   if(t.type==="div"){
     body = "배당금 "+journalPriceFmt(t.amount,cur)+(isUsd ? " ("+fmtKRW(t.amount*tradeFx(t))+")" : "");
   } else {
-    body = fmtNum(t.qty, t.qty%1?4:0)+"주 × "+journalPriceFmt(t.price,cur)+" = "+journalPriceFmt(t.qty*t.price,cur)+
+    body = fmtQty(t.qty)+"주 × "+journalPriceFmt(t.price,cur)+" = "+journalPriceFmt(t.qty*t.price,cur)+
       (t.fee ? " · 수수료 "+journalPriceFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
     if(t.type==="sell"){
       extra += '<div class="journal-entry-perf">실현손익 <span class="'+pctClass(row.realizedLocal)+'">'+journalPriceFmt(row.realizedLocal,cur)+
         (isUsd ? " ("+fmtKRW(row.realizedKRW)+")" : "")+'</span></div>';
     }
-    extra += '<div class="journal-entry-trade">거래 후 '+fmtNum(row.qtyAfter, row.qtyAfter%1?4:0)+'주 · 평단 '+journalPriceFmt(row.avgAfter,cur)+'</div>';
+    extra += '<div class="journal-entry-trade">거래 후 '+fmtQty(row.qtyAfter)+'주 · 평단 '+journalPriceFmt(row.avgAfter,cur)+'</div>';
   }
   return '<div class="journal-entry"><div class="journal-entry-head">'+head+'</div>'+
     '<div class="journal-entry-body" style="font-family:var(--font-mono);">'+body+'</div>'+extra+
@@ -12971,7 +12974,7 @@ function fxmCount(el, ms){
     if(m.indexOf(",")>=0){ var p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); s = p.join("."); } return s; }); };
   (function step(now){
     if(el.__fxmTok!==tok) return;
-    var p = Math.min(1, (now-t0)/dur), k = 1-Math.pow(1-p, 3);
+    var p = Math.max(0, Math.min(1, (now-t0)/dur)), k = 1-Math.pow(1-p, 3);
     nodes.forEach(function(o){ if(o.n.isConnected) o.n.nodeValue = p<1 ? fmt(o.t, k) : o.t; });
     if(p<1) requestAnimationFrame(step);
   })(t0);
@@ -15197,7 +15200,7 @@ function buildAskAiText(){
     .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
   if(tr.length){
     L.push("[최근 30일 매매 "+tr.length+"건]");
-    tr.slice(0,15).forEach(function(t){ L.push("- "+t.date+" "+(t.type==="buy"?"매수":"매도")+" "+t.sym+" "+fmtNum(t.qty,4)+"주"+(hide ? "" : " @ "+fmtNum(t.price,2))); });
+    tr.slice(0,15).forEach(function(t){ L.push("- "+t.date+" "+(t.type==="buy"?"매수":"매도")+" "+t.sym+" "+fmtQty(t.qty)+"주"+(hide ? "" : " @ "+fmtNum(t.price,2))); });
     if(tr.length>15) L.push("- 외 "+(tr.length-15)+"건");
   }
   var flagged = res.items.filter(function(it){ return it.ico==="⚖️" || it.ico==="💵" || it.ico==="📉"; });
