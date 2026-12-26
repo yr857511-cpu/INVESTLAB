@@ -5270,11 +5270,12 @@ function lsGet(key, fallback){ try{ var v = localStorage.getItem(LS_PREFIX+key);
 // 거의 동시에 여러 lsSet이 실패하는 경우(저장소 자체가 막힌 상태) 토스트가 수십 번 겹쳐
 // 뜨지 않도록 최근에 이미 띄웠으면 짧게(4초) 건너뛴다.
 var lsSetLastFailToast = 0;
+var lsSeen = {};      // 이 탭이 마지막으로 읽거나 쓴 값. 저장된 값이 이것과 다르면 다른 탭이 바꾼 것이다(pullOtherTab)
 var lsFrozen = false; // 계정을 바꾸고 새로고침하기 직전: 화면에 남은 옛 기록이 다시 저장되지 않게
 function lsSet(key, val){
   if(lsFrozen) return;
   try{ if(typeof syncMarkDirty==="function" && typeof BACKUP_KEYS!=="undefined" && BACKUP_KEYS.indexOf(key)>=0) syncMarkDirty(); }catch(e){}
-  try{ localStorage.setItem(LS_PREFIX+key, JSON.stringify(val)); }
+  try{ var raw = JSON.stringify(val); localStorage.setItem(LS_PREFIX+key, raw); lsSeen[key] = raw; }
   catch(e){
     console.error("lsSet 저장 실패:", key, e);
     var now = Date.now();
@@ -5375,6 +5376,7 @@ var state = {
   lastUpdated: lsGet("lastUpdated", null),
   yearAgo: lsGet("yearAgo", {}),   // "시장 시세" 패널의 "1년 대비" 계산용 — key(sp500/nasdaq/dow/vix/russell2000/soxx/usdkrw/btc) -> {value, fetchedAt}. 1년 전 가격은 하루 안엔 안 바뀌는 값이라 매 새로고침마다 다시 조회하지 않고 하루 정도 캐시해서 재사용한다.
 };
+Object.keys(state).forEach(function(k){ try{ lsSeen[k] = localStorage.getItem(LS_PREFIX+k); }catch(e){} });
 
 // STEP 시나리오 프리셋 — 실제 있었던 최근 미국 증시 흐름(월별 등락률 12개월치)을 그대로 옮겨
 // 담은 "역사적 패턴" 프리셋들. 지어낸 숫자가 아니라 S&P 500 월간 수익률 실측치(가격 기준)를
@@ -16518,6 +16520,29 @@ function wipeLocal(){
 function reloadFrozen(msg){ syncApplying = true; lsFrozen = true; toast(msg); setTimeout(function(){ location.reload(); }, 700); }
 // 다른 탭에서 계정을 바꿨으면 이 탭의 옛 기록을 버리고 새로 연다
 window.addEventListener("storage", function(e){ if((e.key===LS_PREFIX+"dataOwner" || e.key===null) && !lsFrozen && lsGet("dataOwner",null)!==dataOwner){ lsFrozen = true; syncApplying = true; location.reload(); } });
+// 탭을 두 개 열어 두면 나중에 저장한 탭이 옛 목록으로 덮어써서 먼저 저장한 거래가 사라졌다.
+// 다른 탭이 저장하면 그 내용을 바로 가져와서, 늘 최신 기록 위에 저장되게 한다. (저장은 하지 않으므로 탭끼리 서로 부르지 않는다)
+var pullTimer = null;
+function pullOtherTab(){
+  clearTimeout(pullTimer); pullTimer = null;
+  if(lsFrozen || syncApplying) return;
+  var changed = false, gone = false;
+  syncKeys().forEach(function(k){
+    if(k==="investedOverride" || BACKUP_KEYS_FROM_STORAGE.hasOwnProperty(k) || !state.hasOwnProperty(k)) return;
+    var raw; try{ raw = localStorage.getItem(LS_PREFIX+k); }catch(e){ return; }
+    if(raw===lsSeen[k] || (raw==null && lsSeen[k]==null)) return;
+    if(raw==null){ gone = true; return; }
+    try{ state[k] = JSON.parse(raw); lsSeen[k] = raw; changed = true; }catch(e){}
+  });
+  if(gone){ lsFrozen = true; syncApplying = true; location.reload(); return; }   // 다른 탭에서 초기화함
+  if(!changed) return;
+  state.watchlist = state.manualWatchlist.slice(); state.usingSample = state.watchlist.length===0;
+  syncPortfolioFromWatchlist(); renderAll();
+  if(!document.getElementById("tradesOverlay").hidden){ populateTradeSelects(); updateTradeFormUi(); renderTradeList(); }
+}
+window.addEventListener("storage", function(e){ if(e.key && e.key.indexOf(LS_PREFIX)===0 && syncKeys().indexOf(e.key.slice(LS_PREFIX.length))>=0 && !pullTimer) pullTimer = setTimeout(pullOtherTab, 50); });
+["focus","pageshow"].forEach(function(n){ window.addEventListener(n, pullOtherTab); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) pullOtherTab(); });
 function syncKeys(){ return (typeof BACKUP_KEYS!=="undefined" ? BACKUP_KEYS : []); }
 function apiBase(){ return String(state.quoteBackendUrl||"").replace(/\/+$/,""); }
 async function api(method, path, body){
@@ -17100,6 +17125,20 @@ function tossParseRows(lines){
   });
   return rows;
 }
+// 여러 파일의 기간이 겹치면 같은 거래가 두 번 들어온다. 파일마다 같은 줄이 몇 번 나오는지 세어 가장 많은 횟수만 남긴다.
+// (같은 날 똑같이 두 번 산 진짜 거래는 한 파일 안에 두 번 나오므로 그대로 남는다)
+function tossMergeSets(sets){
+  var kept = {}, out = [];
+  sets.forEach(function(rows){
+    var seen = {};
+    rows.forEach(function(r){
+      var k = JSON.stringify([r.date, r.kind, r.isin||r.name||"", r.fx, r.toks, r.usd]);
+      seen[k] = (seen[k]||0)+1;
+      if(seen[k] > (kept[k]||0)){ kept[k] = seen[k]; out.push(r); }
+    });
+  });
+  return out;
+}
 // 행 → 새 거래·환전 기록(기존 기록과 합칠 준비까지)
 function tossBuild(rows){
   var occ = {}, nm = {}, ev = [], fxr = [];
@@ -17192,7 +17231,7 @@ function tossImportFiles(files){
     var sets = all.map(function(lines){ return tossParseRows(lines); }).filter(function(r){ return r.length; });
     if(!sets.length){ toast("토스증권 거래내역서에서 달러 거래를 찾지 못했어요."); return; }
     sets.sort(function(a,b){ return a[0].date<b[0].date?-1:1; });
-    var rows = [].concat.apply([], sets), b = tossBuild(rows);
+    var rows = tossMergeSets(sets), b = tossBuild(rows);
     var isins = {}; b.ev.forEach(function(e){ if(e.isin) isins[e.isin] = 1; });
     toast("종목코드로 종목 찾는 중…");
     return tossResolveIsins(Object.keys(isins)).then(function(map){ b.map = map;
