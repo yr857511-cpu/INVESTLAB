@@ -12533,11 +12533,9 @@ function renderHomeSnapshot(){
     mccSnapItem("mccSnapRussell2000","러셀 2000", rl&&rl.level!=null?fmtNum(rl.level,2):"불러오는 중", rl&&rl.chg!=null?('<span class="'+pctClass(rl.chg)+'">'+fmtPct(rl.chg)+'</span>'):"", rl&&rl.chg!=null?pctClass(rl.chg):"", yearAgoChgHtml("russell2000", rl&&rl.level, 2, ""), {chart:"russell2000"}) +
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
     mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"}) +
-    '<div class="q-gap"></div>' +
     mccSnapItem("mccSnapBtc","BTC", btc&&btc.usd!=null?fmtUSD(btc.usd,0):"불러오는 중", btc&&btc.chg24h!=null?('<span class="'+pctClass(btc.chg24h)+'">'+fmtPct(btc.chg24h)+'</span>'):"", btc&&btc.chg24h!=null?pctClass(btc.chg24h):"", yearAgoChgHtml("btc", btc&&btc.usd, 0, "$"), {tab:"crypto"}) +
     mccSnapItem("mccEconGold","금", goldValue, dayChgHtml(gold&&gold.chg), pctClass(gold&&gold.chg), goldYoy, {tab:"commodities"}) +
     mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
-    '<div class="q-gap"></div>' +
     mccSnapItem("mccEconT2","미국채 2년물", t2Value, dayChgHtml(t2&&t2.chg), pctClass(t2&&t2.chg), t2Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconT10","미국채 10년물", t10Value, dayChgHtml(t10&&t10.chg), pctClass(t10&&t10.chg), t10Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconFed","미 기준금리", usValue, "", "", (us?'<div class="mcc-snap-yoy">'+(+us.asOf.slice(5,7))+"월 "+(+us.asOf.slice(8,10))+'일<span class="amt2"> 기준</span></div>':""), {tab:"rates"});
@@ -17618,10 +17616,16 @@ function tossFetchQuotes(){
 .wc-spark .sp-dot,.cmd-tile .sp .sp-dot{display:block;position:absolute;right:-3px;width:6px;height:6px;margin-top:-3px;border-radius:50%;}
 </style>
 <style>
-.home-quotes .q-gap{height:7px;background:var(--head-bg);border-bottom:1px solid var(--line);}
+/* 이름 줄 바탕은 다른 박스처럼 없앤다 */
+.home-quotes .q-head{background:none;}
 /* 묶음마다 색 하나: 주식 보라 · 코인과 원자재 주황 · 금리 파랑 */
 .q-ic.st,.q-ic.vo{--ic:var(--accent);} .q-ic.co,.q-ic.cm{--ic:#f0a020;} .q-ic.ra{--ic:#4f9cf0;}
 [data-theme="light"] .q-ic.co,[data-theme="light"] .q-ic.cm{--ic:#b86e00;} [data-theme="light"] .q-ic.ra{--ic:#1f6fd0;}
+</style>
+<style>
+/* 비율 이름표 높이 맞춤("ETF"만 살짝 떠 있던 것) */
+#mccAllocWrap .mcc-alloc-legend{display:flex;flex-wrap:wrap;align-items:center;}
+#mccAllocWrap .mcc-alloc-legend>*{margin-top:0 !important;margin-bottom:0 !important;transform:none !important;position:static;line-height:20px;}
 </style>
 </body>
 </html>
