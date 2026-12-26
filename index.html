@@ -17627,5 +17627,20 @@ function tossFetchQuotes(){
 #mccAllocWrap .mcc-alloc-legend{display:flex;flex-wrap:wrap;align-items:center;}
 #mccAllocWrap .mcc-alloc-legend>*{margin-top:0 !important;margin-bottom:0 !important;transform:none !important;position:static;line-height:20px;}
 </style>
+<style>
+/* 박스 명암 통일: 홈의 박스도 다른 탭의 박스(.card)와 같은 바탕·테두리·제목 줄. 폰에는 있던 규칙을 PC에도 */
+.mcc-panel{background:var(--card-bg);border-color:var(--card-border);box-shadow:var(--card-shadow);}
+#calDayList{background:var(--card-bg);border-color:var(--card-border);}
+.mktj{background:linear-gradient(100deg, var(--tA), var(--tB)), var(--card-bg);border-color:var(--card-border);border-radius:var(--radius-card);}
+.cmd-tile{border-radius:var(--radius-card);}
+@media (min-width:1001px){
+  .mcc-panel{padding:0 16px 16px !important;overflow:hidden;}
+  .mcc-panel:not(:has(> .mcc-panel-title-row)){padding-top:16px !important;}
+  .mcc-panel > .mcc-panel-title-row{margin:0 -16px 12px !important;min-height:46px;box-sizing:border-box;padding:7px 16px !important;align-items:center !important;border-bottom:1px solid var(--card-border);background:var(--head-bg);}
+  #fxEffPanel.fxeff-panel .mcc-panel-title-row{flex-wrap:nowrap !important;} #fxEffPanel.fxeff-panel .mcc-panel-title-row .meta{flex:0 1 auto;order:0;}
+  .home-quotes.mcc-panel{padding-bottom:0 !important;} .home-quotes.mcc-panel > .mcc-panel-title-row{margin-bottom:0 !important;}
+  .home-quotes .mcc-snapshot{margin:0 -16px;} .q-head,.home-quotes .mcc-snap-item{padding-left:16px;padding-right:16px;}
+}
+</style>
 </body>
 </html>
