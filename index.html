@@ -17672,7 +17672,14 @@ function tossFetchQuotes(){
 </style>
 <style>
 /* 배율 맞춤: 포트폴리오 윗줄: 트리맵은 넓게, 공포·탐욕은 좁게 */
-@media (min-width:1181px){ .workspace-grid-top{grid-template-columns:minmax(0,1.55fr) minmax(0,.65fr) minmax(0,1fr);gap:12px;} }
+@media (min-width:1181px){ .workspace-grid-top{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.65fr);gap:12px;} }
+/* 순서: 트리맵, 분석(내 자산), 공포·탐욕(시장). 폰의 넘겨 보는 박스도 같은 순서 */
+.workspace-grid-top #analysisCardBox,.ins-swipe #analysisCardBox{order:1;} .workspace-grid-top #marketCardBox,.ins-swipe #marketCardBox{order:2;}
+/* 태블릿·좁은 창: 한 줄에 다 안 들어가므로 총 평가금액 한 줄, 나머지 한 줄 */
+@media (min-width:761px) and (max-width:1279px){ .sx-box{flex-wrap:wrap;} .sx-c{flex:1 1 0;min-height:44px;} .sx-t{flex:1 0 100%;min-height:52px;} .sx-c+.sx-c{border-top:1px solid var(--line);} .sx-t+.sx-c{border-left:0;} .sx-t .sx-r{flex:1;} .sx-c:not(.sx-t){justify-content:space-between;} }
+@media (max-width:380px){ .sx-t .sx-v{font-size:19px !important;} .sx-t .stat-delta{font-size:11px;padding-left:6px;padding-right:6px;} }
+/* 자산 배분 제목: 위쪽 여백만 커서 아래로 처지던 것을 가운데로 */
+#analysisCardBox #allocPage .alloc-sub{padding-top:0 !important;padding-bottom:0 !important;min-height:44px;} #allocPage #allocSeg{margin-top:0 !important;}
 </style>
 </body>
 </html>
