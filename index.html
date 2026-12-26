@@ -12446,7 +12446,7 @@ function sparkPump(){
   }
 }
 var HOME_SPARK_PTS = {};
-// 시세 표 이름 앞 작은 표시(직접 그린 단순한 모양, 회사 로고 아님). 색은 종류별: 주식 보라 · 코인 주황 · 금리 파랑 · 원자재 노랑 · 변동성 회색
+// 시세 표 이름 앞 작은 표시(직접 그린 단순한 모양, 회사 로고 아님). 색은 모두 하나로
 var SNAP_ICON = (function(){
   var t = function(k, x){ return '<i class="q-ic '+k+'" aria-hidden="true">'+x+'</i>'; };
   var g = function(k, p){ return t(k, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'); };
@@ -12526,17 +12526,20 @@ function renderHomeSnapshot(){
   var oilYoy = histYearAgoHtml(lastCommoditiesData.oilHistory, 2, "$");
   var goldYoy = histYearAgoHtml(lastCommoditiesData.goldHistory, 2, "$");
   el.innerHTML = '<div class="q-head"><span>이름</span><span>1개월</span><span>지금</span><span>오늘</span><span>1년</span></div>' +
+    // 같은 종류끼리: 주식(VIX 포함) / 코인·원자재 / 금리. 기준금리는 맨 아래
     mccSnapItem("mccSnapSp500","S&P 500", sp&&sp.level!=null?fmtNum(sp.level,2):"불러오는 중", sp&&sp.chg!=null?('<span class="'+pctClass(sp.chg)+'">'+fmtPct(sp.chg)+'</span>'):"", sp&&sp.chg!=null?pctClass(sp.chg):"", yearAgoChgHtml("sp500", sp&&sp.level, 2, ""), {chart:"sp500"}) +
     mccSnapItem("mccSnapNasdaq","나스닥", nd&&nd.level!=null?fmtNum(nd.level,2):"불러오는 중", nd&&nd.chg!=null?('<span class="'+pctClass(nd.chg)+'">'+fmtPct(nd.chg)+'</span>'):"", nd&&nd.chg!=null?pctClass(nd.chg):"", yearAgoChgHtml("nasdaq", nd&&nd.level, 2, ""), {chart:"nasdaq"}) +
     mccSnapItem("mccSnapDow","다우", dj&&dj.level!=null?fmtNum(dj.level,2):"불러오는 중", dj&&dj.chg!=null?('<span class="'+pctClass(dj.chg)+'">'+fmtPct(dj.chg)+'</span>'):"", dj&&dj.chg!=null?pctClass(dj.chg):"", yearAgoChgHtml("dow", dj&&dj.level, 2, ""), {chart:"dow"}) +
     mccSnapItem("mccSnapRussell2000","러셀 2000", rl&&rl.level!=null?fmtNum(rl.level,2):"불러오는 중", rl&&rl.chg!=null?('<span class="'+pctClass(rl.chg)+'">'+fmtPct(rl.chg)+'</span>'):"", rl&&rl.chg!=null?pctClass(rl.chg):"", yearAgoChgHtml("russell2000", rl&&rl.level, 2, ""), {chart:"russell2000"}) +
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
+    mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"}) +
+    '<div class="q-gap"></div>' +
     mccSnapItem("mccSnapBtc","BTC", btc&&btc.usd!=null?fmtUSD(btc.usd,0):"불러오는 중", btc&&btc.chg24h!=null?('<span class="'+pctClass(btc.chg24h)+'">'+fmtPct(btc.chg24h)+'</span>'):"", btc&&btc.chg24h!=null?pctClass(btc.chg24h):"", yearAgoChgHtml("btc", btc&&btc.usd, 0, "$"), {tab:"crypto"}) +
+    mccSnapItem("mccEconGold","금", goldValue, dayChgHtml(gold&&gold.chg), pctClass(gold&&gold.chg), goldYoy, {tab:"commodities"}) +
+    mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
+    '<div class="q-gap"></div>' +
     mccSnapItem("mccEconT2","미국채 2년물", t2Value, dayChgHtml(t2&&t2.chg), pctClass(t2&&t2.chg), t2Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconT10","미국채 10년물", t10Value, dayChgHtml(t10&&t10.chg), pctClass(t10&&t10.chg), t10Yoy, {tab:"rates"}) +
-    mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
-    mccSnapItem("mccEconGold","금", goldValue, dayChgHtml(gold&&gold.chg), pctClass(gold&&gold.chg), goldYoy, {tab:"commodities"}) +
-    mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"}) +
     mccSnapItem("mccEconFed","미 기준금리", usValue, "", "", (us?'<div class="mcc-snap-yoy">'+(+us.asOf.slice(5,7))+"월 "+(+us.asOf.slice(8,10))+'일<span class="amt2"> 기준</span></div>':""), {tab:"rates"});
   // 다른 탭·요약칸과 같은 값이라도 화면 위치가 다르므로 "home:" 접두 캐시 키로 분리해
   // 서로의 반짝임(flash) 판정에 영향을 주지 않게 한다(기존 flashOnValueChange 재사용).
@@ -17587,7 +17590,7 @@ function tossFetchQuotes(){
 .home-quotes .mcc-snap-label{display:flex;align-items:center;gap:9px;}
 .q-ic{flex:none;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 10px/1 var(--font-sans);letter-spacing:-.04em;color:var(--ic);background:color-mix(in srgb,var(--ic) 17%,transparent);}
 .q-ic svg{width:15px;height:15px;} .q-ic.co{font-size:14px;}
-.q-ic.st{--ic:var(--accent);} .q-ic.co{--ic:#f59e0b;} .q-ic.ra{--ic:#4f9cf0;} .q-ic.cm{--ic:#d9a520;} .q-ic.vo{--ic:var(--ink-2);}
+.q-ic{--ic:var(--accent);}
 @media (min-width:761px){.q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1.5fr) minmax(0,1.45fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.85fr) !important;}}
 @media (min-width:1001px) and (max-width:1240px){.q-head,.home-quotes .mcc-snap-item{grid-template-columns:114px minmax(0,1fr) 80px 58px 57px !important;column-gap:8px;}}
 @media (max-width:760px){.home-quotes .mcc-snap-label{gap:7px;} .q-ic{width:22px;height:22px;} .q-head,.home-quotes .mcc-snap-item{grid-template-columns:110px minmax(0,1fr) 80px 60px !important;column-gap:7px;} .home-quotes .mcc-snap-value{font-size:13.5px !important;} .home-quotes .mcc-snap-chg>span{min-width:60px;}}
@@ -17613,6 +17616,12 @@ function tossFetchQuotes(){
 :is(.wc-card,.cmd-tile):is(.pos,.neg) .sp-line{stroke:var(--c) !important;}
 :is(.wc-card,.cmd-tile):is(.pos,.neg) .sp-dot{background:var(--c) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);}
 .wc-spark .sp-dot,.cmd-tile .sp .sp-dot{display:block;position:absolute;right:-3px;width:6px;height:6px;margin-top:-3px;border-radius:50%;}
+</style>
+<style>
+.home-quotes .q-gap{height:7px;background:var(--head-bg);border-bottom:1px solid var(--line);}
+/* 묶음마다 색 하나: 주식 보라 · 코인과 원자재 주황 · 금리 파랑 */
+.q-ic.st,.q-ic.vo{--ic:var(--accent);} .q-ic.co,.q-ic.cm{--ic:#f0a020;} .q-ic.ra{--ic:#4f9cf0;}
+[data-theme="light"] .q-ic.co,[data-theme="light"] .q-ic.cm{--ic:#b86e00;} [data-theme="light"] .q-ic.ra{--ic:#1f6fd0;}
 </style>
 </body>
 </html>
