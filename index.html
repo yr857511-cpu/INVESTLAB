@@ -152,7 +152,7 @@ html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--fon
 .mono{font-family:var(--font-mono);}
 /* 좌측 세로 사이드바를 없애면서 화면 가로 폭이 그만큼(약 240px) 더 남게 됐다 — 그 여유를
    상단 탭이 아니라 아래 콘텐츠(카드·차트 그리드 등, 모든 탭 공통)에 쓰도록 wrap 폭을 넓혔다. */
-.wrap{max-width:1800px;margin:0 auto;padding:0 20px 48px;}
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px 48px;}
 a{color:inherit;}
 
 /* ===== top-fixed shell: topnav(로고+탭+연결상태+USD/KRW·검색) 한 줄 + main(content) =====
@@ -10555,16 +10555,7 @@ function renderPositionTreemap(){
     }
   }
   var w = el.clientWidth||900, h = el.clientHeight||300; // 크기를 먼저 재고 비움(비운 뒤 재면 화면 계산을 한 번 더 함)
-  // 실제 박스가 매우 넓고 낮으면(가로:세로가 3:1 가까이) squarify가 매번 폭 전체를 차지하는
-  // 얇은 가로 밴드만 만들어 "가로로 긴" 느낌을 준다. 실제 렌더링 폭·높이(w,h)는 그대로 두고
-  // 배치 "계산"만 훨씬 더 세로로 긴 가상의 상자(w × vH, h의 K배)에서 수행한 뒤 그 결과의 y·h를
-  // 같은 비율(yScale=1/K)로 눌러서 실제 높이에 맞춘다 — 값·개수는 그대로인데 배치만 가로 밴드 대신
-  // 세로 열/2차원 모자이크에 더 가까워지고, 빈 공간은 생기지 않는다(전 타일에 같은 배율이라 면적
-  // 비율도 보존됨). K=3.2는 실제 보유 종목 데이터로 여러 케이스를 직접 시뮬레이션해서 고른 값.
-  var K = (w/h) > 2 ? 3.2 : (w/h) > 1.4 ? 1.8 : 1;   // 넓고 낮은 PC 박스만 세로로 늘려 계산, 폰처럼 정사각에 가까우면 그대로
-  var vH = h*K, yScale = 1/K;
-  var rects = squarifyLayout(items, w, vH);
-  rects.forEach(function(r){ r.y *= yScale; r.h *= yScale; });
+  var rects = squarifyLayout(items, w, h);
   var total = items.reduce(function(s,it){ return s+it.value; },0) || 1;
   el.innerHTML = rects.map(function(r){
     var it = r.item, hh = it.h;
@@ -10576,8 +10567,9 @@ function renderPositionTreemap(){
     var availW = Math.max(4, r.w-12);
     var tickPx = Math.max(10, Math.min(30, Math.min(r.h*0.34, (availW/Math.max(2,tickTxt.length))*1.3)));
     var pctPx = Math.max(9, Math.min(15, tickPx*0.46));
+    pctPx = Math.min(pctPx, (r.w-8)/(fmtPct(it.pnlPct).length*0.62)); // 좁은 칸에서도 잘리지 않게
     var showTick = r.w>24 && r.h>13;
-    var showPct = showTick && r.w>44 && r.h>(tickPx+pctPx+10);
+    var showPct = showTick && pctPx>=8.5 && r.h>(tickPx+pctPx+10);
     var tileColor = tmapTileColor(it.pnlPct);
     var label = showTick ? ('<div class="tmap-tick" style="font-size:'+tickPx.toFixed(1)+'px;color:'+tileColor.text+';">'+escHtml(tickTxt)+'</div>'+(showPct?'<div class="tmap-pct" style="font-size:'+pctPx.toFixed(1)+'px;color:'+tileColor.text+';">'+fmtPct(it.pnlPct)+'</div>':'')) : "";
     return '<div class="tmap-tile'+(it.etc?' tmap-etc':'')+'" data-tmap-key="'+escAttr(it.key)+'" style="left:'+r.x.toFixed(1)+'px;top:'+r.y.toFixed(1)+'px;width:'+Math.max(0,r.w).toFixed(1)+'px;height:'+Math.max(0,r.h).toFixed(1)+'px;background:'+tileColor.bg+';">'+label+'</div>';
@@ -17679,33 +17671,8 @@ function tossFetchQuotes(){
 @media(max-width:760px){ .sx-box{display:block;} .sx-c{justify-content:space-between;padding:0 14px;min-height:44px;} .sx-t{min-height:0;padding:12px 14px;display:block;} .sx-t .sx-l{justify-content:space-between;margin-bottom:6px;} .sx-t .sx-r{justify-content:space-between;} .sx-c+.sx-c{border-left:0;border-top:1px solid var(--line);} .sx-t .sx-v{font-size:22px !important;} .sx-t .stat-delta{font-size:11.5px;padding:3px 7px;} .sx-v{font-size:16px;} }
 </style>
 <style>
-/* 넓은 화면(1500px부터): 가로로 길게 퍼지지 않게 왼쪽은 표, 오른쪽은 한눈에 보는 박스들 */
-#simResultCard{display:none;}
-@media (min-width:1500px){
-  #view-portfolio.active{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto auto 1fr;column-gap:12px;align-items:start;}
-  #view-portfolio>*{grid-column:1;min-width:0;}
-  #view-portfolio>.workspace-grid-top{grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;gap:12px;margin:0;}
-  #view-portfolio .treemap-card{order:1;height:390px;} #view-portfolio #analysisCardBox{order:2;height:350px;}
-  #view-portfolio #marketCardBox{order:3;height:auto;flex-direction:row;} #marketCardBox>.insight-page{flex:1 1 0;min-width:0;min-height:176px;display:flex;flex-direction:column;} #marketCardBox>.insight-page+.insight-page{border-left:1px solid var(--line);} #marketCardBox .mkt-content{flex:1;}
-  #view-portfolio>.ws-main-full>.mainbox{margin-bottom:12px;}
-  #view-sim.active{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:12px;align-items:start;}
-  #view-sim>*{grid-column:1;min-width:0;} #view-sim>.card:first-child{grid-column:1/-1;margin-bottom:12px;}
-  #simResultCard{display:block;grid-column:2 !important;grid-row:2;margin:0;}
-  #simResultCard .sim-result{display:block;margin:0;padding:0;}
-  #simResultCard .sr-cell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:none;border:0;border-radius:0;padding:13px 16px;}
-  #simResultCard .sr-cell+.sr-cell{border-top:1px solid var(--line);}
-  #simResultCard .sr-label{font-size:13.5px;color:var(--ink);font-weight:600;margin:0;} #simResultCard .sr-val{font-size:18px;text-align:right;margin:0;} #simResultCard .sr-sub{grid-column:1/-1;text-align:right;margin:0;font-size:12.5px;}
-}
+/* 배율 맞춤: 포트폴리오 윗줄 세 박스를 똑같은 폭으로 */
+@media (min-width:1181px){ .workspace-grid-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;} }
 </style>
-<script>
-/* 넓은 화면에서는 시뮬레이션 결과 4칸을 표 오른쪽 박스로 옮기고, 좁아지면 그래프 아래 제자리로 */
-(function(){
-  var row = document.getElementById("simResultRow"), home = row && row.parentNode, view = document.getElementById("view-sim"); if(!row || !view) return;
-  var card = document.createElement("div"); card.className = "card"; card.id = "simResultCard"; card.innerHTML = '<div class="card-head"><h3>🧾 결과</h3></div>';
-  home.after(card);
-  var m = window.matchMedia("(min-width:1500px)"), put = function(){ (m.matches ? card : home).appendChild(row); };
-  put(); m.addEventListener("change", put);
-})();
-</script>
 </body>
 </html>
