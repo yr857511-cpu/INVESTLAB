@@ -9567,6 +9567,15 @@ function renderSummary(){
   // 계좌 선택기(사용자 요청) — 이 칸을 누르면 계좌 추가/삭제/선택 창이 뜬다. 라벨 오른쪽 끝에
   // 지금 보고 있는 계좌 이름("전체"면 전체)을 붙여서 지금 어느 계좌를 보고 있는지 항상 보이게 한다.
   var acctLabel = ui.selectedAccount==="__ALL__" ? "전체" : ui.selectedAccount;
+  el.classList.remove("swipe-row"); el.classList.add("sx");
+  var pd = document.createElement("div"); pd.innerHTML = perfCompareStatHtml(); var pv = pd.querySelector(".value"), ps = pd.querySelector(".sub"), pb = pd.firstChild;
+  var L = function(x){ return '<div class="sx-l"><span class="mcc-panel-title">'+x+'</span>'; };
+  var cells = '<div class="sx-c sx-t" id="summaryTotalBox">'+L("💰 총 평가금액")+basisChip+'<span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></div><div class="sx-r"><span class="sx-v num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span><span class="sx-s sx-p">원금 '+fmtKRW(t.investedKRW)+'</span></div></div>'+
+    '<div class="sx-c" id="summaryPerfBox" title="'+escAttr(pb.title)+'">'+L("📈 성과 비교")+'</div><div class="sx-r"><span class="sx-v num '+(pb.classList.contains("pos")?"pos":pb.classList.contains("neg")?"neg":"")+'">'+pv.innerHTML+'</span><span class="sx-s">'+ps.innerHTML.replace(/ · 알파.*$/,"")+'</span></div></div>'+
+    '<div class="sx-c">'+L("🧾 예상 양도세")+'<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></div><div class="sx-r"><span class="sx-v num">'+fmtKRW(taxKRW)+'</span><span class="sx-s">'+taxSub+'</span></div></div>';
+  el.innerHTML = '<div class="sx-box">'+cells+'</div>';
+  flashOnValueChange(document.getElementById("summaryTotalValue"), "summaryTotal", t.totalKRW, pctClass(t.pnlKRW));
+  return;
   el.innerHTML =
     '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
     '<div class="stat stat-total '+(btc?pctClass(btc.chg24h):"")+'"><span class="label">🪙 BTC</span><span class="value num" id="summaryBtcValue">'+(btc?fmtUSD(btc.usd,0):"-")+'</span><span class="sub '+(btc?pctClass(btc.chg24h):"")+'">'+(btc?fmtPct(btc.chg24h)+' (24h)':'불러오는 중')+'</span>'+(btc?yearAgoChgHtml("btc", btc.usd, 0, "$"):'')+'</div>'+
@@ -10481,7 +10490,7 @@ function squarifyLayout(items, totalW, totalH){
       var testRow = row.concat([children[i]]);
       if(worst(testRow, side) <= worst(row, side)){ row = testRow; i++; } else break;
     }
-    var rest = layoutRow(row, x, y, w, h, horizontal);
+    var rest = layoutRow(row, x, y, w, h, !horizontal); // 짧은 변을 따라 쌓아야 칸이 정사각형에 가까워진다(전에는 방향이 거꾸로라 작은 종목이 긴 띠가 됐다)
     recurse(children.slice(i), rest.x, rest.y, rest.w, rest.h);
   }
   recurse(scaled, 0, 0, totalW, totalH);
@@ -17642,5 +17651,61 @@ function tossFetchQuotes(){
   .home-quotes .mcc-snapshot{margin:0 -16px;} .q-head,.home-quotes .mcc-snap-item{padding-left:16px;padding-right:16px;}
 }
 </style>
+<style>
+/* 박스 명암 통일: 홈의 박스도 다른 탭의 박스(.card)와 같은 바탕·테두리·제목 줄. 폰에는 있던 규칙을 PC에도 */
+.mcc-panel{background:var(--card-bg);border-color:var(--card-border);box-shadow:var(--card-shadow);}
+#calDayList{background:var(--card-bg);border-color:var(--card-border);}
+.mktj{background:linear-gradient(100deg, var(--tA), var(--tB)), var(--card-bg);border-color:var(--card-border);border-radius:var(--radius-card);}
+.cmd-tile{border-radius:var(--radius-card);}
+@media (min-width:1001px){
+  .mcc-panel{padding:0 16px 16px !important;overflow:hidden;}
+  .mcc-panel:not(:has(> .mcc-panel-title-row)){padding-top:16px !important;}
+  .mcc-panel > .mcc-panel-title-row{margin:0 -16px 12px !important;min-height:46px;box-sizing:border-box;padding:7px 16px !important;align-items:center !important;border-bottom:1px solid var(--card-border);background:var(--head-bg);}
+  #fxEffPanel.fxeff-panel .mcc-panel-title-row{flex-wrap:nowrap !important;} #fxEffPanel.fxeff-panel .mcc-panel-title-row .meta{flex:0 1 auto;order:0;}
+  .home-quotes.mcc-panel{padding-bottom:0 !important;} .home-quotes.mcc-panel > .mcc-panel-title-row{margin-bottom:0 !important;}
+  .home-quotes .mcc-snapshot{margin:0 -16px;} .q-head,.home-quotes .mcc-snap-item{padding-left:16px;padding-right:16px;}
+}
+</style>
+<style>
+#summaryGrid.sx:not([hidden]){display:block !important;} #summaryGrid.sx{background:none;border:0;overflow:visible;margin-bottom:-4px;}
+.sx .mcc-panel-title{margin:0 !important;display:inline-flex;align-items:center;gap:6px;} .sx .tipi{top:0 !important;margin:0;} .sx .stat-delta{white-space:nowrap;} .sx-l{min-height:26px;}
+.sx-l{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;}
+.sx .acct-indicator{margin-left:6px;} .sx .num{font-variant-numeric:tabular-nums;}
+.sx-v{font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;} .sx-v.pos{color:var(--pos);} .sx-v.neg{color:var(--neg);}
+.sx-s{font-size:12.5px;color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sx-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-card);box-shadow:var(--card-shadow);overflow:hidden;}
+#summaryTotalBox,#summaryPerfBox{cursor:pointer;} #summaryTotalBox:hover{background:none;}
+.sx-p{display:none;} .sx-box{display:flex;align-items:center;min-height:54px;} .sx-c{display:flex;align-items:center;gap:10px;padding:0 18px;min-width:0;} .sx-r{display:flex;align-items:center;gap:10px;min-width:0;} .sx-c+.sx-c{border-left:1px solid var(--line);} .sx-t{flex:1 1 auto;} .sx-v{font-size:17px;} .sx-t .sx-v{font-size:21px;} #summaryTotalBox .sx-s,.sx-c:last-child .sx-s{display:none;}
+@media(max-width:760px){ .sx-box{display:block;} .sx-c{justify-content:space-between;padding:0 14px;min-height:44px;} .sx-t{min-height:0;padding:12px 14px;display:block;} .sx-t .sx-l{justify-content:space-between;margin-bottom:6px;} .sx-t .sx-r{justify-content:space-between;} .sx-c+.sx-c{border-left:0;border-top:1px solid var(--line);} .sx-t .sx-v{font-size:22px !important;} .sx-t .stat-delta{font-size:11.5px;padding:3px 7px;} .sx-v{font-size:16px;} }
+</style>
+<style>
+/* 넓은 화면(1500px부터): 가로로 길게 퍼지지 않게 왼쪽은 표, 오른쪽은 한눈에 보는 박스들 */
+#simResultCard{display:none;}
+@media (min-width:1500px){
+  #view-portfolio.active{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto auto 1fr;column-gap:12px;align-items:start;}
+  #view-portfolio>*{grid-column:1;min-width:0;}
+  #view-portfolio>.workspace-grid-top{grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;gap:12px;margin:0;}
+  #view-portfolio .treemap-card{order:1;height:390px;} #view-portfolio #analysisCardBox{order:2;height:350px;}
+  #view-portfolio #marketCardBox{order:3;height:auto;flex-direction:row;} #marketCardBox>.insight-page{flex:1 1 0;min-width:0;min-height:176px;display:flex;flex-direction:column;} #marketCardBox>.insight-page+.insight-page{border-left:1px solid var(--line);} #marketCardBox .mkt-content{flex:1;}
+  #view-portfolio>.ws-main-full>.mainbox{margin-bottom:12px;}
+  #view-sim.active{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:12px;align-items:start;}
+  #view-sim>*{grid-column:1;min-width:0;} #view-sim>.card:first-child{grid-column:1/-1;margin-bottom:12px;}
+  #simResultCard{display:block;grid-column:2 !important;grid-row:2;margin:0;}
+  #simResultCard .sim-result{display:block;margin:0;padding:0;}
+  #simResultCard .sr-cell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:none;border:0;border-radius:0;padding:13px 16px;}
+  #simResultCard .sr-cell+.sr-cell{border-top:1px solid var(--line);}
+  #simResultCard .sr-label{font-size:13.5px;color:var(--ink);font-weight:600;margin:0;} #simResultCard .sr-val{font-size:18px;text-align:right;margin:0;} #simResultCard .sr-sub{grid-column:1/-1;text-align:right;margin:0;font-size:12.5px;}
+}
+</style>
+<script>
+/* 넓은 화면에서는 시뮬레이션 결과 4칸을 표 오른쪽 박스로 옮기고, 좁아지면 그래프 아래 제자리로 */
+(function(){
+  var row = document.getElementById("simResultRow"), home = row && row.parentNode, view = document.getElementById("view-sim"); if(!row || !view) return;
+  var card = document.createElement("div"); card.className = "card"; card.id = "simResultCard"; card.innerHTML = '<div class="card-head"><h3>🧾 결과</h3></div>';
+  home.after(card);
+  var m = window.matchMedia("(min-width:1500px)"), put = function(){ (m.matches ? card : home).appendChild(row); };
+  put(); m.addEventListener("change", put);
+})();
+</script>
 </body>
 </html>
