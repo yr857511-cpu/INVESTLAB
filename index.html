@@ -9468,7 +9468,7 @@ async function openPerfCompareModal(){
 // 보여준다 — 계산 자체는 그대로.
 function perfCompareStatHtml(){
   if(!state.investStartDate){
-    return '<div class="stat stat-perf-empty" id="summaryPerfBox" title="클릭하면 투자 시작일을 설정할 수 있는 창이 열립니다"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">투자 시작일 미설정</span><span class="sub">눌러서 설정하기 →</span></div>';
+    return '<div class="stat stat-perf-empty" id="summaryPerfBox" title="클릭하면 투자 시작일을 설정할 수 있는 창이 열립니다"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">투자 시작일 정하기 ›</span><span class="sub"></span></div>';
   }
   var r = state.perfCompareResult;
   if(state.perfCompareLoading && !r){
@@ -9571,7 +9571,7 @@ function renderSummary(){
   var pd = document.createElement("div"); pd.innerHTML = perfCompareStatHtml(); var pv = pd.querySelector(".value"), ps = pd.querySelector(".sub"), pb = pd.firstChild;
   var L = function(x){ return '<div class="sx-l"><span class="mcc-panel-title">'+x+'</span>'; };
   var cells = '<div class="sx-c sx-t" id="summaryTotalBox">'+L("💰 총 평가금액")+basisChip+'<span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></div><div class="sx-r"><span class="sx-v num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span><span class="sx-s sx-p">원금 '+fmtKRW(t.investedKRW)+'</span></div></div>'+
-    '<div class="sx-c" id="summaryPerfBox" title="'+escAttr(pb.title)+'">'+L("📈 성과 비교")+'</div><div class="sx-r"><span class="sx-v num '+(pb.classList.contains("pos")?"pos":pb.classList.contains("neg")?"neg":"")+'">'+pv.innerHTML+'</span><span class="sx-s">'+ps.innerHTML.replace(/ · 알파.*$/,"")+'</span></div></div>'+
+    '<div class="sx-c" id="summaryPerfBox" title="'+escAttr(pb.title)+'">'+L("📈 성과 비교")+'</div><div class="sx-r"><span class="'+(/%/.test(pv.textContent)?"sx-v num ":"sx-m ")+(pb.classList.contains("pos")?"pos":pb.classList.contains("neg")?"neg":"")+'">'+pv.innerHTML+'</span><span class="sx-s">'+ps.innerHTML.replace(/ · 알파.*$/,"")+'</span></div></div>'+
     '<div class="sx-c">'+L("🧾 예상 양도세")+'<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></div><div class="sx-r"><span class="sx-v num">'+fmtKRW(taxKRW)+'</span><span class="sx-s">'+taxSub+'</span></div></div>';
   el.innerHTML = '<div class="sx-box '+pctClass(t.pnlKRW)+'">'+cells+'</div>';
   flashOnValueChange(document.getElementById("summaryTotalValue"), "summaryTotal", t.totalKRW, pctClass(t.pnlKRW));
@@ -17680,6 +17680,11 @@ function tossFetchQuotes(){
 [data-theme="light"] .sx-box.pos{--sx:rgba(0,137,123,.24);} [data-theme="light"] .sx-box.neg{--sx:rgba(220,38,38,.20);}
 .sx-box.pos,.sx-box.neg{background:linear-gradient(90deg,var(--sx),transparent 62%),var(--card-bg);}
 @media (max-width:760px){ .sx-box.pos,.sx-box.neg{background:linear-gradient(165deg,var(--sx),transparent 75%),var(--card-bg);} }
+/* 숫자가 아닌 안내 글자(투자 시작일 정하기, 불러오는 중)는 작고 흐리게 */
+.sx-m{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+.sx-s:empty{display:none;}
+/* 넓은 화면: 세 칸의 경계를 아래 박스(트리맵, 분석, 공포·탐욕) 경계와 맞춘다 */
+@media (min-width:1360px){ .sx-box{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.65fr);gap:0 12px;} .sx-c:not(.sx-t){justify-content:space-between;} .sx-c+.sx-c{margin-left:-6px;} }
 /* 태블릿·좁은 창: 한 줄에 다 안 들어가므로 총 평가금액 한 줄, 나머지 한 줄 */
 @media (min-width:761px) and (max-width:1279px){ .sx-box{flex-wrap:wrap;} .sx-c{flex:1 1 0;min-height:44px;} .sx-t{flex:1 0 100%;min-height:52px;} .sx-c+.sx-c{border-top:1px solid var(--line);} .sx-t+.sx-c{border-left:0;} .sx-t .sx-r{flex:1;} .sx-c:not(.sx-t){justify-content:space-between;} }
 @media (max-width:380px){ .sx-t .sx-v{font-size:19px !important;} .sx-t .stat-delta{font-size:11px;padding-left:6px;padding-right:6px;} }
