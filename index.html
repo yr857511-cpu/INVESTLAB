@@ -9037,7 +9037,7 @@ function computeTotals(uspIdx, scopeAccount){
     var c=rowCalc(h,uspIdx);
     totalKRW += c.valueKRW||0;
     totalKRW += c.tradeCashDeltaKRW||0; // 이 STEP까지 누적된 매매(매수/매도)의 현금 효과
-    invKRW += c.investedKRW||0;
+    invKRW += (uspIdx>=0 ? rowCalc(h,-1) : c).investedKRW||0; // 원금은 지금 넣은 돈 그대로. STEP에서 사고파는 건 현금과 주식이 자리만 바꾸는 것이라 원금이 안 변한다
     realizedGainKRW += c.realizedGainKRW||0; // 이 STEP까지 시뮬레이션에서 매도한 분의 누적 실현손익(양도세 참고 계산용)
   });
   var cashAdd = scopedCashKRW(scopeAccount);
@@ -9048,7 +9048,7 @@ function computeTotals(uspIdx, scopeAccount){
   // "전체"를 볼 때(전체 합계 값이 없으면) 설정된 계좌만 자동 합산값 대신 그 값을 써서 더한다.
   if(!scopeAccount || scopeAccount==="__ALL__"){
     // 전체 합계는 직접 입력하지 않는다 — 계좌별로 정한 원금(없으면 자동 합산값)을 더해서 항상 자동 계산.
-    invKRW += investedOverrideDelta(uspIdx);
+    invKRW += investedOverrideDelta(-1);
   } else if(state.investedOverrides && state.investedOverrides.hasOwnProperty(scopeAccount)){
     invKRW = state.investedOverrides[scopeAccount];
   }
@@ -9876,7 +9876,7 @@ function labelColCount(showAccountCol, uspIdx, mode){
 // (현금·투자원금까지 넣은 계좌 전체 손익은 위쪽 "총 평가금액" 칸에서 보여준다)
 function groupTotalRow(list, uspIdx, colspan, extraKRW, overrideInvKRW){
   var totalKRW=0, invKRW=0;
-  list.forEach(function(h){ var c=rowCalc(h,uspIdx); totalKRW+=c.valueKRW||0; totalKRW+=c.tradeCashDeltaKRW||0; invKRW+=c.investedKRW||0; });
+  list.forEach(function(h){ var c=rowCalc(h,uspIdx); totalKRW+=c.valueKRW||0; totalKRW+=c.tradeCashDeltaKRW||0; invKRW+=(uspIdx>=0 ? rowCalc(h,-1) : c).investedKRW||0; });
   var pnl=totalKRW-invKRW, pnlPct = invKRW>0? pnl/invKRW*100 : null;
   return '<tr class="total-row"><td colspan="'+colspan+'" class="left"><span class="stick-lbl">소계 ('+list.length+'개)</span></td><td class="num col-val" data-label="평가금액">'+fmtKRW(totalKRW)+'</td><td class="num col-pnl '+pctClass(pnl)+'" data-label="손익">'+fmtKRW(pnl)+'</td><td class="num col-pnlpct '+pctClass(pnlPct)+'" data-label="수익률">'+fmtPct(pnlPct)+'</td></tr>';
 }
@@ -12034,14 +12034,19 @@ function updateTradeFormUi(){
   } else if(f.qty>0 && f.price>0){
     var gross = f.qty*f.price;
     parts.push(TRADE_TYPE_LABEL[f.type]+" 금액 "+journalPriceFmt(gross,cur)+(isUsd?" ≈ "+fmtKRW(gross*fx):""));
-    var q0 = effQty(h), a0 = effBuy(h);
+    // 저장했을 때와 똑같이, 적은 날짜 자리에 넣고 처음부터 다시 계산해서 보여준다(지난 날짜 거래도 맞게)
+    var key = multKey(h), day = /^\d{4}-\d{2}-\d{2}$/.test(f.date) ? f.date : todayLocalStr();
+    var mine = (state.trades||[]).filter(function(t){ return tradeKeyOf(t)===key; });
+    var cand = { type:f.type, date:day, createdAt:Date.now(), currency:cur, qty:f.qty, price:f.price, fee:f.fee||0, fx:fx };
+    var R = replayTrades(mine.concat([cand]), baseQty(h), baseBuy(h));
+    var past = mine.some(function(t){ return t.date>day; });   // 이 날짜 뒤에 다른 거래가 있음
     if(f.type==="buy"){
-      var q1 = q0+f.qty;
-      parts.push("매수 후 "+fmtQty(q1)+"주 · 평단 "+journalPriceFmt((q0*a0+gross+(f.fee||0))/q1, cur));
+      parts.push((past ? "저장하면 지금 " : "매수 후 ")+fmtQty(R.qty)+"주 · 평단 "+journalPriceFmt(R.avg, cur));
     } else {
-      var rl = (f.price-a0)*f.qty-(f.fee||0);
-      parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+journalPriceFmt(rl,cur)+'</span>');
-      if(f.qty > q0+1e-9) parts.push('<span class="neg">보유 '+fmtQty(q0)+'주보다 많아요</span>');
+      var at = R.timeline.findIndex(function(r){ return r.t===cand; }), had = at>0 ? R.timeline[at-1].qtyAfter : baseQty(h);
+      if(f.qty > had+1e-9) parts.push('<span class="neg">'+(past ? "그날 " : "")+'보유 '+fmtQty(had)+'주보다 많아요</span>');
+      else if(R.negative) parts.push('<span class="neg">뒤에 판 수량보다 모자라게 돼요</span>');
+      else { var rl = R.timeline[at].realizedLocal; parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+journalPriceFmt(rl,cur)+'</span>'); }
     }
   }
   hintEl.innerHTML = parts.length ? parts.join(" · ") : "&nbsp;";
@@ -12241,10 +12246,11 @@ function computeFxJournalTimeline(){
       if(sellUsd>heldUsd+1e-9) row.overSell = true; // 기록된 보유량보다 많이 매도 — 계산 전 아래에서 사용자에게도 안내
       var basisUsd = Math.min(sellUsd, heldUsd);
       var costRemoved = avgBefore!=null ? avgBefore*basisUsd : 0;
-      row.realizedKrw = e.krw - (avgBefore!=null ? avgBefore*sellUsd : 0);
+      // 산 기록이 있는 달러만큼만 손익을 낸다. 산 값을 모르는 달러는 이익으로 치지 않는다
+      row.realizedKrw = basisUsd>0 ? e.krw*(basisUsd/sellUsd) - costRemoved : null;
       costKrw = Math.max(0, costKrw-costRemoved);
       heldUsd = Math.max(0, heldUsd-sellUsd);
-      realizedTotal += row.realizedKrw;
+      realizedTotal += row.realizedKrw||0;
     } else {
       heldUsd += e.usd; costKrw += e.krw;
     }
@@ -12353,8 +12359,9 @@ function fxJournalEntryHtml(row){
   var rate = e.usd ? e.krw/e.usd : null;
   var amountLine = '<div class="journal-entry-body">'+fmtKRW(e.krw)+" = "+fmtUSD(e.usd)+(rate!=null?" / 1 USD = "+fmtKRW(rate):"")+'</div>';
   var perfLine = "";
+  if(e.type==="매도" && row.realizedKrw==null) perfLine = '<div class="journal-entry-perf"><span class="muted">산 기록이 없어서 손익을 몰라요</span></div>';
   if(e.type==="매도" && row.realizedKrw!=null){
-    perfLine = '<div class="journal-entry-perf">실현손익 <b class="'+pctClass(row.realizedKrw)+'">'+fmtSignedNum(row.realizedKrw,0,"₩")+'</b>'+(row.overSell?' <span class="muted">(기록된 보유량 초과)</span>':'')+'</div>';
+    perfLine = '<div class="journal-entry-perf">실현손익 <b class="'+pctClass(row.realizedKrw)+'">'+fmtSignedNum(row.realizedKrw,0,"₩")+'</b>'+(row.overSell?' <span class="muted">(산 기록이 있는 달러만 계산)</span>':'')+'</div>';
   }
   var memoLine = e.memo ? '<div class="journal-entry-trade">'+escHtml(e.memo)+'</div>' : "";
   return '<div class="journal-entry" data-fxjid="'+escAttr(e.id)+'">'+
@@ -15410,9 +15417,11 @@ function renderSplitModal(){
   var wsum = P.buy.reduce(function(t,b){ return t+(+b[1]||0); },0), cumQ = 0, cumAmt = 0, nextIdx = -1;
   var buyRows = P.buy.map(function(b,i){
     var price = base*(1-(+b[0]||0)/100), amt = P.budget*(+b[1]||0)/100, q = price>0&&fx>0 ? amt/(price*fx) : 0; cumQ += q; cumAmt += q*price;
-    var hit = now!=null && now<=price; if(!hit && nextIdx<0) nextIdx = i;
+    var hit = now!=null && now<=price; 
     return { i:i, d:b[0], w:b[1], price:price, amt:amt, q:q, avg:cumQ ? cumAmt/cumQ : 0, hit:hit };
   });
+  // 다음 매수 = 아직 안 온 단계 중 비중이 있고 가격이 가장 높은(가장 먼저 닿는) 단계. 적은 순서와 상관없다
+  buyRows.forEach(function(r){ if(!r.hit && (+r.w||0)>0 && r.price>0 && (nextIdx<0 || r.price>buyRows[nextIdx].price)) nextIdx = r.i; });
   var hitAmt = buyRows.filter(function(r){ return r.hit; }).reduce(function(t,r){ return t+r.amt; },0);
   var nr = nextIdx>=0 ? buyRows[nextIdx] : null;
   var sellBase = I.avg, sellRows = (P.sell||[]).map(function(x){ var price = sellBase ? sellBase*(1+(+x[0]||0)/100) : null, q = I.qty*(+x[1]||0)/100; return { g:x[0], p:x[1], price:price, q:q, profit:price ? (price-sellBase)*q*fx : null, hit: now!=null && price!=null && now>=price }; });
@@ -15936,11 +15945,11 @@ var BACKUP_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoD
 // 내보낼 때도 거기서 직접 읽는다. 예전엔 이 둘이 백업 목록에서 빠져 있어서, 기기를 옮기면
 // 일지가 사라졌다(사용자 요청으로 추가).
 var BACKUP_KEYS_FROM_STORAGE = { journal:[], fxJournal:[] };
+// 화면 상태(state)에 없고 저장소에만 있는 값. 이 기기에 없으면 아예 안 담는다(빈 값으로 다른 기기 것을 지우지 않게).
+// 전에는 state에서 찾다가 빠져서 서버에도 백업 파일에도 안 들어갔다.
+var BACKUP_KEYS_IF_SAVED = { fxBaseRate:1, splitPlans:1 };
 document.getElementById("exportSettingsBtn").addEventListener("click", function(){
-  var data = {};
-  BACKUP_KEYS.forEach(function(k){
-    data[k] = BACKUP_KEYS_FROM_STORAGE.hasOwnProperty(k) ? lsGet(k, BACKUP_KEYS_FROM_STORAGE[k]) : state[k];
-  });
+  var data = syncCollect();
   var payload = { app:"invest-lab-settings", version:1, exportedAt:new Date().toISOString(), data:data };
   var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
   var url = URL.createObjectURL(blob);
@@ -16519,7 +16528,7 @@ function syncOwnerOk(){ var a = acct(); return !!a && dataOwner===a.id; }
 var SHARED_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoDevToken","autoRefresh"]; // 사람과 상관없는 설정
 function wipeLocal(){
   clearTimeout(syncTimer);
-  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
+  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["planSynced","syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
   try{ localStorage.removeItem("fxm_ath"); localStorage.removeItem("fxm_athday"); }catch(e){}
 }
 function reloadFrozen(msg){ syncApplying = true; lsFrozen = true; toast(msg); setTimeout(function(){ location.reload(); }, 700); }
@@ -16559,7 +16568,10 @@ async function api(method, path, body){
 }
 function syncCollect(){
   var data = {};
-  syncKeys().forEach(function(k){ data[k] = BACKUP_KEYS_FROM_STORAGE.hasOwnProperty(k) ? lsGet(k, BACKUP_KEYS_FROM_STORAGE[k]) : state[k]; });
+  syncKeys().forEach(function(k){
+    if(BACKUP_KEYS_IF_SAVED[k]){ try{ var raw = localStorage.getItem(LS_PREFIX+k); if(raw!=null) data[k] = JSON.parse(raw); }catch(e){} return; }
+    data[k] = BACKUP_KEYS_FROM_STORAGE.hasOwnProperty(k) ? lsGet(k, BACKUP_KEYS_FROM_STORAGE[k]) : state[k];
+  });
   return data;
 }
 // 텔레그램 알림용 요약 — 서버가 매일 현재가로 비중·손익을 다시 계산할 수 있게 수량·통화·원금만 담는다.
@@ -16599,8 +16611,14 @@ function syncIsDirty(){ return lsGet("syncDirty", false)===true; }
 function syncApply(data, updated, msg, dirty){
   syncApplying = true;
   if(!Object.prototype.hasOwnProperty.call(data, "trades")) wipeLocal();   // 다른 기기에서 초기화한 계정
+  else if(!lsGet("planSynced", false) && lsGet("syncUpdated",0) && syncOwnerOk()){
+    // 이 기기에만 있던 분할매매 계획: 처음 한 번은 서버 것과 합쳐서 다시 올린다(같은 종목이면 서버 것)
+    var mineP = lsGet("splitPlans", null) || {}, srvP = data.splitPlans || {}, onlyHere = Object.keys(mineP).some(function(k){ return !srvP[k]; });
+    if(onlyHere){ data = Object.assign({}, data, { splitPlans:Object.assign({}, mineP, srvP) }); dirty = true; }
+    if(data.fxBaseRate===undefined && lsGet("fxBaseRate",null)!=null) dirty = true;
+  }
   syncKeys().forEach(function(k){ if(Object.prototype.hasOwnProperty.call(data, k)){ state[k] = data[k]; lsSet(k, data[k]); } });
-  lsSet("syncUpdated", updated); lsSet("syncDirty", !!dirty); lsSet("syncFp", dirty ? "" : syncFingerprint(data));
+  lsSet("planSynced", true); lsSet("syncUpdated", updated); lsSet("syncDirty", !!dirty); lsSet("syncFp", dirty ? "" : syncFingerprint(data));
   toast(msg || "다른 기기에서 바뀐 내용을 불러왔어요. 새로고침합니다…");
   lsFrozen = true;
   setTimeout(function(){ location.reload(); }, 700);
@@ -16657,7 +16675,7 @@ async function syncPush(force){
   syncBusy = true; renderAcctSyncLine("올리는 중…");
   try{
     var r = await api("PUT","/api/data",{ data:data, snap:snap, base:lsGet("syncUpdated",0), force:!!force });
-    if(r.ok){ lsSet("syncUpdated", r.j.updated); lsSet("syncDirty", false); lsSet("syncFp", fp); lsSet("syncSnapFp", sfp); lsSet("lastBackupAt", Date.now()); syncLastErr = ""; }
+    if(r.ok){ lsSet("planSynced", true); lsSet("syncUpdated", r.j.updated); lsSet("syncDirty", false); lsSet("syncFp", fp); lsSet("syncSnapFp", sfp); lsSet("lastBackupAt", Date.now()); syncLastErr = ""; }
     else if(r.status===409){ syncBusy = false; await syncResolveConflict(); return; }
     else syncLastErr = r.j.error || ("오류 "+r.status);
   }catch(e){ syncLastErr = "인터넷 연결을 확인해 주세요"; }
