@@ -707,6 +707,17 @@ a{color:inherit;}
 .fx-grid-2col{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;align-items:stretch;margin-bottom:10px;}
 .fx-grid-2col .card{margin-bottom:0;}
 @media (max-width:880px){.fx-grid-2col{grid-template-columns:1fr;}}
+/* PC: 옆 박스가 더 클 때 아래가 비지 않게 채움 */
+@media (min-width:881px){
+  .fx-grid-2col > .card{display:flex;flex-direction:column;}
+  .fx-grid-2col .fill-mid{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  #usdChart .rate-trend-legend{display:none;}   /* 최근 종가가 제목 줄에 이미 있음 */
+  #dollarTimingBody{flex:1;display:flex;flex-direction:column;}
+  #dollarTimingBody .fxj{flex:1;display:flex;flex-direction:column;}
+  #dollarTimingBody .bj-list{flex:1;display:flex;flex-direction:column;}
+  #dollarTimingBody .bj-row{flex:1;}
+  #dollarTimingBody .bj-row .cond-name{font-size:14.5px;} #dollarTimingBody .bj-row .cond-name small{font-size:12px;} #dollarTimingBody .bj-row .cond-val{font-size:18px;}
+}
 
 /* ===== 홈 탭: 전면 재설계(토스 스타일 미니멀 카드형) =====
    전부 다른 탭이 이미 계산/캐시해둔 state 값을 재사용한다. 새 API·새 fetch 없음.
@@ -2061,6 +2072,7 @@ input[type=text],input[type=number],input[type=password],input[type=date],select
 .cal-day.today{box-shadow:none;background:color-mix(in srgb,var(--brand-strong) 7%,var(--page));}
 .cal-day.today .cal-daynum{background:var(--brand-strong);color:#fff;}
 .cal-day.sat .cal-daynum{color:#3b82f6;}
+.cal-grid .cal-day.today .cal-daynum,.cal-day.today.sat .cal-daynum,.cal-day.today.sun .cal-daynum{color:#fff !important;}   /* 오늘이 주말이어도 숫자가 보이게 */
 .cal-evt{font-size:11px;padding:3px 6px;border-radius:5px;border-left-width:3px;line-height:1.3;}
 .cal-evt.cat-earnings{background:color-mix(in srgb,#38bdf8 14%,var(--surface-2));font-weight:600;}
 .cal-evt.cat-dividend{background:color-mix(in srgb,#a3e635 14%,var(--surface-2));font-weight:600;}
@@ -4432,7 +4444,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
         <div class="card-head"><h3>📅 다음 FOMC 회의</h3>
           <a class="btn small" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener noreferrer">금리 확률 ↗</a>
         </div>
-        <div id="fomcCountdown" style="padding:14px 12px;text-align:center;"><div class="empty">불러오는 중…</div></div>
+        <div id="fomcCountdown" class="fill-mid" style="padding:14px 12px;text-align:center;"><div class="empty">불러오는 중…</div></div>
       </div>
     </div>
 
@@ -5538,6 +5550,8 @@ function applyGroupedCarousels(tableEl){
 // mountFn 안에서 바깥 카드(marketCardBox/analysisCardBox)의 표시 여부까지 같이
 // 토글하는 이유: carouselApply의 이전/다음 버튼 클릭 핸들러가 이 함수 자체를 재귀
 // 호출하므로, 카드 표시 로직이 mountFn 밖에 있으면 첫 렌더 이후에는 반영되지 않는다.
+// 창 크기가 폰 폭과 PC 폭 사이를 오가면 카드 배치를 다시 맞춤(좁게 줄였을 때 분석 카드가 숨던 문제)
+(function(){ var m = innerWidth<=760; addEventListener("resize", function(){ var n = innerWidth<=760; if(n===m) return; m = n; try{ applyPortfolioInsightCarousel(); }catch(e){} }); })();
 function applyPortfolioInsightCarousel(){
   var fgPage = document.getElementById("fgPage");
   var vixPage = document.getElementById("vixPage");
@@ -11425,7 +11439,7 @@ async function loadFxDashboard(){
   // 똑같이 y축 값 눈금·월별 x축 라벨·범례가 제대로 표시된다. 데이터·계산은 그대로다.
   renderTrendLineChart(document.getElementById("usdChart"), usd, {
     color: "var(--cat-overseas)",
-    yFmt: function(v){ return fmtNum(v,2); },
+    yFmt: function(v){ return fmtNum(v,0); },
     legendFmt: function(p){ return "USD/KRW "+fmtNum(p.v,2); }
   });
   renderDollarTiming(usd, dxy);
