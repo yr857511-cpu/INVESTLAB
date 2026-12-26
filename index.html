@@ -4152,14 +4152,16 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     </div>
     <button type="button" class="chk-home-chip backup-chip" id="backupHomeChip" hidden></button>
 
-    <div class="mcc-panel">
+    <div class="home-mkt">
+    <div class="mcc-panel home-sector">
       <div class="mcc-panel-title-row"><span class="mcc-panel-title">🏭 섹터별 오늘 등락<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="기준|S&amp;P 500 섹터 ETF&#10;크기|섹터 비중(대략)&#10;색|오늘 오르면 초록 / 내리면 빨강">i</span></span></div>
       <div class="mcc-sector-tmap" id="mccSectorTreemap"></div>
     </div>
 
-    <div class="mcc-panel">
+    <div class="mcc-panel home-quotes">
       <div class="mcc-panel-title-row"><span class="mcc-panel-title">📈 시장 시세</span></div>
       <div class="mcc-snapshot" id="mccSnapshot"></div>
+    </div>
     </div>
 
     <div class="mcc-grid">
@@ -12439,7 +12441,10 @@ function mccSnapItem(id, label, valueHtml, chgHtml, dirCls, yoyHtml, goto){
   var spark = SNAP_SPARK_SYMS[id] ? '<span class="mcc-spark" data-spark="'+SNAP_SPARK_SYMS[id]+'"'+(sparkMem[SNAP_SPARK_SYMS[id]] ? '>'+sparkSvg(sparkMem[SNAP_SPARK_SYMS[id]],30)+'</span>' : '></span>') : '';
   // 국채(2년·10년)는 시세 차트가 아니라 금리 탭에서 받아 둔 재무부 일별 수익률로 그린다
   if(!spark && HOME_SPARK_PTS[id] && HOME_SPARK_PTS[id].length>=5) spark = '<span class="mcc-spark">'+sparkSvg(HOME_SPARK_PTS[id],30)+'</span>';
-  return '<div class="mcc-snap-item'+(dirCls?' '+dirCls:'')+gotoCls+'"'+gotoAttr+'>'+spark+'<div class="mcc-snap-label">'+label+'</div><div class="mcc-snap-value" id="'+id+'">'+valueHtml+'</div>'+(chgHtml?'<div class="mcc-snap-chg">'+chgHtml+'</div>':'')+(yoyHtml||"")+'</div>';
+  // 표 한 줄: 이름 · 1개월 흐름 · 지금 · 오늘 · 1년(금액은 넓은 화면에서만)
+  var yoy = (yoyHtml||"").replace('1년 <span','<span').replace(/>([+-][^ (<]+) \(([^)]+)\)</, '><i class="amt">$1</i><b>$2</b><');
+  var wide = !chgHtml && yoy ? " wide" : "";
+  return '<div class="mcc-snap-item'+gotoCls+wide+'"'+gotoAttr+'><div class="mcc-snap-label">'+label+'</div><div class="q-spark">'+spark+'</div><div class="mcc-snap-value" id="'+id+'">'+valueHtml+'</div><div class="mcc-snap-chg">'+(chgHtml||"")+'</div>'+(yoy||'<div class="mcc-snap-yoy"></div>')+'</div>';
 }
 // 원자재 카드의 "전일 대비"와 같은 방식 — 이미 받아온 시계열의 마지막 두 값으로 등락(%)만 그
 // 자리에서 계산한다(새 데이터 없음). WTI·브렌트유·금이 공통으로 쓴다.
@@ -12492,14 +12497,14 @@ function renderHomeSnapshot(){
   var t10Yoy = histYearAgoHtml(t10Hist, 2, "");
   var oilYoy = histYearAgoHtml(lastCommoditiesData.oilHistory, 2, "$");
   var goldYoy = histYearAgoHtml(lastCommoditiesData.goldHistory, 2, "$");
-  el.innerHTML =
+  el.innerHTML = '<div class="q-head"><span>이름</span><span>1개월</span><span>지금</span><span>오늘</span><span>1년</span></div>' +
     mccSnapItem("mccSnapSp500","S&P 500", sp&&sp.level!=null?fmtNum(sp.level,2):"불러오는 중", sp&&sp.chg!=null?('<span class="'+pctClass(sp.chg)+'">'+fmtPct(sp.chg)+'</span>'):"", sp&&sp.chg!=null?pctClass(sp.chg):"", yearAgoChgHtml("sp500", sp&&sp.level, 2, ""), {chart:"sp500"}) +
     mccSnapItem("mccSnapNasdaq","나스닥", nd&&nd.level!=null?fmtNum(nd.level,2):"불러오는 중", nd&&nd.chg!=null?('<span class="'+pctClass(nd.chg)+'">'+fmtPct(nd.chg)+'</span>'):"", nd&&nd.chg!=null?pctClass(nd.chg):"", yearAgoChgHtml("nasdaq", nd&&nd.level, 2, ""), {chart:"nasdaq"}) +
     mccSnapItem("mccSnapDow","다우", dj&&dj.level!=null?fmtNum(dj.level,2):"불러오는 중", dj&&dj.chg!=null?('<span class="'+pctClass(dj.chg)+'">'+fmtPct(dj.chg)+'</span>'):"", dj&&dj.chg!=null?pctClass(dj.chg):"", yearAgoChgHtml("dow", dj&&dj.level, 2, ""), {chart:"dow"}) +
     mccSnapItem("mccSnapRussell2000","러셀 2000", rl&&rl.level!=null?fmtNum(rl.level,2):"불러오는 중", rl&&rl.chg!=null?('<span class="'+pctClass(rl.chg)+'">'+fmtPct(rl.chg)+'</span>'):"", rl&&rl.chg!=null?pctClass(rl.chg):"", yearAgoChgHtml("russell2000", rl&&rl.level, 2, ""), {chart:"russell2000"}) +
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
     mccSnapItem("mccSnapBtc","BTC", btc&&btc.usd!=null?fmtUSD(btc.usd,0):"불러오는 중", btc&&btc.chg24h!=null?('<span class="'+pctClass(btc.chg24h)+'">'+fmtPct(btc.chg24h)+'</span>'):"", btc&&btc.chg24h!=null?pctClass(btc.chg24h):"", yearAgoChgHtml("btc", btc&&btc.usd, 0, "$"), {tab:"crypto"}) +
-    mccSnapItem("mccEconFed","미 기준금리 (Fed)", usValue, "", "", econSubHtml(us?us.asOf+" 기준":""), {tab:"rates"}) +
+    mccSnapItem("mccEconFed","미 기준금리", usValue, "", "", econSubHtml(us?us.asOf+" 기준":""), {tab:"rates"}) +
     mccSnapItem("mccEconT2","미국채 2년물", t2Value, dayChgHtml(t2&&t2.chg), pctClass(t2&&t2.chg), t2Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconT10","미국채 10년물", t10Value, dayChgHtml(t10&&t10.chg), pctClass(t10&&t10.chg), t10Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
@@ -17483,5 +17488,43 @@ function tossFetchQuotes(){
   window.addEventListener("scroll", hide, true); window.addEventListener("resize", hide);
 })();
 </script>
+<style id="homeQuotesTable">
+/* 시장 시세: 표 */
+.home-quotes{padding-bottom:0 !important;}
+.home-quotes>.mcc-panel-title-row{margin-bottom:0 !important;}
+.home-quotes .mcc-snapshot{display:block;margin:0 -20px;}
+@media (max-width:1000px){.home-quotes .mcc-snapshot{margin:0 -16px;}}
+.q-head,.home-quotes .mcc-snap-item{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.7fr);align-items:center;column-gap:12px;padding:0 20px;}
+.q-head{height:28px;font-size:12px;font-weight:600;color:var(--ink-muted);background:var(--head-bg);border-bottom:1px solid var(--line);}
+.q-head span:nth-child(n+3){text-align:right;}
+.home-quotes .mcc-snap-item,[data-theme="light"] .home-quotes .mcc-snap-item{height:36px;background:none !important;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none !important;}
+.home-quotes .mcc-snap-item:last-child{border-bottom:0;}
+.home-quotes .mcc-snap-item.clickable:hover{background:var(--overlay-1) !important;}
+.home-quotes .mcc-snap-label{font-size:13.5px !important;color:var(--ink);white-space:nowrap;}
+.home-quotes .mcc-spark{position:static;display:block;width:100%;max-width:92px;height:20px;}
+.home-quotes .mcc-spark::after{display:none !important;}
+.home-quotes .mcc-snap-value{font-size:14.5px !important;margin:0;text-align:right;}
+.home-quotes .mcc-snap-chg,.home-quotes .mcc-snap-yoy{font-size:13px !important;margin:0;text-align:right;white-space:nowrap;}
+.home-quotes .mcc-snap-yoy .amt{font-style:normal;opacity:.7;margin-right:8px;} .home-quotes .mcc-snap-yoy b{font-weight:600;}
+.home-quotes .wide .mcc-snap-chg{display:none;} .home-quotes .wide .mcc-snap-yoy{grid-column:4/-1;}
+@media (max-width:1000px){ .home-mkt{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;margin-bottom:12px;} .home-mkt>.mcc-panel{margin-bottom:0 !important;} }
+@media (min-width:1001px){
+  .home-quotes>.mcc-panel-title-row{margin-bottom:10px !important;}
+  .home-mkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px;}
+  .home-mkt>.mcc-panel{margin-bottom:0 !important;}
+  .home-sector{display:flex;flex-direction:column;} .home-sector .mcc-sector-tmap{flex:1;height:auto;min-height:240px;}
+}
+@media (max-width:760px){
+  .q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1fr) auto 56px 62px;column-gap:8px;padding:0 14px 0 16px;}
+  .q-head span:nth-child(2),.home-quotes .q-spark{display:none;} .q-head span:nth-child(n+3){text-align:right;}
+  .home-quotes .wide .mcc-snap-yoy{grid-column:3/-1;}
+  .home-quotes .mcc-snap-item{height:38px;}
+  .home-quotes .mcc-snap-label{font-size:13px !important;} .home-quotes .mcc-snap-value{font-size:13px !important;overflow:visible;}
+  .home-quotes .mcc-snap-chg,.home-quotes .mcc-snap-yoy{font-size:12.5px !important;letter-spacing:-.03em;}
+  .home-quotes .mcc-snap-yoy .amt{display:none;}
+}
+@media (min-width:1001px) and (max-width:1240px){ .home-quotes .mcc-snap-yoy .amt{display:none;} .q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr);column-gap:10px;} .home-quotes .wide .mcc-snap-yoy{letter-spacing:-.03em;} }
+@media (max-width:379px){ .q-head,.home-quotes .mcc-snap-item{column-gap:5px;padding:0 10px;grid-template-columns:minmax(0,1fr) auto 52px 58px;} .home-quotes .mcc-snap-label,.home-quotes .mcc-snap-value{font-size:12.5px !important;} .home-quotes .mcc-snap-chg,.home-quotes .mcc-snap-yoy{font-size:12px !important;} }
+</style>
 </body>
 </html>
