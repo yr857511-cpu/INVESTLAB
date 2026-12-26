@@ -12413,10 +12413,15 @@ function sparkSvg(points, n){
   if(pts.length<5) return "";
   var lo = Math.min.apply(null,pts), hi = Math.max.apply(null,pts), rg = (hi-lo)||1, W = 100, H = 28;
   var xy = pts.map(function(v,i){ return [ (i/(pts.length-1))*W, H-2-((v-lo)/rg)*(H-4) ]; });
-  var line = xy.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+  // 꺾은선 대신 부드러운 곡선. 실제 값보다 튀어 오르지 않게 점과 점 사이에서만 휜다
+  var line = "M"+xy[0][0].toFixed(1)+","+xy[0][1].toFixed(1);
+  var dx = W/(xy.length-1), d = [], m = [];
+  for(var q=1;q<xy.length;q++) d.push((xy[q][1]-xy[q-1][1])/dx);
+  for(q=0;q<xy.length;q++) m.push(q===0 ? d[0] : q===xy.length-1 ? d[q-1] : d[q-1]*d[q]<=0 ? 0 : 2*d[q-1]*d[q]/(d[q-1]+d[q]));
+  for(q=1;q<xy.length;q++) line += "C"+(xy[q-1][0]+dx/3).toFixed(1)+","+(xy[q-1][1]+m[q-1]*dx/3).toFixed(1)+" "+(xy[q][0]-dx/3).toFixed(1)+","+(xy[q][1]-m[q]*dx/3).toFixed(1)+" "+xy[q][0].toFixed(1)+","+xy[q][1].toFixed(1);
   var up = pts[pts.length-1] >= pts[0], col = up ? "var(--pos)" : "var(--neg)", gid = "sg"+Math.random().toString(36).slice(2,7);
   return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+col+';stop-opacity:.28"/><stop offset="1" style="stop-color:'+col+';stop-opacity:0"/></linearGradient></defs>'+
-    '<polygon points="0,'+H+' '+line+' '+W+','+H+'" style="fill:url(#'+gid+')"/><polyline points="'+line+'" fill="none" style="stroke:'+col+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+    '<path class="sp-fill" d="'+line+'L'+W+','+H+'L0,'+H+'Z" style="fill:url(#'+gid+')"/><path class="sp-line" d="'+line+'" fill="none" style="stroke:'+col+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><i class="sp-dot" style="top:'+(xy[xy.length-1][1]/H*100).toFixed(1)+'%;background:'+col+'"></i>';
 }
 var sparkQueue = [], sparkBusy = 0, sparkMem = {};
 function fillHomeSparks(){
@@ -12441,6 +12446,20 @@ function sparkPump(){
   }
 }
 var HOME_SPARK_PTS = {};
+// 시세 표 이름 앞 작은 표시(직접 그린 단순한 모양, 회사 로고 아님). 색은 종류별: 주식 보라 · 코인 주황 · 금리 파랑 · 원자재 노랑 · 변동성 회색
+var SNAP_ICON = (function(){
+  var t = function(k, x){ return '<i class="q-ic '+k+'" aria-hidden="true">'+x+'</i>'; };
+  var g = function(k, p){ return t(k, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'); };
+  var BOND = '<path d="M6 3.500h9l4 4V20.500H6zM9.500 16.500l5.500-6M9.700 11h.1M14.900 16h.1"/>';
+  return { mccSnapSp500:g("st",'<path d="M5 20v-6M12 20V4M19 20v-10"/>'), mccSnapNasdaq:g("st",'<rect x="3.500" y="4.500" width="17" height="11.500" rx="1.500"/><path d="M8.500 20h7"/>'),
+    mccSnapDow:g("st",'<path d="M3.500 20V10l5.500 3.500V10l5.500 3.500V4.500h6V20z"/>'), mccSnapRussell2000:g("st",'<path d="M12 20.500v-9M12 13.500c0-4-2.500-6-7.500-6 0 4 2.500 6 7.500 6zM12 11c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500z"/>'),
+    mccSnapSoxx:g("st",'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/>'),
+    mccSnapBtc:t("co","₿"), mccEconFed:g("ra",'<path d="M3.5 9.5L12 4l8.5 5.5zM6 10v7M10 10v7M14 10v7M18 10v7M3.5 20h17"/>'),
+    mccEconT2:g("ra",BOND), mccEconT10:g("ra",BOND),
+    mccEconOil:g("cm",'<path d="M12 3.5s6 6.6 6 10.8a6 6 0 0 1-12 0C6 10.100 12 3.500 12 3.500z"/>'),
+    mccEconGold:g("cm",'<path d="M8.5 5h7l1.800 6H6.700zM4.500 13h6.500l1.500 6H3zM13.500 13H19.500l1.500 6h-8.500"/>'),
+    mccSnapVix:g("vo",'<path d="M3 13h4l3-8 4 14 3-6h4"/>') };
+})();
 function mccSnapItem(id, label, valueHtml, chgHtml, dirCls, yoyHtml, goto){
   var gotoAttr = "", gotoCls = "";
   if(goto && goto.tab){ gotoAttr = ' data-goto-tab="'+goto.tab+'"'; gotoCls = " clickable"; }
@@ -12451,7 +12470,9 @@ function mccSnapItem(id, label, valueHtml, chgHtml, dirCls, yoyHtml, goto){
   // 표 한 줄: 이름 · 1개월 흐름 · 지금 · 오늘 · 1년(금액은 넓은 화면에서만)
   var yoy = (yoyHtml||"").replace('1년 <span','<span').replace(/>([+-][^ (<]+) \(([^)]+)\)</, '><i class="amt">$1</i><b>$2</b><');
   var wide = !chgHtml && yoy ? " wide" : "";
-  return '<div class="mcc-snap-item'+gotoCls+wide+'"'+gotoAttr+'><div class="mcc-snap-label">'+label+'</div><div class="q-spark">'+spark+'</div><div class="mcc-snap-value" id="'+id+'">'+valueHtml+'</div><div class="mcc-snap-chg">'+(chgHtml||"")+'</div>'+(yoy||'<div class="mcc-snap-yoy"></div>')+'</div>';
+  // 오늘 많이 움직인 것일수록 색이 진하다(3%에서 가장 진함)
+  var mv = Math.abs(parseFloat(String(chgHtml||"").replace(/<[^>]*>/g,"").replace(/[^0-9.]/g,"")))||0, heat = chgHtml ? (14+Math.min(1,mv/3)*46).toFixed(0) : 0;
+  return '<div class="mcc-snap-item'+(dirCls?' '+dirCls:'')+gotoCls+wide+'" style="--heat:'+heat+'%"'+gotoAttr+'><div class="mcc-snap-label">'+(SNAP_ICON[id]||"")+label+'</div><div class="q-spark">'+spark+'</div><div class="mcc-snap-value" id="'+id+'">'+valueHtml+'</div><div class="mcc-snap-chg">'+(chgHtml||"")+'</div>'+(yoy||'<div class="mcc-snap-yoy"></div>')+'</div>';
 }
 // 원자재 카드의 "전일 대비"와 같은 방식 — 이미 받아온 시계열의 마지막 두 값으로 등락(%)만 그
 // 자리에서 계산한다(새 데이터 없음). WTI·브렌트유·금이 공통으로 쓴다.
@@ -12511,12 +12532,12 @@ function renderHomeSnapshot(){
     mccSnapItem("mccSnapRussell2000","러셀 2000", rl&&rl.level!=null?fmtNum(rl.level,2):"불러오는 중", rl&&rl.chg!=null?('<span class="'+pctClass(rl.chg)+'">'+fmtPct(rl.chg)+'</span>'):"", rl&&rl.chg!=null?pctClass(rl.chg):"", yearAgoChgHtml("russell2000", rl&&rl.level, 2, ""), {chart:"russell2000"}) +
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
     mccSnapItem("mccSnapBtc","BTC", btc&&btc.usd!=null?fmtUSD(btc.usd,0):"불러오는 중", btc&&btc.chg24h!=null?('<span class="'+pctClass(btc.chg24h)+'">'+fmtPct(btc.chg24h)+'</span>'):"", btc&&btc.chg24h!=null?pctClass(btc.chg24h):"", yearAgoChgHtml("btc", btc&&btc.usd, 0, "$"), {tab:"crypto"}) +
-    mccSnapItem("mccEconFed","미 기준금리", usValue, "", "", econSubHtml(us?us.asOf+" 기준":""), {tab:"rates"}) +
     mccSnapItem("mccEconT2","미국채 2년물", t2Value, dayChgHtml(t2&&t2.chg), pctClass(t2&&t2.chg), t2Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconT10","미국채 10년물", t10Value, dayChgHtml(t10&&t10.chg), pctClass(t10&&t10.chg), t10Yoy, {tab:"rates"}) +
     mccSnapItem("mccEconOil","WTI유", oilValue, dayChgHtml(oil&&oil.chg), pctClass(oil&&oil.chg), oilYoy, {tab:"commodities"}) +
     mccSnapItem("mccEconGold","금", goldValue, dayChgHtml(gold&&gold.chg), pctClass(gold&&gold.chg), goldYoy, {tab:"commodities"}) +
-    mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"});
+    mccSnapItem("mccSnapVix","VIX", vix&&vix.level!=null?fmtNum(vix.level,2):"불러오는 중", vix&&vix.chg!=null?('<span class="'+pctClass(vix.chg)+'">'+fmtPct(vix.chg)+'</span>'):"", vix&&vix.chg!=null?pctClass(vix.chg):"", yearAgoChgHtml("vix", vix&&vix.level, 2, ""), {chart:"vix"}) +
+    mccSnapItem("mccEconFed","미 기준금리", usValue, "", "", (us?'<div class="mcc-snap-yoy">'+(+us.asOf.slice(5,7))+"월 "+(+us.asOf.slice(8,10))+'일<span class="amt2"> 기준</span></div>':""), {tab:"rates"});
   // 다른 탭·요약칸과 같은 값이라도 화면 위치가 다르므로 "home:" 접두 캐시 키로 분리해
   // 서로의 반짝임(flash) 판정에 영향을 주지 않게 한다(기존 flashOnValueChange 재사용).
   if(sp && sp.level!=null) flashOnValueChange(document.getElementById("mccSnapSp500"), "home:sp500", sp.level, pctClass(sp.chg));
@@ -17543,6 +17564,55 @@ function tossFetchQuotes(){
 }
 @media (min-width:1001px) and (max-width:1240px){ .home-quotes .mcc-snap-yoy .amt{display:none;} .q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr);column-gap:10px;} .home-quotes .wide .mcc-snap-yoy{letter-spacing:-.03em;} }
 @media (max-width:379px){ .q-head,.home-quotes .mcc-snap-item{column-gap:5px;padding:0 10px;grid-template-columns:minmax(0,1fr) auto 52px 58px;} .home-quotes .mcc-snap-label,.home-quotes .mcc-snap-value{font-size:12.5px !important;} .home-quotes .mcc-snap-chg,.home-quotes .mcc-snap-yoy{font-size:12px !important;} }
+</style>
+<style>
+.home-quotes .mcc-snap-item{--c:var(--ink-muted);} .home-quotes .mcc-snap-item.pos{--c:var(--pos);} .home-quotes .mcc-snap-item.neg{--c:var(--neg);}
+.home-quotes .mcc-snap-chg>span{display:inline-block;min-width:58px;box-sizing:border-box;padding:3px 8px;border-radius:7px;text-align:center;font-weight:700;background:color-mix(in srgb,var(--c) var(--heat),transparent);color:color-mix(in srgb,var(--c) 45%,var(--ink)) !important;}
+.home-quotes .mcc-spark{max-width:none;height:26px;}
+.home-quotes .mcc-snap-value{font-size:15.5px !important;}
+.home-quotes .mcc-snap-yoy .amt{display:none;}
+@media (min-width:761px){ .q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1.15fr) minmax(0,1.7fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.85fr) !important;column-gap:14px;} .q-head span:nth-child(4){padding-right:12px;} }
+@media (min-width:1001px) and (max-width:1240px){ .q-head,.home-quotes .mcc-snap-item{grid-template-columns:80px minmax(0,1fr) 84px 60px 56px !important;column-gap:9px;padding:0 16px;} .home-quotes .mcc-snap-value{font-size:14px !important;} .home-quotes .mcc-snap-chg>span{padding:3px 4px;} .home-quotes .mcc-snap-yoy{letter-spacing:-.03em;} .q-head span:nth-child(4){padding-right:8px;} }
+@media (max-width:760px){
+ .q-head,.home-quotes .mcc-snap-item{grid-template-columns:84px minmax(0,1fr) 84px 62px !important;column-gap:9px;}
+ .q-head span:nth-child(2),.home-quotes .q-spark{display:block;} .q-head span:nth-child(5),.home-quotes .mcc-snap-item:not(.wide) .mcc-snap-yoy{display:none;}
+ .home-quotes .wide .mcc-snap-yoy{grid-column:4;font-size:12px !important;} .home-quotes .amt2{display:none;}
+ .home-quotes .mcc-snap-chg>span{min-width:62px;padding:3px 0;} .home-quotes .mcc-snap-value{font-size:14px !important;}
+ .q-head span:nth-child(4){padding-right:10px;}
+}
+@media (max-width:379px){ .q-head,.home-quotes .mcc-snap-item{grid-template-columns:78px minmax(0,1fr) 78px 58px !important;column-gap:6px;} .home-quotes .mcc-snap-chg>span{min-width:58px;} .home-quotes .mcc-snap-value{font-size:13px !important;} }
+
+@media (min-width:1001px) and (max-width:1240px){.home-quotes .wide .mcc-snap-value{overflow:visible;letter-spacing:-.03em;}}
+
+.home-quotes .mcc-snap-label{display:flex;align-items:center;gap:9px;}
+.q-ic{flex:none;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 10px/1 var(--font-sans);letter-spacing:-.04em;color:var(--ic);background:color-mix(in srgb,var(--ic) 17%,transparent);}
+.q-ic svg{width:15px;height:15px;} .q-ic.co{font-size:14px;}
+.q-ic.st{--ic:var(--accent);} .q-ic.co{--ic:#f59e0b;} .q-ic.ra{--ic:#4f9cf0;} .q-ic.cm{--ic:#d9a520;} .q-ic.vo{--ic:var(--ink-2);}
+@media (min-width:761px){.q-head,.home-quotes .mcc-snap-item{grid-template-columns:minmax(0,1.5fr) minmax(0,1.45fr) minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.85fr) !important;}}
+@media (min-width:1001px) and (max-width:1240px){.q-head,.home-quotes .mcc-snap-item{grid-template-columns:114px minmax(0,1fr) 80px 58px 57px !important;column-gap:8px;}}
+@media (max-width:760px){.home-quotes .mcc-snap-label{gap:7px;} .q-ic{width:22px;height:22px;} .q-head,.home-quotes .mcc-snap-item{grid-template-columns:110px minmax(0,1fr) 80px 60px !important;column-gap:7px;} .home-quotes .mcc-snap-value{font-size:13.5px !important;} .home-quotes .mcc-snap-chg>span{min-width:60px;}}
+@media (max-width:379px){.home-quotes .mcc-snap-label{gap:5px;} .q-head,.home-quotes .mcc-snap-item{grid-template-columns:104px minmax(0,1fr) 72px 54px !important;column-gap:5px;padding:0 8px;} .home-quotes .mcc-snap-value{font-size:12.5px !important;} .home-quotes .mcc-snap-chg>span{min-width:54px;}}
+</style>
+<style>
+.sp-dot{display:none;}
+.home-quotes .mcc-spark{position:relative;top:0;right:0;width:auto;height:20px;margin-right:6px;}
+.home-quotes .mcc-spark svg{overflow:visible;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);}
+.home-quotes .sp-fill{display:none;}
+.home-quotes .sp-line{stroke-width:1.8;}
+.home-quotes .sp-dot{display:block;position:absolute;right:-3px;width:6px;height:6px;margin-top:-3px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);background:var(--c) !important;}
+@media (max-width:760px){.home-quotes .wide .mcc-snap-value{grid-column:2/4;overflow:visible;} .home-quotes .wide .q-spark{display:none !important;}}
+.home-quotes .sp-line{stroke:var(--c) !important;}
+</style>
+<style>
+/* 관심종목·원자재·코인의 작은 그래프도 시장 시세와 같은 모양: 밑색 없이 선만, 왼쪽은 서서히, 끝에 지금 위치 점. 색은 옆의 오늘 등락과 같게 */
+.wc-card.pos,.cmd-tile.pos{--c:var(--pos);} .wc-card.neg,.cmd-tile.neg{--c:var(--neg);}
+.mcc-spark.wc-spark{position:relative;top:0;right:0;}
+.wc-spark svg,.cmd-tile .sp svg{overflow:visible;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);}
+.wc-spark .sp-fill,.cmd-tile .sp .sp-fill{display:none;}
+.wc-spark .sp-line,.cmd-tile .sp .sp-line{stroke-width:1.8;}
+:is(.wc-card,.cmd-tile):is(.pos,.neg) .sp-line{stroke:var(--c) !important;}
+:is(.wc-card,.cmd-tile):is(.pos,.neg) .sp-dot{background:var(--c) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);}
+.wc-spark .sp-dot,.cmd-tile .sp .sp-dot{display:block;position:absolute;right:-3px;width:6px;height:6px;margin-top:-3px;border-radius:50%;}
 </style>
 </body>
 </html>
