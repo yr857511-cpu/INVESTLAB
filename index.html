@@ -17360,8 +17360,15 @@ function brkParseMirae(pages){
       if(m){ var c = brkCells(l, e1); cur = {date:m[1]+"-"+m[2]+"-"+m[3], kind:c[0].replace(/\s/g,"").slice(10), code:c[1], fee:brkNum(c[2])||0, krw:brkNum(c[3]), gross:brkNum(c[5]), n:0}; rows.push(cur); return; }
       if(!cur) return; cur.n++;
       var d = brkCells(l, e2);
-      if(cur.n===1){ cur.qty = brkNum(d[2]); cur.price = brkNum(d[3]); cur.name = d[4]; cur.tax = brkNum(d[5])||0; cur.krwNet = brkNum(d[6]); cur.net = brkNum(d[8]); cur.bal = brkNum(d[9]); }
-      else if(cur.n===2){ cur.rate = brkNum(d[9]); var tm = l.k.match(/\d\d:\d\d:\d\d$/); cur.time = tm ? tm[0] : ""; }
+      if(cur.n===1){ cur.qty = brkNum(d[2]); cur.price = brkNum(d[3]); cur.name = d[4];
+        // 칸 사이가 좁아 "90.6 PROSHARES QQQ 2X"처럼 단가와 이름(또는 수량까지)이 한 덩어리로 읽히면 나눈다
+        if(cur.price==null){
+          var z = (d[2]+" "+d[3]+" "+d[4]).trim(), N = "(\\d[\\d,]*(?:\\.\\d+)?)", q2 = z.match(new RegExp("^"+N+"\\s+"+N+"(?:\\s+(.+)|\\s*([^\\d\\s.,].*))?$")), q1 = z.match(new RegExp("^"+N+"(?:\\s+(.+)|\\s*([^\\d\\s.,].*))$"));
+          if(q2 && /^\S*\d/.test(d[2]+d[3])){ cur.qty = brkNum(q2[1]); cur.price = brkNum(q2[2]); cur.name = (q2[3]||q2[4]||"").trim(); }
+          else if(q1 && cur.qty==null){ cur.price = brkNum(q1[1]); cur.name = (q1[2]||q1[3]||"").trim(); }
+        }
+         cur.tax = brkNum(d[5])||0; cur.krwNet = brkNum(d[6]); cur.net = brkNum(d[8]); cur.bal = brkNum(d[9]); }
+      else if(cur.n===2){ cur.rate = brkNum(d[9]); if(cur.rate==null){ var rt = (d[9]+" "+d[10]).trim().match(/^(\d,\d{3}(?:\.\d+)?)(?=\D|$)/); if(rt) cur.rate = brkNum(rt[1]); } var tm = l.k.match(/\d\d:\d\d:\d\d$/); cur.time = tm ? tm[0] : ""; }
     });
   });
   return rows;
