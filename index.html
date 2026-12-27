@@ -17464,7 +17464,8 @@ function brkConfirm(kind, b, map){
     var unk = Object.keys(b.names).filter(function(k){ return !map[k]; });
     var hold = Object.keys(b.names).map(function(k){ var r = replayTrades(b.ev.filter(function(e){ return e.isin===k; }).map(function(e){ return {date:e.d, createdAt:e.o, type:e.t, qty:e.q, price:e.p, fee:e.fee, amount:e.amt, currency:"USD", fx:e.fx}; }), 0, 0); return {k:k, q:r.qty, a:r.avg, neg:r.negative}; });
     var by = {}; hold.forEach(function(h){ var n = map[h.k]||b.names[h.k], x = by[n] = by[n]||{q:0,c:0}; x.q += h.q; x.c += h.q*h.a; });
-    var warn = [];
+    var warn = [], nHand = b.fx.length ? getFxJournalEntries().filter(fxByHand).length : 0;
+    if(nHand) warn.push("손으로 적은 환전 기록 "+nHand+"건도 지워지고 파일 내용으로 바뀌어요.");
     if(Object.keys(b.prior).length || hold.some(function(h){ return h.neg; })) warn.push("파일 기간보다 먼저 산 주식이 있어요. 더 앞 기간의 파일까지 같이 골라야 수량이 맞아요.");
     if(b.bad.length) warn.push("넣지 못하는 기록이 "+b.bad.length+"건 있어요: "+b.bad.slice(0,3).map(function(x){ return x.r.date.slice(5).replace("-",".")+" "+x.s+" "+x.r.kind; }).join(", ")+(b.bad.length>3?" …":""));
     var dot = function(d){ return d.replace(/-/g,"."); };
@@ -17514,6 +17515,7 @@ function tossSafeApply(b, c){
 }
 function tossImportFiles(files){
   if(!files.length) return;
+  tossBakDone = false;
   toast("PDF 읽는 중…");
   tossLoadPdfJs().then(function(lib){
     var mem = {}, got = {toss:[], mirae:[], kakao:[], empty:[]}, chain = Promise.resolve();
@@ -17549,6 +17551,9 @@ function tossImportToss(all){
 }
 // 메인 계좌의 종목·거래를 비우고 파일 내용으로 새로 채운다. 다른 계좌, 현금, 일지, 관심종목은 그대로 둔다.
 // 확인을 누르기 전에는 아무것도 바꾸지 않고, 바꾸기 전 내용은 사본으로 남긴다(설정 › 바뀌기 전 내용).
+// 손으로 적은 환전 기록(어느 증권사 파일에서 온 것도 아닌 것). 파일에 환전 기록이 있으면 이것 대신 파일 내용으로 채운다
+function fxByHand(e){ return !/^(toss|tp|mr|kk)-/.test(e.id); }
+var tossBakDone = false;   // 여러 파일을 한 번에 넣을 때 사본은 맨 처음 상태로 한 번만 남긴다
 function tossApply(b, c){
   c = c||{acct:TOSS_ACCT, old:"토스증권", ids:/^(toss|tp)-/, memo:"토스증권"};
   function isToss(t){ return t.account===c.acct || (c.old && t.account===c.old) || c.ids.test(t.id); }
@@ -17567,8 +17572,10 @@ function tossApply(b, c){
   var span = function(l){ var d = l.map(function(t){ return t.date; }).filter(Boolean).sort(); return d.length ? [d[0], d[d.length-1]] : null; };
   var ko = function(d){ return +d.slice(0,4)+"년 "+(+d.slice(5,7))+"월 "+(+d.slice(8,10))+"일"; };
   var sO = span(state.trades.filter(isToss)), sN = span(newTr), cut = !!(sO && (sO[0]<sN[0] || sO[1]>sN[1]));
-  if(!c.asked && !confirm(full ? "불러오면 지금 "+c.acct+"의 종목과 거래가 다 사라지고, 파일에 있는 거래 "+newTr.length+"건으로 바뀌어요."+(cut ? "\n\n⚠️ 이 파일에는 "+ko(sN[0])+"부터 "+ko(sN[1])+"까지만 있어요. 그 앞뒤 거래는 사라져요.\n파일이 여러 개면 한 번에 같이 골라 주세요." : "")+"\n\n불러올까요?" : "거래 "+newTr.length+"건을 불러올까요?")) return;
-  if(full && !saveConflictBak(syncCollect()) && !confirm("저장 공간이 모자라서 지금 내용의 사본을 못 남겨요. 그래도 불러올까요?")) return;
+  var nHand = newFx.length ? getFxJournalEntries().filter(fxByHand).length : 0, fxMsg = nHand ? "\n\n손으로 적은 환전 기록 "+nHand+"건도 지워지고 파일 내용으로 바뀌어요." : "";
+  if(!c.asked && !confirm(full ? "불러오면 지금 "+c.acct+"의 종목과 거래가 다 사라지고, 파일에 있는 거래 "+newTr.length+"건으로 바뀌어요."+(cut ? "\n\n⚠️ 이 파일에는 "+ko(sN[0])+"부터 "+ko(sN[1])+"까지만 있어요. 그 앞뒤 거래는 사라져요.\n파일이 여러 개면 한 번에 같이 골라 주세요." : "")+fxMsg+"\n\n불러올까요?" : "거래 "+newTr.length+"건을 불러올까요?"+fxMsg)) return;
+  if((full || nHand) && !tossBakDone){ if(!saveConflictBak(syncCollect()) && !confirm("저장 공간이 모자라서 지금 내용의 사본을 못 남겨요. 그래도 불러올까요?")) return; }
+  tossBakDone = true;
   var t0 = Date.now(), wl = {};
   Object.keys(had).forEach(function(k){ delete state.qtyOverrides[k]; delete state.buyOverrides[k]; });
   state.manualWatchlist = state.manualWatchlist.filter(function(w){
@@ -17587,7 +17594,7 @@ function tossApply(b, c){
   newTr.forEach(function(t, n){ t.createdAt = t0+n; });
   state.trades = state.trades.filter(function(t){ return !isToss(t); }).concat(newTr);
   state.portfolioKeys = state.portfolioKeys.filter(function(k){ return !had[k]; }).concat(Object.keys(syms).filter(function(s){ return info[s].qty>1e-9; }).map(function(s){ return info[s].key; }));
-  var fxAll = getFxJournalEntries().filter(function(e){ return !c.ids.test(e.id); });
+  var fxAll = getFxJournalEntries().filter(function(e){ return !c.ids.test(e.id) && !(newFx.length && fxByHand(e)); });
   newFx.forEach(function(e, n){ fxAll.push({id:e.id, ts:new Date(e.date+"T00:00:00").getTime(), createdAt:t0+n, type:e.type, krw:e.krw, usd:e.usd, memo:c.memo}); });
   ["qtyOverrides","buyOverrides","manualWatchlist","trades","portfolioKeys"].forEach(function(k){ lsSet(k, state[k]); });
   saveFxJournalEntries(fxAll);
