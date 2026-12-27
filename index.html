@@ -4588,7 +4588,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       </div>
     </div>
       <div class="set-row set-backup">
-        <span class="set-row-title set-t2">📥 증권사 내역<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="되는 곳|토스증권, 미래에셋증권, 카카오페이증권&#10;파일|증권사 앱에서 받은 거래내역서 PDF 원본">i</span></span>
+        <span class="set-row-title set-t2">📥 <span class="set-tt">증권사 내역<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="되는 곳|토스증권, 미래에셋증권, 카카오페이증권&#10;파일|증권사 앱에서 받은 거래내역서 PDF 원본">i</span></span></span>
         <button class="btn small" id="tossImportBtn" type="button">가져오기</button>
         <input type="file" id="tossImportInput" accept="application/pdf,.pdf" multiple hidden>
       </div>
@@ -16526,12 +16526,12 @@ async function renderJarvisBox(){
   var r = null; try{ r = await api("GET","/api/jarvis/key"); }catch(e){}
   if(!r || !r.ok){ st.textContent = "확인하지 못했어요"; box.innerHTML = ""; return; }
   var k = r.j.key;
-  st.textContent = k ? "글 올리는 중" : "끊겨 있어요";
-  box.innerHTML = k ? '<button type="button" class="btn small" id="jvCopy">주소 복사</button><button type="button" class="btn small acct-danger" id="jvOff">끊기</button>' : '<button type="button" class="btn small" id="jvMake">주소 만들기</button>';
+  st.textContent = k ? "켜져 있어요" : "꺼져 있어요";
+  box.innerHTML = k ? '<button type="button" class="btn small" id="jvCopy">주소 복사</button><button type="button" class="btn small acct-danger" id="jvOff">끄기</button>' : '<button type="button" class="btn small" id="jvMake">주소 만들기</button>';
   var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
   on("jvMake", async function(){ var x = await api("POST","/api/jarvis/key"); if(x.ok) renderJarvisBox(); else toast(x.j.error||"만들지 못했어요."); });
   on("jvCopy", function(){ copyText(jarvisUrl(k), "복사했어요. 이 주소를 아는 사람은 내 투자 요약을 볼 수 있으니 남에게 주지 마세요."); });
-  on("jvOff", async function(){ if(!confirm("연결을 끊을까요?\n매일, 주간, 월간, 종목별 리포트가 모두 멈춰요. 다시 켜려면 새 주소를 Claude 예약 작업에 넣어야 해요.")) return; await api("DELETE","/api/jarvis/key"); renderJarvisBox(); toast("끊었어요."); });
+  on("jvOff", async function(){ if(!confirm("리포트를 끌까요?\n매일, 주간, 월간, 종목별 리포트가 모두 멈춰요. 다시 켜려면 새 주소를 Claude 예약 작업에 넣어야 해요.")) return; await api("DELETE","/api/jarvis/key"); renderJarvisBox(); toast("껐어요."); });
 }
 
 /* ================= 계정 · 기기 간 동기화 · 텔레그램 알림 =================
@@ -16551,7 +16551,7 @@ function syncOwnerOk(){ var a = acct(); return !!a && dataOwner===a.id; }
 var SHARED_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoDevToken","autoRefresh"]; // 사람과 상관없는 설정
 function wipeLocal(){
   clearTimeout(syncTimer);
-  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["planSynced","syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
+  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["planSynced","syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","brokerAcct","brokerTicker","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
   try{ localStorage.removeItem("fxm_ath"); localStorage.removeItem("fxm_athday"); }catch(e){}
 }
 function reloadFrozen(msg){ syncApplying = true; lsFrozen = true; toast(msg); setTimeout(function(){ location.reload(); }, 700); }
@@ -16856,9 +16856,9 @@ function renderAcct(){ jvTabs();
   html += '</div></div>';
   tgBox.innerHTML = html;
   if(a.admin) admBox.innerHTML = '<div class="section-title set-sec">관리자</div><div class="set-group">'+
-    '<div class="set-row set-backup"><span class="set-row-title set-t2">📄 리포트 연결<small id="jvState">확인 중</small></span><span class="set-bs" id="jvBox"></span></div>'+
+    '<div class="set-row set-backup"><span class="set-row-title set-t2">📄 <span class="set-tt">리포트<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="하는 일|Claude가 내 투자 요약을 읽고 리포트 탭에 글을 올려요&#10;주소 복사|Claude 예약 작업을 새로 만들 때만 써요. 평소에는 누를 일이 없어요&#10;끄기|리포트가 모두 멈춰요">i</span></span><small id="jvState">확인 중</small></span><span class="set-bs" id="jvBox"></span></div>'+
     (me.tgReady===false ? '<div class="set-row set-backup"><span class="set-row-title">🤖 텔레그램 봇</span><span class="set-bs"><button type="button" class="btn small" id="admTg">봇 연결</button></span></div>' : '')+
-    '<div class="set-row set-backup"><span class="set-row-title">👤 사용자</span><span class="set-bs"><button type="button" class="btn small" id="admUsers">목록</button></span></div><div id="admOut"></div></div>';
+    '<div class="set-row set-backup"><span class="set-row-title">👤 사용자</span><span class="set-bs"><button type="button" class="btn small" id="admUsers" aria-expanded="false" aria-controls="admOut">목록</button></span></div><div id="admOut"></div></div>';
   tgBox.querySelector("h4").addEventListener("click", function(){ ui.tgOpen = this.parentNode.classList.toggle("open"); });
   renderJarvisBox();
   renderAcctSyncLine();
@@ -16885,16 +16885,19 @@ function renderAcct(){ jvTabs();
   on("tgReportNow", async function(){ this.disabled = true; var r = await api("POST","/api/tg/report"); this.disabled = false; toast(r.ok ? "텔레그램으로 보냈어요." : (r.j.error||"보내지 못했어요")); });
   tgBox.querySelectorAll("[data-pref]").forEach(function(c){ c.addEventListener("change", async function(){ var b = {}; b[c.getAttribute("data-pref")] = c.checked; var r = await api("PUT","/api/prefs", b); if(r.ok && acctMe) acctMe.prefs = r.j.prefs; toast(r.ok ? "알림 설정을 저장했어요." : "저장하지 못했어요."); }); });
   var out = function(h){ var o = document.getElementById("admOut"); if(o) o.innerHTML = h; };
-  on("admUsers", async function(){
-    var r = await api("GET","/api/admin/users"); if(!r.ok){ out('<div class="acct-hint">'+escHtml(r.j.error||"실패")+'</div>'); return; }
-    out('<table class="acct-table"><tr><th>아이디</th><th>마지막 동기화</th><th>텔레그램</th><th></th></tr>'+r.j.users.map(function(u){
-      return '<tr><td>'+escHtml(u.id)+(u.admin?' (관리자)':'')+'</td><td>'+(u.updated?new Date(u.updated).toLocaleDateString("ko-KR"):"—")+'</td><td>'+(u.tg?"✓":"—")+'</td><td>'+(u.admin?'':'<button type="button" class="btn small ghost" data-reset="'+escAttr(u.id)+'">비번 초기화</button> <button type="button" class="btn small ghost" data-del="'+escAttr(u.id)+'">삭제</button>')+'</td></tr>';
-    }).join("")+'</table>'+
-      '<label class="acct-toggle" style="margin-top:8px;"><span>새 가입 받기 <span class="acct-hint" style="display:inline;">(끄면 이미 있는 사람만 로그인 가능)</span></span><input type="checkbox" id="admSignupOpen"'+(r.j.signupOpen?" checked":"")+'></label>');
+  var admBtn = document.getElementById("admUsers"), admOpen = function(o){ if(admBtn){ admBtn.textContent = o ? "닫기" : "목록"; admBtn.setAttribute("aria-expanded", o ? "true" : "false"); } if(!o) out(""); };
+  on("admUsers", function(){ if(admBtn.getAttribute("aria-expanded")==="true") admOpen(false); else { admOpen(true); admLoad(); } });
+  async function admLoad(){
+    var r = await api("GET","/api/admin/users"); if(admBtn.getAttribute("aria-expanded")!=="true") return;   // 불러오는 사이에 닫았으면 그만둔다
+    if(!r.ok){ out('<div class="acct-hint">'+escHtml(r.j.error||"불러오지 못했어요")+'</div>'); return; }
+    out('<div class="adm-list">'+r.j.users.map(function(u){
+      return '<div class="adm-u"><div class="adm-n"><b>'+escHtml(u.id)+(u.admin?' <span class="badge">관리자</span>':'')+'</b><small>'+(u.updated?new Date(u.updated).toLocaleDateString("ko-KR")+" 저장":"저장 기록 없음")+(u.tg?" · 텔레그램 연결":"")+'</small></div>'+(u.admin?'':'<button type="button" class="btn small" data-reset="'+escAttr(u.id)+'">비번 초기화</button><button type="button" class="btn small acct-danger" data-del="'+escAttr(u.id)+'">삭제</button>')+'</div>';
+    }).join("")+'</div>'+
+      '<label class="acct-toggle"><span>새 가입 받기<small class="acct-tsub">끄면 이미 있는 사람만 로그인할 수 있어요</small></span><input type="checkbox" id="admSignupOpen"'+(r.j.signupOpen?" checked":"")+'></label>');
     document.getElementById("admSignupOpen").addEventListener("change", async function(){ var x = await api("POST","/api/admin/signup",{open:this.checked}); toast(x.ok ? (x.j.signupOpen ? "새 가입을 받아요." : "새 가입을 막았어요.") : "실패했어요"); });
     document.querySelectorAll("#admOut [data-reset]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-reset"); if(!confirm(id+"의 비밀번호를 임시 비밀번호로 바꿀까요?")) return; var x = await api("POST","/api/admin/reset",{id:id}); alert(x.ok ? id+"의 임시 비밀번호(숫자 4자리): "+x.j.temp+"\n\n지인에게 전달하면, 로그인 후 새 비밀번호로 바꾸게 돼요." : (x.j.error||"실패")); }); });
-    document.querySelectorAll("#admOut [data-del]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-del"); if(prompt(id+" 계정과 서버에 저장된 데이터를 영구 삭제해요. 되돌릴 수 없어요.\n확인하려면 아이디를 입력하세요.")!==id) return; var x = await api("POST","/api/admin/delete",{id:id}); toast(x.ok ? "삭제했어요." : (x.j.error||"실패")); document.getElementById("admUsers").click(); }); });
-  });
+    document.querySelectorAll("#admOut [data-del]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-del"); if(prompt(id+" 계정과 서버에 저장된 데이터를 영구 삭제해요. 되돌릴 수 없어요.\n확인하려면 아이디를 입력하세요.")!==id) return; var x = await api("POST","/api/admin/delete",{id:id}); toast(x.ok ? "삭제했어요." : (x.j.error||"실패")); if(x.ok) admLoad(); }); });
+  }
   on("admTg", async function(){ var r = await api("POST","/api/admin/tg-setup"); out('<div class="acct-hint">'+(r.ok ? "봇 @"+escHtml(r.j.bot)+" 연결 완료. 이제 각자 '텔레그램 연결'을 누르면 돼요." : escHtml(r.j.error||"실패"))+'</div>'); if(r.ok && acctMe && acctMe.tgReady===false){ acctMe.tgReady = true; } });
 }
 async function acctSubmit(e){
@@ -17961,6 +17964,12 @@ function tossFetchQuotes(acct){
 .brk-l{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:13px;color:var(--ink-2);} .brk-l span{flex:0 0 40%;min-width:0;} .brk-l .brk-in{flex:1;min-width:0;}
 .brk-modal .brk-t{width:100% !important;min-width:0 !important;table-layout:auto;border-collapse:collapse;font-size:14px;margin:4px 0 12px;font-variant-numeric:tabular-nums;} .brk-t th{font-size:12px;font-weight:600;color:var(--ink-muted);} .brk-modal .brk-t th,.brk-modal .brk-t td{position:static;background:none;padding:8px 2px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;} .brk-t th:first-child,.brk-t td:first-child{text-align:left;}
 .brk-go{width:100%;height:44px;justify-content:center;margin-top:6px;}
+</style>
+<style>
+/* 관리자 사용자 목록: 표 대신 한 사람 한 줄, 옆으로 밀리지 않게 */
+#view-settings #admOut{overflow:visible;} #view-settings #admOut:not(:empty){padding:0 16px 8px;}
+.set-tt{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;} .set-tt .tipi{margin:0;}
+.adm-u{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);} .adm-n{flex:1;min-width:0;} .adm-n b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;} .adm-n small{display:block;margin-top:3px;font-size:12px;color:var(--ink-muted);} .adm-u .btn{flex:none;white-space:nowrap;} .adm-u .acct-danger{color:var(--neg) !important;} .adm-list .adm-u:last-child{border-bottom:0;}
 </style>
 </body>
 </html>
