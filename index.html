@@ -12586,6 +12586,8 @@ function renderHomeSnapshot(){
   if(oil) flashOnValueChange(document.getElementById("mccEconOil"), "home:econOil", oil.v, pctClass(oil.chg));
   if(gold) flashOnValueChange(document.getElementById("mccEconGold"), "home:econGold", gold.v, pctClass(gold.chg));
   ensureYearAgoPrices(); wkndLoad();
+  // 주말 줄이 생기거나 사라져 옆 섹터 칸의 높이가 달라지면 그 높이에 맞춰 다시 그린다
+  var se = document.getElementById("mccSectorTreemap"), sh = se ? se.clientHeight : 0; if(sh && Math.abs(sh-(+se.getAttribute("data-h")||0))>2){ se.setAttribute("data-h", sh); try{ renderHomeSectorTreemap(); }catch(eSe){} }
   try{ fillHomeSparks(); }catch(eSp){}
 }
 function computeTodayPnl(scopeAccount){
@@ -18009,9 +18011,9 @@ function tossFetchQuotes(acct){
 <style>
 /* 관리자 사용자 목록: 표 대신 한 사람 한 줄, 옆으로 밀리지 않게 */
 #view-settings #admOut{overflow:visible;} #view-settings #admOut:not(:empty){padding:0 16px 8px;}
-.set-tt{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;} .set-tt .tipi{margin:0;}
+.set-tt{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;} .set-tt .tipi{margin:0 0 0 2px;top:0;}
 .adm-u{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);} .adm-n{flex:1;min-width:0;} .adm-n b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;} .adm-n small{display:block;margin-top:3px;font-size:12px;color:var(--ink-muted);} .adm-u .btn{flex:none;white-space:nowrap;} .adm-u .acct-danger{color:var(--neg) !important;} .adm-list .adm-u:last-child{border-bottom:0;}
 </style>
-<style>.home-quotes .mcc-snap-yoy.wk{color:var(--ink-muted);font-weight:500;} .home-quotes .mcc-snap-label .tipi{margin:0 0 0 -5px;}</style>
+<style>.home-quotes .mcc-snap-yoy.wk{color:var(--ink-muted);font-weight:500;} .home-quotes .mcc-snap-label .tipi{margin:0 0 0 -2px;top:0;} @media (max-width:760px){ .home-quotes .mcc-snap-label .tipi{margin-left:-1px;} }</style>
 </body>
 </html>
