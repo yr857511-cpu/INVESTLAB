@@ -4690,7 +4690,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 <div class="idx-chart-overlay" id="perfCompareModalOverlay" hidden>
   <div class="idx-chart-modal" id="perfCompareModal">
     <div class="idx-chart-head">
-      <span class="idx-chart-title">📈 성과 비교<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="방법|내가 산 날마다, 같은 돈으로 그날 비교 대상을 샀다고 쳐요&#10;팔 때|내가 반을 팔면 비교 대상도 반을 팔아요&#10;1년에|돈을 넣은 날짜까지 따져서 1년 수익률로 바꾼 값이에요&#10;내 손익|이미 판 것과 환율까지 넣어서, 위에 보이는 평가 손익과 달라요&#10;참고|배당은 둘 다 뺐고, 비교 대상은 그날 종가로 계산해요">i</span></span>
+      <span class="idx-chart-title">📈 성과 비교<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="비교 방법|내가 산 날마다 같은 돈으로 QQQ를 샀다면 지금 얼마일지 계산해요. 내가 반을 팔면 QQQ도 반을 팔아요&#10;내 손익|이미 판 것과 환율까지 넣어서, 총 평가금액 옆의 손익과 달라요&#10;배당|둘 다 빼고 계산했어요">i</span></span>
       <button class="idx-chart-close" id="perfCompareModalCloseBtn" type="button" aria-label="닫기">&times;</button>
     </div>
     <div id="pfBox" hidden><div class="seg rv-seg" id="pfSeg"><button type="button" data-b="QQQ" class="active">QQQ</button><button type="button" data-b="QLD">QLD (2배)</button><button type="button" data-b="SPY">S&amp;P 500</button></div><div id="pfBody"></div></div>
@@ -9570,8 +9570,9 @@ function renderSummary(){
   var taxName = "🧾 예상 양도세", taxVal = '<span class="sx-v num">'+fmtKRW(taxKRW)+'</span>';
   if(basisIdx===-1 && pfHasTrades("__ALL__")){   // 거래 기록이 있으면 올해 실제로 판 것으로 계산하고, "다 팔면"은 설명으로 옮긴다
     var ty = taxYearGain(), left = CAPITAL_GAINS_DEDUCTION_KRW-ty.gain; taxName = "🧾 올해 양도세"; taxKRW = estimateCapitalGainsTaxKRW(ty.gain);
-    taxTitle = "올해 판 손익|"+fmtKRW(ty.gain)+" (모든 계좌)\n계산|이익에서 250만원을 빼고 22%\n지금 다 팔면|"+(ui.selectedAccount==="__ALL__" ? "" : ui.selectedAccount+"만 ")+fmtKRW(estimateCapitalGainsTaxKRW(t.pnlKRW+ty.gain))+"쯤\n참고|산 날과 판 날의 환율로 계산했어요. 증권사 계산과 조금 다를 수 있어요";
-    taxVal = taxKRW>0 ? '<span class="sx-v num">'+fmtKRW(taxKRW)+'</span>' : '<span class="sx-m">공제 '+fmtKRWCompact(left)+' 남음</span>'; taxSub = "";
+    var sellAll = estimateCapitalGainsTaxKRW(t.pnlKRW+ty.gain);
+    taxTitle = "올해 팔아서 번 돈|"+fmtKRW(ty.gain)+" (모든 계좌)\n공제|한 해에 250만원까지는 벌어도 세금이 없어요. 넘은 돈의 22%를 내요\n지금 "+(ui.selectedAccount==="__ALL__" ? "" : ui.selectedAccount+"를 ")+"다 팔면|"+(sellAll>0 ? "세금 약 "+vhTick(sellAll).slice(1)+"원" : "세금 없음")+"\n참고|증권사 계산과 조금 다를 수 있어요";
+    taxVal = taxKRW>0 ? '<span class="sx-v num">'+fmtKRW(taxKRW)+'</span>' : '<span class="sx-m">공제 '+vhTick(left).slice(1)+' 남음</span>'; taxSub = "";
   }
   // 총 평가금액·총 손익이 칸 두 개로 나뉘어 있던 걸 한 칸에 합쳤다(값·계산은 그대로, 배치만
   // 통일) — 다만 손익 배지를 홈 히어로카드처럼 숫자 아래 별도 줄로 두면 이 칸만 세로로 길어져
@@ -15205,7 +15206,7 @@ function pfStatHtml(){
   var box = function(cls, v, sub){ return '<div class="stat '+cls+'" id="summaryPerfBox" title=""><span class="label">📈 성과 비교</span><span class="value num" style="">'+v+'</span><span class="sub">'+sub+'</span></div>'; };
   if(!pfFresh(PF.bench)){ if(PF.fail) return box("", "못 불러왔어요", "누르면 다시"); setTimeout(pfKick, 0); return box("", "불러오는 중…", ""); }
   var R = pfCompute(ui.selectedAccount, PF.bench); if(!R || !R.rows.length) return "";
-  var d = R.mine-R.sh; return box(pctClass(d), (d>0?"+":"")+fmtKRW(d), PF_BENCH[PF.bench].replace("&","&amp;")+"만 샀을 때보다");
+  var d = R.mine-R.sh; return box(pctClass(d), (d>0?"+":"")+fmtKRW(d), PF_BENCH[PF.bench].replace("&","&amp;")+"보다");
 }
 function pfWon(v){ return (v>0?"+":"")+fmtKRW(v); }
 function pfRender(){
@@ -15214,15 +15215,15 @@ function pfRender(){
   var nm = PF_BENCH[PF.bench].replace("&","&amp;");
   if(!pfFresh(PF.bench)){ el.innerHTML = '<div class="rv-empty">'+(PF.fail ? "시세를 못 불러왔어요. 잠시 뒤 다시 열어 주세요." : "시세 불러오는 중…")+'</div>'; pfKick(); return; }
   var R = pfCompute(ui.selectedAccount, PF.bench); if(!R || !R.rows.length){ el.innerHTML = '<div class="rv-empty">비교할 거래가 없어요.</div>'; return; }
-  var d = R.mine-R.sh, yr = function(x){ return x==null ? "" : "1년에 "+rvPct(x); };
+  var d = R.mine-R.sh, yr = function(x){ return x==null ? "" : "1년 평균 "+rvPct(x); };
   var h = '<div class="pf-top '+pctClass(d)+'"><b class="num">'+fmtKRW(Math.abs(d))+'</b><span>'+nm+(d>=0 ? '만 샀을 때보다 더 벌었어요' : '만 샀을 때보다 덜 벌었어요')+'</span></div>'+
     '<div class="rv-sum pf-two"><div><span><i class="pf-dot me"></i>내 손익</span><b class="'+pctClass(R.mine)+'">'+pfWon(R.mine)+'</b><i>'+yr(R.rMine)+'</i></div><div><span><i class="pf-dot"></i>'+nm+'만 샀다면</span><b class="'+pctClass(R.sh)+'">'+pfWon(R.sh)+'</b><i>'+yr(R.rSh)+'</i></div></div>'+
     '<div id="pfChart"><div class="rv-empty">그래프 그리는 중…</div></div>';
   var L = PF.all ? R.rows : R.rows.slice(0,6);
   h += '<div class="pf-tr pf-th"><span>종목</span><span>내 손익</span><span>'+nm+'였다면</span><span>차이</span></div>'+L.map(function(r){ var x = r.mine-r.sh;
-    return '<div class="pf-tr"><span class="s">'+escHtml(r.sym)+(r.now ? '' : '<em>다 팜</em>')+'</span><span>'+vhTick(r.mine)+'</span><span>'+vhTick(r.sh)+'</span><span class="'+pctClass(x)+'">'+vhTick(x)+'</span></div>'; }).join("");
+    return '<div class="pf-tr"><span class="s">'+escHtml(r.sym)+(r.now ? '' : '<em>다 팔았음</em>')+'</span><span>'+vhTick(r.mine)+'</span><span>'+vhTick(r.sh)+'</span><span class="'+pctClass(x)+'">'+vhTick(x)+'</span></div>'; }).join("");
   if(R.rows.length>6) h += '<button type="button" class="pf-more" id="pfMore">'+(PF.all ? "접기" : "나머지 "+(R.rows.length-6)+"개 보기")+'</button>';
-  var N = []; if(R.lev>=0.5 && PF.bench!=="QLD") N.push("지금 주식의 "+Math.round(R.lev*100)+"%가 레버리지 ETF에요. "+PF_BENCH[PF.bench]+"보다 크게 오르고 크게 내려서, QLD와도 비교해 봐야 공평해요.");
+  var N = []; if(R.lev>=0.5 && PF.bench!=="QLD") N.push("지금 주식의 "+Math.round(R.lev*100)+"%가 2배·3배 ETF에요. QLD와도 비교해 보세요.");
   N.push("그동안 낸 수수료: "+fmtKRW(R.fee)); if(R.skip.length) N.push("산 날을 몰라서 뺀 종목: "+R.skip.slice(0,5).join(", ")+(R.skip.length>5 ? " 외 "+(R.skip.length-5)+"개" : ""));
   el.innerHTML = h+'<div class="rv-note">'+N.map(escHtml).join("<br>")+'</div>';
   var m = document.getElementById("pfMore"); if(m) m.onclick = function(){ PF.all = !PF.all; pfRender(); };
