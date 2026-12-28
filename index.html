@@ -522,7 +522,7 @@ a{color:inherit;}
 /* 제목(왼쪽) · 월 이동(가운데 정렬) · 외부링크 버튼(오른쪽) 3분할 — flex space-between은 가운데를
    진짜 중앙에 놓지 못해서(자식 2~3개 크기에 따라 위치가 흔들림) grid 1fr auto 1fr로 바꿨다. */
 .cal-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:12px;}
-.cal-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink);justify-self:start;}
+.cal-title{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:var(--ink);justify-self:start;}
 .cal-title svg{width:16px;height:16px;color:var(--brand-strong);flex:none;}
 .cal-nav{display:flex;align-items:center;gap:8px;justify-self:center;}
 .cal-head > a.btn{justify-self:end;white-space:nowrap;}
@@ -3106,7 +3106,7 @@ body .mcc-hero.pos,body .mcc-hero:not(.neg){border-left-color:var(--accent) !imp
 #analysisCardBox .analysis-sub,#riskPage .analysis-sub{font-size:14px !important;font-weight:700 !important;color:var(--ink) !important;letter-spacing:-.01em !important;text-transform:none !important;}
 .riskexp-legend{width:100% !important;align-self:stretch !important;box-sizing:border-box;display:flex !important;flex-direction:column !important;gap:5px !important;font-family:inherit !important;font-size:12.5px !important;}
 .riskexp-legend .rl{display:flex !important;align-items:center;gap:6px;width:100% !important;align-self:stretch;}
-.riskexp-legend .rl-v{min-width:64px !important;}
+.riskexp-legend .rl-v{min-width:76px !important;}
 .riskexp-legend .rl b{margin:0 !important;flex:none;}
 .riskexp-legend .rl-n{color:var(--ink-2);}
 .riskexp-legend .rl-p{margin-left:auto;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
@@ -3266,7 +3266,7 @@ body #summaryGrid .stat.stat-perf-empty{border-left-color:var(--border-strong) !
 #view-settings #importSettingsHint:empty{display:none !important;}
 #view-settings .set-backup #importSettingsHint{order:6;flex-basis:100%;}
 
-/* 시세 자동 갱신: 스위치(왼쪽 칸) · 새로고침(오른쪽 칸, 가져오기와 같은 자리) */
+/* 시세 자동 새로고침: 스위치(왼쪽 칸) · 새로고침(오른쪽 칸, 가져오기와 같은 자리) */
 #view-settings .set-refresh .toggle-row{order:2 !important;}
 #view-settings .set-refresh #refreshBtn{order:3 !important;}
 
@@ -4236,7 +4236,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
                 <button type="button" id="stressBtn">🧪 스트레스 테스트</button>
                 <button type="button" id="crashCmpBtn">📉 과거 폭락 비교</button>
                 <div class="pf-more-sep"></div>
-                <button type="button" id="clearOverridesBtn" class="danger-txt" title="수량 · 매입단가 입력 값 초기화">🧹 입력값 초기화</button>
+                <button type="button" id="clearOverridesBtn" class="danger-txt" title="직접 넣은 수량과 매입단가 지우기">🧹 입력값 지우기</button>
               </div>
             </div>
             <!-- 모바일 전용(사용자 요청) — 버튼 줄 두 개를 그대로 늘어놓거나 드롭다운 두 개를
@@ -4327,7 +4327,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     </div>
     <div class="trade-cash-inline" id="tradeCashRow" style="display:none;margin-top:10px;">
       <span class="trade-cash-text" id="tradeCashInfo"></span>
-      <button class="btn small" id="resetStepTradeBtn">매매 초기화</button>
+      <button class="btn small" id="resetStepTradeBtn">매매 지우기</button>
     </div>
   </div>
 
@@ -4335,7 +4335,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     <div class="viewhead" style="display:none;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
         <button class="btn small" id="fxExcelBtn">엑셀 다운로드</button>
-        <button class="btn small" id="fxRefreshBtn">환율 데이터 새로고침</button>
+        <button class="btn small" id="fxRefreshBtn">환율 새로고침</button>
       </div>
     </div>
 
@@ -4382,7 +4382,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div id="fxDailyTableWrap" class="fx-daily-wrap"><div class="empty">불러오는 중…</div></div>
     </div>
 
-    <div class="hint" style="padding:8px 0 0;">최근 1년 일별 기준, 유럽중앙은행(ECB) 공식 환율(프랑크푸르터 API)에서 직접 가져옵니다. 영업일 기준으로 매일 갱신됩니다.</div>
+    <div class="hint" style="padding:8px 0 0;">유럽중앙은행이 발표한 최근 1년 환율이에요. 쉬는 날을 빼고 매일 바뀌어요.</div>
   </div>
 
   <div class="view" id="view-rates">
@@ -4454,7 +4454,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div id="fedRateHistory"><div class="empty">불러오는 중…</div></div>
     </div>
 
-    <div class="hint" style="padding:8px 0 0;">국채 수익률·추이는 미국 재무부(막히면 FRED), 기준금리·변경 이력은 BIS 공식 통계(막히면 FRED)를 사용합니다. 미국 기준금리는 BIS 목표금리 범위를 기준으로 표시하며, FOMC 일정은 연준 공식 일정을 따릅니다.</div>
+    <div class="hint" style="padding:8px 0 0;">국채 금리는 미국 재무부, 기준금리는 국제결제은행(BIS), FOMC 날짜는 미국 연준에서 가져와요.</div>
   </div>
 
   <div class="view" id="view-crypto">
@@ -4474,7 +4474,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div id="cryptoFearGreedChart" class="curve-chart-wrap"><div class="empty">불러오는 중…</div></div>
     </div>
 
-    <div class="hint" style="padding:8px 0 0;">BTC·ETH 차트는 Kraken, 현재가는 Coinbase 공개 API, 크립토 공포·탐욕지수는 Alternative.me 데이터를 사용합니다. 200일선은 가격 데이터로 직접 계산합니다.</div>
+    <div class="hint" style="padding:8px 0 0;">차트는 Kraken, 지금 가격은 Coinbase, 공포·탐욕지수는 Alternative.me에서 가져와요. 200일선은 직접 계산해요.</div>
   </div>
 
   <div class="view" id="view-commodities">
@@ -4511,7 +4511,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       </div>
     </div>
 
-    <div class="hint" style="padding:8px 0 0;">뉴욕상품거래소(COMEX/NYMEX) 선물 가격으로, Yahoo Finance 공개 API의 근월물 연속 데이터를 사용합니다. 실제 현물가와는 차이가 있을 수 있습니다.</div>
+    <div class="hint" style="padding:8px 0 0;">뉴욕상품거래소의 선물 가격이에요. Yahoo Finance에서 가져와요. 실제로 사고파는 값과 조금 다를 수 있어요.</div>
   </div>
 
   <div class="view" id="view-watchlist">
@@ -4524,7 +4524,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
         <div class="cal-head">
           <div class="cal-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>US 증시 캘린더</span>
+            <span>미국 증시 캘린더</span>
           </div>
           <div class="cal-nav">
             <button class="cal-navbtn" id="calPrevBtn" type="button" aria-label="이전 달">‹</button>
@@ -4596,7 +4596,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     <div class="set-group" id="setApp">
       <div class="set-in" id="tgBox"></div>
       <div class="set-row set-refresh">
-        <span class="set-row-title">🔄 시세 자동 갱신</span>
+        <span class="set-row-title">🔄 시세 자동 새로고침</span>
         <button class="set-ib" id="refreshBtn" type="button" aria-label="지금 새로고침" title="지금 새로고침"><svg class="icon" id="refreshIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span id="refreshLabel" hidden>새로고침</span></button>
         <span class="toggle-row"><span class="switch" id="autoSwitch"><i></i></span></span>
         <span class="data-conn-error" id="dataConnError" hidden></span>
@@ -4614,7 +4614,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       </div>
       <div class="set-row set-backup">
         <span class="set-row-title set-t2">🧹 내 기록 모두 지우기</span>
-        <button class="btn small" style="color:var(--loss,#ef5350);border-color:color-mix(in srgb,var(--loss,#ef5350) 50%,transparent);" id="resetAllBtn" type="button">초기화</button>
+        <button class="btn small" style="color:var(--loss,#ef5350);border-color:color-mix(in srgb,var(--loss,#ef5350) 50%,transparent);" id="resetAllBtn" type="button">지우기</button>
       </div>
     </div>
     <div id="admBox" hidden></div>
@@ -4716,7 +4716,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <input type="text" id="newAcctNameInput" placeholder="새 계좌 이름">
       <button class="btn small primary" id="addAcctBtn" type="button">계좌 추가</button>
     </div>
-    <div class="hint">여기서 선택한 계좌에 따라 포트폴리오·시뮬레이션 탭의 보유종목이 바뀌어요. 계좌를 지우려면 먼저 그 계좌의 보유 종목을 정리하세요.</div>
+    <div class="hint">여기서 선택한 계좌에 따라 포트폴리오·시뮬레이션 탭의 보유종목이 바뀌어요. 계좌를 지우려면 먼저 그 계좌의 보유 종목을 정리해 주세요.</div>
   </div>
 </div>
 
@@ -4732,8 +4732,8 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
                 <select id="presetSelect" hidden></select>
         <button class="btn small" id="savePresetBtn">다른 이름으로 저장</button>
         <button class="btn small danger" id="deletePresetBtn">프리셋 삭제</button>
-        <button class="btn small ghost" id="resetMultBtn">배율 임시조정 초기화</button>
-        <button class="btn small ghost" id="resetTradeBtn">매매수량 초기화</button>
+        <button class="btn small ghost" id="resetMultBtn">배율 되돌리기</button>
+        <button class="btn small ghost" id="resetTradeBtn">매매수량 지우기</button>
       </div>
   </div>
 </div>
@@ -5693,6 +5693,7 @@ function measureMaxInsightHeight(pages, marketCardEl, analysisCardEl, analysisHe
 
 /* ================= helpers ================= */
 function fmtKRW(n){ if(n==null||isNaN(n)) return "-"; var neg=n<0; n=Math.abs(n); return (neg?"-₩":"₩")+Math.round(n).toLocaleString("ko-KR"); }
+function fmtKRWs(n){ return (n>0 ? "+" : "")+fmtKRW(n); }   // 손익·변화처럼 늘고 준 금액: 앞에 + 를 붙인다
 function fmtUSD(n,d){ if(n==null||isNaN(n)) return "-"; var neg=n<0; n=Math.abs(n); var dd=d==null?2:d; return (neg?"-$":"$")+n.toLocaleString("en-US",{minimumFractionDigits:dd,maximumFractionDigits:dd}); }
 function fmtKRWCompact(n){
   if(n==null||isNaN(n)) return "-";
@@ -5863,7 +5864,7 @@ function renderMarketPulse(){
     // 공포탐욕지수는 상승/하락이 좋다·나쁘다로 정해져 있지 않아 방향 색 없이 중립으로 반짝인다.
     flashOnValueChange(fgEl.querySelector(".market-value"), "marketFg", fg.score, null);
   }else{
-    fgEl.innerHTML = '<div class="market-empty">불러오지 못했습니다</div>';
+    fgEl.innerHTML = '<div class="market-empty">불러오지 못했어요</div>';
   }
   // 미국금리 탭과 내용이 겹치던 "10년물 국채금리" 대신, 미국 증시 변동성지수(VIX)를 보여준다.
   // 표시 방식(값·전일 대비 등락률)은 예전 국채금리 칸과 똑같이 유지했다 — 등락 색도 그대로
@@ -5881,7 +5882,7 @@ function renderMarketPulse(){
   }else{
     // 실패 사유를 아주 작은 글씨로 함께 보여준다 — 개발자도구 없이도 화면 캡처만으로 원인 확인 가능.
     var errLine = state.marketPulse.vixError ? '<br><span style="font-size:9.5px;opacity:.65;">'+escHtml(state.marketPulse.vixError)+'</span>' : '';
-    vixEl.innerHTML = '<div class="market-empty">불러오지 못했습니다'+errLine+'</div>';
+    vixEl.innerHTML = '<div class="market-empty">불러오지 못했어요'+errLine+'</div>';
   }
   // 공포탐욕지수/VIX는 API 응답이 늦게 도착해서 처음엔 "불러오는 중…" 짧은 placeholder로
   // 카드 높이가 정해졌다가, 나중에 실제 게이지 차트로 바뀌면서 내용이 훨씬 커지는 경우가
@@ -5940,7 +5941,7 @@ function renderIndexTickerSlot(){
       '<span class="idxt-val">'+(cfg.usd ? fmtUSD(d.level,2) : fmtNum(d.level,2))+'</span>'+
       '<span class="idxt-chg '+cls+'">'+fmtPct(d.chg)+'</span>';
   }else{
-    body = '<span class="idxt-name">'+escHtml(cfg.label)+'</span><span class="idxt-empty">불러오지 못했습니다</span>';
+    body = '<span class="idxt-name">'+escHtml(cfg.label)+'</span><span class="idxt-empty">불러오지 못했어요</span>';
   }
   slot.innerHTML = '<span class="idxt-item">'+body+'</span>';
   // 주요 지수 티커(사용자 요청) — 지수마다 캐시 키를 나눠서(cfg.key), 몇 초마다 다른 지수로
@@ -6361,7 +6362,7 @@ function removeManualWatchlistItem(key){
   syncPortfolioFromWatchlist();
   refreshAfterHoldingEdit();
   renderWatchlistBody();
-  toast("관심종목에서 삭제했습니다.");
+  toast("관심종목에서 삭제했어요.");
 }
 // 관심종목 목록 자체는 이제 순수하게 이 기기에 저장된 manualWatchlist다(구글시트/CSV 연결은
 // 완전히 없앴다, 사용자 요청) — 네트워크 요청이 필요 없어 항상 즉시 끝난다. 시세·전일대비·
@@ -6418,7 +6419,7 @@ async function loadFx(){
     try{
       var mirror = await fetchMarketDataMirror();
       if(mirror && mirror.fx && mirror.fx.usdkrw!=null && !isNaN(mirror.fx.usdkrw)){
-        state.fx = {usdkrw:mirror.fx.usdkrw, chg:(mirror.fx.chg!=null && !isNaN(mirror.fx.chg))?mirror.fx.chg:null, source:(mirror.fx.source||"미러")+" · 미러", auto:true};
+        state.fx = {usdkrw:mirror.fx.usdkrw, chg:(mirror.fx.chg!=null && !isNaN(mirror.fx.chg))?mirror.fx.chg:null, source:(mirror.fx.source||"자동"), auto:true};
         lsSet("lastFx", mirror.fx.usdkrw);
         return;
       }
@@ -6427,7 +6428,7 @@ async function loadFx(){
   if(state.quoteBackendUrl){
     try{
       var data = await fetchFxViaBackend();
-      state.fx = {usdkrw:data.usdkrw, chg:(data.chg!=null && !isNaN(data.chg))?data.chg:null, source:data.source||"백엔드", auto:true};
+      state.fx = {usdkrw:data.usdkrw, chg:(data.chg!=null && !isNaN(data.chg))?data.chg:null, source:data.source||"자동", auto:true};
       lsSet("lastFx", data.usdkrw);
       return;
     }catch(eBackend){ console.warn("환율 백엔드 조회 실패, 기존 방식으로 대체", eBackend); }
@@ -6440,17 +6441,17 @@ async function loadFx(){
   }catch(e){ console.warn("frankfurter fx failed", e); }
   try{
     var v2 = await fetchFxFallback();
-    state.fx = {usdkrw:v2, chg:null, source:"보조 환율 API", auto:true};
+    state.fx = {usdkrw:v2, chg:null, source:"자동", auto:true};
     lsSet("lastFx", v2);
     return;
   }catch(e2){ console.warn("fallback fx failed", e2); }
-  state.fx = {usdkrw: lsGet("lastFx",1380), chg:null, source:"수동/캐시", auto:false};
+  state.fx = {usdkrw: lsGet("lastFx",1380), chg:null, source:"지난 값", auto:false};
 }
 
 /* CNN 공포탐욕지수는 CNN 자체 프론트엔드가 쓰는 비공식 내부 API라 브라우저에서 직접 호출하면 CORS로
    막힐 수 있다 — 그래서 위의 fetchTextResilient(직접 호출 → 공개 CORS 프록시 순서로 재시도)를 그대로
    재사용한다. 실패하면 마지막으로 성공했던 값(localStorage 캐시)을 그대로 보여주고, 캐시도 없으면
-   "불러오지 못했습니다"로 표시한다 — 어떤 계산에도 관여하지 않는 순수 외부 참고 지표.
+   "불러오지 못했어요"로 표시한다 — 어떤 계산에도 관여하지 않는 순수 외부 참고 지표.
    [2026-09] 이 응답에는 현재 점수뿐 아니라 최근 1년치 일별 추이(fear_and_greed_historical.data,
    {x,y,rating})도 이미 같이 들어있었다 — 포트폴리오 탭 "😨 공포·탐욕지수" 칸을 눌렀을 때 VIX처럼
    1년 차트를 보여달라는 요청(사용자)에 맞춰, 같은 응답에서 이 배열도 마저 꺼낸다(새 호출 아님).
@@ -7118,16 +7119,16 @@ var CALENDAR_EVENTS = [
   // (조기 폐장일—추수감사절 다음날, 크리스마스 이브—은 "휴장"이 아니라 단축 거래일이라 제외했다).
   // 다른 카테고리와 달리 연중 전체(1~12월)를 다 채워뒀다. 휴장일은 매달 있는 게 아니라서, 캘린더를
   // 어느 달로 넘겨도 실제로 쉬는 날이 정확히 표시되도록 하기 위함이다.
-  {date:"2026-01-01", cat:"holiday", name:"신정(New Year's Day)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-01-19", cat:"holiday", name:"마틴 루터 킹 주니어의 날", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-02-16", cat:"holiday", name:"워싱턴 탄생일(대통령의 날)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-04-03", cat:"holiday", name:"성금요일(Good Friday)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-05-25", cat:"holiday", name:"현충일(Memorial Day)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-06-19", cat:"holiday", name:"준틴스(Juneteenth)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-07-03", cat:"holiday", name:"독립기념일 대체휴장(7/4가 토요일이라 금요일 휴장)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다. 2026년 7월 4일이 토요일이라 전날인 금요일에 대체 휴장합니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-09-07", cat:"holiday", name:"노동절(Labor Day)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-11-26", cat:"holiday", name:"추수감사절(Thanksgiving)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
-  {date:"2026-12-25", cat:"holiday", name:"크리스마스(Christmas Day)", time:"—", importance:2, desc:"미국 증권거래소(NYSE·나스닥) 정규 휴장일입니다.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-01-01", cat:"holiday", name:"신정(New Year's Day)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-01-19", cat:"holiday", name:"마틴 루터 킹 주니어의 날", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-02-16", cat:"holiday", name:"워싱턴 탄생일(대통령의 날)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-04-03", cat:"holiday", name:"성금요일(Good Friday)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-05-25", cat:"holiday", name:"현충일(Memorial Day)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-06-19", cat:"holiday", name:"준틴스(Juneteenth)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-07-03", cat:"holiday", name:"독립기념일 대체휴장(7/4가 토요일이라 금요일 휴장)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요. 7월 4일이 토요일이라 하루 앞 금요일에 쉬어요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-09-07", cat:"holiday", name:"노동절(Labor Day)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-11-26", cat:"holiday", name:"추수감사절(Thanksgiving)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
+  {date:"2026-12-25", cat:"holiday", name:"크리스마스(Christmas Day)", time:"—", importance:2, desc:"미국 주식시장이 쉬는 날이에요.", source:"NYSE(ICE) 공식 발표", url:"https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx"},
   // ---- 2026-12 ~ 2027-01 예정 일정 (BLS·BEA·Census·ISM·Fed 공식 일정표 기준, 값은 발표 후 채움) ----
   {date:"2026-12-01", cat:"econ", name:"ISM 제조업 PMI (11월)", time:"현지 10:00 (한국 익일 00:00경)", importance:3, actual:"55.4", forecast:"55.0", previous:"55.5", source:"ISM", url:"https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"},
   {date:"2026-12-01", cat:"econ", name:"JOLTS 구인·이직보고서 (10월)", time:"현지 10:00 (한국 익일 00:00경)", importance:2, actual:"구인 774만건(구인율 4.6%) · 채용 537만건 · 해고 157만건", forecast:"746만건", previous:"753만건(9월, 수정치)", source:"BLS", url:"https://www.bls.gov/schedule/2026/12_sched.htm"},
@@ -7157,7 +7158,7 @@ var CALENDAR_EVENTS = [
   {date:"2026-12-23", cat:"econ", name:"신규 실업수당 청구건수 (크리스마스로 수요일에 조기 발표)", time:"22:30", importance:3, actual:"181,000건", forecast:"190,000건", previous:"181,000건", source:"US DOL", url:"https://optionspilot.app/blog/november-core-pce-three-year-high-3-4-percent-q3-gdp-4-3-spy-qqq-tlt-vix-options-dec-23-2026"},
   {date:"2026-12-31", cat:"econ", name:"신규 실업수당 청구건수", time:"22:30", importance:3, actual:"—", forecast:"—", previous:"—", source:"US DOL", url:"https://www.dol.gov/ui/data.pdf"},
   {date:"2026-11-18", cat:"fed", name:"FOMC 10월 회의 의사록 공개", time:"현지 14:00 (한국 익일 04:00경)", importance:2, desc:"10월 27~28일 회의 의사록. Fed 규정상 회의 3주 뒤 공개(규정에 따른 예정일이라 변동될 수 있음).", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
-  {date:"2026-12-08", cat:"fed", name:"FOMC 회의 1일차", time:"—", importance:1, desc:"이틀간 진행되는 12월 FOMC 정례회의 첫째 날. 이번 회의는 경제전망요약(SEP)이 함께 발표됩니다.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+  {date:"2026-12-08", cat:"fed", name:"FOMC 회의 1일차", time:"—", importance:1, desc:"12월 FOMC 회의 첫째 날이에요. 이번에는 경제 전망도 함께 나와요.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
   {date:"2026-12-09", cat:"fed", name:"FOMC 금리결정 및 기자회견", time:"현지 14:00 (한국 12/10 04:00경)", importance:3, desc:"기준금리를 0.25%포인트 올려 4.00~4.25%로 정했어요(12명 모두 찬성). 2027년 말 금리 전망은 4.1%에서 4.6%로 올랐어요.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
   {date:"2026-12-30", cat:"fed", name:"FOMC 12월 회의 의사록 공개", time:"현지 14:00 (한국 익일 04:00경)", importance:2, desc:"12월 8~9일 회의 의사록. Fed 규정상 회의 3주 뒤 공개(규정에 따른 예정일이라 변동될 수 있음).", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
   {date:"2027-01-05", cat:"econ", name:"JOLTS 구인·이직보고서 (11월)", time:"현지 10:00 (한국 익일 00:00경)", importance:2, actual:"—", forecast:"—", previous:"—", source:"BLS", url:"https://www.bls.gov/schedule/2027/01_sched.htm"},
@@ -7166,8 +7167,8 @@ var CALENDAR_EVENTS = [
   {date:"2027-01-13", cat:"econ", name:"소비자물가지수(CPI) (12월)", time:"22:30", importance:3, actual:"—", forecast:"—", previous:"—", source:"BLS", url:"https://www.bls.gov/schedule/2027/01_sched.htm"},
   {date:"2027-01-14", cat:"econ", name:"생산자물가지수(PPI) (12월)", time:"22:30", importance:2, actual:"—", forecast:"—", previous:"—", source:"BLS", url:"https://www.bls.gov/schedule/2027/01_sched.htm"},
   {date:"2027-01-15", cat:"econ", name:"수출입물가지수 (12월)", time:"22:30", importance:1, actual:"—", forecast:"—", previous:"—", source:"BLS", url:"https://www.bls.gov/schedule/2027/01_sched.htm"},
-  {date:"2027-01-26", cat:"fed", name:"FOMC 회의 1일차", time:"—", importance:1, desc:"이틀간 진행되는 1월 FOMC 정례회의 첫째 날. 회의 일정은 직전 회의에서 확정되기 전까지 잠정입니다.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
-  {date:"2027-01-27", cat:"fed", name:"FOMC 금리결정 및 기자회견", time:"현지 14:00 (한국 1/28 04:00경)", importance:3, desc:"1월 FOMC 금리 결정 발표 및 기자회견(경제전망요약 없음). 일정은 잠정입니다.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+  {date:"2027-01-26", cat:"fed", name:"FOMC 회의 1일차", time:"—", importance:1, desc:"1월 FOMC 회의 첫째 날이에요. 날짜는 바뀔 수 있어요.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+  {date:"2027-01-27", cat:"fed", name:"FOMC 금리결정 및 기자회견", time:"현지 14:00 (한국 1/28 04:00경)", importance:3, desc:"1월 기준금리를 발표하고 기자회견을 해요. 이번에는 경제 전망이 없고, 날짜는 바뀔 수 있어요.", source:"Federal Reserve", url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
   {date:"2027-01-28", cat:"econ", name:"GDP (2026년 4분기, 속보치)", time:"22:30", importance:3, actual:"—", forecast:"—", previous:"—", source:"BEA", url:"https://www.bea.gov/news/schedule"},
   {date:"2027-01-28", cat:"econ", name:"PCE 물가지수 (12월)", time:"22:30", importance:3, actual:"—", forecast:"—", previous:"—", source:"BEA", url:"https://www.bea.gov/news/schedule"},
   {date:"2027-01-29", cat:"econ", name:"고용비용지수 ECI (4분기)", time:"22:30", importance:2, actual:"—", forecast:"—", previous:"—", source:"BLS", url:"https://www.bls.gov/schedule/2027/01_sched.htm"}
@@ -7250,8 +7251,8 @@ function earningsEvents(){
     var viaTxt = tg.via.length ? " (보유: "+tg.via.join(", ")+")" : "";
     out.push({
       date:d0, cat:"earnings", name:tg.sym+" 실적 발표"+viaTxt, time:"시간 미정(현지 기준)", importance:2,
-      desc: (est ? "추정 구간 "+c.dates[0]+" ~ "+c.dates[c.dates.length-1]+" · 확정 전 날짜입니다. " : "")
-        + (tg.via.length ? tg.via.join(", ")+"은(는) 레버리지 ETF라 기초 종목 "+tg.sym+"의 실적일을 보여줍니다." : "내 종목의 다음 실적 발표일입니다."),
+      desc: (est ? "추정 구간 "+c.dates[0]+" ~ "+c.dates[c.dates.length-1]+" · 아직 확정된 날짜가 아니에요. " : "")
+        + (tg.via.length ? tg.via.join(", ")+"은(는) 레버리지 ETF라 기초 종목 "+tg.sym+"의 실적 발표일이에요." : "내 종목의 다음 실적 발표일이에요."),
       source:"Yahoo Finance (비공식, 변경될 수 있음)", url:"https://finance.yahoo.com/quote/"+encodeURIComponent(tg.sym)+"/"
     });
   });
@@ -7506,12 +7507,12 @@ function calCanHover(){ return !!(window.matchMedia && window.matchMedia("(hover
 
 function renderCalDayList(){
   var wrap = document.getElementById("calDayList");
-  if(!calState.selectedDate){ wrap.innerHTML = '<div class="cal-daylist-empty">날짜를 선택하면 해당일 일정이 여기 표시됩니다.</div>'; return; }
+  if(!calState.selectedDate){ wrap.innerHTML = '<div class="cal-daylist-empty">날짜를 누르면 그날 일정이 여기에 나와요.</div>'; return; }
   var evts = calEventsOn(calState.selectedDate);
   var d = new Date(calState.selectedDate+"T00:00:00");
-  var label = (d.getMonth()+1)+"."+calPad2(d.getDate())+" 이벤트";
+  var label = (d.getMonth()+1)+"월 "+d.getDate()+"일 일정";
   var head = '<div class="cal-daylist-head"><span>'+label+'</span><span style="font-size:10.5px;color:var(--ink-muted);">'+evts.length+'건</span></div>';
-  if(!evts.length){ wrap.innerHTML = head + '<div class="cal-daylist-empty">이 날짜에 등록된 미국 시장 일정이 없습니다.</div>' + calFoot(); return; }
+  if(!evts.length){ wrap.innerHTML = head + '<div class="cal-daylist-empty">이날은 미국 시장 일정이 없어요.</div>' + calFoot(); return; }
   var rows = evts.map(function(e){
     var body = e.cat==="econ"
       ? (function(){ var nv = function(v){ return !v || v==="—" || v==="-"; };
@@ -7539,7 +7540,7 @@ function renderTreasuryYieldStats(curveData){
   var spreadEl = document.getElementById("treasuryYieldSpread");
   if(!el) return;
   if(!curveData){
-    el.innerHTML = '<div class="market-empty" style="padding:16px;">불러오지 못했습니다</div>';
+    el.innerHTML = '<div class="market-empty" style="padding:16px;">불러오지 못했어요</div>';
     if(meta) meta.textContent = "";
     if(spreadEl) spreadEl.innerHTML = "";
     return;
@@ -7672,12 +7673,12 @@ function renderRateTrendChart(series){
   var el = document.getElementById("rateTrendChart");
   if(!el) return;
   if(!series){
-    el.innerHTML = '<div class="empty">데이터를 불러오지 못했습니다.</div>';
+    el.innerHTML = '<div class="empty">불러오지 못했어요.</div>';
     return;
   }
   var allPts = TREASURY_TREND_MATURITIES.reduce(function(acc,m){ return acc.concat(series[m.key]||[]); }, []);
   if(allPts.length < 2){
-    el.innerHTML = '<div class="empty">데이터를 불러오지 못했습니다.</div>';
+    el.innerHTML = '<div class="empty">불러오지 못했어요.</div>';
     return;
   }
   var W=1000, H=200, padT=10, padB=10;
@@ -7793,7 +7794,7 @@ function renderPolicyRateStats(usRate, krRate){
   var el = document.getElementById("policyRateStats");
   if(!el) return;
   function cell(label, data, isRange){
-    if(!data) return '<div class="yield-stat-cell"><div class="yield-stat-label">'+label+'</div><div class="market-empty">불러오지 못했습니다</div></div>';
+    if(!data) return '<div class="yield-stat-cell"><div class="yield-stat-label">'+label+'</div><div class="market-empty">불러오지 못했어요</div></div>';
     var valueText, subText;
     if(isRange){
       var lo = data.ratePct - 0.125, hi = data.ratePct + 0.125;
@@ -7816,7 +7817,7 @@ function renderFedRateHistory(changes, err){
     // fetchTextResilient가 실패 이유를 담아 던지는 메시지를 그대로 화면에 노출해서, 콘솔 없이도
     // 어느 경로가 왜 실패했는지 바로 알 수 있게 한다(Fed 베팅 박스에서 쓰던 것과 같은 방식).
     var reason = err && err.message ? escHtml(err.message) : "";
-    el.innerHTML = '<div class="empty">불러오지 못했습니다'+(reason?'<details class="err-why"><summary>자세한 이유</summary>'+reason+'</details>':'')+'</div>';
+    el.innerHTML = '<div class="empty">불러오지 못했어요'+(reason?'<details class="err-why"><summary>자세한 이유</summary>'+reason+'</details>':'')+'</div>';
     return;
   }
   el.innerHTML = changes.map(function(c){
@@ -8196,7 +8197,7 @@ function cryptoFearGreedColor(classification){
 //   좌표계에 겹쳐 그릴 때 쓴다. extraLines의 points는 메인 시리즈보다 짧아도 된다(예: 200일선은
 //   앞쪽 199일치가 없음) — x축 범위(minT~maxT)는 항상 메인 points 기준으로 고정한다.}
 // err(선택): 호출 쪽에서 잡은 실패 원인을 그대로 넘기면, renderFedRateHistory 등 다른 곳에서
-// 이미 쓰던 것과 같은 방식으로 "불러오지 못했습니다" 밑에 작은 글씨로 실제 이유(예: fetchTextResilient가
+// 이미 쓰던 것과 같은 방식으로 "불러오지 못했어요" 밑에 작은 글씨로 실제 이유(예: fetchTextResilient가
 // 남기는 "모든 경로 실패 → direct:... / codetabs:... " 같은 메시지)를 함께 보여준다 — 콘솔을 안 열어도
 // 어디서 왜 막혔는지 바로 보이게 하려는 것뿐, 새 데이터나 계산을 추가하는 게 아니다.
 function renderTrendLineChart(el, points, opts, err){
@@ -8208,7 +8209,7 @@ function renderTrendLineChart(el, points, opts, err){
   var extraLines = opts.extraLines || [];
   if(!points || points.length < 2){
     var reason = err && err.message ? escHtml(err.message) : "";
-    el.innerHTML = '<div class="empty">데이터를 불러오지 못했습니다.'+(reason?'<details class="err-why"><summary>자세한 이유</summary>'+reason+'</details>':'')+'</div>';
+    el.innerHTML = '<div class="empty">불러오지 못했어요.'+(reason?'<details class="err-why"><summary>자세한 이유</summary>'+reason+'</details>':'')+'</div>';
     return;
   }
   var W=1000, H=200, padT=10, padB=10;
@@ -9204,7 +9205,7 @@ function normalizeCurveToPct(points){
 async function buildMyPortfolioCurve(canonicalDates){
   var scopedCash = state.cash.filter(function(c){ return ui.selectedAccount==="__ALL__" || c.account===ui.selectedAccount; });
   var holdings = scopedHoldings(ui.selectedAccount).filter(function(h){ return effQty(h) > 0; });
-  if(!holdings.length) throw new Error("보유 수량이 입력된 종목이 없어 내 수익률 곡선을 계산할 수 없습니다");
+  if(!holdings.length) throw new Error("보유 수량을 넣은 종목이 없어서 내 수익률을 그릴 수 없어요");
   var daysAgo = (Date.now()-canonicalDates[0])/86400000;
   var range = pickYahooRangeForDays(daysAgo);
   var tickerResults = await Promise.allSettled(holdings.map(function(h){
@@ -9224,7 +9225,7 @@ async function buildMyPortfolioCurve(canonicalDates){
     if(r.status==="fulfilled") usable.push({ h:h, aligned: alignSeriesForward(r.value, canonicalDates) });
     else skipped.push(h.ticker||h.name);
   });
-  if(!usable.length) throw new Error("보유 종목의 과거 시세를 하나도 받아오지 못했습니다");
+  if(!usable.length) throw new Error("보유 종목의 지난 시세를 받지 못했어요");
   function localToKRW(amountLocal, currency, di){
     if(currency==="KRW") return amountLocal;
     if(currency==="USD"){
@@ -9262,7 +9263,7 @@ function renderAcctModalList(){
   accList.forEach(function(acc){
     rows.push('<div class="acct-modal-row"><label><input type="radio" name="acctPick" value="'+escAttr(acc)+'"'+(ui.selectedAccount===acc?" checked":"")+'><span>'+escHtml(acc)+'</span></label>'+
       '<span class="acct-modal-row-btns">'+
-      '<button type="button" class="acct-modal-edit" data-edit-acct="'+escAttr(acc)+'">이름변경</button>'+
+      '<button type="button" class="acct-modal-edit" data-edit-acct="'+escAttr(acc)+'">이름 바꾸기</button>'+
       '<button type="button" class="acct-modal-del" data-del-acct="'+escAttr(acc)+'">삭제</button>'+
       '</span></div>');
   });
@@ -9290,7 +9291,7 @@ function selectAccount(acc){
 function deleteAccountByName(acc){
   var hasHoldings = (state.holdings||[]).some(function(h){ return h.account===acc; });
   if(hasHoldings){
-    toast('"'+acc+'" 계좌에 보유 종목이 있어서 삭제할 수 없어요. 먼저 표 아래 "↔ 계좌 이동"으로 종목을 옮기거나 삭제하세요.');
+    toast('"'+acc+'" 계좌에 보유 종목이 있어서 삭제할 수 없어요. 먼저 표 아래 "↔ 계좌 이동"으로 종목을 옮기거나 삭제해 주세요.');
     return;
   }
   var before = state.cash.length;
@@ -9356,7 +9357,7 @@ function moveHoldingToAccount(oldKey, target){
 // 값이 안 끊긴다. 계좌 "존재"는 암묵적이라(계좌명을 쓰는 보유종목·현금이 하나도 없으면
 // 그 계좌는 사라진 것) 이 중 하나라도 빠뜨리면 그 데이터만 조용히 유실된다.
 function renameAccountByName(oldName){
-  var newName = prompt('"'+oldName+'"의 새 이름을 입력하세요.', oldName);
+  var newName = prompt('"'+oldName+'"의 새 이름을 넣어 주세요.', oldName);
   if(newName==null) return; // 취소
   newName = newName.trim();
   if(!newName || newName===oldName) return;
@@ -9453,7 +9454,7 @@ async function openPerfCompareModal(){
       var before = spFull.filter(function(p){ return p.t < startMs; });
       if(before.length) spSliced = [before[before.length-1]].concat(spSliced);
     }
-    if(spSliced.length < 2) throw new Error("투자 시작일 이후 S&P500 데이터가 부족합니다");
+    if(spSliced.length < 2) throw new Error("투자 시작일 뒤의 S&P500 기록이 부족해요");
     var spPct = normalizeCurveToPct(spSliced);
     renderTrendLineChart(bodyEl, spPct, {
       color: "var(--warn)",
@@ -9461,7 +9462,7 @@ async function openPerfCompareModal(){
       tooltipFmt: function(p){ return "S&P500 "+fmtPct(p.v); },
       legendFmt: function(p){ return "S&P500 "+fmtPct(p.v); }
     });
-    hintEl.textContent = state.investStartDate+" 이후 S&P500 누적 수익률입니다.";
+    hintEl.textContent = state.investStartDate+" 이후 S&P500 누적 수익률이에요.";
   }catch(e){
     if(reqId !== perfCompareModalReqId) return;
     console.warn("성과 비교 차트 조회 실패", e);
@@ -9476,14 +9477,14 @@ async function openPerfCompareModal(){
 function perfCompareStatHtml(){
   if(pfHasTrades(ui.selectedAccount)){ var pf = pfStatHtml(); if(pf) return pf; }   // 거래 기록이 있으면 실제로 산 날과 금액으로 비교
   if(!state.investStartDate){
-    return '<div class="stat stat-perf-empty" id="summaryPerfBox" title="클릭하면 투자 시작일을 설정할 수 있는 창이 열립니다"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">투자 시작일 정하기 ›</span><span class="sub"></span></div>';
+    return '<div class="stat stat-perf-empty" id="summaryPerfBox" title="누르면 투자 시작일을 정할 수 있어요"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">투자 시작일 정하기 ›</span><span class="sub"></span></div>';
   }
   var r = state.perfCompareResult;
   if(state.perfCompareLoading && !r){
     return '<div class="stat" id="summaryPerfBox"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">불러오는 중…</span><span class="sub"></span></div>';
   }
   if(!r || r.error){
-    return '<div class="stat" id="summaryPerfBox" title="'+escAttr(r&&r.error?r.error:"")+'"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">S&P500 조회 실패</span><span class="sub">클릭하면 다시 시도</span></div>';
+    return '<div class="stat" id="summaryPerfBox" title="'+escAttr(r&&r.error?r.error:"")+'"><span class="label">📈 성과 비교</span><span class="value" style="color:var(--ink-2);">못 불러왔어요</span><span class="sub">누르면 다시 불러와요</span></div>';
   }
   var t = computeTotals(-1, ui.selectedAccount);
   var days = daysBetween(state.investStartDate, Date.now());
@@ -9495,8 +9496,8 @@ function perfCompareStatHtml(){
   var mainPct = myCagr!=null ? myCagr : myTotalPct; // 30일 미만이면 연환산 대신 총수익률로 대체 표시
   var subText = spCagr!=null
     ? "S&P500 "+fmtPct(spCagr)+" · 알파 "+fmtPct(alpha)
-    : (spTotalPct!=null ? "S&P500(같은 기간) "+fmtPct(spTotalPct) : "S&P500 데이터 없음");
-  var tip = "투자 시작일("+state.investStartDate+") 기준, 목돈을 한 번에 넣었다고 가정한 근사치입니다. 실제 매수/매도 시점별 정확한 수익률이 아닙니다. 클릭하면 두 수익률 곡선을 비교해서 볼 수 있습니다.";
+    : (spTotalPct!=null ? "S&P500(같은 기간) "+fmtPct(spTotalPct) : "S&P500 기록 없음");
+  var tip = "투자 시작일("+state.investStartDate+") 기준, 목돈을 한 번에 넣었다고 보고 어림한 값이에요. 사고판 날마다 따진 수익률과는 달라요. 누르면 두 곡선을 비교해서 볼 수 있어요.";
   return '<div class="stat '+pctClass(mainPct)+'" id="summaryPerfBox" title="'+escAttr(tip)+'"><span class="label">📈 성과 비교</span><span class="value num '+pctClass(mainPct)+'">'+fmtPct(mainPct)+'</span><span class="sub">'+escHtml(subText)+'</span></div>';
 }
 
@@ -9513,8 +9514,8 @@ function renderDataConnStatus(){
   var n = state.quoteFailTickers.length;
   if(n>0){
     el.hidden = false;
-    el.textContent = "⚠️ 시세 조회 실패 "+n+"개";
-    el.title = state.quoteFailTickers.join(", ")+" 시세를 못 받아와 직전 값을 그대로 보여주고 있습니다.";
+    el.textContent = "시세 못 받은 종목 "+n+"개";
+    el.title = state.quoteFailTickers.join(", ")+" 시세를 못 받아서 마지막 값을 보여주고 있어요.";
   } else {
     el.hidden = true;
     el.textContent = ""; el.title = "";
@@ -9585,14 +9586,14 @@ function renderSummary(){
   el.classList.remove("swipe-row"); el.classList.add("sx");
   var pd = document.createElement("div"); pd.innerHTML = perfCompareStatHtml(); var pv = pd.querySelector(".value"), ps = pd.querySelector(".sub"), pb = pd.firstChild;
   var L = function(x){ return '<div class="sx-l"><span class="mcc-panel-title">'+x+'</span>'; };
-  var cells = '<div class="sx-c sx-t" id="summaryTotalBox">'+L("💰 총 평가금액")+basisChip+'<span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></div><div class="sx-r"><span class="sx-v num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span><span class="sx-s sx-p">원금 '+fmtKRW(t.investedKRW)+'</span></div></div>'+
+  var cells = '<div class="sx-c sx-t" id="summaryTotalBox">'+L("💰 총 평가금액")+basisChip+'<span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></div><div class="sx-r"><span class="sx-v num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRWs(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span><span class="sx-s sx-p">원금 '+fmtKRW(t.investedKRW)+'</span></div></div>'+
     '<div class="sx-c" id="summaryPerfBox" title="'+escAttr(pb.title)+'">'+L("📈 성과 비교")+'</div><div class="sx-r"><span class="'+(/[%₩]/.test(pv.textContent)?"sx-v num ":"sx-m ")+(pb.classList.contains("pos")?"pos":pb.classList.contains("neg")?"neg":"")+'">'+pv.innerHTML+'</span><span class="sx-s">'+ps.innerHTML.replace(/ · 알파.*$/,"")+'</span></div></div>'+
     '<div class="sx-c">'+L(taxName)+'<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></div><div class="sx-r">'+taxVal+'<span class="sx-s">'+taxSub+'</span></div></div>';
   el.innerHTML = '<div class="sx-box '+pctClass(t.pnlKRW)+'">'+cells+'</div>';
   flashOnValueChange(document.getElementById("summaryTotalValue"), "summaryTotal", t.totalKRW, pctClass(t.pnlKRW));
   return;
   el.innerHTML =
-    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
+    '<div class="stat stat-total '+pctClass(t.pnlKRW)+'" id="summaryTotalBox" title="눌러서 계좌를 추가/삭제/선택할 수 있어요"><span class="label stat-total-label-row"><span>💰 총 평가금액'+basisChip+'</span><span class="acct-indicator">'+escHtml(acctLabel)+' '+ICO.down+'</span></span><span class="stat-total-row"><span class="value num" id="summaryTotalValue">'+fmtKRW(t.totalKRW)+'</span><span class="stat-delta '+pctClass(t.pnlKRW)+'">'+fmtKRWs(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')</span></span><span class="sub">매입원금 '+fmtKRW(t.investedKRW)+'</span></div>'+
     '<div class="stat stat-total '+(btc?pctClass(btc.chg24h):"")+'"><span class="label">🪙 BTC</span><span class="value num" id="summaryBtcValue">'+(btc?fmtUSD(btc.usd,0):"-")+'</span><span class="sub '+(btc?pctClass(btc.chg24h):"")+'">'+(btc?fmtPct(btc.chg24h)+' (24h)':'불러오는 중')+'</span>'+(btc?yearAgoChgHtml("btc", btc.usd, 0, "$"):'')+'</div>'+
     perfCompareStatHtml()+
     '<div class="stat'+(taxKRW>0?' stat-warn':'')+'"><span class="label">🧾 예상 양도세<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="'+escAttr(taxTitle)+'">i</span></span><span class="value num">'+fmtKRW(taxKRW)+'</span><span class="sub">'+taxSub+'</span></div>';
@@ -9875,7 +9876,7 @@ function buildRows(list, uspIdx, showAccountCol, editable, mode){
       (showTrade ? '<td class="num col-tradeqty" data-label="매매수량"><input class="cell-input num" style="width:76px;" data-trade="'+escAttr(tradeKey(h,uspIdx))+'" type="number" step="1" placeholder="0" value="'+(tradeQtyAt(h,uspIdx)||"")+'"></td>' : '') +
       (showTrade ? '<td class="num muted col-tradecash" data-label="매매금액">'+(c.stepTradeCashKRW? fmtKRW(c.stepTradeCashKRW) : '—')+'</td>' : '') +
       '<td class="num num-lg col-val" data-val-key="'+escAttr(multKey(h))+'" data-label="평가금액">'+(c.noPrice && c.qty>0 ? '<span class="no-px">시세 없음</span>' : dualCell(fmtKRW(c.valueKRW), usdEquiv(c.valueKRW), true))+'</td>'+
-      '<td class="num num-lg num-bold col-pnl '+(c.noPrice?"":pctClass(c.pnlKRW))+'" data-pnl-key="'+escAttr(multKey(h))+'" data-label="손익">'+(c.noPrice && !(uspIdx>=0) ? "" : fmtKRW(c.pnlKRW))+'</td>'+
+      '<td class="num num-lg num-bold col-pnl '+(c.noPrice?"":pctClass(c.pnlKRW))+'" data-pnl-key="'+escAttr(multKey(h))+'" data-label="손익">'+(c.noPrice && !(uspIdx>=0) ? "" : fmtKRWs(c.pnlKRW))+'</td>'+
       '<td class="num num-lg num-bold col-pnlpct '+pctClass(c.pnlPct)+'" data-pnlpct-key="'+escAttr(multKey(h))+'" data-label="수익률"><span class="pnl-wrap">'+(c.pnlPct==null && c.noPrice ? "" : fmtPct(c.pnlPct))+(c.pnlPct!=null && isFinite(c.pnlPct) ? '<span class="pnl-bar '+(c.pnlPct>=0?"up":"down")+'"><i style="width:'+Math.min(100, Math.abs(c.pnlPct)).toFixed(0)+'%"></i></span>' : '')+'</span></td>'+
     '</tr>';
   });
@@ -9902,7 +9903,7 @@ function groupTotalRow(list, uspIdx, colspan, extraKRW, overrideInvKRW){
   var totalKRW=0, invKRW=0;
   list.forEach(function(h){ var c=rowCalc(h,uspIdx); totalKRW+=c.valueKRW||0; totalKRW+=c.tradeCashDeltaKRW||0; invKRW+=(uspIdx>=0 ? rowCalc(h,-1) : c).investedKRW||0; });
   var pnl=totalKRW-invKRW, pnlPct = invKRW>0? pnl/invKRW*100 : null;
-  return '<tr class="total-row"><td colspan="'+colspan+'" class="left"><span class="stick-lbl">소계 ('+list.length+'개)</span></td><td class="num col-val" data-label="평가금액">'+fmtKRW(totalKRW)+'</td><td class="num col-pnl '+pctClass(pnl)+'" data-label="손익">'+fmtKRW(pnl)+'</td><td class="num col-pnlpct '+pctClass(pnlPct)+'" data-label="수익률">'+fmtPct(pnlPct)+'</td></tr>';
+  return '<tr class="total-row"><td colspan="'+colspan+'" class="left"><span class="stick-lbl">소계 ('+list.length+'개)</span></td><td class="num col-val" data-label="평가금액">'+fmtKRW(totalKRW)+'</td><td class="num col-pnl '+pctClass(pnl)+'" data-label="손익">'+fmtKRWs(pnl)+'</td><td class="num col-pnlpct '+pctClass(pnlPct)+'" data-label="수익률">'+fmtPct(pnlPct)+'</td></tr>';
 }
 
 // 계좌 선택기(사용자 요청 — "포트폴리오에서 계좌 전체를 보여주지말고, 계좌별로 볼 수 있게")
@@ -9972,7 +9973,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
         var accCash = state.cash.filter(function(c){return c.account===acc;}).reduce(function(s,c){return s+toKRW(c.amount||0,c.currency);},0);
         accBody += '<tr class="group-row"><td colspan="'+(labelColCount(true,uspIdx,mode)+3)+'" class="left"><span class="stick-lbl">'+escHtml(acc)+' ('+list.length+')</span></td></tr>';
         if(!list.length && !accCash){
-          accBody += '<tr><td colspan="'+(labelColCount(true,uspIdx,mode)+3)+'" class="left empty-row">이 계좌에는 아직 데이터가 없습니다.</td></tr>';
+          accBody += '<tr><td colspan="'+(labelColCount(true,uspIdx,mode)+3)+'" class="left empty-row">이 계좌에는 아직 내용이 없어요.</td></tr>';
         } else {
           accBody += buildRows(list, uspIdx, true, editable, mode);
           if(list.length>1) accBody += '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":account:"+acc)+'"></tr>';
@@ -9988,7 +9989,7 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
         var list = sortedList(holdings.filter(function(h){return h.account===acc;}));
         var accCash = state.cash.filter(function(c){return c.account===acc;}).reduce(function(s,c){return s+toKRW(c.amount||0,c.currency);},0);
         html += '<div class="card"><div class="card-head"><h3>🗂️ '+escHtml(acc)+'</h3><span class="meta">보유 '+list.length+'개 종목<span class="m-cash"> · 현금 '+fmtKRW(accCash)+'</span></span></div>';
-        if(!list.length && !accCash){ html += '<div class="empty">이 계좌에는 아직 데이터가 없습니다.</div>'; }
+        if(!list.length && !accCash){ html += '<div class="empty">이 계좌에는 아직 내용이 없어요.</div>'; }
         else {
           var navRowHtml = list.length>1 ? '<tr class="carousel-marker" data-carousel-key="'+escAttr(containerId+":acct:"+acc)+'"></tr>' : "";
           html += '<div class="tbl-scroll"><table class="responsive-tbl">'+tableHead(false,uspIdx,mode,sortable)+'<tbody>'+buildRows(list,uspIdx,false,editable,mode)+navRowHtml+groupTotalRow(list,uspIdx,labelColCount(false,uspIdx,mode),accCash,state.investedOverrides.hasOwnProperty(acc) ? state.investedOverrides[acc] : null)+'</tbody></table></div>';
@@ -10402,7 +10403,7 @@ function renderRiskExposure(){
     if(!buckets.hasOwnProperty(r)) buckets[r]=0;
     buckets[r]+=v; total+=v;
   });
-  if(!total){ el.innerHTML = '<span class="empty" style="padding:4px 0;">보유종목이 없습니다.</span>'; return; }
+  if(!total){ el.innerHTML = '<span class="empty" style="padding:4px 0;">보유종목이 없어요.</span>'; return; }
   var order = RISK_ORDER.concat(Object.keys(buckets).filter(function(k){return RISK_ORDER.indexOf(k)<0;}));
   var bars = order.map(function(k){
     var pct = buckets[k]/total*100;
@@ -10456,7 +10457,7 @@ function renderAllocation(){
   var buckets = allocGroupValue(ui.allocDim);
   var keys = Object.keys(buckets).filter(function(k){ return buckets[k]>0; }).sort(function(a,b){ return buckets[b]-buckets[a]; });
   var total = keys.reduce(function(s,k){ return s+buckets[k]; },0);
-  if(!total){ el.innerHTML = '<span class="empty" style="padding:4px 0;">표시할 데이터가 없습니다.</span>'; return; }
+  if(!total){ el.innerHTML = '<span class="empty" style="padding:4px 0;">보여줄 내용이 없어요.</span>'; return; }
   el.innerHTML = keys.map(function(k){
     var pct = buckets[k]/total*100;
     // 이름·비율 한 줄 + 아래 꽉 찬 막대(예전엔 가운데 좁은 칸이라 막대가 너무 작았음)
@@ -10554,7 +10555,7 @@ function renderPositionTreemap(){
     agg[k].value += Math.max(0, c.valueKRW||0); agg[k].inv += c.investedKRW||0; agg[k].pnl += c.pnlKRW||0;
   });
   var items = order.map(function(k){ var a = agg[k]; a.pnlPct = a.inv>0 ? a.pnl/a.inv*100 : null; return a; }).filter(function(it){ return it.value>0; });
-  if(!items.length){ el.innerHTML = '<div class="tmap-empty">표시할 보유 종목이 없습니다.</div>'; return; }
+  if(!items.length){ el.innerHTML = '<div class="tmap-empty">보여줄 보유 종목이 없어요.</div>'; return; }
   items.sort(function(a,b){ return b.value-a.value; });
   // 좁은 화면: 비중이 아주 작은 종목은 "기타 N개" 한 칸으로 묶어 글자가 안 잘리게
   var totAll = items.reduce(function(s,it){ return s+it.value; },0) || 1;
@@ -10639,7 +10640,7 @@ function mergeSameTicker(pb, uspIdx){
         if(td("수량")) td("수량").innerHTML = '<span class="mono">'+fmtQty(qty)+'</span>';
         if(td("매입단가")) td("매입단가").innerHTML = '<span class="mono">'+(usd ? fmtUSD(avg,2) : fmtKRW(avg))+'</span>';
         if(td("평가금액")) td("평가금액").innerHTML = dualCell(fmtKRW(valK), usdEquiv(valK), true);
-        if(td("손익")){ td("손익").textContent = fmtKRW(pnlK); td("손익").className = td("손익").className.replace(/\b(pos|neg)\b/g,"")+" "+pctClass(pnlK); }
+        if(td("손익")){ td("손익").textContent = fmtKRWs(pnlK); td("손익").className = td("손익").className.replace(/\b(pos|neg)\b/g,"")+" "+pctClass(pnlK); }
         if(td("수익률")){ td("수익률").innerHTML = '<span class="pnl-wrap">'+fmtPct(pct)+'</span>'; td("수익률").className = td("수익률").className.replace(/\b(pos|neg)\b/g,"")+" "+pctClass(pct); }
         var nd = m.querySelector(".name-desc"); if(nd) nd.insertAdjacentHTML("afterend", '<span class="merge-badge">'+items.length+'개 계좌</span>');
         var mk = "m:"+sym; m.setAttribute("data-merge", mk);
@@ -10772,8 +10773,8 @@ function renderPortfolioBody(){
   if(!scopedHoldings(ui.selectedAccount).length){
     var titleElEmpty = document.getElementById("portfolioCtrlTitle");
     var emptyMsg = ui.selectedAccount==="__ALL__"
-      ? '포트폴리오에 추가된 종목이 없습니다. 위 <b>편집 → ＋ 종목 추가</b>나 [관심종목] 탭에서 종목을 추가해 보세요.'
-      : '"'+escHtml(ui.selectedAccount)+'" 계좌에 보유 종목이 없습니다. 위 <b>편집 → ＋ 종목 추가</b>로 이 계좌에 종목을 추가해 보세요.';
+      ? '포트폴리오에 추가된 종목이 없어요. 위 <b>편집 → ＋ 종목 추가</b>나 [관심종목] 탭에서 종목을 추가해 보세요.'
+      : '"'+escHtml(ui.selectedAccount)+'" 계좌에 보유 종목이 없어요. 위 <b>편집 → ＋ 종목 추가</b>로 이 계좌에 종목을 추가해 보세요.';
     if(titleElEmpty) titleElEmpty.innerHTML = '<h3>📁 전체 포트폴리오</h3><span class="meta">'+(ui.selectedAccount==="__ALL__"?"전체":escHtml(ui.selectedAccount))+' · 보유 0개 종목</span>';
     document.getElementById("portfolioBody").innerHTML = '<div class="card"><div class="empty">'+emptyMsg+'</div></div>';
     return;
@@ -10844,7 +10845,7 @@ function renderWatchlistBody(){
   var el = document.getElementById("watchlistBody");
   setTimeout(renderWlAct, 0);
   if(!state.watchlist.length){
-    el.innerHTML = '<div class="card"><div class="empty">관심종목이 없습니다. 종목검색에서 "관심종목에 추가"로 종목을 넣어보세요.</div></div>';
+    el.innerHTML = '<div class="card"><div class="empty">관심종목이 없어요. 종목검색에서 "관심종목에 추가"로 종목을 넣어보세요.</div></div>';
     return;
   }
   var isUSD = function(w){ return w.currency==="USD"; };
@@ -10977,7 +10978,7 @@ function renderTradeCashRow(){
   var sum = 0;
   scopedHoldings(ui.selectedAccount).forEach(function(h){ sum += rowCalc(h, ui.uspIndex).tradeCashDeltaKRW||0; });
   document.getElementById("tradeCashInfo").innerHTML =
-    USP_LABELS[ui.uspIndex]+'까지 매매로 확보된 현금(누적): <b class="num '+pctClass(sum)+'">'+fmtKRW(sum)+'</b>'+
+    USP_LABELS[ui.uspIndex]+'까지 매매로 확보된 현금(누적): <b class="num '+pctClass(sum)+'">'+fmtKRWs(sum)+'</b>'+
     (sum!==0 ? (sum>0 ? ' <span class="muted">(매도 우세, 현금 증가)</span>' : ' <span class="muted">(매수 우세, 현금 감소)</span>') : '');
 }
 
@@ -11018,7 +11019,7 @@ function renderCashTable(){
       '<span class="cash-amt"><input class="cell-input" type="number" inputmode="decimal" step="'+(usd?"0.01":"1")+'" data-cash-amt="'+idx+'" value="'+c.amount+'"></span>'+
       '<button type="button" class="cash-del" data-cash-del="'+idx+'" aria-label="삭제">✕</button></div>';
   }).join("");
-  list.innerHTML = rowsHtml || '<div class="empty">'+(scope==="__ALL__" ? "현금 항목이 없습니다." : '"'+escHtml(scope)+'" 계좌에는 현금 항목이 없습니다. 아래에서 추가하세요.')+'</div>';
+  list.innerHTML = rowsHtml || '<div class="empty">'+(scope==="__ALL__" ? "현금 항목이 없어요." : '"'+escHtml(scope)+'" 계좌에는 현금 항목이 없어요. 아래에서 추가해 주세요.')+'</div>';
   var afterChange = function(){
     lsSet("cash", state.cash); renderSummary(); renderHome(); renderPortfolioBody(); renderSimBars(); renderSimBody();
     var info2 = document.getElementById("cashScopeInfo");
@@ -11137,7 +11138,7 @@ function renderSimScenarioTabs(){
     var delHtml = canDelete ? '<span class="sim-scenario-tab-del" data-sim-tab-del="'+escAttr(p.id)+'" title="'+escAttr(p.name)+' 삭제">&times;</span>' : '';
     return '<span class="sim-scenario-tab'+(isActive?' active':'')+'" data-sim-tab="'+escAttr(p.id)+'" title="'+escAttr(p.name)+'">'+(i+1)+delHtml+'</span>';
   }).join("");
-  el.innerHTML = tabsHtml+'<button type="button" class="sim-scenario-tab-add" id="simScenarioAddBtn" title="새 시뮬레이션 추가">+</button>';
+  el.innerHTML = tabsHtml+'<button type="button" class="sim-scenario-tab-add" id="simScenarioAddBtn" title="새 시뮬레이션 추가" aria-label="새 시뮬레이션 추가">＋</button>';
   el.querySelectorAll("[data-sim-tab]").forEach(function(tabEl){
     tabEl.addEventListener("click", function(e){
       if(e.target.closest("[data-sim-tab-del]")) return; // 삭제(×) 클릭은 아래 별도 핸들러가 처리
@@ -11153,7 +11154,7 @@ function renderSimScenarioTabs(){
   el.querySelectorAll("[data-sim-tab-del]").forEach(function(delEl){
     delEl.addEventListener("click", function(e){
       e.stopPropagation();
-      if(state.simScenarios.length<=1){ toast("최소 1개의 시뮬레이션은 남아있어야 합니다."); return; }
+      if(state.simScenarios.length<=1){ toast("시뮬레이션은 하나 이상 있어야 해요."); return; }
       var id = delEl.getAttribute("data-sim-tab-del");
       var wasActive = id===state.activeSimScenarioId;
       state.simScenarios = state.simScenarios.filter(function(p){ return p.id!==id; });
@@ -11165,7 +11166,7 @@ function renderSimScenarioTabs(){
       }
       lsSet("simScenarios", state.simScenarios); lsSet("activeSimScenarioId", state.activeSimScenarioId);
       renderPresets(); renderSimBars(); renderSimBody();
-      toast("시뮬레이션을 삭제했습니다.");
+      toast("시뮬레이션을 삭제했어요.");
     });
   });
   var addBtn = document.getElementById("simScenarioAddBtn");
@@ -11178,7 +11179,7 @@ function renderSimScenarioTabs(){
     state.activePresetName = "사용자 지정 (수정됨)";
     lsSet("simScenarios", state.simScenarios); lsSet("scenarioRates", state.scenarioRates); lsSet("activeSimScenarioId", newScenario.id); lsSet("activePresetName", state.activePresetName);
     renderPresets(); renderSimBars(); renderSimBody();
-    toast(name+" 시뮬레이션을 추가했습니다.");
+    toast(name+" 시뮬레이션을 추가했어요.");
   });
 }
 // [시뮬레이션] 탭의 "값 수정" 버튼 — STEP1~12 입력칸 그리드를 팝업으로 열고 닫는다.
@@ -11345,7 +11346,7 @@ function renderInvestedCard(){
     sel.value = scope;
   }
   var ov = investedOverrideOf(scope);
-  badge.textContent = ov!=null ? "수동 설정" : "자동 합산";
+  badge.textContent = ov!=null ? "직접 입력" : "자동 합산";
   badge.className = "badge" + (ov!=null ? " manual" : " auto");
   var nOv = accounts().filter(function(a){ return state.investedOverrides.hasOwnProperty(a); }).length;
   document.getElementById("investedSub").textContent = nOv ? "계좌 "+nOv+"개 직접 입력" : "자동 합산";
@@ -11384,7 +11385,7 @@ function seriesStd(points, avg){
 // 그 위에서 판단 기준식만 재설계한 것이다. 매수/관심/관망 3단계로 나눠 이분법의 급격한 전환도 줄였다.
 function renderDollarTiming(usdPoints, dxyPoints){
   var el = document.getElementById("dollarTimingBody");
-  if(!usdPoints || !dxyPoints){ el.innerHTML = '<div class="empty">환율 또는 달러지수 데이터를 불러오지 못했습니다. 환율 API 접속이 막혀 있을 수 있어요.<br>새로고침을 다시 시도해 보세요.</div>'; return; }
+  if(!usdPoints || !dxyPoints){ el.innerHTML = '<div class="empty">환율이나 달러지수를 불러오지 못했어요.<br>새로고침을 다시 눌러 보세요.</div>'; return; }
   var curFx = usdPoints[usdPoints.length-1].v, avgFx = seriesAvg(usdPoints);
   var curDxy = dxyPoints[dxyPoints.length-1].v, avgDxy = seriesAvg(dxyPoints);
   var stdFx = seriesStd(usdPoints, avgFx), stdDxy = seriesStd(dxyPoints, avgDxy);
@@ -11408,9 +11409,9 @@ function renderDollarTiming(usdPoints, dxyPoints){
   var sg = function(v){ return (v>0?"+":"")+fmtNum(v,1); };
   var steps = [["wait","관망"],["watch","관심"],["split","매수"]].map(function(t){ return '<span class="bj-step'+(tierClass===t[0]?" on "+t[0]:"")+'">'+t[1]+'</span>'; }).join("");
   var tip = ["뜻|오늘 환율이 최근 1년 평균과 얼마나 다른지 보고 달러 살 때를 알려 줘요.", "단계|"+(tier==="buy" ? "[[3개 모두면 매수]]" : "3개 모두면 매수")+" / "+(tier==="watch" ? "[[1~2개면 관심]]" : "1~2개면 관심")+" / "+(tier==="wait" ? "[[0개면 관망]]" : "0개면 관망"),
-    "환율|"+(function(t){ return cond1 ? "[["+t+"]]" : t; })("1년 평균보다 평소 오르내림의 절반 이상 낮으면 해당 (지금 z "+fmtNum(zFx,2)+", 기준 -0.5 이하)"),
-    "달러 가치|"+(function(t){ return cond2 ? "[["+t+"]]" : t; })("달러지수가 1년 평균 이하면 해당 (지금 z "+fmtNum(zDxy,2)+", 기준 0 이하)"),
-    "유독 쌈|"+(function(t){ return cond3 ? "[["+t+"]]" : t; })("달러가 약해진 것보다 환율이 더 많이 내려갔으면 해당 (지금 "+fmtNum(relZ,2)+", 기준 0.5 이상)"),
+    "환율|"+(function(t){ return cond1 ? "[["+t+"]]" : t; })("1년 평균보다 평소 오르내림의 절반 이상 낮으면 맞음 (지금 z "+fmtNum(zFx,2)+", 기준 -0.5 이하)"),
+    "달러 가치|"+(function(t){ return cond2 ? "[["+t+"]]" : t; })("달러지수가 1년 평균 이하면 맞음 (지금 z "+fmtNum(zDxy,2)+", 기준 0 이하)"),
+    "유독 쌈|"+(function(t){ return cond3 ? "[["+t+"]]" : t; })("달러가 약해진 것보다 환율이 더 많이 내려갔으면 맞음 (지금 "+fmtNum(relZ,2)+", 기준 0.5 이상)"),
     "1년 평균|환율 "+fmtNum(avgFx,2)+" / 달러지수 "+fmtNum(avgDxy,2),
     "참고|예측이나 매매 권유가 아니에요."].join("\n");
   function row(ok, name, val){ var c = ok ? "yes" : "no"; return '<div class="cond-item bj-row '+c+'"><span class="cond-mark '+c+'">'+(ok?"✓":"✗")+'</span><span class="cond-name">'+name+'</span><span class="cond-val '+c+'">'+val+'</span></div>'; }
@@ -11429,7 +11430,7 @@ function renderDollarTiming(usdPoints, dxyPoints){
 function renderFxDailyTable(usdPoints){
   var wrap = document.getElementById("fxDailyTableWrap");
   var meta = document.getElementById("fxDailyMeta");
-  if(!usdPoints || !usdPoints.length){ wrap.innerHTML = '<div class="empty">데이터를 불러오지 못했습니다. 환율 API 접속이 막혀 있을 수 있어요.</div>'; meta.textContent=""; return; }
+  if(!usdPoints || !usdPoints.length){ wrap.innerHTML = '<div class="empty">환율을 불러오지 못했어요. 잠시 후 다시 눌러 보세요.</div>'; meta.textContent=""; return; }
   var rows = usdPoints.slice().reverse(); // 최신 날짜가 위로 오도록
   wrap.innerHTML = '<table><thead><tr><th>날짜</th><th>매매기준율(원)</th></tr></thead><tbody>'+
     rows.map(function(p){ return '<tr><td>'+new Date(p.t).toLocaleDateString("ko-KR")+'</td><td class="num">'+fmtNum(p.v,2)+'</td></tr>'; }).join("")+
@@ -11439,7 +11440,7 @@ function renderFxDailyTable(usdPoints){
 
 function fxCsvExport(){
   var usd = lastFxHistory.usd;
-  if(!usd || !usd.length){ toast("먼저 환율 데이터를 불러와주세요."); return; }
+  if(!usd || !usd.length){ toast("환율을 먼저 불러와 주세요."); return; }
   var rows = usd.slice().reverse();
   var csv = "﻿날짜,매매기준율(원)\n" + rows.map(function(p){ return new Date(p.t).toLocaleDateString("ko-KR")+","+p.v.toFixed(2); }).join("\n");
   var blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
@@ -11485,9 +11486,9 @@ async function loadFxDashboard(){
   });
   renderDollarTiming(usd, dxy);
   renderFxDailyTable(usd);
-  document.getElementById("usdChartMeta").textContent = usd ? ("최근 종가 "+fmtNum(usd[usd.length-1].v,2)+(band ? (" · 52주 범위 "+fmtNum(band.min,2)+"~"+fmtNum(band.max,2)) : "")) : "불러오기 실패";
+  document.getElementById("usdChartMeta").textContent = usd ? ("최근 종가 "+fmtNum(usd[usd.length-1].v,2)+(band ? (" · 52주 범위 "+fmtNum(band.min,2)+"~"+fmtNum(band.max,2)) : "")) : "못 불러왔어요";
   ui.fxRefreshing = false;
-  if(btn){ btn.disabled=false; btn.textContent="환율 데이터 새로고침"; }
+  if(btn){ btn.disabled=false; btn.textContent="환율 새로고침"; }
 }
 
 /* ================= 홈 탭: MARKET CONTROL CENTER =================
@@ -11675,7 +11676,7 @@ async function openIndexChartModal(key){
   var bodyEl = document.getElementById("idxChartBody");
   document.getElementById("idxChartTitle").textContent = (INDEX_CHART_LABELS[key]||key)+" · 최근 1년";
   document.getElementById("idxChartOverlay").hidden = false;
-  if(!symbol){ bodyEl.innerHTML = '<div class="empty">알 수 없는 지수입니다.</div>'; return; }
+  if(!symbol){ bodyEl.innerHTML = '<div class="empty">모르는 지수에요.</div>'; return; }
   var cached = idxChartCache[key];
   if(cached && cached.length){
     renderIdxChartFromCache(key, bodyEl);
@@ -11710,7 +11711,7 @@ async function openIndexChartModal(key){
     if(reqId !== idxChartReqId) return;
     console.warn(key+" 지수 차트 조회 실패", e);
     if(!(cached && cached.length)){
-      bodyEl.innerHTML = '<div class="empty">차트를 불러오지 못했습니다: '+escHtml((e&&e.message)||String(e))+'</div>';
+      bodyEl.innerHTML = '<div class="empty">차트를 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</div>';
     }
   }
 }
@@ -11736,7 +11737,7 @@ function openFearGreedChartModal(){
   var fg = state.marketPulse.fearGreed;
   var history = fg && fg.history;
   if(!history || history.length<2){
-    bodyEl.innerHTML = '<div class="empty">아직 1년치 데이터를 받아오지 못했습니다. 새로고침 후 다시 눌러보세요.</div>';
+    bodyEl.innerHTML = '<div class="empty">아직 1년치 시세를 받지 못했어요. 새로고침하고 다시 눌러 보세요.</div>';
     return;
   }
   renderTrendLineChart(bodyEl, history, {
@@ -11885,7 +11886,7 @@ function renderValueHistoryChart(){
     return;
   }
   var diff = last.v-first.v, pct = first.v ? diff/first.v*100 : null;
-  changeEl.innerHTML = "기간 변화 <b class=\""+pctClass(diff)+"\">"+fmtKRW(diff)+(pct==null?"":" ("+fmtPct(pct)+")")+"</b>";
+  changeEl.innerHTML = "기간 변화 <b class=\""+pctClass(diff)+"\">"+fmtKRWs(diff)+(pct==null?"":" ("+fmtPct(pct)+")")+"</b>";
   vhChart(el, series, {mode:"v"});
 }
 function openValueHistoryModal(){
@@ -12084,7 +12085,7 @@ function updateTradeFormUi(){
       var at = R.timeline.findIndex(function(r){ return r.t===cand; }), had = at>0 ? R.timeline[at-1].qtyAfter : baseQty(h);
       if(f.qty > had+1e-9) parts.push('<span class="neg">'+(past ? "그날 " : "")+'보유 '+fmtQty(had)+'주보다 많아요</span>');
       else if(R.negative) parts.push('<span class="neg">뒤에 판 수량보다 모자라게 돼요</span>');
-      else { var rl = R.timeline[at].realizedLocal; parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+journalPriceFmt(rl,cur)+'</span>'); }
+      else { var rl = R.timeline[at].realizedLocal; parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+(rl>0?"+":"")+journalPriceFmt(rl,cur)+'</span>'); }
     }
   }
   hintEl.innerHTML = parts.length ? parts.join(" · ") : "&nbsp;";
@@ -12113,13 +12114,13 @@ function saveTradeEntry(){
   var f = tradeFormRead();
   var h = tradeHoldingByKey(f.key);
   if(!h){ toast("종목을 먼저 고르세요."); return; }
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(f.date)){ toast("날짜를 입력하세요."); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f.date)){ toast("날짜를 넣어 주세요."); return; }
   if(f.date > todayLocalStr()){ toast("오늘보다 미래 날짜는 입력할 수 없어요."); return; }
   if(f.type==="div"){
-    if(!(f.amount>0)){ toast("받은 배당금을 입력하세요."); return; }
+    if(!(f.amount>0)){ toast("받은 배당금을 넣어 주세요."); return; }
   } else {
-    if(!(f.qty>0)){ toast("수량을 입력하세요."); return; }
-    if(!(f.price>0)){ toast("단가를 입력하세요."); return; }
+    if(!(f.qty>0)){ toast("수량을 넣어 주세요."); return; }
+    if(!(f.price>0)){ toast("단가를 넣어 주세요."); return; }
     if(f.fee!=null && f.fee<0){ toast("수수료는 0 이상이어야 해요."); return; }
   }
   var isUsd = h.currency==="USD";
@@ -12135,7 +12136,7 @@ function saveTradeEntry(){
   var key = multKey(h);
   var mine = state.trades.filter(function(t){ return tradeKeyOf(t)===key; }).concat([entry]);
   if(tradesWouldGoNegative(key, mine, baseQty(h), baseBuy(h))){
-    toast("그 날짜 기준 보유 수량보다 많이 팔 수는 없어요. 수량이나 날짜를 확인하세요.");
+    toast("그 날짜 기준 보유 수량보다 많이 팔 수는 없어요. 수량이나 날짜를 확인해 주세요.");
     return;
   }
   state.trades.push(entry);
@@ -12176,7 +12177,7 @@ function updateTradeBase(key, field, rawValue){
   var h = tradeHoldingByKey(key);
   if(!h) return;
   var val = rawValue==="" ? 0 : parseFloat(rawValue);
-  if(isNaN(val) || val<0){ toast("0 이상의 숫자를 입력하세요."); renderTradeList(); return; }
+  if(isNaN(val) || val<0){ toast("0 이상의 숫자를 넣어 주세요."); renderTradeList(); return; }
   var newQty = field==="qty" ? val : baseQty(h), newBuy = field==="buy" ? val : baseBuy(h);
   var mine = state.trades.filter(function(t){ return tradeKeyOf(t)===key; });
   if(tradesWouldGoNegative(key, mine, newQty, newBuy)){
@@ -12204,8 +12205,8 @@ function tradeEntryHtml(row){
     body = fmtQty(t.qty)+"주 × "+journalPriceFmt(t.price,cur)+" = "+journalPriceFmt(t.qty*t.price,cur)+
       (t.fee ? " · 수수료 "+journalPriceFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
     if(t.type==="sell"){
-      extra += '<div class="journal-entry-perf">실현손익 <span class="'+pctClass(row.realizedLocal)+'">'+journalPriceFmt(row.realizedLocal,cur)+
-        (isUsd ? " ("+fmtKRW(row.realizedKRW)+")" : "")+'</span></div>';
+      extra += '<div class="journal-entry-perf">실현손익 <span class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+journalPriceFmt(row.realizedLocal,cur)+
+        (isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</span></div>';
     }
     extra += '<div class="journal-entry-trade">거래 후 '+fmtQty(row.qtyAfter)+'주 · 평단 '+journalPriceFmt(row.avgAfter,cur)+'</div>';
   }
@@ -12235,7 +12236,7 @@ function renderTradeList(){
   });
   rows.sort(function(a,b){ return -tradeSortCmp(a.t, b.t); }); // 최신 거래가 위로
   sumEl.innerHTML =
-    '<div class="trade-summary-cell"><div class="trade-summary-label">실현손익 ('+year+'년)</div><div class="trade-summary-value '+pctClass(sum.realYear)+'">'+fmtKRW(sum.realYear)+'</div><div class="trade-summary-sub">누적 '+fmtKRW(sum.realAll)+'</div></div>'+
+    '<div class="trade-summary-cell"><div class="trade-summary-label">실현손익 ('+year+'년)</div><div class="trade-summary-value '+pctClass(sum.realYear)+'">'+fmtKRWs(sum.realYear)+'</div><div class="trade-summary-sub">누적 '+fmtKRWs(sum.realAll)+'</div></div>'+
     '<div class="trade-summary-cell"><div class="trade-summary-label">받은 배당 ('+year+'년)</div><div class="trade-summary-value">'+fmtKRW(sum.divYear)+'</div><div class="trade-summary-sub">누적 '+fmtKRW(sum.divAll)+'</div></div>';
   var html = rows.map(tradeEntryHtml).join("");
   // 기초 잔고 줄 — 거래가 있는 종목마다 하나씩, 목록 맨 아래에. 유형 필터가 걸려 있으면 숨긴다.
@@ -12310,7 +12311,7 @@ function renderFxJournalSummary(){
   updateFxJournalBadge();
   var s = computeFxJournalTimeline();
   if(!s.timeline.length){
-    el.innerHTML = '<div class="empty" style="padding:16px;">아직 환전 내역이 없어요. "내역 관리"에서 원화→달러 환전 기록을 추가하면 평단가를 계산해드려요.</div>';
+    el.innerHTML = '<div class="empty" style="padding:16px;">아직 환전 내역이 없어요. "내역 관리"에 달러로 바꾼 기록을 넣으면 평균 환율을 계산해요.</div>';
     return;
   }
   var rate = state.fx.usdkrw;
@@ -12729,7 +12730,7 @@ function renderHomePosition(){
   var stockRatio = cashRatio!=null ? Math.max(0, 100-cashRatio) : null;
   if(deltaEl){
     deltaEl.className = "mcc-hero-delta "+pctClass(t.pnlKRW);
-    deltaEl.textContent = fmtKRW(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')';
+    deltaEl.textContent = fmtKRWs(t.pnlKRW)+' ('+fmtPct(t.pnlPct)+')';
   }
   // 히어로 카드 배경에 오늘 손익 방향(이미 계산된 t.pnlKRW 부호)에 따라 은은한 색 틴트를
   // 준다 — 새 계산 없음, pctClass 재사용. 숫자를 안 봐도 카드 분위기만으로 오늘 분위기를
@@ -12741,7 +12742,7 @@ function renderHomePosition(){
     statRowEl.classList.toggle("mcc-start", none);
     statRowEl.innerHTML = none ? '<button type="button" class="btn primary" id="mccTossBtn">증권사 내역 가져오기</button><small>토스 · 미래에셋 · 카카오페이 거래내역서 PDF를 골라 주세요</small>' :
       mccStatTile("보유종목 수", scopedHoldings(scope).length+"개") +
-      mccStatTile("당일 평가손익", today.covered ? ('<span class="'+pctClass(today.pnlKRW)+'">'+fmtKRW(today.pnlKRW)+'</span>') : '<span style="color:var(--ink-muted)">—</span>');
+      mccStatTile("당일 평가손익", today.covered ? ('<span class="'+pctClass(today.pnlKRW)+'">'+fmtKRWs(today.pnlKRW)+'</span>') : '<span style="color:var(--ink-muted)">—</span>');
   }
   if(allocWrapEl){
     // 주식/현금 2칸 → 자산군별 누적 막대(레버리지ETF·본주·배당주·코인… + 현금). 색은 종목 배지·자산 배분과 같은 CAT_COLOR.
@@ -12881,7 +12882,7 @@ function renderHomeSectorTreemap(){
     var tickTxt = cfg.symbol;
     var availW = Math.max(4, r.w-12);
     var tickPx = Math.max(11, Math.min(26, Math.min(innerH*0.55, (availW/Math.max(2,tickTxt.length))*1.15)));
-    var showTicker = innerH>16 && r.w>34;
+    var showTicker = innerH>26 && r.w>34;   // 낮은 칸은 글자가 바닥에 붙어서 뺀다
     var tickerHtml = showTicker ? ('<div class="tmap-sector-ticker" style="font-size:'+tickPx.toFixed(1)+'px;color:'+color.text+';">'+escHtml(tickTxt)+'</div>') : "";
     var chgHtml = chgPct!=null ? ('<span class="sector-chg">'+fmtPct(chgPct)+'</span>') : '<span class="sector-chg na" title="아직 불러오지 못했어요">—</span>';
     return '<div class="tmap-sector-group" data-sector-key="'+escAttr(cfg.key)+'" style="left:'+r.x.toFixed(1)+'px;top:'+r.y.toFixed(1)+'px;width:'+Math.max(0,r.w).toFixed(1)+'px;height:'+Math.max(0,r.h).toFixed(1)+'px;">'+
@@ -12978,7 +12979,7 @@ function renderHomeNotableStocks(){
   var el = document.getElementById("mccWatchlist");
   if(!el) return;
   var ranked = state.marketMostActive.slice(0,3);
-  if(!ranked.length){ el.innerHTML = '<span class="empty">표시할 데이터가 없습니다.</span>'; return; }
+  if(!ranked.length){ el.innerHTML = '<span class="empty">보여줄 내용이 없어요.</span>'; return; }
   var priceCell = function(w){ return w.price==null||isNaN(w.price) ? "-" : fmtUSD(w.price); };
   el.innerHTML = ranked.map(function(w, i){
     var band = mccBand(w.changePct, 0.3, -0.3);
@@ -13022,7 +13023,7 @@ function renderHomeEvents(){
   var cnt = document.getElementById("mccEventsCount");
   if(cnt){ cnt.textContent = todaysEvents.length+"개"; cnt.hidden = todaysEvents.length<=3; }
   el.scrollTop = 0;
-  if(!todaysEvents.length){ el.innerHTML = '<span class="empty">오늘 예정된 일정이 없습니다.</span>'; return; }
+  if(!todaysEvents.length){ el.innerHTML = '<span class="empty">오늘은 일정이 없어요.</span>'; return; }
   el.innerHTML = todaysEvents.map(function(e){
     return '<div class="mcc-event-row"><span class="cal-imp-dots '+calImportanceClass(e.importance)+'">●</span><span class="mcc-event-name">'+(dawn(e)?"내일 새벽 "+(+e.time.slice(0,2))+"시 ":"")+escHtml(e.name)+'</span></div>';
   }).join("");
@@ -13048,7 +13049,7 @@ function renderHomeInsight(){
     parts.push(who+" 누적 "+(t.pnlPct>=0?"+":"")+fmtNum(t.pnlPct,2)+"% "+(t.pnlPct>=0?"올랐어요":"내렸어요"));
   }
   el.innerHTML = '<span class="mcc-insight-icon">💡</span><span class="mcc-insight-text">'+
-    (parts.length ? parts.join(" · ")+"." : "아직 판정할 만한 시장·계좌 데이터가 충분하지 않아요.")+
+    (parts.length ? parts.join(" · ")+"." : "아직 자료가 모자라서 판단할 수 없어요.")+
     '</span>';
 }
 function renderHome(){
@@ -13858,7 +13859,7 @@ async function openTickerDetail(result){
     var key = multKey({account:"메인 계좌", ticker:(result.symbol||"").toUpperCase()});
     var already = state.watchlist.some(function(w){ return multKey(w)===key; });
     if(already){
-      addBtn.textContent = "✔ 관심종목에 있음";
+      addBtn.textContent = "관심종목에 있어요";
       addBtn.disabled = true;
     }else{
       addBtn.textContent = "➕ 관심종목에 추가";
@@ -13867,13 +13868,13 @@ async function openTickerDetail(result){
     addBtn.onclick = function(){
       var ok = addToWatchlistManually(result.symbol, result.name, result.exch);
       if(ok){
-        toast(result.symbol+" 종목을 관심종목에 추가했습니다. 시세는 잠시 후 자동으로 채워집니다.");
-        addBtn.textContent = "✔ 관심종목에 있음";
+        toast(result.symbol+" 종목을 관심종목에 추가했어요. 시세는 잠시 후 저절로 채워져요.");
+        addBtn.textContent = "관심종목에 있어요";
         addBtn.disabled = true;
         renderWatchlistBody();
         renderAddHoldingSection();
       }else{
-        toast("이미 관심종목에 있는 종목입니다.");
+        toast("이미 관심종목에 있어요.");
       }
     };
   })();
@@ -14168,8 +14169,8 @@ function loadTechAndNews(sym, label, reqId){
   }, function(e, hadCache){
     if(reqId!==tsrDetailReqId || hadCache) return;
     var short = e && e.message==="SHORT";
-    document.getElementById("techBody").innerHTML = '<div class="tsr-detail-error">'+(short ? "상장한 지 얼마 안 돼서 차트(일봉)가 아직 짧아요. 며칠 뒤에 계산돼요." : "차트 데이터를 불러오지 못했어요.")+'</div>';
-    document.getElementById("bjBody").innerHTML = '<div class="tsr-detail-error">'+(short ? "상장 직후라 아직 판단할 수 없어요." : "차트 데이터가 없어 판단할 수 없어요.")+'</div>';
+    document.getElementById("techBody").innerHTML = '<div class="tsr-detail-error">'+(short ? "상장한 지 얼마 안 돼서 차트(일봉)가 아직 짧아요. 며칠 뒤에 계산돼요." : "차트를 불러오지 못했어요.")+'</div>';
+    document.getElementById("bjBody").innerHTML = '<div class="tsr-detail-error">'+(short ? "상장 직후라 아직 판단할 수 없어요." : "차트가 없어서 판단할 수 없어요.")+'</div>';
   });
   loadDetailOptions(sym, reqId);
   fetchNewsItems(sym).then(function(items){
@@ -14289,7 +14290,7 @@ function buyJudge(points, kind, solid, sizeUnknown){
   function sub(cur, unit, t1, t2, cmp, pt){ return cur+" · 약 "+t1+unit+" "+cmp+" / 강 "+t2+unit+" "+cmp+" · +"+(pt||0)+"점"; }
   function parts(cur, unit, t1, t2, cmp, pt){ return { cur:cur, w:("약 "+t1+unit+" "+cmp).trim(), s:("강 "+t2+unit+" "+cmp).trim(), pt:pt }; }
   function cond(g, pt, h, has, v, cur, unit, t1, t2, cmp){
-    var o = { pt:has ? pt : null, h:h, v:has ? v : "–", sub:has ? sub(cur, unit, t1, t2, cmp, pt) : "데이터 없음", parts:has ? parts(cur, unit, t1, t2, cmp, pt) : null };
+    var o = { pt:has ? pt : null, h:h, v:has ? v : "–", sub:has ? sub(cur, unit, t1, t2, cmp, pt) : "기록 없음", parts:has ? parts(cur, unit, t1, t2, cmp, pt) : null };
     if(g) o.g = g; return o;
   }
   var ddCur = dd<0.05 ? "지금이 52주 최고가" : "고점 대비 -"+fmtNum(dd,1)+"%";
@@ -14300,9 +14301,9 @@ function buyJudge(points, kind, solid, sizeUnknown){
     cond(null, p4, "단기 과매도 근처에요 (RSI)", rsi!=null, fmtNum(rsi,0), "RSI "+fmtNum(rsi,0), "", R.rsi1, R.rsi2, "이하")
   ];
   if(useTrend) conds.push({ g:"안전장치", ok:trendOk, h:"장기 추세는 살아 있어요 ("+maN+"일선)", v:ma==null ? "–" : trendOk ? "위" : "아래",
-    sub: ma==null ? "데이터 없음" : "현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2)+" · 아래면 신호 끔",
+    sub: ma==null ? "기록 없음" : "현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2)+" · 아래면 신호 끔",
     parts: ma==null ? null : { cur:"현재 "+fmtNum(px,2)+" / "+maN+"일선 "+fmtNum(ma,2), note:"아래면 신호 끔", ok:trendOk } });
-  var mean = isIdx || tier!=="wait" ? null : off ? "오래 내려가는 중이라 신호를 껐어요. 왜 빠졌는지 먼저 확인하세요." : "많이 싸졌다는 신호가 아직 약해요. 사지 말라는 뜻은 아니에요.";
+  var mean = isIdx || tier!=="wait" ? null : off ? "오래 내려가는 중이라 신호를 껐어요. 왜 빠졌는지 먼저 확인해 주세요." : "많이 싸졌다는 신호가 아직 약해요. 사지 말라는 뜻은 아니에요.";
   return { tier:tier, label:BUY_TIERS[tier], mean:mean, notes:notes, conds:conds, score:score, max:BUY_MAX };
 }
 // 조건 한 줄 아래 색 칩: [현재값] [약 기준] [강 기준] [+점수] — 지금 닿은 기준만 색이 켜짐
@@ -14598,14 +14599,14 @@ function setupHoldingsPriceTimer(){
 function renderTickerSearchResults(q){
   var wrap = document.getElementById("tickerSearchResults");
   var trimmed = q.trim();
-  if(!trimmed){ wrap.innerHTML = '<div class="tsr-empty">티커나 종목명을 입력하세요.</div>'; return; }
+  if(!trimmed){ wrap.innerHTML = '<div class="tsr-empty">티커나 종목명을 넣어 주세요.</div>'; return; }
   // "내 관심종목" 섹션은 검색 결과에서 뺐다(요청) — 이제 "시장 전체" 검색 결과만 보여준다.
   // 값 계산/데이터 자체는 그대로고, 이 패널에 렌더링하지 않을 뿐이다.
   var html = '<div class="tsr-section-label">시장 전체</div>';
   if(tsrMarket.query===trimmed && tsrMarket.loading){
     html += '<div class="tsr-loading">'+(tsrDir.items?"검색 중…":"종목 목록 불러오는 중… (처음 한 번만)")+'</div>';
   } else if(tsrMarket.query===trimmed && tsrMarket.error){
-    html += '<div class="tsr-error">종목 목록을 불러오지 못했습니다: '+escHtml(tsrMarket.error)+'</div>';
+    html += '<div class="tsr-error">종목 목록을 불러오지 못했어요: '+escHtml(tsrMarket.error)+'</div>';
   } else if(tsrMarket.query===trimmed && tsrMarket.results){
     html += tsrMarket.results.length ? tsrMarket.results.map(function(r,i){
       return '<div class="tsr-item tsr-market" data-mkt-idx="'+i+'">'
@@ -14614,9 +14615,9 @@ function renderTickerSearchResults(q){
         +'<span class="tsr-name">'+escHtml(r.name||"")+'</span>'
         +'<span class="tsr-exchange">'+escHtml(r.exch||"")+'</span>'
         +'</div>';
-    }).join("") : '<div class="tsr-empty">시장 전체에서 일치하는 종목이 없습니다.</div>';
+    }).join("") : '<div class="tsr-empty">맞는 종목이 없어요.</div>';
   } else {
-    html += '<div class="tsr-loading">잠시 후 자동으로 검색되거나, Enter를 누르면 바로 검색합니다.</div>';
+    html += '<div class="tsr-loading">잠시 후 저절로 찾아요. Enter를 누르면 바로 찾아요.</div>';
   }
   wrap.innerHTML = html;
   wireTsrLogoErrorHandlers(wrap);
@@ -14937,9 +14938,9 @@ function renderReport(){
   } else {
     var dv = endP.v-base.v, dinv = endP.inv-base.inv, dpnl = (endP.v-endP.inv)-(base.v-base.inv);
     html += '<div class="rep-row"><span>평가금액</span><span>'+fmtKRWCompact(base.v)+' → '+fmtKRWCompact(endP.v)+'</span></div>'+
-      '<div class="rep-row"><span>평가금액 변화</span><span class="'+pctClass(dv)+'">'+fmtKRW(dv)+(base.v>0 ? " ("+fmtPct(dv/base.v*100)+")" : "")+'</span></div>'+
+      '<div class="rep-row"><span>평가금액 변화</span><span class="'+pctClass(dv)+'">'+fmtKRWs(dv)+(base.v>0 ? " ("+fmtPct(dv/base.v*100)+")" : "")+'</span></div>'+
       '<div class="rep-row"><span>매입원금 변화(입금·매수)</span><span>'+fmtKRW(dinv)+'</span></div>'+
-      '<div class="rep-row"><span>평가손익 변화</span><span class="'+pctClass(dpnl)+'">'+fmtKRW(dpnl)+'</span></div>'+
+      '<div class="rep-row"><span>평가손익 변화</span><span class="'+pctClass(dpnl)+'">'+fmtKRWs(dpnl)+'</span></div>'+
       '<div class="rep-memo" style="color:var(--ink-muted);">기준: '+base.d+' → '+endP.d+'</div>';
   }
   html += '</div>';
@@ -14963,7 +14964,7 @@ function renderReport(){
   html += '<div class="rep-sec"><h4>거래</h4>'+
     '<div class="rep-row"><span>매수</span><span>'+nBuy+'건 · '+fmtKRWCompact(buyKRW)+'</span></div>'+
     '<div class="rep-row"><span>매도</span><span>'+nSell+'건 · '+fmtKRWCompact(sellKRW)+'</span></div>'+
-    '<div class="rep-row"><span>실현손익(매도분)</span><span class="'+pctClass(realized)+'">'+fmtKRW(realized)+'</span></div>'+
+    '<div class="rep-row"><span>실현손익(매도분)</span><span class="'+pctClass(realized)+'">'+fmtKRWs(realized)+'</span></div>'+
     '<div class="rep-row"><span>받은 배당</span><span>'+nDiv+'건 · '+fmtKRW(divKRW)+'</span></div></div>';
   // 3) 메모
   var memos = trs.filter(function(t){ return t.memo; }).sort(tradeSortCmp);
@@ -15526,8 +15527,8 @@ document.getElementById("askAiCopyBtn").addEventListener("click", function(){
   var ta = document.getElementById("askAiText"), text = ta.value;
   var done = function(){ toast("복사했어요. AI 앱 대화창에 붙여넣으세요."); };
   var fallback = function(){
-    try{ ta.removeAttribute("readonly"); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); var ok = document.execCommand("copy"); ta.setAttribute("readonly",""); ta.blur(); if(ok) done(); else toast("자동 복사가 안 돼요. 글을 길게 눌러 전체 선택 후 복사하세요."); }
-    catch(e){ toast("자동 복사가 안 돼요. 글을 길게 눌러 전체 선택 후 복사하세요."); }
+    try{ ta.removeAttribute("readonly"); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); var ok = document.execCommand("copy"); ta.setAttribute("readonly",""); ta.blur(); if(ok) done(); else toast("자동 복사가 안 돼요. 글을 길게 눌러 전체 선택 후 복사해 주세요."); }
+    catch(e){ toast("자동 복사가 안 돼요. 글을 길게 눌러 전체 선택 후 복사해 주세요."); }
   };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 });
@@ -15887,12 +15888,12 @@ function clearQtyBuyOverrides(){
   Object.keys(state.qtyOverrides).forEach(function(k){ overrideKeys[k]=true; });
   Object.keys(state.buyOverrides).forEach(function(k){ overrideKeys[k]=true; });
   var n = Object.keys(overrideKeys).length;
-  if(!n){ toast("초기화할 수동 입력값이 없습니다."); return; }
-  if(!confirm("이 기기에 저장된 수량·매입단가 수동 입력값 "+n+"개 종목분을 전부 지웁니다. 이후에는 0으로 보입니다. 계속할까요?")) return;
+  if(!n){ toast("지울 입력값이 없어요."); return; }
+  if(!confirm("이 기기에 저장된 직접 넣은 수량·매입단가 "+n+"개 종목에 넣은 값을 모두 지우고 0으로 보여줘요. 계속할까요?")) return;
   state.qtyOverrides = {}; lsSet("qtyOverrides", state.qtyOverrides);
   state.buyOverrides = {}; lsSet("buyOverrides", state.buyOverrides);
   refreshAfterHoldingEdit();
-  toast("수량·매입단가 수동 입력값을 모두 초기화했습니다.");
+  toast("직접 넣은 수량과 매입단가를 모두 지웠어요.");
 }
 // 포트폴리오 편집 줄(표 바로 위): 전체 선택 · 종목 추가 · (폰) 수량·단가.
 // 종목을 고르면 화면 아래에 "계좌 이동 · 삭제" 막대가 뜬다. 삭제해도 관심종목과 거래 기록은 남는다.
@@ -16028,7 +16029,7 @@ function renderAddHoldingSection(){
     var cands = candidatesToAdd();
     if(!cands.length){
       var noneMsg = ui.selectedAccount==="__ALL__"
-        ? "관심종목 중 추가할 수 있는 종목이 더 없습니다. 이미 모두 포트폴리오에 있어요."
+        ? "관심종목이 이미 모두 포트폴리오에 있어요."
         : "\""+escHtml(ui.selectedAccount)+"\" 계좌에 추가할 수 있는 관심종목이 없어요. 이미 모두 이 계좌에 있거나 관심종목이 비어 있어요. [관심종목] 탭에서 종목을 검색해 추가해 보세요.";
       el.innerHTML = '<div class="card"><div class="card-head"><h3>➕ 종목 추가</h3></div><div class="empty">'+noneMsg+'</div>'+
         '<div class="add-holding-actions"><button type="button" class="btn small ghost" id="addHoldingCancelBtn">닫기</button></div></div>';
@@ -16082,8 +16083,8 @@ renderAddHoldingSection();
 
 document.getElementById("applyManualFxBtn").addEventListener("click", function(){
   var v = parseFloat(document.getElementById("manualFxInput").value);
-  if(!v){ toast("올바른 환율 값을 입력하세요."); return; }
-  state.fx = {usdkrw:v, chg:null, source:"수동 입력", auto:false};
+  if(!v){ toast("환율을 숫자로 넣어 주세요."); return; }
+  state.fx = {usdkrw:v, chg:null, source:"직접 입력", auto:false};
   lsSet("lastFx", v);
   renderSummary(); renderPortfolioBody(); renderSimBars(); renderSimBody(); renderFooter();
 });
@@ -16091,17 +16092,17 @@ document.getElementById("fxCalcUsdInput").addEventListener("input", function(){ 
 document.getElementById("fxCalcKrwInput").addEventListener("input", function(){ fxCalcLiveFormat(this); fxCalcFromKrw(); });
 document.getElementById("applyInvestedBtn").addEventListener("click", function(){
   var v = parseFloat(document.getElementById("manualInvestedInput").value);
-  if(isNaN(v) || v<0){ toast("올바른 금액을 입력하세요."); return; }
+  if(isNaN(v) || v<0){ toast("금액을 숫자로 넣어 주세요."); return; }
   var scope = investedScopeCurrent();
   state.investedOverrides[scope] = v; lsSet("investedOverrides", state.investedOverrides);
   renderAll();
-  toast('"'+scope+'" 계좌의 투자원금을 설정했습니다.');
+  toast('"'+scope+'" 계좌의 투자원금을 설정했어요.');
 });
 document.getElementById("resetInvestedBtn").addEventListener("click", function(){
   var scope = investedScopeCurrent();
   delete state.investedOverrides[scope]; lsSet("investedOverrides", state.investedOverrides);
   renderAll();
-  toast("보유종목 매입가 합산값으로 되돌렸습니다.");
+  toast("보유종목을 산 금액의 합으로 되돌렸어요.");
 });
 document.getElementById("investedScopeSel").addEventListener("change", function(){
   ui.investedScope = this.value;
@@ -16110,18 +16111,18 @@ document.getElementById("investedScopeSel").addEventListener("change", function(
 });
 document.getElementById("perfStartApplyBtn").addEventListener("click", function(){
   var v = document.getElementById("perfStartInput").value;
-  if(!v){ toast("날짜를 선택하세요."); return; }
-  if(new Date(v+"T00:00:00Z").getTime() > Date.now()){ toast("오늘보다 미래 날짜는 입력할 수 없습니다."); return; }
+  if(!v){ toast("날짜를 선택해 주세요."); return; }
+  if(new Date(v+"T00:00:00Z").getTime() > Date.now()){ toast("오늘보다 뒤의 날짜는 넣을 수 없어요."); return; }
   state.investStartDate = v; lsSet("investStartDate", v);
   ui.perfLoaded = true; // 새 날짜니 무조건 다시 조회
   loadPerformanceCompare();
-  toast("투자 시작일을 설정했습니다.");
+  toast("투자 시작일을 설정했어요.");
   openPerfCompareModal();
 });
 document.getElementById("perfStartResetBtn").addEventListener("click", function(){
   state.investStartDate = null; lsSet("investStartDate", null);
   renderSummary();
-  toast("투자 시작일 설정을 지웠습니다.");
+  toast("투자 시작일을 지웠어요.");
   openPerfCompareModal();
 });
 document.getElementById("cashScopeSel").addEventListener("change", function(){
@@ -16139,12 +16140,12 @@ document.getElementById("addCashBtn").addEventListener("click", function(){
   renderAll();
 });
 document.getElementById("savePresetBtn").addEventListener("click", function(){
-  var name = prompt("새 프리셋 이름을 입력하세요.", "나의 시나리오");
+  var name = prompt("새 프리셋 이름을 넣어 주세요.", "나의 시나리오");
   if(!name) return;
   state.scenarioPresets.push({id:uid("preset"), name:name, rates:state.scenarioRates.slice()});
   state.activePresetName = name;
   lsSet("scenarioPresets", state.scenarioPresets); lsSet("activePresetName", name);
-  renderPresets(); renderSimBars(); toast("프리셋을 저장했습니다.");
+  renderPresets(); renderSimBars(); toast("프리셋을 저장했어요.");
 });
 document.getElementById("presetSelect").addEventListener("change", function(){
   applyScenarioPreset(this.value);
@@ -16153,7 +16154,7 @@ document.getElementById("simRatesPresetSelect").addEventListener("change", funct
   applyScenarioPreset(this.value);
 });
 document.getElementById("deletePresetBtn").addEventListener("click", function(){
-  if(state.scenarioPresets.length<=1){ toast("최소 1개의 프리셋은 남아있어야 합니다."); return; }
+  if(state.scenarioPresets.length<=1){ toast("프리셋은 하나 이상 있어야 해요."); return; }
   var sel = document.getElementById("presetSelect");
   state.scenarioPresets = state.scenarioPresets.filter(function(p){return p.id!==sel.value;});
   state.activePresetName = state.scenarioPresets[0].name;
@@ -16164,12 +16165,12 @@ document.getElementById("deletePresetBtn").addEventListener("click", function(){
 document.getElementById("resetMultBtn").addEventListener("click", function(){
   state.multOverrides = {}; lsSet("multOverrides", {});
   renderSimBars(); renderSimBody();
-  toast("배율 임시조정을 초기화했습니다.");
+  toast("배율을 원래대로 되돌렸어요.");
 });
 document.getElementById("resetTradeBtn").addEventListener("click", function(){
   state.tradeQty = {}; lsSet("tradeQty", {});
   renderSummary(); renderSimBars(); renderSimBody();
-  toast("STEP별 매매수량을 초기화했습니다.");
+  toast("단계별 매매수량을 지웠어요.");
 });
 document.getElementById("resetStepTradeBtn").addEventListener("click", function(){
   if(ui.uspIndex<0) return;
@@ -16177,7 +16178,7 @@ document.getElementById("resetStepTradeBtn").addEventListener("click", function(
   Object.keys(state.tradeQty).forEach(function(k){ if(k.indexOf(suffix)===k.length-suffix.length) delete state.tradeQty[k]; });
   lsSet("tradeQty", state.tradeQty);
   renderSummary(); renderSimBars(); renderSimBody();
-  toast(USP_LABELS[ui.uspIndex]+"의 매매수량을 초기화했습니다.");
+  toast(USP_LABELS[ui.uspIndex]+"의 매매수량을 지웠어요.");
 });
 
 var autoSwitch = document.getElementById("autoSwitch");
@@ -16217,7 +16218,7 @@ document.getElementById("exportSettingsBtn").addEventListener("click", function(
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
   lsSet("lastBackupAt", Date.now());
   renderBackupStatus();
-  toast("설정을 파일로 내보냈습니다.");
+  toast("설정을 파일로 내보냈어요.");
 });
 
 /* 백업 알림 — 데이터가 이 브라우저(localStorage)에만 있어서, 폰을 바꾸거나 브라우저 데이터가 지워지면
@@ -16234,7 +16235,7 @@ function renderBackupStatus(){
   var snooze = lsGet("backupSnoozeUntil", 0);
   var need = has && (d==null || d>=30) && Date.now()>snooze && !(typeof acct==="function" && acct());
   chip.hidden = !need;
-  if(need) chip.innerHTML = '<span>💾 '+(d==null ? "아직 데이터를 백업한 적이 없어요" : "백업한 지 "+d+"일 지났어요")+'</span><span class="go">백업하기 ›</span>';
+  if(need) chip.innerHTML = '<span>💾 '+(d==null ? "아직 백업한 적이 없어요" : "백업한 지 "+d+"일 지났어요")+'</span><span class="go">백업하기 ›</span>';
 }
 document.getElementById("backupHomeChip").addEventListener("click", function(){
   lsSet("backupSnoozeUntil", Date.now()+3*86400000); // 눌렀으면 3일은 다시 안 띄움
@@ -16349,7 +16350,7 @@ function jvPostHtml(d, p){
   if((p.results||[]).length) h += jvCard("🧾 발표 결과", '<div class="jv-tb"><div class="th"><span></span><span>예상</span><span>실제</span><span>이전</span></div>'+p.results.map(function(x){ return '<div><span>'+escHtml(x.name)+jvLink(x.url)+'</span><span>'+escHtml(x.expect||"-")+'</span><span><b class="'+(x.good==="good"?"pos":x.good==="bad"?"neg":"")+'">'+escHtml(x.actual)+'</b></span><span>'+escHtml(x.prev||"-")+'</span></div>'; }).join("")+'</div>'+(p.resultsNote?'<div class="jv-t">'+escHtml(p.resultsNote)+'</div>':""));
   if((p.news||[]).length) h += jvCard(p.kind==="week"?"📘 주말 사이 뉴스":"📘 그 밖의 뉴스", p.news.map(function(x){ return '<div class="jv-it"><div class="jv-h">'+escHtml(x.title)+'</div><div class="jv-t">'+escHtml(x.text)+'</div><div class="jv-f">'+jvLink(x.url)+'</div></div>'; }).join(""));
   if((p.next||[]).length) h += jvCard(p.kind==="week"?"📅 이번 주 볼 것":"📅 오늘 밤 볼 것", p.next.map(function(x){ return '<div class="jv-it"><div class="jv-h">'+escHtml(x.name)+(x.time?'<span>'+escHtml(x.time)+'</span>':"")+'</div>'+(x.text?'<div class="jv-t">'+escHtml(x.text)+'</div>':"")+'</div>'; }).join(""));
-  return h+'<div class="jv-foot">AI가 쓴 글이라 틀릴 수 있어요. 중요한 건 원문을 확인하세요.</div>';
+  return h+'<div class="jv-foot">AI가 쓴 글이라 틀릴 수 있어요. 중요한 건 원문을 확인해 주세요.</div>';
 }
 function jvWon(x){ return (x>0?"+":x<0?"-":"")+Math.abs(x).toLocaleString("en-US")+"만"; }
 // Claude가 쓴 글: **굵게**는 강조색, 부호가 붙은 숫자는 오름 초록 / 내림 빨강
@@ -16663,7 +16664,7 @@ document.getElementById("jvSheet").addEventListener("click", function(e){ if(e.t
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") document.getElementById("jvSheet").hidden = true; });
 setTimeout(function(){ jvTabs(); jvLoad(); }, 1500);
 /* ================= 도움말: 읽을거리와 사용법을 카드로 넘겨 본다 ================= */
-var HP = {"learn":[{"t":"경제 기초","a":[{"id":"e1","i":"💵","t":"돈은 어디서 생길까","s":"은행이 빌려줄 때 돈이 생겨요","who":"","p":[["은행은 맡긴 돈의 일부만 남기고 빌려줘요","빌린 돈이 다시 다른 은행에 들어가고, 또 빌려주고… 이렇게 돈이 불어나요(신용 창조)."],["그래서 돈의 대부분은 '빚'이에요","누군가 빌렸기 때문에 세상에 돈이 생긴 거에요."],["빚에는 이자가 붙어요","이자까지 갚으려면 돈이 계속 더 필요해서, 세상의 돈은 늘 늘어나는 구조에요."],["은행도 망할 수 있어요","그래서 예금자 보호 제도가 있어요(한 은행당 한도가 있으니 큰돈은 나눠 맡겨요)."]],"book":"EBS 다큐프라임 『자본주의』","me":"대출은 '미래의 내 돈을 당겨 쓰는 것'이에요. 집 살 때 빌릴 돈은 이자까지 계산해서 정해요.","viz":["100만 원을 맡기면, 은행이 10%만 남길 때",[["처음 맡긴 돈",100,"100만"],["한 번 빌려주면",90,"90만"],["두 번째",81,"81만"],["세 번째",73,"73만"]]],"h":"세상의 돈은 대부분 누군가의 빚이에요"},{"id":"e2","i":"📈","t":"물가는 왜 계속 오를까","s":"돈이 늘면 돈의 가치는 줄어요","who":"","p":[["돈이 많아지면 물건값이 올라요","물건은 그대로인데 돈만 늘면 같은 물건에 더 많은 돈을 내야 해요."],["현금을 가만두면 조금씩 녹아요","물가가 1년에 3% 오르면 약 24년 뒤엔 같은 돈으로 절반만 살 수 있어요(72 ÷ 3 = 24)."],["그래서 '물가보다 더 불리기'가 목표에요","예금 이자가 물가보다 낮으면 사실은 가난해지는 거에요."]],"book":"EBS 『자본주의』 · 맨큐 『경제학』","me":"목표 금액을 정할 때, 지금 값이 아니라 몇 년 뒤 오른 값으로 생각해요.","viz":["물가가 해마다 3% 오르면 100만 원의 값은",[["지금",100,"100만"],["10년 뒤",74,"74만"],["20년 뒤",55,"55만"],["30년 뒤",41,"41만"]]],"h":"현금은 가만두면 24년 뒤 반값이 돼요"},{"id":"e3","i":"🔄","t":"금리와 경제 사이클","s":"경제는 빚이 늘었다 줄었다 하며 돌아요","who":"","p":[["경제 = 모든 사람의 거래를 합친 것","누군가 쓴 돈은 누군가의 소득이에요."],["빚으로 쓰면 지금은 신나지만 나중엔 줄여야 해요","그래서 경기가 좋아졌다 나빠졌다 해요(짧게는 몇 년, 길게는 수십 년 주기)."],["중앙은행은 금리로 속도를 조절해요","너무 뜨거우면 금리를 올려 빚을 비싸게, 너무 차가우면 금리를 내려요."],["금리가 오르면 주식이 약해지는 이유","예금만 해도 이자를 많이 주고, 회사의 미래 이익도 지금 가치로 작아 보여서에요."],["길게 보면 생산성이 전부에요","사람들이 더 잘 만들고 더 잘 일하게 되는 만큼 경제는 커져요."]],"book":"레이 달리오 「경제는 어떻게 움직이는가」","me":"시장 탭의 미국 금리가 오를 땐 레버리지·성장주가 더 흔들릴 수 있다는 걸 기억해요.","h":"금리가 오르면 주식은 약해지곤 해요"},{"id":"e7","k":1,"i":"⚡","t":"3배 상품이 더 깎이는 이유","s":"오르내리기만 해도 조금씩 줄어요","who":"","p":[["하루치만 3배에요","TQQQ는 나스닥100이 <b>하루<\/b> 움직인 만큼의 3배를 따라가요. 한 달이나 1년치의 3배가 아니에요."],["오르내리면 깎여요","나스닥이 10% 빠졌다가 11% 올라서 제자리로 와도, 3배 상품은 7%쯤 빠져 있어요."],["한쪽으로 쭉 오를 땐 반대에요","날마다 조금씩 계속 오르면 3배보다 더 벌기도 해요."],["많이 빠질수록 돌아오기 어려워요","반토막이 나면 두 배로 올라야 본전이에요."]],"viz":["이만큼 빠지면, 본전까지 이만큼 올라야 해요",[["20% 빠지면",6,"25%"],["50% 빠지면",25,"100%"],["80% 빠지면",100,"400%"]]],"book":"","me":"사기 전에 '반토막이 나면 어떻게 할까?'를 먼저 적어 둬요.","h":"반토막이 나면 두 배로 올라야 본전이에요"},{"id":"e4","i":"⚖️","t":"경제학 10대 원리","s":"경제를 보는 기본 생각 10가지","who":"","p":[["①","무언가를 얻으려면 다른 걸 포기해야 해요(공짜는 없다)."],["②","진짜 비용은 '포기한 것'이에요(기회비용)."],["③","똑똑한 선택은 '하나 더'를 따져요(한 시간 더 공부, 한 개 더 사기)."],["④","사람은 보상에 반응해요(세금·할인·벌금이 행동을 바꿔요)."],["⑤","거래를 하면 서로 이득을 볼 수 있어요."],["⑥","시장은 대체로 경제를 잘 굴러가게 해요."],["⑦","시장이 잘못 굴러갈 땐 정부가 고칠 수도 있어요."],["⑧","한 나라의 생활 수준은 생산성에 달려 있어요."],["⑨","돈을 너무 많이 찍으면 물가가 올라요."],["⑩","짧게 보면 물가와 실업은 반대로 움직이곤 해요."]],"book":"맨큐 『경제학』","me":"무언가 살 때 '이 돈으로 못 하게 되는 건 뭐지?'(기회비용)를 한 번 떠올려요.","h":"진짜 비용은 그것 때문에 포기한 거에요"},{"id":"e5","i":"🛒","t":"사고 싶게 만드는 장치","s":"광고·할인·할부는 지갑을 열게 설계돼요","who":"","p":[["카드와 할부는 아픔을 줄여요","현금보다 덜 아프게 느껴져서 더 많이 쓰게 돼요."],["'한정·마감·세일'은 급하게 만들어요","급할수록 비교를 덜 해요."],["금융상품은 파는 사람 이익도 있어요","펀드·보험을 권유받으면 수수료가 얼마인지 먼저 물어봐요."]],"book":"EBS 『자본주의』","me":"사고 싶은 게 생기면 하루 기다렸다가, 그래도 필요하면 사요.","h":"사고 싶으면 하루만 기다려 봐요"},{"id":"e6","i":"🧘","t":"돈의 심리","s":"돈은 지식보다 행동이 중요해요","who":"","p":[["복리는 시간이 만든 마법","버핏 재산의 대부분은 60대 이후에 생겼어요. 오래 버틴 덕분이에요."],["'충분하다'를 알기","끝없이 더 원하면 결국 감당 못 할 위험을 지게 돼요."],["망하지 않는 게 먼저","크게 벌기보다 오래 살아남아야 복리가 일해요."],["부자는 보이지 않아요","비싼 차는 '쓴 돈'이고, 진짜 부는 '안 쓰고 남긴 돈'이에요."],["운과 위험은 쌍둥이","남의 성공도, 나의 실패도 모두 실력만은 아니에요."]],"book":"모건 하우절 『돈의 심리학』","me":"수익률보다 '이 계획을 10년 동안 지킬 수 있나?'를 먼저 생각해요.","viz":["100만 원이 해마다 7% 불면",[["10년",26,"197만"],["20년",51,"387만"],["30년",100,"761만"]]],"h":"크게 벌기보다 안 망하는 게 먼저에요"}]},{"t":"투자 대가들","a":[{"id":"g1","i":"📘","t":"벤저민 그레이엄","s":"버핏의 스승. 가치투자의 아버지","who":"1930~50년대 미국 교수이자 투자자. 버핏이 직접 배우고 일했던 사람이에요.","p":[["미스터 마켓","시장은 기분파 동업자. 값을 매일 바꿔 부르지만, 따를지 말지는 내가 정해요."],["안전마진","가치보다 충분히 싸게 사야 계산이 틀려도 덜 다쳐요."],["투자 vs 투기","꼼꼼히 따져서 원금을 지키며 적당히 버는 게 투자, 그게 아니면 투기에요."],["방어적 투자자","시간이 없으면 우량주·채권을 섞어 단순하게. 이것도 훌륭한 방법이에요."]],"book":"현명한 투자자 · 증권분석","me":"살 때마다 '이게 얼마짜리인데, 지금 얼마에 사는 거지?'를 먼저 물어봐요.","viz":["안전마진은 이만큼의 여유에요",[["회사 가치",100,"100만"],["내가 산 값",70,"70만"]]],"h":"가치보다 싸게 사야 틀려도 덜 다쳐요"},{"id":"g2","i":"🧠","t":"찰리 멍거","s":"버크셔 부회장. 버핏의 평생 동업자","who":"버핏과 60년 가까이 함께한 동업자에요(2023년 별세).","p":[["뒤집어 생각하기","'어떻게 성공하지?'보다 '어떻게 하면 망하지?'를 먼저 생각하고 그걸 피해요."],["생각 도구 여러 개","심리학·경제학·수학 등 여러 분야의 원리로 세상을 봐요."],["기다리기","좋은 기회는 드물어요. 올 때까지 기다렸다가 오면 크게."],["바보짓 피하기","똑똑해지는 것보다 멍청한 실수(빚, 질투, 조급함)를 안 하는 게 더 중요해요."]],"book":"가난한 찰리의 연감","me":"사기 전에 '이 투자가 망한다면 이유가 뭘까?'를 세 개 적어 봐요.","h":"어떻게 하면 망할지 먼저 생각해요"},{"id":"g3","i":"🛍️","t":"피터 린치","s":"마젤란 펀드 13년, 연평균 약 29%","who":"1977~1990년 피델리티 마젤란 펀드를 맡아 세계적인 성적을 낸 펀드 매니저에요.","p":[["아는 데서 찾아라","매일 쓰는 물건, 가게, 서비스에서 좋은 회사를 먼저 알아챌 수 있어요."],["2분 이야기","이 회사를 왜 샀는지 2분 안에 설명 못 하면 아직 사면 안 돼요."],["종류를 나눠라","느린 성장주·우량주·빠른 성장주·경기 따라가는 주·회생주·숨은 자산주. 종류마다 기대가 달라요."],["주가는 이익을 따라간다","길게 보면 회사 이익이 늘면 주가도 따라와요. 텐배거(10배)는 그렇게 나와요."]],"book":"전설로 떠나는 월가의 영웅 · 이기는 투자","me":"관심종목마다 '왜 샀는지' 2분 이야기를 한 줄로 적어 둬요.","h":"왜 샀는지 2분 안에 말할 수 있나요"},{"id":"g4","i":"🔭","t":"켄 피셔","s":"피셔 인베스트먼트 창업자. 필립 피셔의 아들","who":"큰 자산운용사를 세웠고, 포브스에 오래 칼럼을 썼어요.","p":[["세 가지 질문","① 내가 잘못 믿고 있는 건? ② 남들은 모르고 나만 아는 건? ③ 내 뇌가 나를 속이고 있진 않나?"],["다들 아는 걱정은 이미 값에 들어 있다","뉴스에 나오는 걱정보다 아무도 말하지 않는 위험이 더 무서워요."],["강세장은 걱정의 벽을 타고 오른다","걱정이 많을 때 시장은 오히려 올라가곤 해요."],["주가매출비율(PSR)","이익이 들쭉날쭉한 회사는 매출 대비 주가로 비싼지 싼지 봐요."]],"book":"슈퍼 스톡스 · 3개의 질문으로 주식시장을 이기다","me":"팔고 싶을 때 '내가 겁나서 그런 건지, 진짜 이유가 있는 건지' 먼저 물어봐요.","h":"다들 아는 걱정은 이미 값에 들어 있어요"},{"id":"g5","i":"🧺","t":"존 보글","s":"뱅가드 창업자. 인덱스펀드를 처음 대중화","who":"1970년대 개인이 살 수 있는 인덱스펀드를 처음 만든 사람이에요. 버핏도 크게 칭찬했어요.","p":[["비용이 수익을 갉아먹는다","1~2%짜리 수수료도 수십 년 복리로 쌓이면 수익의 큰 부분을 가져가요."],["바늘 대신 건초더미","좋은 종목을 찾느라 애쓰지 말고 시장 전체를 사요."],["흔들리지 말고 계속","시장이 무섭게 흔들려도 계획대로 꾸준히 가는 게 이겨요."]],"book":"모든 주식을 소유하라","me":"매달 정해진 돈을 수수료 낮은 지수 ETF에 넣는 '기본 바구니'를 하나 만들어요.","viz":["100만 원을 해마다 7%로 30년 굴리면",[["수수료 0.1%",100,"740만"],["수수료 1%",78,"574만"],["수수료 2%",58,"432만"]]],"h":"수수료 2%면 30년 뒤 돈이 40% 줄어요"},{"id":"g6","i":"🎢","t":"하워드 막스","s":"오크트리 공동창업자. '메모'로 유명","who":"고객에게 보내는 투자 메모로 유명해요. 버핏도 그의 메모를 꼭 읽는다고 했어요.","p":[["2단계 생각","'좋은 회사니까 사자'는 1단계. '다들 좋다는 걸 아니까 이미 비싸지 않나?'까지 가야 해요."],["시장은 시계추","탐욕과 공포 사이를 왔다 갔다 해요. 지금 어느 쪽인지 아는 게 중요해요."],["무엇보다 얼마에","좋은 걸 비싸게 사면 나쁜 투자, 평범한 걸 아주 싸게 사면 좋은 투자일 수 있어요."],["위험은 숨어 있다","모두가 안전하다고 느낄 때 위험이 가장 커요."]],"book":"투자에 대한 생각 · 투자와 마켓 사이클의 법칙","me":"사기 전에 '남들도 다 아는 이야기 아닌가?'를 한 번 더 물어봐요.","h":"좋은 회사도 비싸게 사면 나쁜 투자에요"},{"id":"g7","i":"🌱","t":"필립 피셔","s":"성장주 투자의 원조. 켄 피셔의 아버지","who":"1950년대에 성장 기업을 오래 들고 가는 투자법을 정리했어요. 버핏에게도 큰 영향을 줬어요.","p":[["발품 조사(수다법)","고객·직원·거래처·경쟁사에게 물어보면 재무제표에 없는 걸 알 수 있어요."],["15가지 체크","앞으로 매출이 클 시장인가, 연구개발을 잘하나, 경영진이 정직한가 등."],["좋은 주식은 팔 일이 거의 없다","처음에 잘 골랐다면 조금 올랐다고 팔지 않아요."]],"book":"위대한 기업에 투자하라","me":"그 회사 제품을 실제로 쓰는 사람 후기를 찾아 읽어 봐요.","h":"잘 고른 주식은 팔 일이 거의 없어요"},{"id":"g8","i":"🥚","t":"앙드레 코스톨라니","s":"유럽의 버핏. 70년 넘게 투자한 투자자","who":"헝가리 출신으로 유럽 증시에서 평생 투자하며 책과 칼럼을 많이 남겼어요.","p":[["주인과 개","경제는 주인, 주가는 산책하는 개. 개는 앞서 뛰었다 뒤처졌다 하지만 결국 주인 곁으로 와요."],["달걀 모형","시장은 한 바퀴 돌아요. 바닥에선 겁먹은 사람이 팔고, 꼭대기에선 들뜬 사람이 사요. 지금 달걀의 어디쯤인지 봐요."],["주가 = 돈 + 심리","시중에 돈이 많이 풀리고 사람들 마음이 좋아지면 오르고, 반대면 내려요."],["소신 있는 투자자","남 따라 사고파는 사람보다, 생각하고 기다릴 줄 아는 사람이 결국 이겨요. 필요한 건 돈·생각·인내·행운."],["빚으로 투자하지 마라","빚이 있으면 기다릴 수가 없어요. 좋은 주식을 사고 한동안 잊고 지내는 게 나아요."]],"book":"돈, 뜨겁게 사랑하고 차갑게 다루어라 · 돈이란 무엇인가","me":"시장이 무섭게 흔들릴 때 '주인(경제·회사)은 그대로인데 개(주가)만 뛰는 건 아닌가?'를 먼저 봐요.","h":"주가는 개, 경제는 산책시키는 주인이에요"}]},{"t":"버핏","a":[{"id":"b1","i":"💡","t":"버핏 핵심 9가지","s":"이것만 알아도 충분해요","who":"","p":[["주식 = 회사 한 조각","주가 말고 회사를 봐요."],["해자 있는 회사","남이 못 따라오는 회사가 오래가요."],["좋은 회사를 적당한 값에","싼 것보다 좋은 것."],["아는 것만","이해 못 하면 안 사도 돼요."],["남들이 겁낼 때 기회","남들이 들뜰 땐 조심."],["미스터 마켓","시장 기분에 끌려가지 않기."],["오래 들고 있기","복리는 시간이 만들어요."],["모르면 인덱스펀드","싼 S&P 500을 꾸준히."],["빚은 조심, 현금은 넉넉히","위기 때 버틸 힘."]],"book":"『워런 버핏의 주주 서한』 · 『워런 버핏 바이블』","me":"","h":"모르겠으면 싼 S&P 500을 꾸준히 사요"}]}],"letters":[{"id":"y2025","y":2025,"t":"원칙과 문화를 지키며 길게 기다려요","by":"그렉 에이블","who":"새 CEO 그렉 에이블의 첫 서한. 영업이익 445억 달러, 현금·미국 국채가 3,700억 달러 넘게 쌓였어요.","p":[["","잘 아는 몇 개의 사업을 오래 갖고, 자주 사고팔지 않아요."],["","보험은 값이 맞을 때만 팔고, 경쟁이 과열되면 물러서요."],["","정직과 신뢰가 가장 중요하고, 잘못은 솔직히 말하고 바로잡아요."]],"src":"https://www.berkshirehathaway.com/letters/letters.html"},{"id":"y2024","y":2024,"t":"실수는 빨리 고치고, 사람은 실력으로 뽑아요","by":"","who":"영업이익 474억 달러, 미국 연방세를 268억 달러 냈어요.","p":[["","실수를 숨기지 않고 공개하는 게 주주에 대한 도리에요."],["","경영자를 고를 땐 학교가 아니라 실력과 신뢰를 봐요."],["","보험은 값이 맞지 않으면 무리하게 팔지 않아요."]],"src":"https://www.berkshirehathaway.com/letters/2024ltr.pdf"},{"id":"y2023","y":2023,"t":"영원히 잃는 돈은 절대 만들지 않아요","by":"","who":"찰리 멍거가 11월에 세상을 떠났고, 영업이익은 374억 달러로 늘었어요.","p":[["","버크셔의 첫째 원칙은 돈을 영구적으로 잃지 않는 거에요."],["","멍거 덕분에 '싸고 나쁜 회사보다 좋은 회사를 적당한 값에'로 생각을 바꿨다고 회고했어요."],["","안정적으로 보였던 전력회사도 규제가 바뀌면 큰 위험이 될 수 있어요."]],"src":"https://www.berkshirehathaway.com/letters/2023ltr.pdf"},{"id":"y2022","y":2022,"t":"몇 번의 큰 성공이 전체 성과를 만들어요","by":"","who":"영업이익은 사상 최대 308억 달러였고, 보험사 알레게니를 인수했어요.","p":[["","58년 동안 정말 좋은 결정은 열 번 남짓이었다고 솔직히 말했어요."],["","코카콜라·아메리칸 익스프레스처럼 배당이 계속 느는 좋은 회사는 오래 들고 있으면 돼요."],["","분기 손익 출렁임보다 실제 영업 성과를 봐요."]],"src":"https://www.berkshirehathaway.com/letters/2022ltr.pdf"},{"id":"y2021","y":2021,"t":"좋은 사업을 골라 오래 기다리면 복리가 일해요","by":"","who":"주가가 29.6% 올라 지수(28.7%)를 조금 앞섰고, 2년간 자사주 약 9%를 사들였어요.","p":[["","버핏과 멍거는 주식이 아니라 사업을 고르는 사람이에요."],["","보험 고객이 맡긴 돈(플로트)은 버크셔의 큰 자금줄이에요."],["","자사주는 가치보다 쌀 때만 남은 주주에게 이로워요."]],"src":"https://www.berkshirehathaway.com/letters/2021ltr.pdf"},{"id":"y2020","y":2020,"t":"비싸게 산 실수는 인정하고, 쌀 때 자사주를 사요","by":"","who":"PCC를 비싸게 산 실수로 110억 달러를 손실 처리했고, 자사주를 약 247억 달러어치 샀어요.","p":[["","잘못된 값에 산 건 솔직히 인정하고 교훈으로 삼아요."],["","자사주는 주가가 가치보다 쌀 때만 사야 이득이에요."],["","금리가 낮다고 위험한 채권에 무리하게 투자하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/2020ltr.pdf","h":"비싸게 산 실수는 솔직히 인정해요"},{"id":"y2019","y":2019,"t":"좋은 회사에 오래 맡기면 이익이 복리로 자라요","by":"","who":"순이익 814억 달러 중 537억 달러가 주식 평가이익이었고, 플로트가 1,294억 달러로 늘었어요.","p":[["","회사가 쓰지 않고 남긴 이익도 결국 주주 가치로 돌아와요."],["","인수는 결혼과 비슷해서, 좋은 사업을 고르는 게 가장 중요해요."],["","이사회의 가장 중요한 일은 CEO를 잘 뽑고 감독하는 거에요."]],"src":"https://www.berkshirehathaway.com/letters/2019ltr.pdf"},{"id":"y2018","y":2018,"t":"회계 숫자보다 실제로 버는 돈을 봐요","by":"","who":"회계상 순이익은 40억 달러였지만 영업이익은 248억 달러였어요.","p":[["","주가 평가가 반영돼 분기마다 이익이 크게 흔들리니, 영업이익을 봐요."],["","가진 회사들이 남긴 이익이 결국 주가 상승으로 이어져요."],["","빚은 최소로, 현금은 넉넉히 두고 큰 위기에 대비해요."]],"src":"https://www.berkshirehathaway.com/letters/2018ltr.pdf"},{"id":"y2017","y":2017,"t":"남들이 과열될 때, 빚 없이 기다리는 사람이 이겨요","by":"","who":"순이익 중 약 290억 달러는 세법 개정 덕분이었고, 허리케인 손실이 컸어요.","p":[["","인수 가격이 과열되면 좋은 회사도 비싸게 사게 돼요."],["","크게 떨어질 때가 기회인데, 빚이 없어야 그 기회를 잡아요."],["","10년 내기: S&P 500 인덱스펀드가 헤지펀드 묶음을 크게 이겼어요."]],"src":"https://www.berkshirehathaway.com/letters/2017ltr.pdf","h":"빚 없이 기다리는 사람이 이겨요"},{"id":"y2016","y":2016,"t":"좋은 회사도 비싸게 사면 손해에요","by":"","who":"주당 장부가치가 10.7% 늘었고, 듀라셀과 PCC를 품었어요.","p":[["","비싸게 산 회사(덱스터 슈)는 가치가 사라질 수 있어요."],["","낮은 비용은 남이 넘기 어려운 해자가 돼요(GEICO)."],["","인덱스펀드를 만든 존 보글을 크게 칭찬했어요."]],"src":"https://www.berkshirehathaway.com/letters/2016ltr.pdf"},{"id":"y2015","y":2015,"t":"낮은 비용과 효율이 오래가는 힘이에요","by":"","who":"BNSF 세전 이익이 사상 최대 68억 달러였고, 정밀부품회사 PCC를 약 323억 달러에 샀어요.","p":[["","한 해 손익보다 긴 정상 이익의 흐름을 보고 판단해요."],["","생산성이 오르면 나라는 부유해지지만, 일부 노동자에겐 큰 충격이 될 수 있어요."],["","주식으로 주는 보상도 진짜 비용이에요."]],"src":"https://www.berkshirehathaway.com/letters/2015ltr.pdf"},{"id":"y2014","y":2014,"t":"좋은 회사를 합리적인 값에. 주식 발행은 꼭 필요할 때만","by":"","who":"버크셔 50주년. 핵심 5개 회사의 세전 이익이 사상 최대인 124억 달러였어요.","p":[["","사업을 잘 아는 경영자에게 맡기면 회사가 더 잘 돌아가요."],["","낮은 비용으로 만든 해자와 보험 플로트가 긴 가치를 키워요."],["","테스코 지분을 늦게 판 걸 실수라고 인정했어요."]],"src":"https://www.berkshirehathaway.com/letters/2014ltr.pdf","h":"좋은 회사를 적당한 값에 사요"},{"id":"y2013","y":2013,"t":"잘 아는 분야에만 투자해요","by":"","who":"하인즈 공동 인수, NV 에너지 인수 등 약 180억 달러를 썼어요.","p":[["","미래 수익을 스스로 가늠할 수 있는 회사에만 투자해요."],["","아내에게 남길 돈은 90% S&P 500 인덱스펀드, 10% 단기 국채로 하라고 했어요."],["","시장에 뒤처지는 해가 있어도 긴 목표를 지켜요."]],"src":"https://www.berkshirehathaway.com/letters/2013ltr.pdf"},{"id":"y2012","y":2012,"t":"큰 인수가 없어도 작은 투자와 성장을 계속해요","by":"","who":"큰 인수는 못 했지만 작은 인수에 약 23억 달러, 설비투자에 사상 최대 약 98억 달러를 썼어요.","p":[["","시장을 들락날락하기보다 계속 투자에 머무는 게 훨씬 덜 위험해요."],["","시장이 아주 좋은 해엔 버크셔가 뒤처질 수 있다고 미리 말했어요."],["","주식을 거의 새로 찍지 않고 주당 실적을 높이는 게 목표에요."]],"src":"https://www.berkshirehathaway.com/letters/2012ltr.pdf"},{"id":"y2011","y":2011,"t":"좋은 회사를 오래 갖고, 잘못은 솔직히 인정해요","by":"","who":"루브리졸을 인수하고 IBM 주식을 약 109억 달러어치 샀어요.","p":[["","오래 들고 갈 사람에겐 주가가 낮게 머무는 게 오히려 유리할 수 있어요."],["","자사주는 회사 가치보다 충분히 쌀 때만 사요."],["","에너지 회사 채권 투자는 큰 실수였다고 인정했어요."],["","금은 아무것도 만들지 않아요. 농지·기업처럼 무언가를 만드는 자산이 길게 이겨요."]],"src":"https://www.berkshirehathaway.com/letters/2011ltr.pdf"},{"id":"y2010","y":2010,"t":"좋은 사람에게 맡기고 간섭은 적게","by":"","who":"BNSF 인수를 마쳤고, 주당 장부가치가 13% 늘었어요(지수 15.1%).","p":[["","경영자를 믿고 맡기면 좋은 성과가 나요."],["","보험 손익이 균형이면, 맡아 둔 돈(플로트)은 사실상 공짜 자금이에요."],["","관료주의와 화려한 사무실을 경계해요. 회사 문화는 저절로 퍼져요."]],"src":"https://www.berkshirehathaway.com/letters/2010ltr.pdf"},{"id":"y2009","y":2009,"t":"공포는 기회에요. 가격과 긴 이익을 비교해요","by":"","who":"주당 장부가치가 19.8% 늘었고, 철도회사 BNSF 인수를 진행했어요.","p":[["","수십 년 이익이 예측 가능한 사업만 골라요."],["","정부 구제에 기대지 말고, 늘 현금 여유로 위험을 감당해요."],["","실패한 사업은 미련 없이 정리해요."]],"src":"https://www.berkshirehathaway.com/letters/2009ltr.pdf"},{"id":"y2008","y":2008,"t":"남들이 겁낼 때 사고, 현금은 지켜요","by":"","who":"금융위기로 주당 장부가치가 9.6% 줄었지만 지수(-37%)보다 훨씬 나았어요.","p":[["","양말이든 주식이든 좋은 물건이 할인할 때 사는 게 좋아요."],["","빚을 너무 많이 쓰면 위기 때 회사가 무너져요."],["","과거 데이터에 기댄 복잡한 모델은 위험을 숨기니 맹신하지 마요."]],"src":"https://www.berkshirehathaway.com/letters/2008ltr.pdf"},{"id":"y2007","y":2007,"t":"최고의 사업은 돈을 조금만 다시 넣어도 계속 버는 사업이에요","by":"","who":"주당 장부가치가 11% 늘었고, 마몬 지분 인수에 약 45억 달러를 쓰기로 했어요.","p":[["","훌륭한 사업(시즈 캔디)·좋은 사업·끔찍한 사업(항공사)으로 나눠 설명했어요."],["","진짜 좋은 회사는 해자가 있고, 경영자 한 명에게 기대지 않아요."],["","덱스터 슈를 주식으로 산 게 가장 큰 실수였다고 밝혔어요."]],"src":"https://www.berkshirehathaway.com/letters/2007ltr.pdf","h":"돈을 조금만 다시 넣어도 버는 회사가 최고에요"},{"id":"y2006","y":2006,"t":"좋은 결과를 실력으로만 해석하지 마요","by":"","who":"순자산이 역대 최대인 169억 달러 늘었고, 이스라엘 공구회사 ISCAR 지분 80%를 샀어요.","p":[["","그해엔 허리케인이 없었던 운도 컸다고 솔직히 말했어요."],["","원래 주인이 계속 경영하게 하는 인수가 회사 가치를 지켜요."],["","자기 뒤를 이을 사람과 투자 담당자를 준비하고 있다고 밝혔어요."]],"src":"https://www.berkshirehathaway.com/letters/2006ltr.pdf"},{"id":"y2005","y":2005,"t":"중간에서 떼 가는 '도움꾼'이 많을수록 내 몫이 줄어요","by":"","who":"카트리나 등 허리케인 손실이 컸고, 여러 회사를 샀어요.","p":[["","회사를 다 가진 부자 가족이 중개인·매니저를 쓸수록 가족 몫이 줄어드는 이야기(고트록스 가족)를 했어요."],["","문제가 보이면 바로 행동해요. 파생상품 정리를 미루다 손실이 커졌어요."],["","주식을 내주고 회사를 사면 기존 주주 몫이 줄어요."]],"src":"https://www.berkshirehathaway.com/letters/2005ltr.pdf","h":"중간에서 떼 갈수록 내 몫이 줄어요"},{"id":"y2004","y":2004,"t":"잦은 매매·비싼 수수료·유행 따라 하기가 수익을 깎아요","by":"","who":"큰 인수를 못 해서 현금이 약 430억 달러 쌓였고, 허리케인 손실이 있었어요.","p":[["","시장이 좋았는데도 많은 사람이 돈을 못 번 건, 사고파는 습관과 비용 때문이에요."],["","들뜰 땐 조심하고 겁이 퍼질 때 싼 걸 찾아요."],["","사업이 단순할수록 성공 가능성이 높아요."]],"src":"https://www.berkshirehathaway.com/letters/2004ltr.pdf","h":"잦은 매매와 수수료가 수익을 깎아요"},{"id":"y2003","y":2003,"t":"살 게 없으면 억지로 사지 말고 기다려요","by":"","who":"주당 장부가치가 21% 늘었지만 지수(28.7%)엔 못 미쳤고, 클레이튼 홈즈 등을 샀어요.","p":[["","장부가보다 회사의 내재가치가 더 중요해요."],["","나라도 빚과 무역적자가 쌓이면 돈 가치가 약해질 수 있다고 경고했어요('낭비 섬과 절약 섬' 이야기)."],["","이사는 회사 주식을 직접 많이 가져야 주주 편에 설 수 있어요."]],"src":"https://www.berkshirehathaway.com/letters/2003ltr.pdf"},{"id":"y2002","y":2002,"t":"복잡한 파생상품은 '금융 대량살상무기'가 될 수 있어요","by":"","who":"지수가 22.1% 빠질 때 주당 장부가치는 10% 늘었고, 프룻 오브 더 룸 등 여러 회사를 샀어요.","p":[["","파생상품은 숫자가 부풀려지기 쉽고, 위기 때 줄줄이 무너질 수 있어요."],["","일회성 비용을 빼고 이익을 부풀린 숫자 말고, 감사받은 숫자를 봐요."],["","보험사는 비용을 정확히 아는 게 생존 조건이에요."]],"src":"https://www.berkshirehathaway.com/letters/2002pdf.pdf","h":"복잡한 파생상품은 조심해요"},{"id":"y2001","y":2001,"t":"감당할 수 있는 위험만 떠안아요","by":"","who":"9·11 테러로 큰 보험 손실이 나서 주당 장부가치가 6.2% 줄었어요(지수는 -11.9%).","p":[["","한 사건에 손실이 몰리지 않게 위험을 나누고, 잘 아는 것만 맡아요."],["","드물어 보여도 재앙이 될 수 있는 위험은 가격에 꼭 반영해야 해요."],["","자기 판단 실수를 인정하고 바로잡겠다고 했어요."]],"src":"https://www.berkshirehathaway.com/letters/2001pdf.pdf"},{"id":"y2000","y":2000,"t":"거품은 자정에 끝나는 무도회에요","by":"","who":"지수가 9.1% 빠진 해에 주당 장부가치는 6.5% 늘었고, 약 80억 달러로 8개 회사를 인수했어요.","p":[["","다들 '조금만 더' 하다가 한꺼번에 나가려는 무도회처럼, 거품은 갑자기 끝나요."],["","회사를 아끼는 주인에게서 사면 인수 뒤에도 관계가 좋아요."],["","손실을 '일회성 비용'으로 포장해 숨기는 관행을 비판했어요."]],"src":"https://www.berkshirehathaway.com/letters/2000pdf.pdf"},{"id":"y1999","y":1999,"t":"버핏이 스스로 'D 학점'을 준 해에요","by":"","who":"주당 장부가치가 0.5%만 늘어 지수보다 크게 뒤졌고, 조던스 퍼니처를 현금으로 샀어요.","p":[["","성적이 나쁜 건 남 탓이 아니라 내 책임이라고 했어요."],["","회사를 살 땐 내 주식을 내주기보다 현금으로 사는 걸 가장 좋아해요."],["","보험 손해 추정은 쉽게 틀리니 보수적으로 계산해야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1999htm.html"},{"id":"y1998","y":1998,"t":"장부가 오른 게 다 실력은 아니에요","by":"","who":"재보험사 제너럴 리를 약 220억 달러에 인수했고, 그 영향으로 주당 장부가치가 48.3% 늘었어요.","p":[["","비싼 주식으로 회사를 사면 장부는 커져도 실제 가치가 그만큼 늘진 않아요."],["","좋은 경영자에게 자율을 주면 큰 성과가 나요(GEICO)."],["","맥도날드 주식을 판 걸 실수라고 솔직히 인정했어요."]],"src":"https://www.berkshirehathaway.com/letters/1998pdf.pdf"},{"id":"y1997","y":1997,"t":"오르는 장에선 '지수를 이겼나'로 봐요","by":"","who":"주당 장부가치가 34.1% 늘었지만 스스로 지수와 큰 차이가 없었다고 평가했고, 은을 샀어요.","p":[["","주가가 오를 땐 누구나 벌어요. 지수보다 나았는지가 기준이에요."],["","앞으로 계속 살 사람에게 주가 하락은 좋은 일이에요. 햄버거를 평생 먹을 사람이 고기값 내리길 바라는 것처럼요."],["","큰 재해 보험은 언젠가 큰 손실이 나니, 좋은 해에 방심하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/1997.html"},{"id":"y1996","y":1996,"t":"진짜 가치는 장부가 아니라 앞으로 벌 현금이에요","by":"","who":"순자산이 36.1% 늘었고, GEICO 인수를 마치고 플라이트세이프티를 샀어요.","p":[["","'능력의 범위': 얼마나 넓은지보다 그 경계를 아는 게 중요해요. 10년 못 들 주식은 10분도 들지 마요."],["","비용이 낮은 회사(GEICO)는 가격 경쟁에서 오래 이겨요."],["","대부분 사람에겐 수수료 싼 인덱스펀드가 가장 좋다고 했어요."]],"src":"https://www.berkshirehathaway.com/letters/1996.html","h":"진짜 가치는 앞으로 벌 현금이에요"},{"id":"y1995","y":1995,"t":"좋은 회사는 통째로 사거나 일부만 사요","by":"","who":"순자산이 45% 늘었고, R.C. 윌리·헬츠버그를 인수, GEICO 나머지 지분을 약 23억 달러에 사기로 했어요.","p":[["","시장이 좋을 땐 누구나 벌어요. 그걸 실력으로 착각하면 안 돼요."],["","파는 사람의 장밋빛 전망은 믿지 말고, 사업 경쟁력을 직접 봐요."],["","좋은 가족 회사를 사면 경영은 원래 주인에게 맡겨요."]],"src":"https://www.berkshirehathaway.com/letters/1995.html"},{"id":"y1994","y":1994,"t":"확실히 아는 좋은 기회만 기다려요","by":"","who":"순자산이 13.9% 늘었고, 항공사 US에어 투자에서 큰 손실을 반영했어요.","p":[["","인수는 당장 주당 이익이 느는지가 아니라 회사 가치가 느는지로 판단해요."],["","경영자 보상은 맡은 사업 성과에 맞춰야 해요. 스톡옵션은 주주와 이해가 어긋날 수 있어요."],["","덩치가 커져서 작은 투자는 하지 않기로 했어요."]],"src":"https://www.berkshirehathaway.com/letters/1994.html"},{"id":"y1993","y":1993,"t":"주가보다 회사가 실제로 벌 현금을 봐요","by":"","who":"주당 장부가치 14.3%, 주가 39%가 올랐고, 덱스터 슈를 주식 교환으로 인수했어요.","p":[["","짧게는 주가가 실적과 어긋나도, 길게는 실적을 따라가요."],["","좋은 회사 주식은 주인처럼 오래 들고 있어요."],["","세금은 팔 때 내니까, 오래 들고 있는 게 세금에도 유리해요."]],"src":"https://www.berkshirehathaway.com/letters/1993.html"},{"id":"y1992","y":1992,"t":"좋은 회사를 공정한 값에 사는 게 나아요","by":"","who":"주당 장부가치가 20.3% 늘었고, 보험사 하나를 더 인수했어요.","p":[["","싸기만 한 평범한 회사보다 좋은 회사를 적당한 값에 사는 게 길게 더 벌어요."],["","인수는 서두르면 실패해요. 좋은 회사가 나올 때까지 기다려요."],["","짧은 주가 예측은 믿기 어렵고, 큰 오르내림을 견디는 사람이 길게 유리해요."]],"src":"https://www.berkshirehathaway.com/letters/1992.html"},{"id":"y1991","y":1991,"t":"강한 시장 지위가 없는 사업은 쉽게 흔들려요","by":"","who":"순자산이 39.6% 늘었고, 신발 회사 H.H. 브라운을 인수했어요.","p":[["","시장 지위가 강한 회사(프랜차이즈)는 실수가 있어도 버티지만, 평범한 사업은 경영을 잘못하면 무너져요."],["","보험에서 맡아 둔 돈(플로트)의 비용이 낮을수록 좋은 사업이에요."],["","미디어처럼 힘이 약해진 사업은 예전 기대를 버려야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1991.html"},{"id":"y1990","y":1990,"t":"주가와 회사 가치는 다를 수 있어요","by":"","who":"순자산은 7.3% 늘었지만 버크셔 주가는 약 23% 떨어졌어요.","p":[["","짧은 주가보다 회사가 길게 버는 힘을 봐요."],["","가진 회사들이 쌓은 이익도 내 몫이라, 배당만 보지 말고 함께 계산해요(룩스루 이익)."],["","가격을 올릴 힘이 약해진 산업은 예전 같은 수익을 기대하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/1990.html"},{"id":"y1989","y":1989,"t":"싸고 평범한 회사보다, 훌륭한 회사를 적당한 값에","by":"","who":"순자산이 44.4% 늘었고, 가진 주식들이 크게 올랐어요.","p":[["","안 팔고 오래 들고 있으면 세금이 미뤄져서 복리가 더 커져요."],["","첫 25년의 실수: 담배꽁초 줍듯 싼 주식만 찾는 방식은 한계가 있어요."],["","빠른 성장은 덩치가 커지면 결국 한계에 부딪혀요."]],"src":"https://www.berkshirehathaway.com/letters/1989.html","h":"훌륭한 회사를 적당한 값에 사요"},{"id":"y1988","y":1988,"t":"훌륭한 회사라면 '영원히' 들고 가요","by":"","who":"순자산이 20% 늘었고, 다음 해 초 보샤임 보석상 지분 80%를 인수했어요.","p":[["","훌륭한 회사와 경영진이라면 가장 좋아하는 보유 기간은 '영원히'에요."],["","돈이 쌓일수록 15% 수익을 내려면 훨씬 큰 이익이 필요해요."],["","보험은 덩치를 키우려고 값을 낮추지 말고, 남는 가격에서만 팔아요."]],"src":"https://www.berkshirehathaway.com/letters/1988.html"},{"id":"y1987","y":1987,"t":"평범한 일을 꾸준히 잘하는 사업이 튼튼해요","by":"","who":"순자산이 19.5% 늘었고, 주요 7개 사업의 자기자본이익률이 세전 약 57%였어요.","p":[["","'미스터 마켓'은 매일 기분 따라 값을 부르는 동업자에요. 끌려가지 말고 이용해요."],["","경쟁자가 못 넘보는 힘(해자)이 있는 사업은 값을 올려도 손님이 안 떠나요."],["","회계상 이익은 추정치라서, 의심하면서 읽어야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1987.html"},{"id":"y1986","y":1986,"t":"남들이 욕심낼 때 조심하고, 겁낼 때 용기를 내요","by":"","who":"순자산이 26.1% 늘었고, 살 만한 주식이 없어 빚을 갚고 현금을 쌓았어요.","p":[["","시장을 예측하진 않지만, 남들이 들뜰 땐 조심하고 겁낼 땐 기회를 찾아요. (유명한 '욕심과 두려움' 문장이 이 해에 나왔어요.)"],["","좋은 경영자는 간섭을 줄이고 믿고 맡겨야 실력을 내요."],["","번 돈을 어디에 쓰느냐(자본 배분)가 긴 성과를 좌우해요."]],"src":"https://www.berkshirehathaway.com/letters/1986.html","h":"남들이 욕심낼 때 조심해요"},{"id":"y1985","y":1985,"t":"좋은 배를 고르는 게, 열심히 노 젓는 것보다 중요해요","by":"","who":"순자산이 48.2% 늘었고, 스콧 페처를 인수했으며, 섬유 사업에서 완전히 손을 뗐어요.","p":[["","좋은 경영자라도 힘든 업종에 들어가면 성과에 한계가 있어요."],["","실패한 사업은 미련을 버리고 빨리 정리하는 게 나아요."],["","회사가 커지면 같은 수익률을 유지하기 어려워져요."]],"src":"https://www.berkshirehathaway.com/letters/1985.html","h":"노 젓기보다 좋은 배 고르기가 중요해요"},{"id":"y1984","y":1984,"t":"덩치가 커질수록 큰 아이디어가 있어야 해요","by":"","who":"순자산이 13.6% 늘었지만 지난 20년 평균(22%)보다 낮았고, 보험은 손해가 컸어요.","p":[["","돈이 계속 불어나면 같은 수익률을 내기가 점점 어려워져요."],["","주가가 사업 가치보다 쌀 때 자사주를 사면 주주에게 좋아요."],["","보험은 업계 보험료 흐름이 꺾이면 실적이 빠르게 나빠져요."]],"src":"https://www.berkshirehathaway.com/letters/1984.html"},{"id":"y1983","y":1983,"t":"장부 숫자보다 실제로 돈 버는 힘을 봐요","by":"","who":"주당 장부가치가 32% 늘었고, 네브래스카 퍼니처 마트 지분 90%를 샀어요.","p":[["","장부가치는 들어간 돈이고, 진짜 가치는 앞으로 벌어들일 현금이에요."],["","손님에게 큰 가치를 주는 사업은 주주에게도 크게 돌아와요."],["","주주는 동업자에요. 빚은 적게, 주식 발행은 받는 가치만큼만."]],"src":"https://www.berkshirehathaway.com/letters/1983.html"},{"id":"y1982","y":1982,"t":"내 주식을 내줄 땐 받는 가치만큼만 내줘요","by":"","who":"보험 실적이 크게 나빠져 영업이익률이 9.8%까지 떨어졌지만, 순자산은 40% 늘었어요.","p":[["","좋은 사업의 일부를 적당한 값에 꾸준히 사는 방식이 잘 통해요."],["","내 주식이 싸게 평가될 때 그 주식으로 남의 회사를 사면 주주 몫이 크게 줄어요."],["","공급이 넘치고 차이 없는 상품을 파는 산업은 돈 벌기 어려워요."]],"src":"https://www.berkshirehathaway.com/letters/1982.html"},{"id":"y1981","y":1981,"t":"높은 수익을 못 내는 회사는 배당하는 게 나아요","by":"","who":"영업이익이 약 3,970만 달러였고, 주주가 기부처를 정하는 제도를 처음 시작했어요.","p":[["","금리가 아주 높으면 평범한 회사는 주주에게 실제 가치를 거의 못 만들어요."],["","남긴 돈으로 높은 수익을 못 내면, 쌓아 두기보다 배당하는 게 주주에게 나아요."],["","보험 업계는 가격 경쟁 때문에 몇 년간 손해가 클 거라고 경고했어요."]],"src":"https://www.berkshirehathaway.com/letters/1981.html"},{"id":"y1980","y":1980,"t":"세금과 물가를 빼고 남는 게 진짜 수익이에요","by":"","who":"영업이익이 약 4,190만 달러로 늘었고, GEICO가 쌓은 이익(배당 안 받은 몫)이 중요해졌어요.","p":[["","지분이 적은 회사라도, 배당으로 안 받은 이익 역시 내 몫이에요."],["","물가가 높으면 회사가 아무리 벌어도 주주에게 돌아오는 실속은 적어요."],["","어려움에 빠진 사업이 살아날지는 경영보다 사업 자체의 경쟁력이 정해요."]],"src":"https://www.berkshirehathaway.com/letters/1980.html"},{"id":"y1979","y":1979,"t":"물가가 오르면 높은 수익도 실속이 줄어요","by":"","who":"영업이익률이 18.6%로 낮아졌고, 1964년 이후 주당 장부가치는 해마다 20.5%씩 늘었어요.","p":[["","인플레이션과 세금이 합쳐지면, 회사가 많이 벌어도 주주의 진짜 수익은 거의 안 남을 수 있어요."],["","물가가 오를 땐 긴 만기 채권이 크게 손해 볼 수 있어요."],["","이익이 몇 % 늘었나보다, 넣은 돈으로 얼마나 버나가 더 중요해요."],["","주주에겐 홍보 말고 솔직한 보고를 해야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1979.html"},{"id":"y1978","y":1978,"t":"좋은 회사를 싸게 사 두면 오래 큰 힘이 돼요","by":"","who":"블루칩 스탬프와 합병했고, 영업이익이 자기자본의 19.4%였어요.","p":[["","최근 몇 년의 빠른 성장이 계속되긴 어렵다는 걸 미리 생각해야 해요."],["","좋은 경영진이 있는 회사는 경영권을 사지 않고 일부 주식만 가져도 충분해요."],["","주식은 쌀 때 사 두면 길게 큰 가치를 줘요."]],"src":"https://www.berkshirehathaway.com/letters/1978.html"},{"id":"y1977","y":1977,"t":"순풍이 부는 사업을 골라야 성과가 좋아요","by":"","who":"보험료가 1억 5,100만 달러로 크게 늘었지만, 섬유 사업은 여전히 힘들었어요.","p":[["","경쟁이 심하고 차이가 없는 사업(섬유)은 넣은 돈에 비해 벌기 어려워요."],["","주식을 고를 땐 회사를 통째로 사듯이 봐요: 이해되는 사업, 밝은 앞날, 정직하고 유능한 경영진, 끌리는 가격."],["","주식은 단기 주가가 아니라 회사의 긴 사업 성과로 평가해요."]],"src":"https://www.berkshirehathaway.com/letters/1977.html"}],"guide":[{"t":"","a":[{"id":"u1","i":"🔑","t":"처음이라면","s":"이것부터 읽어요","p":[["기록장이에요","진짜 매매는 증권사 앱에서 하고, 결과만 여기 적어요. 여기서 뭘 눌러도 주문은 안 나가요."],["로그인","이름과 숫자 4자리면 돼요. 폰, 아이패드, PC에서 같은 내용이 보여요."],["로그인을 안 하면","이 기기에만 저장돼요. 인터넷 사용 기록을 지우면 같이 사라질 수 있어요."],["종목 넣기","맨 위 돋보기로 찾아 관심종목에 넣고, 포트폴리오에서 수량과 산 값을 적어요."],["토스증권을 쓰면","설정의 토스증권 내역에서 거래내역 PDF로 한 번에 넣어요."],["맨 위 로고","누르면 LIFE LAB으로 옮겨 갈 수 있어요."]]},{"id":"u2","i":"🏠","t":"홈","s":"오늘 내 돈 한눈에","go":"home","p":[["총 평가금액","주식과 현금을 원화로 더한 값이에요."],["계좌 고르기","'전체'를 누르면 계좌를 골라요. 포트폴리오와 시뮬레이션에도 똑같이 적용돼요."],["시장 매수 판단","공포지수, 하락 폭 같은 것에 점수를 매겨요. 8점 만점에 6점부터 적극매수에요. <b>신호 없음은 사지 말라는 뜻이 아니라, 하던 대로 하면 된다는 뜻이에요.<\/b>"],["섹터별 오늘 등락","네모가 클수록 큰 업종이에요. 초록은 오름, 빨강은 내림이에요."],["시장 시세","큰 %는 하루, 아랫줄은 1년 동안 움직인 거에요."],["오늘의 특이종목","오늘 미국에서 가장 많이 거래된 종목 3개에요."]]},{"id":"u3","i":"📊","t":"포트폴리오 보기","s":"손익과 비중","go":"portfolio","p":[["트리맵","네모가 클수록 돈이 많이 들어간 종목이에요."],["보기 바꾸기","표 오른쪽 위에서 전체, 계좌별, 통화별로 묶어 봐요."],["줄 세우기","칸 제목 옆 세모를 눌러요. 한 번 더 누르면 풀려요."],["예상 양도세","지금 다 팔면 낼 세금을 어림한 거에요. 1년에 250만 원까지는 빼고 22%로 셈해요. 실제와 다를 수 있어요."],["성과 비교","투자 시작일을 넣으면 그날부터 얼마나 달라졌는지 보여줘요."],["포트폴리오 점검","내가 정한 기준을 벗어난 것만 알려줘요. 사라, 팔라는 말은 아니에요."]]},{"id":"u4","i":"🧾","t":"종목과 거래 적기","s":"사고판 것을 기록해요","go":"portfolio","p":[["종목 더하기","표 맨 아래 종목 추가에서 관심종목을 골라 담아요."],["거래 적기","날짜, 수량, 단가를 적으면 평균 단가와 팔아서 번 돈이 저절로 계산돼요."],["수량 칸이 버튼이 됐다면","거래를 적은 종목이라 그래요. 누르면 거래 내역이 열려요."],["예전부터 갖고 있던 수량","거래 내역 맨 아래 '기초 잔고'에서 고쳐요."],["현금은 따로","거래를 적어도 현금은 안 바뀌어요. 설정의 현금 잔액에서 고쳐요."],["종목 삭제","포트폴리오에서만 빠지고 관심종목에는 남아요."]]},{"id":"u5","i":"⚖️","t":"계산 도구","s":"리밸런싱, 스트레스, 월간","go":"portfolio","p":[["리밸런싱","목표 비중을 적으면 몇 주를 사고팔아야 맞는지 알려줘요."],["스트레스","시장이 크게 빠지면 내 돈이 얼마나 줄지 보여줘요. 3배 상품이면 3배로 셈해요."],["자산 추이","날마다 저장한 평가금액을 그래프로 보여줘요."],["월간","한 달 동안의 매매, 번 돈, 배당을 한 장으로 모아요."],["계좌 이동","종목을 다른 계좌로 옮겨요. 거래 내역도 같이 가요."]]},{"id":"u6","i":"📈","t":"시뮬레이션","s":"만약에를 연습해요","go":"sim","p":[["한 칸이 한 달이에요","1부터 12까지 눌러 보면 그달까지 내 돈이 어떻게 되는지 나와요."],["값 수정","달마다 오르내릴 폭을 직접 적어요. 2008년 금융위기, 2020년 코로나 때도 불러올 수 있어요."],["매매수량","그달에 더 사거나 팔았을 때를 넣어 봐요."],["적립","매달 얼마씩 산다고 한 번에 넣어요."],["비교","다른 시나리오를 점선으로 겹쳐 봐요."]]},{"id":"u7","i":"🏦","t":"시장","s":"환율, 금리, 원자재, 코인","go":"market","p":[["환전 평단가","환전한 기록을 적으면 평균 얼마에 바꿨는지 나와요."],["달러 매수 판단","지난 1년 평균과 비교한 거에요. 앞날을 맞히는 건 아니에요."],["10년물 금리","미국 정부가 10년 동안 돈을 빌릴 때 주는 이자에요. 오르면 기술주가 약해지곤 해요."],["기준금리와 FOMC","미국 중앙은행이 회의에서 정하는 금리에요. 다음 회의까지 며칠 남았는지 나와요."],["5, 20, 60, 200","그날까지 며칠 동안의 평균 가격 선이에요. 숫자가 클수록 긴 흐름을 보여줘요."],["공포·탐욕지수","낮으면 사람들이 겁먹은 때, 높으면 들뜬 때에요."]]},{"id":"u8","i":"⭐","t":"관심종목","s":"지켜볼 종목 모으기","go":"watchlist","p":[["더하기","맨 위 돋보기로 찾아서 더해요. 미국 주식만 찾아져요."],["종목 이름 누르기","회사 숫자와 차트 상태, 최근 뉴스가 나와요."],["색깔 배지 누르기","종목 색을 바꿔요."],["종류와 위험도 칩","누를 때마다 바뀌어요. 포트폴리오의 비중 그래프에도 그대로 쓰여요."],["× 버튼","포트폴리오에서도 같이 사라지니 조심해요."]]},{"id":"u9","i":"📅","t":"캘린더","s":"중요한 날 미리 알기","go":"calendar","p":[["무엇이 나오나요","미국 경제 발표, 중앙은행 회의, 쉬는 날이 나와요. 한국 지표는 없어요."],["점 세 개","점이 많을수록 시장이 크게 움직일 수 있는 날이에요."],["실적과 배당","내 종목의 날짜가 저절로 들어가요. TSLL 같은 상품은 테슬라 실적일로 보여줘요."],["일정 누르기","실제, 예상, 이전 숫자가 나와요."],["누가 채우나요","리포트를 쓸 때 Claude가 같이 고쳐요. 빠진 게 있을 수 있어요."]]},{"id":"u10","i":"📄","t":"리포트","s":"Claude가 쓰는 내 투자 이야기","go":"jarvis","p":[["매일","미국장이 끝나고 한 시간쯤 뒤에 올라와요."],["주간","일요일 아침에 한 주를 돌아봐요."],["월간","매달 1일 아침에 지난달을 돌아봐요."],["종목별","돋보기로 고른 종목만 써요. 8개까지 고를 수 있어요."],["물어보기","마지막 카드에 적어 두면 다음 글에서 답해요."],["틀릴 수 있어요","AI가 쓴 글이라 중요한 건 기사 원문을 확인해요."]]},{"id":"u11","i":"💾","t":"설정과 백업","s":"내 기록 지키기","go":"settings","p":[["자동 저장","로그인하면 바꾼 내용이 몇 초 뒤 저절로 올라가요."],["백업 파일","내보내기를 누르면 파일로 저장돼요. 가져오기로 다시 불러와요."],["현금 잔액","계좌마다 원이나 달러로 적어요."],["투자원금","보통은 저절로 계산돼요. 다르면 계좌를 골라 직접 적어요."],["폰 알림","새 리포트, 시장 판단 변화, 새 경고, 다가온 실적을 폰으로 알려줘요. 홈 화면에 추가한 앱에서 켜요."],["앱처럼 쓰기","아이폰과 아이패드는 공유 버튼에서 홈 화면에 추가를 눌러요."]]},{"id":"u12","i":"❓","t":"이럴 땐 이렇게","s":"자주 묻는 질문","p":[["숫자가 비어 있어요","설정의 시세 자동 갱신 옆 화살표를 눌러요. 그래도 비어 있으면 조금 뒤에 다시 열어요."],["다른 기기에서 비어 있어요","같은 이름으로 로그인했는지 봐요."],["종목을 잘못 지웠어요","돋보기로 다시 찾아 더해요. 수량과 산 값은 다시 적어야 해요."],["시뮬레이션이 진짜 계좌를 바꾸나요","아니에요. 화면에서만 계산해요."],["계좌를 새로 만들고 싶어요","포트폴리오의 총 평가금액을 눌러서 더해요."],["매수라고 나오면 사도 되나요","정해 둔 규칙일 뿐이에요. 결정은 직접 해요."]]}]}]};
+var HP = {"learn":[{"t":"경제 기초","a":[{"id":"e1","i":"💵","t":"돈은 어디서 생길까","s":"은행이 빌려줄 때 돈이 생겨요","who":"","p":[["은행은 맡긴 돈의 일부만 남기고 빌려줘요","빌린 돈이 다시 다른 은행에 들어가고, 또 빌려주고… 이렇게 돈이 불어나요(신용 창조)."],["그래서 돈의 대부분은 '빚'이에요","누군가 빌렸기 때문에 세상에 돈이 생긴 거에요."],["빚에는 이자가 붙어요","이자까지 갚으려면 돈이 계속 더 필요해서, 세상의 돈은 늘 늘어나는 구조에요."],["은행도 망할 수 있어요","그래서 예금자 보호 제도가 있어요(한 은행당 한도가 있으니 큰돈은 나눠 맡겨요)."]],"book":"EBS 다큐프라임 『자본주의』","me":"대출은 '미래의 내 돈을 당겨 쓰는 것'이에요. 집 살 때 빌릴 돈은 이자까지 계산해서 정해요.","viz":["100만 원을 맡기면, 은행이 10%만 남길 때",[["처음 맡긴 돈",100,"100만"],["한 번 빌려주면",90,"90만"],["두 번째",81,"81만"],["세 번째",73,"73만"]]],"h":"세상의 돈은 대부분 누군가의 빚이에요"},{"id":"e2","i":"📈","t":"물가는 왜 계속 오를까","s":"돈이 늘면 돈의 가치는 줄어요","who":"","p":[["돈이 많아지면 물건값이 올라요","물건은 그대로인데 돈만 늘면 같은 물건에 더 많은 돈을 내야 해요."],["현금을 가만두면 조금씩 녹아요","물가가 1년에 3% 오르면 약 24년 뒤엔 같은 돈으로 절반만 살 수 있어요(72 ÷ 3 = 24)."],["그래서 '물가보다 더 불리기'가 목표에요","예금 이자가 물가보다 낮으면 사실은 가난해지는 거에요."]],"book":"EBS 『자본주의』 · 맨큐 『경제학』","me":"목표 금액을 정할 때, 지금 값이 아니라 몇 년 뒤 오른 값으로 생각해요.","viz":["물가가 해마다 3% 오르면 100만 원의 값은",[["지금",100,"100만"],["10년 뒤",74,"74만"],["20년 뒤",55,"55만"],["30년 뒤",41,"41만"]]],"h":"현금은 가만두면 24년 뒤 반값이 돼요"},{"id":"e3","i":"🔄","t":"금리와 경제 사이클","s":"경제는 빚이 늘었다 줄었다 하며 돌아요","who":"","p":[["경제 = 모든 사람의 거래를 합친 것","누군가 쓴 돈은 누군가의 소득이에요."],["빚으로 쓰면 지금은 신나지만 나중엔 줄여야 해요","그래서 경기가 좋아졌다 나빠졌다 해요(짧게는 몇 년, 길게는 수십 년 주기)."],["중앙은행은 금리로 속도를 조절해요","너무 뜨거우면 금리를 올려 빚을 비싸게, 너무 차가우면 금리를 내려요."],["금리가 오르면 주식이 약해지는 이유","예금만 해도 이자를 많이 주고, 회사의 미래 이익도 지금 가치로 작아 보여서에요."],["길게 보면 생산성이 전부에요","사람들이 더 잘 만들고 더 잘 일하게 되는 만큼 경제는 커져요."]],"book":"레이 달리오 「경제는 어떻게 움직이는가」","me":"시장 탭의 미국 금리가 오를 땐 레버리지·성장주가 더 흔들릴 수 있다는 걸 기억해요.","h":"금리가 오르면 주식은 약해지곤 해요"},{"id":"e7","k":1,"i":"⚡","t":"3배 상품이 더 깎이는 이유","s":"오르내리기만 해도 조금씩 줄어요","who":"","p":[["하루치만 3배에요","TQQQ는 나스닥100이 <b>하루<\/b> 움직인 만큼의 3배를 따라가요. 한 달이나 1년치의 3배가 아니에요."],["오르내리면 깎여요","나스닥이 10% 빠졌다가 11% 올라서 제자리로 와도, 3배 상품은 7%쯤 빠져 있어요."],["한쪽으로 쭉 오를 땐 반대에요","날마다 조금씩 계속 오르면 3배보다 더 벌기도 해요."],["많이 빠질수록 돌아오기 어려워요","반토막이 나면 두 배로 올라야 본전이에요."]],"viz":["이만큼 빠지면, 본전까지 이만큼 올라야 해요",[["20% 빠지면",6,"25%"],["50% 빠지면",25,"100%"],["80% 빠지면",100,"400%"]]],"book":"","me":"사기 전에 '반토막이 나면 어떻게 할까?'를 먼저 적어 둬요.","h":"반토막이 나면 두 배로 올라야 본전이에요"},{"id":"e4","i":"⚖️","t":"경제학 10대 원리","s":"경제를 보는 기본 생각 10가지","who":"","p":[["①","무언가를 얻으려면 다른 걸 포기해야 해요(공짜는 없다)."],["②","진짜 비용은 '포기한 것'이에요(기회비용)."],["③","똑똑한 선택은 '하나 더'를 따져요(한 시간 더 공부, 한 개 더 사기)."],["④","사람은 보상에 반응해요(세금·할인·벌금이 행동을 바꿔요)."],["⑤","거래를 하면 서로 이득을 볼 수 있어요."],["⑥","시장은 대체로 경제를 잘 굴러가게 해요."],["⑦","시장이 잘못 굴러갈 땐 정부가 고칠 수도 있어요."],["⑧","한 나라의 생활 수준은 생산성에 달려 있어요."],["⑨","돈을 너무 많이 찍으면 물가가 올라요."],["⑩","짧게 보면 물가와 실업은 반대로 움직이곤 해요."]],"book":"맨큐 『경제학』","me":"무언가 살 때 '이 돈으로 못 하게 되는 건 뭐지?'(기회비용)를 한 번 떠올려요.","h":"진짜 비용은 그것 때문에 포기한 거에요"},{"id":"e5","i":"🛒","t":"사고 싶게 만드는 장치","s":"광고·할인·할부는 지갑을 열게 설계돼요","who":"","p":[["카드와 할부는 아픔을 줄여요","현금보다 덜 아프게 느껴져서 더 많이 쓰게 돼요."],["'한정·마감·세일'은 급하게 만들어요","급할수록 비교를 덜 해요."],["금융상품은 파는 사람 이익도 있어요","펀드·보험을 권유받으면 수수료가 얼마인지 먼저 물어봐요."]],"book":"EBS 『자본주의』","me":"사고 싶은 게 생기면 하루 기다렸다가, 그래도 필요하면 사요.","h":"사고 싶으면 하루만 기다려 봐요"},{"id":"e6","i":"🧘","t":"돈의 심리","s":"돈은 지식보다 행동이 중요해요","who":"","p":[["복리는 시간이 만든 마법","버핏 재산의 대부분은 60대 이후에 생겼어요. 오래 버틴 덕분이에요."],["'충분하다'를 알기","끝없이 더 원하면 결국 감당 못 할 위험을 지게 돼요."],["망하지 않는 게 먼저","크게 벌기보다 오래 살아남아야 복리가 일해요."],["부자는 보이지 않아요","비싼 차는 '쓴 돈'이고, 진짜 부는 '안 쓰고 남긴 돈'이에요."],["운과 위험은 쌍둥이","남의 성공도, 나의 실패도 모두 실력만은 아니에요."]],"book":"모건 하우절 『돈의 심리학』","me":"수익률보다 '이 계획을 10년 동안 지킬 수 있나?'를 먼저 생각해요.","viz":["100만 원이 해마다 7% 불면",[["10년",26,"197만"],["20년",51,"387만"],["30년",100,"761만"]]],"h":"크게 벌기보다 안 망하는 게 먼저에요"}]},{"t":"투자 대가들","a":[{"id":"g1","i":"📘","t":"벤저민 그레이엄","s":"버핏의 스승. 가치투자의 아버지","who":"1930~50년대 미국 교수이자 투자자. 버핏이 직접 배우고 일했던 사람이에요.","p":[["미스터 마켓","시장은 기분파 동업자. 값을 매일 바꿔 부르지만, 따를지 말지는 내가 정해요."],["안전마진","가치보다 충분히 싸게 사야 계산이 틀려도 덜 다쳐요."],["투자 vs 투기","꼼꼼히 따져서 원금을 지키며 적당히 버는 게 투자, 그게 아니면 투기에요."],["방어적 투자자","시간이 없으면 우량주·채권을 섞어 단순하게. 이것도 훌륭한 방법이에요."]],"book":"현명한 투자자 · 증권분석","me":"살 때마다 '이게 얼마짜리인데, 지금 얼마에 사는 거지?'를 먼저 물어봐요.","viz":["안전마진은 이만큼의 여유에요",[["회사 가치",100,"100만"],["내가 산 값",70,"70만"]]],"h":"가치보다 싸게 사야 틀려도 덜 다쳐요"},{"id":"g2","i":"🧠","t":"찰리 멍거","s":"버크셔 부회장. 버핏의 평생 동업자","who":"버핏과 60년 가까이 함께한 동업자에요(2023년 별세).","p":[["뒤집어 생각하기","'어떻게 성공하지?'보다 '어떻게 하면 망하지?'를 먼저 생각하고 그걸 피해요."],["생각 도구 여러 개","심리학·경제학·수학 등 여러 분야의 원리로 세상을 봐요."],["기다리기","좋은 기회는 드물어요. 올 때까지 기다렸다가 오면 크게."],["바보짓 피하기","똑똑해지는 것보다 멍청한 실수(빚, 질투, 조급함)를 안 하는 게 더 중요해요."]],"book":"가난한 찰리의 연감","me":"사기 전에 '이 투자가 망한다면 이유가 뭘까?'를 세 개 적어 봐요.","h":"어떻게 하면 망할지 먼저 생각해요"},{"id":"g3","i":"🛍️","t":"피터 린치","s":"마젤란 펀드 13년, 연평균 약 29%","who":"1977~1990년 피델리티 마젤란 펀드를 맡아 세계적인 성적을 낸 펀드 매니저에요.","p":[["아는 데서 찾아라","매일 쓰는 물건, 가게, 서비스에서 좋은 회사를 먼저 알아챌 수 있어요."],["2분 이야기","이 회사를 왜 샀는지 2분 안에 설명 못 하면 아직 사면 안 돼요."],["종류를 나눠라","느린 성장주·우량주·빠른 성장주·경기 따라가는 주·회생주·숨은 자산주. 종류마다 기대가 달라요."],["주가는 이익을 따라간다","길게 보면 회사 이익이 늘면 주가도 따라와요. 텐배거(10배)는 그렇게 나와요."]],"book":"전설로 떠나는 월가의 영웅 · 이기는 투자","me":"관심종목마다 '왜 샀는지' 2분 이야기를 한 줄로 적어 둬요.","h":"왜 샀는지 2분 안에 말할 수 있나요"},{"id":"g4","i":"🔭","t":"켄 피셔","s":"피셔 인베스트먼트 창업자. 필립 피셔의 아들","who":"큰 자산운용사를 세웠고, 포브스에 오래 칼럼을 썼어요.","p":[["세 가지 질문","① 내가 잘못 믿고 있는 건? ② 남들은 모르고 나만 아는 건? ③ 내 뇌가 나를 속이고 있진 않나?"],["다들 아는 걱정은 이미 값에 들어 있다","뉴스에 나오는 걱정보다 아무도 말하지 않는 위험이 더 무서워요."],["강세장은 걱정의 벽을 타고 오른다","걱정이 많을 때 시장은 오히려 올라가곤 해요."],["주가매출비율(PSR)","이익이 들쭉날쭉한 회사는 매출 대비 주가로 비싼지 싼지 봐요."]],"book":"슈퍼 스톡스 · 3개의 질문으로 주식시장을 이기다","me":"팔고 싶을 때 '내가 겁나서 그런 건지, 진짜 이유가 있는 건지' 먼저 물어봐요.","h":"다들 아는 걱정은 이미 값에 들어 있어요"},{"id":"g5","i":"🧺","t":"존 보글","s":"뱅가드 창업자. 인덱스펀드를 처음 대중화","who":"1970년대 개인이 살 수 있는 인덱스펀드를 처음 만든 사람이에요. 버핏도 크게 칭찬했어요.","p":[["비용이 수익을 갉아먹는다","1~2%짜리 수수료도 수십 년 복리로 쌓이면 수익의 큰 부분을 가져가요."],["바늘 대신 건초더미","좋은 종목을 찾느라 애쓰지 말고 시장 전체를 사요."],["흔들리지 말고 계속","시장이 무섭게 흔들려도 계획대로 꾸준히 가는 게 이겨요."]],"book":"모든 주식을 소유하라","me":"매달 정해진 돈을 수수료 낮은 지수 ETF에 넣는 '기본 바구니'를 하나 만들어요.","viz":["100만 원을 해마다 7%로 30년 굴리면",[["수수료 0.1%",100,"740만"],["수수료 1%",78,"574만"],["수수료 2%",58,"432만"]]],"h":"수수료 2%면 30년 뒤 돈이 40% 줄어요"},{"id":"g6","i":"🎢","t":"하워드 막스","s":"오크트리 공동창업자. '메모'로 유명","who":"고객에게 보내는 투자 메모로 유명해요. 버핏도 그의 메모를 꼭 읽는다고 했어요.","p":[["2단계 생각","'좋은 회사니까 사자'는 1단계. '다들 좋다는 걸 아니까 이미 비싸지 않나?'까지 가야 해요."],["시장은 시계추","탐욕과 공포 사이를 왔다 갔다 해요. 지금 어느 쪽인지 아는 게 중요해요."],["무엇보다 얼마에","좋은 걸 비싸게 사면 나쁜 투자, 평범한 걸 아주 싸게 사면 좋은 투자일 수 있어요."],["위험은 숨어 있다","모두가 안전하다고 느낄 때 위험이 가장 커요."]],"book":"투자에 대한 생각 · 투자와 마켓 사이클의 법칙","me":"사기 전에 '남들도 다 아는 이야기 아닌가?'를 한 번 더 물어봐요.","h":"좋은 회사도 비싸게 사면 나쁜 투자에요"},{"id":"g7","i":"🌱","t":"필립 피셔","s":"성장주 투자의 원조. 켄 피셔의 아버지","who":"1950년대에 성장 기업을 오래 들고 가는 투자법을 정리했어요. 버핏에게도 큰 영향을 줬어요.","p":[["발품 조사(수다법)","고객·직원·거래처·경쟁사에게 물어보면 재무제표에 없는 걸 알 수 있어요."],["15가지 체크","앞으로 매출이 클 시장인가, 연구개발을 잘하나, 경영진이 정직한가 등."],["좋은 주식은 팔 일이 거의 없다","처음에 잘 골랐다면 조금 올랐다고 팔지 않아요."]],"book":"위대한 기업에 투자하라","me":"그 회사 제품을 실제로 쓰는 사람 후기를 찾아 읽어 봐요.","h":"잘 고른 주식은 팔 일이 거의 없어요"},{"id":"g8","i":"🥚","t":"앙드레 코스톨라니","s":"유럽의 버핏. 70년 넘게 투자한 투자자","who":"헝가리 출신으로 유럽 증시에서 평생 투자하며 책과 칼럼을 많이 남겼어요.","p":[["주인과 개","경제는 주인, 주가는 산책하는 개. 개는 앞서 뛰었다 뒤처졌다 하지만 결국 주인 곁으로 와요."],["달걀 모형","시장은 한 바퀴 돌아요. 바닥에선 겁먹은 사람이 팔고, 꼭대기에선 들뜬 사람이 사요. 지금 달걀의 어디쯤인지 봐요."],["주가 = 돈 + 심리","시중에 돈이 많이 풀리고 사람들 마음이 좋아지면 오르고, 반대면 내려요."],["소신 있는 투자자","남 따라 사고파는 사람보다, 생각하고 기다릴 줄 아는 사람이 결국 이겨요. 필요한 건 돈·생각·인내·행운."],["빚으로 투자하지 마라","빚이 있으면 기다릴 수가 없어요. 좋은 주식을 사고 한동안 잊고 지내는 게 나아요."]],"book":"돈, 뜨겁게 사랑하고 차갑게 다루어라 · 돈이란 무엇인가","me":"시장이 무섭게 흔들릴 때 '주인(경제·회사)은 그대로인데 개(주가)만 뛰는 건 아닌가?'를 먼저 봐요.","h":"주가는 개, 경제는 산책시키는 주인이에요"}]},{"t":"버핏","a":[{"id":"b1","i":"💡","t":"버핏 핵심 9가지","s":"이것만 알아도 충분해요","who":"","p":[["주식 = 회사 한 조각","주가 말고 회사를 봐요."],["해자 있는 회사","남이 못 따라오는 회사가 오래가요."],["좋은 회사를 적당한 값에","싼 것보다 좋은 것."],["아는 것만","이해 못 하면 안 사도 돼요."],["남들이 겁낼 때 기회","남들이 들뜰 땐 조심."],["미스터 마켓","시장 기분에 끌려가지 않기."],["오래 들고 있기","복리는 시간이 만들어요."],["모르면 인덱스펀드","싼 S&P 500을 꾸준히."],["빚은 조심, 현금은 넉넉히","위기 때 버틸 힘."]],"book":"『워런 버핏의 주주 서한』 · 『워런 버핏 바이블』","me":"","h":"모르겠으면 싼 S&P 500을 꾸준히 사요"}]}],"letters":[{"id":"y2025","y":2025,"t":"원칙과 문화를 지키며 길게 기다려요","by":"그렉 에이블","who":"새 CEO 그렉 에이블의 첫 서한. 영업이익 445억 달러, 현금·미국 국채가 3,700억 달러 넘게 쌓였어요.","p":[["","잘 아는 몇 개의 사업을 오래 갖고, 자주 사고팔지 않아요."],["","보험은 값이 맞을 때만 팔고, 경쟁이 과열되면 물러서요."],["","정직과 신뢰가 가장 중요하고, 잘못은 솔직히 말하고 바로잡아요."]],"src":"https://www.berkshirehathaway.com/letters/letters.html"},{"id":"y2024","y":2024,"t":"실수는 빨리 고치고, 사람은 실력으로 뽑아요","by":"","who":"영업이익 474억 달러, 미국 연방세를 268억 달러 냈어요.","p":[["","실수를 숨기지 않고 공개하는 게 주주에 대한 도리에요."],["","경영자를 고를 땐 학교가 아니라 실력과 신뢰를 봐요."],["","보험은 값이 맞지 않으면 무리하게 팔지 않아요."]],"src":"https://www.berkshirehathaway.com/letters/2024ltr.pdf"},{"id":"y2023","y":2023,"t":"영원히 잃는 돈은 절대 만들지 않아요","by":"","who":"찰리 멍거가 11월에 세상을 떠났고, 영업이익은 374억 달러로 늘었어요.","p":[["","버크셔의 첫째 원칙은 돈을 영구적으로 잃지 않는 거에요."],["","멍거 덕분에 '싸고 나쁜 회사보다 좋은 회사를 적당한 값에'로 생각을 바꿨다고 회고했어요."],["","안정적으로 보였던 전력회사도 규제가 바뀌면 큰 위험이 될 수 있어요."]],"src":"https://www.berkshirehathaway.com/letters/2023ltr.pdf"},{"id":"y2022","y":2022,"t":"몇 번의 큰 성공이 전체 성과를 만들어요","by":"","who":"영업이익은 사상 최대 308억 달러였고, 보험사 알레게니를 인수했어요.","p":[["","58년 동안 정말 좋은 결정은 열 번 남짓이었다고 솔직히 말했어요."],["","코카콜라·아메리칸 익스프레스처럼 배당이 계속 느는 좋은 회사는 오래 들고 있으면 돼요."],["","분기 손익 출렁임보다 실제 영업 성과를 봐요."]],"src":"https://www.berkshirehathaway.com/letters/2022ltr.pdf"},{"id":"y2021","y":2021,"t":"좋은 사업을 골라 오래 기다리면 복리가 일해요","by":"","who":"주가가 29.6% 올라 지수(28.7%)를 조금 앞섰고, 2년간 자사주 약 9%를 사들였어요.","p":[["","버핏과 멍거는 주식이 아니라 사업을 고르는 사람이에요."],["","보험 고객이 맡긴 돈(플로트)은 버크셔의 큰 자금줄이에요."],["","자사주는 가치보다 쌀 때만 남은 주주에게 이로워요."]],"src":"https://www.berkshirehathaway.com/letters/2021ltr.pdf"},{"id":"y2020","y":2020,"t":"비싸게 산 실수는 인정하고, 쌀 때 자사주를 사요","by":"","who":"PCC를 비싸게 산 실수로 110억 달러를 손실 처리했고, 자사주를 약 247억 달러어치 샀어요.","p":[["","잘못된 값에 산 건 솔직히 인정하고 교훈으로 삼아요."],["","자사주는 주가가 가치보다 쌀 때만 사야 이득이에요."],["","금리가 낮다고 위험한 채권에 무리하게 투자하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/2020ltr.pdf","h":"비싸게 산 실수는 솔직히 인정해요"},{"id":"y2019","y":2019,"t":"좋은 회사에 오래 맡기면 이익이 복리로 자라요","by":"","who":"순이익 814억 달러 중 537억 달러가 주식 평가이익이었고, 플로트가 1,294억 달러로 늘었어요.","p":[["","회사가 쓰지 않고 남긴 이익도 결국 주주 가치로 돌아와요."],["","인수는 결혼과 비슷해서, 좋은 사업을 고르는 게 가장 중요해요."],["","이사회의 가장 중요한 일은 CEO를 잘 뽑고 감독하는 거에요."]],"src":"https://www.berkshirehathaway.com/letters/2019ltr.pdf"},{"id":"y2018","y":2018,"t":"회계 숫자보다 실제로 버는 돈을 봐요","by":"","who":"회계상 순이익은 40억 달러였지만 영업이익은 248억 달러였어요.","p":[["","주가 평가가 반영돼 분기마다 이익이 크게 흔들리니, 영업이익을 봐요."],["","가진 회사들이 남긴 이익이 결국 주가 상승으로 이어져요."],["","빚은 최소로, 현금은 넉넉히 두고 큰 위기에 대비해요."]],"src":"https://www.berkshirehathaway.com/letters/2018ltr.pdf"},{"id":"y2017","y":2017,"t":"남들이 과열될 때, 빚 없이 기다리는 사람이 이겨요","by":"","who":"순이익 중 약 290억 달러는 세법 개정 덕분이었고, 허리케인 손실이 컸어요.","p":[["","인수 가격이 과열되면 좋은 회사도 비싸게 사게 돼요."],["","크게 떨어질 때가 기회인데, 빚이 없어야 그 기회를 잡아요."],["","10년 내기: S&P 500 인덱스펀드가 헤지펀드 묶음을 크게 이겼어요."]],"src":"https://www.berkshirehathaway.com/letters/2017ltr.pdf","h":"빚 없이 기다리는 사람이 이겨요"},{"id":"y2016","y":2016,"t":"좋은 회사도 비싸게 사면 손해에요","by":"","who":"주당 장부가치가 10.7% 늘었고, 듀라셀과 PCC를 품었어요.","p":[["","비싸게 산 회사(덱스터 슈)는 가치가 사라질 수 있어요."],["","낮은 비용은 남이 넘기 어려운 해자가 돼요(GEICO)."],["","인덱스펀드를 만든 존 보글을 크게 칭찬했어요."]],"src":"https://www.berkshirehathaway.com/letters/2016ltr.pdf"},{"id":"y2015","y":2015,"t":"낮은 비용과 효율이 오래가는 힘이에요","by":"","who":"BNSF 세전 이익이 사상 최대 68억 달러였고, 정밀부품회사 PCC를 약 323억 달러에 샀어요.","p":[["","한 해 손익보다 긴 정상 이익의 흐름을 보고 판단해요."],["","생산성이 오르면 나라는 부유해지지만, 일부 노동자에겐 큰 충격이 될 수 있어요."],["","주식으로 주는 보상도 진짜 비용이에요."]],"src":"https://www.berkshirehathaway.com/letters/2015ltr.pdf"},{"id":"y2014","y":2014,"t":"좋은 회사를 합리적인 값에. 주식 발행은 꼭 필요할 때만","by":"","who":"버크셔 50주년. 핵심 5개 회사의 세전 이익이 사상 최대인 124억 달러였어요.","p":[["","사업을 잘 아는 경영자에게 맡기면 회사가 더 잘 돌아가요."],["","낮은 비용으로 만든 해자와 보험 플로트가 긴 가치를 키워요."],["","테스코 지분을 늦게 판 걸 실수라고 인정했어요."]],"src":"https://www.berkshirehathaway.com/letters/2014ltr.pdf","h":"좋은 회사를 적당한 값에 사요"},{"id":"y2013","y":2013,"t":"잘 아는 분야에만 투자해요","by":"","who":"하인즈 공동 인수, NV 에너지 인수 등 약 180억 달러를 썼어요.","p":[["","미래 수익을 스스로 가늠할 수 있는 회사에만 투자해요."],["","아내에게 남길 돈은 90% S&P 500 인덱스펀드, 10% 단기 국채로 하라고 했어요."],["","시장에 뒤처지는 해가 있어도 긴 목표를 지켜요."]],"src":"https://www.berkshirehathaway.com/letters/2013ltr.pdf"},{"id":"y2012","y":2012,"t":"큰 인수가 없어도 작은 투자와 성장을 계속해요","by":"","who":"큰 인수는 못 했지만 작은 인수에 약 23억 달러, 설비투자에 사상 최대 약 98억 달러를 썼어요.","p":[["","시장을 들락날락하기보다 계속 투자에 머무는 게 훨씬 덜 위험해요."],["","시장이 아주 좋은 해엔 버크셔가 뒤처질 수 있다고 미리 말했어요."],["","주식을 거의 새로 찍지 않고 주당 실적을 높이는 게 목표에요."]],"src":"https://www.berkshirehathaway.com/letters/2012ltr.pdf"},{"id":"y2011","y":2011,"t":"좋은 회사를 오래 갖고, 잘못은 솔직히 인정해요","by":"","who":"루브리졸을 인수하고 IBM 주식을 약 109억 달러어치 샀어요.","p":[["","오래 들고 갈 사람에겐 주가가 낮게 머무는 게 오히려 유리할 수 있어요."],["","자사주는 회사 가치보다 충분히 쌀 때만 사요."],["","에너지 회사 채권 투자는 큰 실수였다고 인정했어요."],["","금은 아무것도 만들지 않아요. 농지·기업처럼 무언가를 만드는 자산이 길게 이겨요."]],"src":"https://www.berkshirehathaway.com/letters/2011ltr.pdf"},{"id":"y2010","y":2010,"t":"좋은 사람에게 맡기고 간섭은 적게","by":"","who":"BNSF 인수를 마쳤고, 주당 장부가치가 13% 늘었어요(지수 15.1%).","p":[["","경영자를 믿고 맡기면 좋은 성과가 나요."],["","보험 손익이 균형이면, 맡아 둔 돈(플로트)은 사실상 공짜 자금이에요."],["","관료주의와 화려한 사무실을 경계해요. 회사 문화는 저절로 퍼져요."]],"src":"https://www.berkshirehathaway.com/letters/2010ltr.pdf"},{"id":"y2009","y":2009,"t":"공포는 기회에요. 가격과 긴 이익을 비교해요","by":"","who":"주당 장부가치가 19.8% 늘었고, 철도회사 BNSF 인수를 진행했어요.","p":[["","수십 년 이익이 예측 가능한 사업만 골라요."],["","정부 구제에 기대지 말고, 늘 현금 여유로 위험을 감당해요."],["","실패한 사업은 미련 없이 정리해요."]],"src":"https://www.berkshirehathaway.com/letters/2009ltr.pdf"},{"id":"y2008","y":2008,"t":"남들이 겁낼 때 사고, 현금은 지켜요","by":"","who":"금융위기로 주당 장부가치가 9.6% 줄었지만 지수(-37%)보다 훨씬 나았어요.","p":[["","양말이든 주식이든 좋은 물건이 할인할 때 사는 게 좋아요."],["","빚을 너무 많이 쓰면 위기 때 회사가 무너져요."],["","과거 데이터에 기댄 복잡한 모델은 위험을 숨기니 맹신하지 마요."]],"src":"https://www.berkshirehathaway.com/letters/2008ltr.pdf"},{"id":"y2007","y":2007,"t":"최고의 사업은 돈을 조금만 다시 넣어도 계속 버는 사업이에요","by":"","who":"주당 장부가치가 11% 늘었고, 마몬 지분 인수에 약 45억 달러를 쓰기로 했어요.","p":[["","훌륭한 사업(시즈 캔디)·좋은 사업·끔찍한 사업(항공사)으로 나눠 설명했어요."],["","진짜 좋은 회사는 해자가 있고, 경영자 한 명에게 기대지 않아요."],["","덱스터 슈를 주식으로 산 게 가장 큰 실수였다고 밝혔어요."]],"src":"https://www.berkshirehathaway.com/letters/2007ltr.pdf","h":"돈을 조금만 다시 넣어도 버는 회사가 최고에요"},{"id":"y2006","y":2006,"t":"좋은 결과를 실력으로만 해석하지 마요","by":"","who":"순자산이 역대 최대인 169억 달러 늘었고, 이스라엘 공구회사 ISCAR 지분 80%를 샀어요.","p":[["","그해엔 허리케인이 없었던 운도 컸다고 솔직히 말했어요."],["","원래 주인이 계속 경영하게 하는 인수가 회사 가치를 지켜요."],["","자기 뒤를 이을 사람과 투자 담당자를 준비하고 있다고 밝혔어요."]],"src":"https://www.berkshirehathaway.com/letters/2006ltr.pdf"},{"id":"y2005","y":2005,"t":"중간에서 떼 가는 '도움꾼'이 많을수록 내 몫이 줄어요","by":"","who":"카트리나 등 허리케인 손실이 컸고, 여러 회사를 샀어요.","p":[["","회사를 다 가진 부자 가족이 중개인·매니저를 쓸수록 가족 몫이 줄어드는 이야기(고트록스 가족)를 했어요."],["","문제가 보이면 바로 행동해요. 파생상품 정리를 미루다 손실이 커졌어요."],["","주식을 내주고 회사를 사면 기존 주주 몫이 줄어요."]],"src":"https://www.berkshirehathaway.com/letters/2005ltr.pdf","h":"중간에서 떼 갈수록 내 몫이 줄어요"},{"id":"y2004","y":2004,"t":"잦은 매매·비싼 수수료·유행 따라 하기가 수익을 깎아요","by":"","who":"큰 인수를 못 해서 현금이 약 430억 달러 쌓였고, 허리케인 손실이 있었어요.","p":[["","시장이 좋았는데도 많은 사람이 돈을 못 번 건, 사고파는 습관과 비용 때문이에요."],["","들뜰 땐 조심하고 겁이 퍼질 때 싼 걸 찾아요."],["","사업이 단순할수록 성공 가능성이 높아요."]],"src":"https://www.berkshirehathaway.com/letters/2004ltr.pdf","h":"잦은 매매와 수수료가 수익을 깎아요"},{"id":"y2003","y":2003,"t":"살 게 없으면 억지로 사지 말고 기다려요","by":"","who":"주당 장부가치가 21% 늘었지만 지수(28.7%)엔 못 미쳤고, 클레이튼 홈즈 등을 샀어요.","p":[["","장부가보다 회사의 내재가치가 더 중요해요."],["","나라도 빚과 무역적자가 쌓이면 돈 가치가 약해질 수 있다고 경고했어요('낭비 섬과 절약 섬' 이야기)."],["","이사는 회사 주식을 직접 많이 가져야 주주 편에 설 수 있어요."]],"src":"https://www.berkshirehathaway.com/letters/2003ltr.pdf"},{"id":"y2002","y":2002,"t":"복잡한 파생상품은 '금융 대량살상무기'가 될 수 있어요","by":"","who":"지수가 22.1% 빠질 때 주당 장부가치는 10% 늘었고, 프룻 오브 더 룸 등 여러 회사를 샀어요.","p":[["","파생상품은 숫자가 부풀려지기 쉽고, 위기 때 줄줄이 무너질 수 있어요."],["","일회성 비용을 빼고 이익을 부풀린 숫자 말고, 감사받은 숫자를 봐요."],["","보험사는 비용을 정확히 아는 게 생존 조건이에요."]],"src":"https://www.berkshirehathaway.com/letters/2002pdf.pdf","h":"복잡한 파생상품은 조심해요"},{"id":"y2001","y":2001,"t":"감당할 수 있는 위험만 떠안아요","by":"","who":"9·11 테러로 큰 보험 손실이 나서 주당 장부가치가 6.2% 줄었어요(지수는 -11.9%).","p":[["","한 사건에 손실이 몰리지 않게 위험을 나누고, 잘 아는 것만 맡아요."],["","드물어 보여도 재앙이 될 수 있는 위험은 가격에 꼭 반영해야 해요."],["","자기 판단 실수를 인정하고 바로잡겠다고 했어요."]],"src":"https://www.berkshirehathaway.com/letters/2001pdf.pdf"},{"id":"y2000","y":2000,"t":"거품은 자정에 끝나는 무도회에요","by":"","who":"지수가 9.1% 빠진 해에 주당 장부가치는 6.5% 늘었고, 약 80억 달러로 8개 회사를 인수했어요.","p":[["","다들 '조금만 더' 하다가 한꺼번에 나가려는 무도회처럼, 거품은 갑자기 끝나요."],["","회사를 아끼는 주인에게서 사면 인수 뒤에도 관계가 좋아요."],["","손실을 '일회성 비용'으로 포장해 숨기는 관행을 비판했어요."]],"src":"https://www.berkshirehathaway.com/letters/2000pdf.pdf"},{"id":"y1999","y":1999,"t":"버핏이 스스로 'D 학점'을 준 해에요","by":"","who":"주당 장부가치가 0.5%만 늘어 지수보다 크게 뒤졌고, 조던스 퍼니처를 현금으로 샀어요.","p":[["","성적이 나쁜 건 남 탓이 아니라 내 책임이라고 했어요."],["","회사를 살 땐 내 주식을 내주기보다 현금으로 사는 걸 가장 좋아해요."],["","보험 손해 추정은 쉽게 틀리니 보수적으로 계산해야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1999htm.html"},{"id":"y1998","y":1998,"t":"장부가 오른 게 다 실력은 아니에요","by":"","who":"재보험사 제너럴 리를 약 220억 달러에 인수했고, 그 영향으로 주당 장부가치가 48.3% 늘었어요.","p":[["","비싼 주식으로 회사를 사면 장부는 커져도 실제 가치가 그만큼 늘진 않아요."],["","좋은 경영자에게 자율을 주면 큰 성과가 나요(GEICO)."],["","맥도날드 주식을 판 걸 실수라고 솔직히 인정했어요."]],"src":"https://www.berkshirehathaway.com/letters/1998pdf.pdf"},{"id":"y1997","y":1997,"t":"오르는 장에선 '지수를 이겼나'로 봐요","by":"","who":"주당 장부가치가 34.1% 늘었지만 스스로 지수와 큰 차이가 없었다고 평가했고, 은을 샀어요.","p":[["","주가가 오를 땐 누구나 벌어요. 지수보다 나았는지가 기준이에요."],["","앞으로 계속 살 사람에게 주가 하락은 좋은 일이에요. 햄버거를 평생 먹을 사람이 고기값 내리길 바라는 것처럼요."],["","큰 재해 보험은 언젠가 큰 손실이 나니, 좋은 해에 방심하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/1997.html"},{"id":"y1996","y":1996,"t":"진짜 가치는 장부가 아니라 앞으로 벌 현금이에요","by":"","who":"순자산이 36.1% 늘었고, GEICO 인수를 마치고 플라이트세이프티를 샀어요.","p":[["","'능력의 범위': 얼마나 넓은지보다 그 경계를 아는 게 중요해요. 10년 못 들 주식은 10분도 들지 마요."],["","비용이 낮은 회사(GEICO)는 가격 경쟁에서 오래 이겨요."],["","대부분 사람에겐 수수료 싼 인덱스펀드가 가장 좋다고 했어요."]],"src":"https://www.berkshirehathaway.com/letters/1996.html","h":"진짜 가치는 앞으로 벌 현금이에요"},{"id":"y1995","y":1995,"t":"좋은 회사는 통째로 사거나 일부만 사요","by":"","who":"순자산이 45% 늘었고, R.C. 윌리·헬츠버그를 인수, GEICO 나머지 지분을 약 23억 달러에 사기로 했어요.","p":[["","시장이 좋을 땐 누구나 벌어요. 그걸 실력으로 착각하면 안 돼요."],["","파는 사람의 장밋빛 전망은 믿지 말고, 사업 경쟁력을 직접 봐요."],["","좋은 가족 회사를 사면 경영은 원래 주인에게 맡겨요."]],"src":"https://www.berkshirehathaway.com/letters/1995.html"},{"id":"y1994","y":1994,"t":"확실히 아는 좋은 기회만 기다려요","by":"","who":"순자산이 13.9% 늘었고, 항공사 US에어 투자에서 큰 손실을 반영했어요.","p":[["","인수는 당장 주당 이익이 느는지가 아니라 회사 가치가 느는지로 판단해요."],["","경영자 보상은 맡은 사업 성과에 맞춰야 해요. 스톡옵션은 주주와 이해가 어긋날 수 있어요."],["","덩치가 커져서 작은 투자는 하지 않기로 했어요."]],"src":"https://www.berkshirehathaway.com/letters/1994.html"},{"id":"y1993","y":1993,"t":"주가보다 회사가 실제로 벌 현금을 봐요","by":"","who":"주당 장부가치 14.3%, 주가 39%가 올랐고, 덱스터 슈를 주식 교환으로 인수했어요.","p":[["","짧게는 주가가 실적과 어긋나도, 길게는 실적을 따라가요."],["","좋은 회사 주식은 주인처럼 오래 들고 있어요."],["","세금은 팔 때 내니까, 오래 들고 있는 게 세금에도 유리해요."]],"src":"https://www.berkshirehathaway.com/letters/1993.html"},{"id":"y1992","y":1992,"t":"좋은 회사를 공정한 값에 사는 게 나아요","by":"","who":"주당 장부가치가 20.3% 늘었고, 보험사 하나를 더 인수했어요.","p":[["","싸기만 한 평범한 회사보다 좋은 회사를 적당한 값에 사는 게 길게 더 벌어요."],["","인수는 서두르면 실패해요. 좋은 회사가 나올 때까지 기다려요."],["","짧은 주가 예측은 믿기 어렵고, 큰 오르내림을 견디는 사람이 길게 유리해요."]],"src":"https://www.berkshirehathaway.com/letters/1992.html"},{"id":"y1991","y":1991,"t":"강한 시장 지위가 없는 사업은 쉽게 흔들려요","by":"","who":"순자산이 39.6% 늘었고, 신발 회사 H.H. 브라운을 인수했어요.","p":[["","시장 지위가 강한 회사(프랜차이즈)는 실수가 있어도 버티지만, 평범한 사업은 경영을 잘못하면 무너져요."],["","보험에서 맡아 둔 돈(플로트)의 비용이 낮을수록 좋은 사업이에요."],["","미디어처럼 힘이 약해진 사업은 예전 기대를 버려야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1991.html"},{"id":"y1990","y":1990,"t":"주가와 회사 가치는 다를 수 있어요","by":"","who":"순자산은 7.3% 늘었지만 버크셔 주가는 약 23% 떨어졌어요.","p":[["","짧은 주가보다 회사가 길게 버는 힘을 봐요."],["","가진 회사들이 쌓은 이익도 내 몫이라, 배당만 보지 말고 함께 계산해요(룩스루 이익)."],["","가격을 올릴 힘이 약해진 산업은 예전 같은 수익을 기대하면 안 돼요."]],"src":"https://www.berkshirehathaway.com/letters/1990.html"},{"id":"y1989","y":1989,"t":"싸고 평범한 회사보다, 훌륭한 회사를 적당한 값에","by":"","who":"순자산이 44.4% 늘었고, 가진 주식들이 크게 올랐어요.","p":[["","안 팔고 오래 들고 있으면 세금이 미뤄져서 복리가 더 커져요."],["","첫 25년의 실수: 담배꽁초 줍듯 싼 주식만 찾는 방식은 한계가 있어요."],["","빠른 성장은 덩치가 커지면 결국 한계에 부딪혀요."]],"src":"https://www.berkshirehathaway.com/letters/1989.html","h":"훌륭한 회사를 적당한 값에 사요"},{"id":"y1988","y":1988,"t":"훌륭한 회사라면 '영원히' 들고 가요","by":"","who":"순자산이 20% 늘었고, 다음 해 초 보샤임 보석상 지분 80%를 인수했어요.","p":[["","훌륭한 회사와 경영진이라면 가장 좋아하는 보유 기간은 '영원히'에요."],["","돈이 쌓일수록 15% 수익을 내려면 훨씬 큰 이익이 필요해요."],["","보험은 덩치를 키우려고 값을 낮추지 말고, 남는 가격에서만 팔아요."]],"src":"https://www.berkshirehathaway.com/letters/1988.html"},{"id":"y1987","y":1987,"t":"평범한 일을 꾸준히 잘하는 사업이 튼튼해요","by":"","who":"순자산이 19.5% 늘었고, 주요 7개 사업의 자기자본이익률이 세전 약 57%였어요.","p":[["","'미스터 마켓'은 매일 기분 따라 값을 부르는 동업자에요. 끌려가지 말고 이용해요."],["","경쟁자가 못 넘보는 힘(해자)이 있는 사업은 값을 올려도 손님이 안 떠나요."],["","회계상 이익은 추정치라서, 의심하면서 읽어야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1987.html"},{"id":"y1986","y":1986,"t":"남들이 욕심낼 때 조심하고, 겁낼 때 용기를 내요","by":"","who":"순자산이 26.1% 늘었고, 살 만한 주식이 없어 빚을 갚고 현금을 쌓았어요.","p":[["","시장을 예측하진 않지만, 남들이 들뜰 땐 조심하고 겁낼 땐 기회를 찾아요. (유명한 '욕심과 두려움' 문장이 이 해에 나왔어요.)"],["","좋은 경영자는 간섭을 줄이고 믿고 맡겨야 실력을 내요."],["","번 돈을 어디에 쓰느냐(자본 배분)가 긴 성과를 좌우해요."]],"src":"https://www.berkshirehathaway.com/letters/1986.html","h":"남들이 욕심낼 때 조심해요"},{"id":"y1985","y":1985,"t":"좋은 배를 고르는 게, 열심히 노 젓는 것보다 중요해요","by":"","who":"순자산이 48.2% 늘었고, 스콧 페처를 인수했으며, 섬유 사업에서 완전히 손을 뗐어요.","p":[["","좋은 경영자라도 힘든 업종에 들어가면 성과에 한계가 있어요."],["","실패한 사업은 미련을 버리고 빨리 정리하는 게 나아요."],["","회사가 커지면 같은 수익률을 유지하기 어려워져요."]],"src":"https://www.berkshirehathaway.com/letters/1985.html","h":"노 젓기보다 좋은 배 고르기가 중요해요"},{"id":"y1984","y":1984,"t":"덩치가 커질수록 큰 아이디어가 있어야 해요","by":"","who":"순자산이 13.6% 늘었지만 지난 20년 평균(22%)보다 낮았고, 보험은 손해가 컸어요.","p":[["","돈이 계속 불어나면 같은 수익률을 내기가 점점 어려워져요."],["","주가가 사업 가치보다 쌀 때 자사주를 사면 주주에게 좋아요."],["","보험은 업계 보험료 흐름이 꺾이면 실적이 빠르게 나빠져요."]],"src":"https://www.berkshirehathaway.com/letters/1984.html"},{"id":"y1983","y":1983,"t":"장부 숫자보다 실제로 돈 버는 힘을 봐요","by":"","who":"주당 장부가치가 32% 늘었고, 네브래스카 퍼니처 마트 지분 90%를 샀어요.","p":[["","장부가치는 들어간 돈이고, 진짜 가치는 앞으로 벌어들일 현금이에요."],["","손님에게 큰 가치를 주는 사업은 주주에게도 크게 돌아와요."],["","주주는 동업자에요. 빚은 적게, 주식 발행은 받는 가치만큼만."]],"src":"https://www.berkshirehathaway.com/letters/1983.html"},{"id":"y1982","y":1982,"t":"내 주식을 내줄 땐 받는 가치만큼만 내줘요","by":"","who":"보험 실적이 크게 나빠져 영업이익률이 9.8%까지 떨어졌지만, 순자산은 40% 늘었어요.","p":[["","좋은 사업의 일부를 적당한 값에 꾸준히 사는 방식이 잘 통해요."],["","내 주식이 싸게 평가될 때 그 주식으로 남의 회사를 사면 주주 몫이 크게 줄어요."],["","공급이 넘치고 차이 없는 상품을 파는 산업은 돈 벌기 어려워요."]],"src":"https://www.berkshirehathaway.com/letters/1982.html"},{"id":"y1981","y":1981,"t":"높은 수익을 못 내는 회사는 배당하는 게 나아요","by":"","who":"영업이익이 약 3,970만 달러였고, 주주가 기부처를 정하는 제도를 처음 시작했어요.","p":[["","금리가 아주 높으면 평범한 회사는 주주에게 실제 가치를 거의 못 만들어요."],["","남긴 돈으로 높은 수익을 못 내면, 쌓아 두기보다 배당하는 게 주주에게 나아요."],["","보험 업계는 가격 경쟁 때문에 몇 년간 손해가 클 거라고 경고했어요."]],"src":"https://www.berkshirehathaway.com/letters/1981.html"},{"id":"y1980","y":1980,"t":"세금과 물가를 빼고 남는 게 진짜 수익이에요","by":"","who":"영업이익이 약 4,190만 달러로 늘었고, GEICO가 쌓은 이익(배당 안 받은 몫)이 중요해졌어요.","p":[["","지분이 적은 회사라도, 배당으로 안 받은 이익 역시 내 몫이에요."],["","물가가 높으면 회사가 아무리 벌어도 주주에게 돌아오는 실속은 적어요."],["","어려움에 빠진 사업이 살아날지는 경영보다 사업 자체의 경쟁력이 정해요."]],"src":"https://www.berkshirehathaway.com/letters/1980.html"},{"id":"y1979","y":1979,"t":"물가가 오르면 높은 수익도 실속이 줄어요","by":"","who":"영업이익률이 18.6%로 낮아졌고, 1964년 이후 주당 장부가치는 해마다 20.5%씩 늘었어요.","p":[["","인플레이션과 세금이 합쳐지면, 회사가 많이 벌어도 주주의 진짜 수익은 거의 안 남을 수 있어요."],["","물가가 오를 땐 긴 만기 채권이 크게 손해 볼 수 있어요."],["","이익이 몇 % 늘었나보다, 넣은 돈으로 얼마나 버나가 더 중요해요."],["","주주에겐 홍보 말고 솔직한 보고를 해야 해요."]],"src":"https://www.berkshirehathaway.com/letters/1979.html"},{"id":"y1978","y":1978,"t":"좋은 회사를 싸게 사 두면 오래 큰 힘이 돼요","by":"","who":"블루칩 스탬프와 합병했고, 영업이익이 자기자본의 19.4%였어요.","p":[["","최근 몇 년의 빠른 성장이 계속되긴 어렵다는 걸 미리 생각해야 해요."],["","좋은 경영진이 있는 회사는 경영권을 사지 않고 일부 주식만 가져도 충분해요."],["","주식은 쌀 때 사 두면 길게 큰 가치를 줘요."]],"src":"https://www.berkshirehathaway.com/letters/1978.html"},{"id":"y1977","y":1977,"t":"순풍이 부는 사업을 골라야 성과가 좋아요","by":"","who":"보험료가 1억 5,100만 달러로 크게 늘었지만, 섬유 사업은 여전히 힘들었어요.","p":[["","경쟁이 심하고 차이가 없는 사업(섬유)은 넣은 돈에 비해 벌기 어려워요."],["","주식을 고를 땐 회사를 통째로 사듯이 봐요: 이해되는 사업, 밝은 앞날, 정직하고 유능한 경영진, 끌리는 가격."],["","주식은 단기 주가가 아니라 회사의 긴 사업 성과로 평가해요."]],"src":"https://www.berkshirehathaway.com/letters/1977.html"}],"guide":[{"t":"","a":[{"id":"u1","i":"🔑","t":"처음이라면","s":"이것부터 읽어요","p":[["기록장이에요","진짜 매매는 증권사 앱에서 하고, 결과만 여기 적어요. 여기서 뭘 눌러도 주문은 안 나가요."],["로그인","이름과 숫자 4자리면 돼요. 폰, 아이패드, PC에서 같은 내용이 보여요."],["로그인을 안 하면","이 기기에만 저장돼요. 인터넷 사용 기록을 지우면 같이 사라질 수 있어요."],["종목 넣기","맨 위 돋보기로 찾아 관심종목에 넣고, 포트폴리오에서 수량과 산 값을 적어요."],["토스증권을 쓰면","설정의 토스증권 내역에서 거래내역 PDF로 한 번에 넣어요."],["맨 위 로고","누르면 LIFE LAB으로 옮겨 갈 수 있어요."]]},{"id":"u2","i":"🏠","t":"홈","s":"오늘 내 돈 한눈에","go":"home","p":[["총 평가금액","주식과 현금을 원화로 더한 값이에요."],["계좌 고르기","'전체'를 누르면 계좌를 골라요. 포트폴리오와 시뮬레이션에도 똑같이 적용돼요."],["시장 매수 판단","공포지수, 하락 폭 같은 것에 점수를 매겨요. 8점 만점에 6점부터 적극매수에요. <b>신호 없음은 사지 말라는 뜻이 아니라, 하던 대로 하면 된다는 뜻이에요.<\/b>"],["섹터별 오늘 등락","네모가 클수록 큰 업종이에요. 초록은 오름, 빨강은 내림이에요."],["시장 시세","큰 %는 하루, 아랫줄은 1년 동안 움직인 거에요."],["오늘의 특이종목","오늘 미국에서 가장 많이 거래된 종목 3개에요."]]},{"id":"u3","i":"📊","t":"포트폴리오 보기","s":"손익과 비중","go":"portfolio","p":[["트리맵","네모가 클수록 돈이 많이 들어간 종목이에요."],["보기 바꾸기","표 오른쪽 위에서 전체, 계좌별, 통화별로 묶어 봐요."],["줄 세우기","칸 제목 옆 세모를 눌러요. 한 번 더 누르면 풀려요."],["예상 양도세","지금 다 팔면 낼 세금을 어림한 거에요. 1년에 250만 원까지는 빼고 22%로 셈해요. 실제와 다를 수 있어요."],["성과 비교","투자 시작일을 넣으면 그날부터 얼마나 달라졌는지 보여줘요."],["포트폴리오 점검","내가 정한 기준을 벗어난 것만 알려줘요. 사라, 팔라는 말은 아니에요."]]},{"id":"u4","i":"🧾","t":"종목과 거래 적기","s":"사고판 것을 기록해요","go":"portfolio","p":[["종목 더하기","표 맨 아래 종목 추가에서 관심종목을 골라 담아요."],["거래 적기","날짜, 수량, 단가를 적으면 평균 단가와 팔아서 번 돈이 저절로 계산돼요."],["수량 칸이 버튼이 됐다면","거래를 적은 종목이라 그래요. 누르면 거래 내역이 열려요."],["예전부터 갖고 있던 수량","거래 내역 맨 아래 '기초 잔고'에서 고쳐요."],["현금은 따로","거래를 적어도 현금은 안 바뀌어요. 설정의 현금 잔액에서 고쳐요."],["종목 삭제","포트폴리오에서만 빠지고 관심종목에는 남아요."]]},{"id":"u5","i":"⚖️","t":"계산 도구","s":"리밸런싱, 스트레스, 월간","go":"portfolio","p":[["리밸런싱","목표 비중을 적으면 몇 주를 사고팔아야 맞는지 알려줘요."],["스트레스","시장이 크게 빠지면 내 돈이 얼마나 줄지 보여줘요. 3배 상품이면 3배로 셈해요."],["자산 추이","날마다 저장한 평가금액을 그래프로 보여줘요."],["월간","한 달 동안의 매매, 번 돈, 배당을 한 장으로 모아요."],["계좌 이동","종목을 다른 계좌로 옮겨요. 거래 내역도 같이 가요."]]},{"id":"u6","i":"📈","t":"시뮬레이션","s":"만약에를 연습해요","go":"sim","p":[["한 칸이 한 달이에요","1부터 12까지 눌러 보면 그달까지 내 돈이 어떻게 되는지 나와요."],["값 수정","달마다 오르내릴 폭을 직접 적어요. 2008년 금융위기, 2020년 코로나 때도 불러올 수 있어요."],["매매수량","그달에 더 사거나 팔았을 때를 넣어 봐요."],["적립","매달 얼마씩 산다고 한 번에 넣어요."],["비교","다른 시나리오를 점선으로 겹쳐 봐요."]]},{"id":"u7","i":"🏦","t":"시장","s":"환율, 금리, 원자재, 코인","go":"market","p":[["환전 평단가","환전한 기록을 적으면 평균 얼마에 바꿨는지 나와요."],["달러 매수 판단","지난 1년 평균과 비교한 거에요. 앞날을 맞히는 건 아니에요."],["10년물 금리","미국 정부가 10년 동안 돈을 빌릴 때 주는 이자에요. 오르면 기술주가 약해지곤 해요."],["기준금리와 FOMC","미국 중앙은행이 회의에서 정하는 금리에요. 다음 회의까지 며칠 남았는지 나와요."],["5, 20, 60, 200","그날까지 며칠 동안의 평균 가격 선이에요. 숫자가 클수록 긴 흐름을 보여줘요."],["공포·탐욕지수","낮으면 사람들이 겁먹은 때, 높으면 들뜬 때에요."]]},{"id":"u8","i":"⭐","t":"관심종목","s":"지켜볼 종목 모으기","go":"watchlist","p":[["더하기","맨 위 돋보기로 찾아서 더해요. 미국 주식만 찾아져요."],["종목 이름 누르기","회사 숫자와 차트 상태, 최근 뉴스가 나와요."],["색깔 배지 누르기","종목 색을 바꿔요."],["종류와 위험도 칩","누를 때마다 바뀌어요. 포트폴리오의 비중 그래프에도 그대로 쓰여요."],["× 버튼","포트폴리오에서도 같이 사라지니 조심해요."]]},{"id":"u9","i":"📅","t":"캘린더","s":"중요한 날 미리 알기","go":"calendar","p":[["무엇이 나오나요","미국 경제 발표, 중앙은행 회의, 쉬는 날이 나와요. 한국 지표는 없어요."],["점 세 개","점이 많을수록 시장이 크게 움직일 수 있는 날이에요."],["실적과 배당","내 종목의 날짜가 저절로 들어가요. TSLL 같은 상품은 테슬라 실적일로 보여줘요."],["일정 누르기","실제, 예상, 이전 숫자가 나와요."],["누가 채우나요","리포트를 쓸 때 Claude가 같이 고쳐요. 빠진 게 있을 수 있어요."]]},{"id":"u10","i":"📄","t":"리포트","s":"Claude가 쓰는 내 투자 이야기","go":"jarvis","p":[["매일","미국장이 끝나고 한 시간쯤 뒤에 올라와요."],["주간","일요일 아침에 한 주를 돌아봐요."],["월간","매달 1일 아침에 지난달을 돌아봐요."],["종목별","돋보기로 고른 종목만 써요. 8개까지 고를 수 있어요."],["물어보기","마지막 카드에 적어 두면 다음 글에서 답해요."],["틀릴 수 있어요","AI가 쓴 글이라 중요한 건 기사 원문을 확인해요."]]},{"id":"u11","i":"💾","t":"설정과 백업","s":"내 기록 지키기","go":"settings","p":[["자동 저장","로그인하면 바꾼 내용이 몇 초 뒤 저절로 올라가요."],["백업 파일","내보내기를 누르면 파일로 저장돼요. 가져오기로 다시 불러와요."],["현금 잔액","계좌마다 원이나 달러로 적어요."],["투자원금","보통은 저절로 계산돼요. 다르면 계좌를 골라 직접 적어요."],["폰 알림","새 리포트, 시장 판단 변화, 새 경고, 다가온 실적을 폰으로 알려줘요. 홈 화면에 추가한 앱에서 켜요."],["앱처럼 쓰기","아이폰과 아이패드는 공유 버튼에서 홈 화면에 추가를 눌러요."]]},{"id":"u12","i":"❓","t":"이럴 땐 이렇게","s":"자주 묻는 질문","p":[["숫자가 비어 있어요","설정의 시세 자동 새로고침 옆 화살표를 눌러요. 그래도 비어 있으면 조금 뒤에 다시 열어요."],["다른 기기에서 비어 있어요","같은 이름으로 로그인했는지 봐요."],["종목을 잘못 지웠어요","돋보기로 다시 찾아 더해요. 수량과 산 값은 다시 적어야 해요."],["시뮬레이션이 진짜 계좌를 바꾸나요","아니에요. 화면에서만 계산해요."],["계좌를 새로 만들고 싶어요","포트폴리오의 총 평가금액을 눌러서 더해요."],["매수라고 나오면 사도 되나요","정해 둔 규칙일 뿐이에요. 결정은 직접 해요."]]}]}]};
 function hpIco(e){ return '<span class="jx-mk">'+(window.MI_ICO ? window.MI_ICO(e) : "")+'</span>'; }
 // 투자 대가는 이름 첫 글자, 주주서한은 연도
 function hpMark(a){ return a.y && !a.i ? '<span class="jx-mk hp-y">'+a.y+'</span>' : /^g/.test(a.id) ? '<span class="jx-mk hp-n">'+escHtml(a.t.charAt(0))+'</span>' : hpIco(a.i); }
@@ -16754,7 +16755,7 @@ document.getElementById("view-help").addEventListener("input", function(e){ if(e
 
 /* ================= 리포트(Claude 예약 작업용 읽기 주소) ================= */
 function jarvisUrl(k){ return apiBase()+"/api/jarvis?k="+k; }
-function copyText(t, msg){ var done = function(){ toast(msg||"복사했어요."); }; if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt("길게 눌러 복사하세요.", t); }); else prompt("길게 눌러 복사하세요.", t); }
+function copyText(t, msg){ var done = function(){ toast(msg||"복사했어요."); }; if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ prompt("길게 눌러 복사해 주세요.", t); }); else prompt("길게 눌러 복사해 주세요.", t); }
 // 주소에는 비밀 키가 들어 있어서 화면에 보여 주지 않고 복사만 한다
 async function renderJarvisBox(){
   var box = document.getElementById("jvBox"), st = document.getElementById("jvState"); if(!box) return;
@@ -16916,7 +16917,7 @@ function syncApply(data, updated, msg, dirty){
   }
   syncKeys().forEach(function(k){ if(Object.prototype.hasOwnProperty.call(data, k)){ state[k] = data[k]; lsSet(k, data[k]); } });
   lsSet("planSynced", true); lsSet("syncUpdated", updated); lsSet("syncDirty", !!dirty); lsSet("syncFp", dirty ? "" : syncFingerprint(data));
-  toast(msg || "다른 기기에서 바뀐 내용을 불러왔어요. 새로고침합니다…");
+  toast(msg || "다른 기기에서 바뀐 내용을 불러왔어요. 새로고침할게요…");
   lsFrozen = true;
   setTimeout(function(){ location.reload(); }, 700);
 }
@@ -16928,7 +16929,7 @@ function renderConflictBak(){ var row = document.getElementById("conflictRow"), 
 document.getElementById("conflictBtn").addEventListener("click", function(){
   var b = lsGet(bakKey(), null); if(!b || !confirm("바뀌기 전 내용으로 되돌릴까요?\n지금 내용은 사본으로 남아요.")) return;
   var now = syncCollect(); if(!saveConflictBak(now) && !confirm("저장 공간이 모자라서 지금 내용의 사본을 못 남겨요. 그래도 되돌릴까요?")) return;
-  syncApply(b.data, lsGet("syncUpdated",0), "되돌렸어요. 새로고침합니다…", true);
+  syncApply(b.data, lsGet("syncUpdated",0), "되돌렸어요. 새로고침할게요…", true);
 });
 renderConflictBak();
 // 이 기기에 내가 넣은 게 하나도 없나(기본으로 들어 있는 현금 0원 줄은 빈 것으로 본다)
@@ -16941,10 +16942,10 @@ async function syncResolveConflict(){
   var r = await api("GET","/api/data");
   if(!r.ok) return;
   // 빈 기기가 서버 기록을 덮어쓰는 일은 없어야 한다: 묻지 않고 서버 것을 가져온다
-  if(r.j.data && !syncIsBlank(r.j.data) && syncIsBlank(syncCollect())){ syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…"); return; }
+  if(r.j.data && !syncIsBlank(r.j.data) && syncIsBlank(syncCollect())){ syncApply(r.j.data, r.j.updated, "계정 내용을 불러왔어요. 새로고침할게요…"); return; }
   if(confirm("이 기기와 다른 기기 양쪽에서 내용이 바뀌었어요.\n\n[확인] 다른 기기(서버) 내용으로 바꾸기\n[취소] 이 기기 내용으로 서버를 덮어쓰기")){
     saveConflictBak(syncCollect());
-    syncApply(r.j.data||{}, r.j.updated, "서버 내용으로 바꿨어요. 새로고침합니다…");
+    syncApply(r.j.data||{}, r.j.updated, "서버 내용으로 바꿨어요. 새로고침할게요…");
   }else{
     saveConflictBak(r.j.data);
     await syncPush(true);
@@ -17019,8 +17020,8 @@ async function syncAfterLogin(created){
       wipeLocal(); setDataOwner(a.id);
       if(created) try{ localStorage.setItem("lifelab_owner", '"?"'); }catch(e){}   // LIFE LAB도 빈 계정으로 시작
     }
-    if(r.j.data) syncApply(r.j.data, r.j.updated, "계정 데이터를 불러왔어요. 새로고침합니다…");
-    else reloadFrozen("빈 계정으로 시작해요. 새로고침합니다…");
+    if(r.j.data) syncApply(r.j.data, r.j.updated, "계정 내용을 불러왔어요. 새로고침할게요…");
+    else reloadFrozen("빈 계정으로 시작해요. 새로고침할게요…");
   }finally{ syncEntering = false; }
 }
 // 로그아웃: 서버에 저장된 것을 확인한 뒤 이 기기에서 내 기록을 지운다(다른 사람이 이어서 써도 안 보이고 안 섞임)
@@ -17058,7 +17059,7 @@ if(location.hash==="#logout"){
 // 설정 › 초기화: 이 계정의 기록만 비운다. 지우기 전 내용은 사본으로 남아 '되돌리기'로 살릴 수 있다.
 document.getElementById("resetAllBtn").addEventListener("click", async function(){
   var a = acct(), btn = this, now = syncCollect();
-  if(a && !syncOwnerOk()){ toast("계정 데이터를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요."); return; }
+  if(a && !syncOwnerOk()){ toast("계정 내용을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요."); return; }
   if(!confirm((a ? '"'+a.id+'" 계정' : "이 기기")+"의 기록을 모두 지울까요?\n\n종목, 거래, 현금, 환전, 일지, 자산 추이가 지워져요."+(a ? "\n이 계정으로 쓰는 다른 기기에서도 지워져요." : "")+"\nLIFE LAB 기록은 그대로에요.")) return;
   if(!syncIsBlank(now) && !saveConflictBak(now) && !confirm("저장 공간이 모자라서 사본을 못 남겨요. 지우면 되돌릴 수 없어요. 그래도 지울까요?")) return;
   btn.disabled = true;
@@ -17071,7 +17072,7 @@ document.getElementById("resetAllBtn").addEventListener("click", async function(
     upd = r.j.updated;
   }
   wipeLocal(); if(upd) lsSet("syncUpdated", upd);
-  reloadFrozen("모두 지웠어요. 새로고침합니다…");
+  reloadFrozen("모두 지웠어요. 새로고침할게요…");
 });
 var acctMe = null, acctMode = "login", acctAdmin = null;
 // LIFE LAB과 같게: 로그인 안 됐거나 동기화 오류면 ☰(모바일)·설정 탭에 주황 점
@@ -17084,7 +17085,7 @@ function renderAcctSyncLine(busyText){
   if(busyText){ el.className = "acct-sync"; el.textContent = busyText; return; }
   var t = lsGet("syncUpdated",0);
   el.className = "acct-sync"+(syncLastErr?" err":"");
-  el.textContent = syncLastErr ? ("동기화 오류: "+syncLastErr) : (t ? "마지막 동기화: "+new Date(t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "아직 동기화 전");
+  el.textContent = syncLastErr ? ("저장하지 못했어요: "+syncLastErr) : (t ? "마지막 저장: "+new Date(t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "아직 저장 전");
 }
 function acctFormHtml(formId){
   return '<form class="acct-form" id="'+formId+'" autocomplete="on">'+
@@ -17108,14 +17109,14 @@ function renderAcct(){ jvTabs();
   if(!a){
     tgBox.innerHTML = admBox.innerHTML = "";
     el.innerHTML = acctFormHtml("acctForm")+
-      '<div class="acct-hint">처음이면 새 계정이 만들어지고, 이미 있으면 로그인돼요. 로그인하면 폰·PC 어디서나 같은 데이터를 보고 폰 알림도 받을 수 있어요.</div>';
+      '<div class="acct-hint">처음이면 새 계정이 만들어지고, 이미 있으면 로그인돼요. 로그인하면 폰·PC 어디서나 같은 내용을 보고 폰 알림도 받을 수 있어요.</div>';
     document.getElementById("acctForm").addEventListener("submit", acctSubmit);
     acctPinOnly(document.getElementById("acctForm"));
     return;
   }
   var me = acctMe || {}, prefs = me.prefs || {};
   var initial = String(a.id||"?").trim().charAt(0).toUpperCase() || "?";
-  var html = '<div class="acct-profile"><span class="acct-avatar">'+escHtml(initial)+'</span><div class="acct-pinfo"><div class="acct-pname">'+escHtml(a.id)+(a.admin?' <span class="badge">관리자</span>':'')+'</div><div class="acct-sync" id="acctSyncLine"></div></div><button type="button" class="set-ib" id="acctSyncNow" aria-label="지금 동기화" title="지금 동기화"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>'+
+  var html = '<div class="acct-profile"><span class="acct-avatar">'+escHtml(initial)+'</span><div class="acct-pinfo"><div class="acct-pname">'+escHtml(a.id)+(a.admin?' <span class="badge">관리자</span>':'')+'</div><div class="acct-sync" id="acctSyncLine"></div></div><button type="button" class="set-ib" id="acctSyncNow" aria-label="지금 저장" title="지금 저장"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>'+
     '<div class="acct-btns"><button type="button" class="btn small" id="acctPwBtn">비밀번호 변경</button><button type="button" class="btn small acct-danger" id="acctLogout">로그아웃</button></div>'+
     (me.mustChange ? '<div class="acct-hint" style="color:var(--warn);">임시 비밀번호로 로그인했어요. 비밀번호를 바꿔 주세요.</div>' : '');
   el.innerHTML = html;
@@ -17146,12 +17147,12 @@ function renderAcct(){ jvTabs();
     var r = await api("GET","/api/admin/users"); if(admBtn.getAttribute("aria-expanded")!=="true") return;   // 불러오는 사이에 닫았으면 그만둔다
     if(!r.ok){ out('<div class="acct-hint">'+escHtml(r.j.error||"불러오지 못했어요")+'</div>'); return; }
     out('<div class="adm-list">'+r.j.users.map(function(u){
-      return '<div class="adm-u"><div class="adm-n"><b>'+escHtml(u.id)+(u.admin?' <span class="badge">관리자</span>':'')+'</b><small>'+(u.updated?new Date(u.updated).toLocaleDateString("ko-KR")+" 저장":"저장 기록 없음")+'</small></div>'+(u.admin?'':'<button type="button" class="btn small" data-reset="'+escAttr(u.id)+'">비번 초기화</button><button type="button" class="btn small acct-danger" data-del="'+escAttr(u.id)+'">삭제</button>')+'</div>';
+      return '<div class="adm-u"><div class="adm-n"><b>'+escHtml(u.id)+(u.admin?' <span class="badge">관리자</span>':'')+'</b><small>'+(u.updated?new Date(u.updated).toLocaleDateString("ko-KR")+" 저장":"저장 기록 없음")+'</small></div>'+(u.admin?'':'<button type="button" class="btn small" data-reset="'+escAttr(u.id)+'">비번 바꾸기</button><button type="button" class="btn small acct-danger" data-del="'+escAttr(u.id)+'">삭제</button>')+'</div>';
     }).join("")+'</div>'+
       '<label class="acct-toggle"><span>새 가입 받기<small class="acct-tsub">끄면 이미 있는 사람만 로그인할 수 있어요</small></span><input type="checkbox" id="admSignupOpen"'+(r.j.signupOpen?" checked":"")+'></label>');
     document.getElementById("admSignupOpen").addEventListener("change", async function(){ var x = await api("POST","/api/admin/signup",{open:this.checked}); toast(x.ok ? (x.j.signupOpen ? "새 가입을 받아요." : "새 가입을 막았어요.") : "실패했어요"); });
     document.querySelectorAll("#admOut [data-reset]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-reset"); if(!confirm(id+"의 비밀번호를 임시 비밀번호로 바꿀까요?")) return; var x = await api("POST","/api/admin/reset",{id:id}); alert(x.ok ? id+"의 임시 비밀번호(숫자 4자리): "+x.j.temp+"\n\n지인에게 전달하면, 로그인 후 새 비밀번호로 바꾸게 돼요." : (x.j.error||"실패")); }); });
-    document.querySelectorAll("#admOut [data-del]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-del"); if(prompt(id+" 계정과 서버에 저장된 데이터를 영구 삭제해요. 되돌릴 수 없어요.\n확인하려면 아이디를 입력하세요.")!==id) return; var x = await api("POST","/api/admin/delete",{id:id}); toast(x.ok ? "삭제했어요." : (x.j.error||"실패")); if(x.ok) admLoad(); }); });
+    document.querySelectorAll("#admOut [data-del]").forEach(function(b){ b.addEventListener("click", async function(){ var id = b.getAttribute("data-del"); if(prompt(id+" 계정과 저장된 내용을 모두 지워요. 되돌릴 수 없어요.\n지우려면 아이디를 넣어 주세요.")!==id) return; var x = await api("POST","/api/admin/delete",{id:id}); toast(x.ok ? "삭제했어요." : (x.j.error||"실패")); if(x.ok) admLoad(); }); });
   }
 }
 async function acctSubmit(e){
@@ -17177,7 +17178,7 @@ async function acctSubmit(e){
     renderAcct(); renderBackupStatus();
     await syncAfterLogin(!!r.j.created);
     syncCheck();
-  }catch(err){ toast("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."); }
+  }catch(err){ toast("서버에 연결하지 못했어요. 잠시 후 다시 해 주세요."); }
   finally{ btn.disabled = false; }
 }
 // 처음 들어온 사람에게 보여주는 시작 화면(이름+비밀번호). "이 기기에서만 쓰기"를 누르면 다시 안 뜬다.
@@ -17208,18 +17209,18 @@ document.getElementById("importSettingsInput").addEventListener("change", functi
     input.value = "";
     var parsed;
     try{ parsed = JSON.parse(reader.result); }
-    catch(err){ toast("파일을 읽을 수 없습니다 (JSON 형식이 아닙니다)."); return; }
+    catch(err){ toast("파일을 읽을 수 없어요. 백업 파일인지 확인해 주세요."); return; }
     var data = (parsed && typeof parsed.data==="object" && parsed.data) ? parsed.data : parsed;
-    if(!data || typeof data!=="object"){ toast("올바른 백업 파일이 아닙니다."); return; }
+    if(!data || typeof data!=="object"){ toast("백업 파일이 아니에요."); return; }
     var found = BACKUP_KEYS.filter(function(k){ return Object.prototype.hasOwnProperty.call(data, k); });
-    if(!found.length){ toast("이 파일에서 가져올 수 있는 설정 항목이 없습니다."); return; }
-    if(!confirm("파일을 열면 지금 데이터가 다 사라지고 파일 내용으로 바뀌어요.\n\n열까요?")) return;
+    if(!found.length){ toast("이 파일에는 가져올 설정이 없어요."); return; }
+    if(!confirm("파일을 열면 지금 내용이 다 사라지고 파일 내용으로 바뀌어요.\n\n열까요?")) return;
     saveConflictBak(syncCollect());
     found.forEach(function(k){ state[k] = data[k]; lsSet(k, data[k]); });
-    toast("설정을 가져왔습니다. 새로고침합니다…");
+    toast("설정을 가져왔어요. 새로고침할게요…");
     setTimeout(function(){ location.reload(); }, 600);
   };
-  reader.onerror = function(){ input.value = ""; toast("파일을 읽는 중 오류가 발생했습니다."); };
+  reader.onerror = function(){ input.value = ""; toast("파일을 읽지 못했어요."); };
   reader.readAsText(file);
 });
 
@@ -17227,7 +17228,7 @@ async function refreshAll(){
   if(ui.refreshing) return;
   ui.refreshing = true;
   document.getElementById("refreshIcon").classList.add("spin");
-  document.getElementById("refreshLabel").textContent = "갱신 중…";
+  document.getElementById("refreshLabel").textContent = "불러오는 중…";
   document.getElementById("refreshBtn").disabled = true;
   try{
     // 관심종목/포트폴리오(구글시트 CSV)와 환율이 화면에서 가장 먼저 보여야 하는 핵심 데이터라서,
@@ -17282,8 +17283,8 @@ async function refreshAll(){
     // 실시간 시세를 새로 받아오는 동안 나머지 새로고침 흐름이 멈춰 보이면 안 된다. 끝나면
     // 그 값을 반영해 화면을 한 번 더 그린다 — 1분 자동 타이머(setupHoldingsPriceTimer)가
     // 도는 것과 완전히 같은 함수라 로직이 두 벌로 나뉘지 않는다.
-    loadHoldingsLivePrices().then(function(r){ if(r) toast(r.fail ? "시세를 못 받은 종목이 "+r.fail+"개 있어요" : "갱신 완료"); });
-  }catch(e){ console.warn(e); toast("갱신 중 오류가 발생했습니다."); }
+    loadHoldingsLivePrices().then(function(r){ if(r) toast(r.fail ? "시세를 못 받은 종목이 "+r.fail+"개 있어요" : "새로 불러왔어요"); });
+  }catch(e){ console.warn(e); toast("새로 고치지 못했어요."); }
   finally{
     ui.refreshing = false;
     document.getElementById("refreshIcon").classList.remove("spin");
@@ -17950,7 +17951,7 @@ function tossFetchQuotes(acct){
     star:'<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
     search:'<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/>',
     swap:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
     folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
     medal:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
     piggy:'<path d="M19 10c0-3.3-3.1-6-7-6S5 6.7 5 10c0 2 1 3.7 2.6 4.8L7 19h3l.6-2h2.8l.6 2h3l-.6-4.2c.9-.6 1.6-1.4 2-2.3H21v-3h-1.6c-.1-.2-.2-.3-.4-.5z"/><path d="M15 9h.01"/>',
@@ -18188,15 +18189,28 @@ function tossFetchQuotes(acct){
 </style>
 <style>
 #summaryGrid.sx:not([hidden]){display:block !important;} #summaryGrid.sx{background:none;border:0;overflow:visible;margin-bottom:-4px;}
-.sx .mcc-panel-title{margin:0 !important;display:inline-flex;align-items:center;gap:6px;} .sx .tipi{top:0 !important;margin:0;} .sx .stat-delta{white-space:nowrap;} .sx-l{min-height:26px;}
+.sx .mcc-panel-title{margin:0 !important;display:inline-flex;align-items:center;gap:0;} .sx .tipi{top:0 !important;margin:0;} .sx .stat-delta{white-space:nowrap;} .sx-l{min-height:26px;}
 .sx-l{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;}
 .sx .acct-indicator{margin-left:6px;} .sx .num{font-variant-numeric:tabular-nums;}
 .sx-v{font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;} .sx-v.pos{color:var(--pos);} .sx-v.neg{color:var(--neg);}
 .sx-s{font-size:12.5px;color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sx-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-card);box-shadow:var(--card-shadow);overflow:hidden;}
 #summaryTotalBox,#summaryPerfBox{cursor:pointer;} #summaryTotalBox:hover{background:none;}
+/* 아이콘과 제목 사이를 모든 카드에서 똑같이, 금액 칸 너비를 같게 */
+.tsr-detail-head-actions .btn{border-radius:10px !important;}
+/* 밝은 화면에서 흐려서 안 읽히던 글자색을 진하게 */
+[data-theme="light"]{--warn:#b45f06;} [data-theme="light"] .cal-evt.cat-econ{border-left-color:#e0a83f;} @media(max-width:760px){ [data-theme="light"] .cal-evt.cat-econ{background:#e0a83f;} }
+[data-theme="light"] :is(.chip,select.cell-select).risk-주의{color:#9a5b00 !important;}
+[data-theme="light"] .cal-evt-tag.cat-politics{color:#8b3fd1;} [data-theme="light"] .cal-evt-tag.cat-earnings{color:#0b78a8;} [data-theme="light"] .cal-evt-tag.cat-dividend{color:#4d7c0f;}
+html #view-settings .btn.btn.primary{background:var(--brand) !important;border-color:var(--brand) !important;color:#fff !important;}   /* 밝은 화면에서 '시작하기' 글자가 안 보이던 것 */
+[data-theme="light"] :is(.tmap-tick,.tmap-pct,.tmap-sector-label,.tmap-sector-ticker){text-shadow:none !important;}   /* 검은 글자에 그림자가 겹쳐 번져 보이던 것 */
+.mcc-hero-label,.mkt-head{column-gap:0 !important;} .sx .mi-wrap{position:relative;top:-.7px;} .mkt-head .tipi{margin-left:5px;}
+.alloc-row.al2 .alloc-pct .sub{min-width:76px;text-align:right;} #allocPage .alloc-list .alloc-row.al2 .alloc-pct{min-width:126px !important;justify-content:flex-end;}
+#view-settings .set-row-title,#view-settings .pcv-t{font-size:14.5px !important;}
+#chkRulesBtn{min-width:34px;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;} #chkRulesBtn .ico{margin:0;}
+@media(max-width:760px){ .mcc-panel.fxeff-panel:not(.open):has(.fxeff-body){padding-bottom:0 !important;} #fxEffPanel.mcc-panel.fxeff-panel:not(.open):has(.fxeff-body) > .mcc-panel-title-row{border-bottom:0 !important;margin-bottom:0 !important;} }
 .sx-p{display:none;} .sx-box{display:flex;align-items:center;min-height:54px;} .sx-c{display:flex;align-items:center;gap:10px;padding:0 18px;min-width:0;} .sx-r{display:flex;align-items:center;gap:10px;min-width:0;} .sx-c+.sx-c{border-left:1px solid var(--line);} .sx-t{flex:1 1 auto;} .sx-v{font-size:17px;} .sx-t .sx-v{font-size:21px;} #summaryTotalBox .sx-s,.sx-c:last-child .sx-s{display:none;}
-@media(max-width:760px){ .sx-box{display:block;} .sx-c{justify-content:space-between;padding:0 14px;min-height:44px;} .sx-t{min-height:0;padding:12px 14px;display:block;} .sx-t .sx-l{justify-content:space-between;margin-bottom:6px;} .sx-t .sx-r{justify-content:space-between;} .sx-c+.sx-c{border-left:0;border-top:1px solid var(--line);} .sx-t .sx-v{font-size:22px !important;} .sx-t .stat-delta{font-size:11.5px;padding:3px 7px;} .sx-v{font-size:16px;} }
+@media(max-width:760px){ .sx-box{display:block;} .sx-c{justify-content:space-between;padding:0 14px;min-height:44px;} .sx-t{min-height:0;padding:12px 14px;display:block;} .sx-t .sx-l{justify-content:space-between;margin-bottom:6px;} .sx-t .sx-r{justify-content:space-between;} .sx-c+.sx-c{border-left:0;border-top:1px solid var(--line);} .sx-t .sx-r{gap:4px 6px;flex-wrap:wrap;} .sx-t .sx-v{font-size:21px !important;} .sx-t .stat-delta{font-size:11.5px;padding:3px 7px;} .sx-v{font-size:16px;} }
 </style>
 <style>
 /* 배율 맞춤: 포트폴리오 윗줄: 트리맵은 넓게, 공포·탐욕은 좁게 */
