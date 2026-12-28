@@ -12455,7 +12455,7 @@ var SNAP_ICON = (function(){
   var g = function(k, p){ return t(k, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'); };
   var BOND = '<path d="M6 3.500h9l4 4V20.500H6zM9.500 16.500l5.500-6M9.700 11h.1M14.900 16h.1"/>';
   return { mccSnapSp500:g("st",'<path d="M5 20v-6M12 20V4M19 20v-10"/>'), mccSnapNasdaq:g("st",'<rect x="3.500" y="4.500" width="17" height="11.500" rx="1.500"/><path d="M8.500 20h7"/>'),
-    mccSnapDow:g("st",'<path d="M3.500 20V10l5.500 3.500V10l5.500 3.500V4.500h6V20z"/>'), mccSnapRussell2000:g("st",'<path d="M12 20.500v-9M12 13.500c0-4-2.500-6-7.500-6 0 4 2.500 6 7.500 6zM12 11c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500z"/>'),
+    mccSnapWknd:g("st",'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>'), mccSnapDow:g("st",'<path d="M3.500 20V10l5.500 3.500V10l5.500 3.500V4.500h6V20z"/>'), mccSnapRussell2000:g("st",'<path d="M12 20.500v-9M12 13.500c0-4-2.500-6-7.500-6 0 4 2.500 6 7.500 6zM12 11c0-4 2.500-6.500 7.500-6.500 0 4.500-2.500 6.500-7.500 6.500z"/>'),
     mccSnapSoxx:g("st",'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/>'),
     mccSnapBtc:t("co","₿"), mccEconFed:g("ra",'<path d="M3.5 9.5L12 4l8.5 5.5zM6 10v7M10 10v7M14 10v7M18 10v7M3.5 20h17"/>'),
     mccEconT2:g("ra",BOND), mccEconT10:g("ra",BOND),
@@ -12503,6 +12503,36 @@ function dayChgHtml(chg){ return chg==null || isNaN(chg) ? "" : '<span class="'+
 // 미 기준금리/미국 2년물/미국 10년물/WTI유/금/VIX. USD/KRW·브렌트유는 패널에서 뺐다(둘 다
 // 각자의 탭(환율·원자재)에서는 그대로 보인다 — 이 패널에서만 안 보일 뿐 데이터·계산은 그대로).
 // BTC는 라벨에서 "/USD"를 뗐다(사용자 요청, 다른 탭의 같은 라벨도 동일하게 정리).
+/* 주말 나스닥: 진짜 선물(CME)이 쉬는 금 17시~일 18시(뉴욕)에만 나스닥 아래에 한 줄이 생긴다.
+   Hyperliquid의 나스닥100 상품(xyz:XYZ100) 공개 시세를 읽기만 한다. 열쇠도 로그인도 없다. 못 받으면 줄을 안 보인다. */
+var wkndNq = null, wkndAt = 0, wkndBusy = false;
+function wkndStart(now){
+  try{
+    var m = {}; new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", hourCycle:"h23", weekday:"short", hour:"2-digit", minute:"2-digit"}).formatToParts(new Date(now)).forEach(function(p){ m[p.type] = p.value; });
+    var min = m.hour*60 + (+m.minute), d = {Fri:0,Sat:1,Sun:2}[m.weekday];
+    if(d==null) return null; var past = d*1440+min-17*60;            // 금요일 17시부터 지난 분
+    if(past<0 || past>=49*60) return null;                          // 일요일 18시에 진짜 선물이 다시 열린다
+    return Math.floor(now/60000-past)*60000;
+  }catch(e){ return null; }
+}
+function wkndLoad(){
+  var st = wkndStart(Date.now()); if(!st || wkndBusy || Date.now()-wkndAt<300000 || document.hidden) return;
+  wkndBusy = true; wkndAt = Date.now();
+  var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ if(ac) ac.abort(); }, 10000);
+  fetch("https://api.hyperliquid.xyz/info", { method:"POST", headers:{"Content-Type":"application/json"}, signal:ac?ac.signal:undefined, body:JSON.stringify({type:"candleSnapshot", req:{coin:"xyz:XYZ100", interval:"30m", startTime:st-1800000, endTime:Date.now()}}) })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(a){
+      var c = (Array.isArray(a)?a:[]).map(function(x){ return {t:+x.t, o:+x.o, c:+x.c}; }).filter(function(x){ return x.t>0 && x.c>0; }).sort(function(x,y){ return x.t-y.t; });
+      var pre = c.filter(function(x){ return x.t<st; }).pop(), wk = c.filter(function(x){ return x.t>=st; }); if(!wk.length) return;
+      var base = pre ? pre.c : wk[0].o, last = wk[wk.length-1];
+      if(Date.now()-last.t > 3*3600000 || !(base>0)) return;         // 오래된 값은 보여 주지 않는다
+      wkndNq = { st:st, v:last.c, chg:(last.c-base)/base*100, pts:[{c:base}].concat(wk.map(function(x){ return {c:x.c}; })) }; renderHomeSnapshot();
+    }).catch(function(){}).then(function(){ clearTimeout(tm); wkndBusy = false; });
+}
+function wkndRow(){
+  var st = wkndStart(Date.now()), w = wkndNq; if(!st || !w || Math.abs(w.st-st)>7200000) return "";
+  HOME_SPARK_PTS.mccSnapWknd = w.pts;
+  return mccSnapItem("mccSnapWknd", '주말 나스닥<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="무엇|주말에도 거래되는 나스닥100 상품의 가격이에요. 진짜 선물은 아니에요&#10;보는 법|금요일에 선물이 닫힌 뒤 얼마나 움직였는지 보여줘요. 월요일 시작 가격과 다를 수 있어요&#10;자료|Hyperliquid">i</span>', fmtNum(w.v,0), dayChgHtml(w.chg), pctClass(w.chg), '<div class="mcc-snap-yoy wk">금요일 대비</div>');
+}
 function renderHomeSnapshot(){
   var el = document.getElementById("mccSnapshot");
   if(!el) return;
@@ -12531,7 +12561,7 @@ function renderHomeSnapshot(){
   el.innerHTML = '<div class="q-head"><span>이름</span><span>1개월</span><span>지금</span><span>오늘</span><span>1년</span></div>' +
     // 같은 종류끼리: 주식(VIX 포함) / 코인·원자재 / 금리. 기준금리는 맨 아래
     mccSnapItem("mccSnapSp500","S&P 500", sp&&sp.level!=null?fmtNum(sp.level,2):"불러오는 중", sp&&sp.chg!=null?('<span class="'+pctClass(sp.chg)+'">'+fmtPct(sp.chg)+'</span>'):"", sp&&sp.chg!=null?pctClass(sp.chg):"", yearAgoChgHtml("sp500", sp&&sp.level, 2, ""), {chart:"sp500"}) +
-    mccSnapItem("mccSnapNasdaq","나스닥", nd&&nd.level!=null?fmtNum(nd.level,2):"불러오는 중", nd&&nd.chg!=null?('<span class="'+pctClass(nd.chg)+'">'+fmtPct(nd.chg)+'</span>'):"", nd&&nd.chg!=null?pctClass(nd.chg):"", yearAgoChgHtml("nasdaq", nd&&nd.level, 2, ""), {chart:"nasdaq"}) +
+    mccSnapItem("mccSnapNasdaq","나스닥", nd&&nd.level!=null?fmtNum(nd.level,2):"불러오는 중", nd&&nd.chg!=null?('<span class="'+pctClass(nd.chg)+'">'+fmtPct(nd.chg)+'</span>'):"", nd&&nd.chg!=null?pctClass(nd.chg):"", yearAgoChgHtml("nasdaq", nd&&nd.level, 2, ""), {chart:"nasdaq"}) + wkndRow() +
     mccSnapItem("mccSnapDow","다우", dj&&dj.level!=null?fmtNum(dj.level,2):"불러오는 중", dj&&dj.chg!=null?('<span class="'+pctClass(dj.chg)+'">'+fmtPct(dj.chg)+'</span>'):"", dj&&dj.chg!=null?pctClass(dj.chg):"", yearAgoChgHtml("dow", dj&&dj.level, 2, ""), {chart:"dow"}) +
     mccSnapItem("mccSnapRussell2000","러셀 2000", rl&&rl.level!=null?fmtNum(rl.level,2):"불러오는 중", rl&&rl.chg!=null?('<span class="'+pctClass(rl.chg)+'">'+fmtPct(rl.chg)+'</span>'):"", rl&&rl.chg!=null?pctClass(rl.chg):"", yearAgoChgHtml("russell2000", rl&&rl.level, 2, ""), {chart:"russell2000"}) +
     mccSnapItem("mccSnapSoxx","SOXX", sx&&sx.level!=null?fmtUSD(sx.level,2):"불러오는 중", sx&&sx.chg!=null?('<span class="'+pctClass(sx.chg)+'">'+fmtPct(sx.chg)+'</span>'):"", sx&&sx.chg!=null?pctClass(sx.chg):"", yearAgoChgHtml("soxx", sx&&sx.level, 2, "$"), {chart:"soxx"}) +
@@ -12555,7 +12585,7 @@ function renderHomeSnapshot(){
   if(t10 && t10.yieldPct!=null) flashOnValueChange(document.getElementById("mccEconT10"), "home:econT10", t10.yieldPct, pctClass(t10.chg));
   if(oil) flashOnValueChange(document.getElementById("mccEconOil"), "home:econOil", oil.v, pctClass(oil.chg));
   if(gold) flashOnValueChange(document.getElementById("mccEconGold"), "home:econGold", gold.v, pctClass(gold.chg));
-  ensureYearAgoPrices();
+  ensureYearAgoPrices(); wkndLoad();
   try{ fillHomeSparks(); }catch(eSp){}
 }
 function computeTodayPnl(scopeAccount){
@@ -17982,5 +18012,6 @@ function tossFetchQuotes(acct){
 .set-tt{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;} .set-tt .tipi{margin:0;}
 .adm-u{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);} .adm-n{flex:1;min-width:0;} .adm-n b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;} .adm-n small{display:block;margin-top:3px;font-size:12px;color:var(--ink-muted);} .adm-u .btn{flex:none;white-space:nowrap;} .adm-u .acct-danger{color:var(--neg) !important;} .adm-list .adm-u:last-child{border-bottom:0;}
 </style>
+<style>.home-quotes .mcc-snap-yoy.wk{color:var(--ink-muted);font-weight:500;} .home-quotes .mcc-snap-label .tipi{margin:0 0 0 -5px;}</style>
 </body>
 </html>
