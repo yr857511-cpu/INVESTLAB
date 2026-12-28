@@ -14980,7 +14980,7 @@ function renderReport(){
   if(hs.length){
     var top = hs.slice(0,3), low = hs.slice(3).slice(-3).reverse();
     var line = function(x){ return '<div class="rep-row"><span>'+escHtml(x.sym)+'</span><span class="'+pctClass(x.pct)+'">'+fmtPct(x.pct)+' · '+fmtKRWCompact(x.krw)+'</span></div>'; };
-    html += '<div class="rep-sec"><h4>현재 평가손익 상위·하위 <span style="font-weight:400;color:var(--ink-muted);">(이 달 기준 아님)</span></h4>'+top.map(line).join("")+(low.length ? '<div style="height:6px;border-top:1px dashed var(--border);margin-top:6px;"></div>'+low.map(line).join("") : "")+'</div>';
+    html += '<div class="rep-sec"><h4>현재 평가손익 상위·하위 <span style="font-weight:400;color:var(--ink-muted);">(이 달 기준 아님)</span></h4>'+top.map(line).join("")+(low.length ? '<div style="height:6px;border-top:1px solid var(--line);margin-top:6px;"></div>'+low.map(line).join("") : "")+'</div>';
   }
   document.getElementById("reportBody").innerHTML = html;
 }
@@ -18246,6 +18246,19 @@ html #view-settings .btn.btn.primary{background:var(--brand) !important;border-c
 @media(max-width:760px){ .mcc-panel.fxeff-panel:not(.open):has(.fxeff-body){padding-bottom:0 !important;} #fxEffPanel.mcc-panel.fxeff-panel:not(.open):has(.fxeff-body) > .mcc-panel-title-row{border-bottom:0 !important;margin-bottom:0 !important;} }
 .sx-p{display:none;} .sx-box{display:flex;align-items:center;min-height:54px;} .sx-c{display:flex;align-items:center;gap:10px;padding:0 18px;min-width:0;} .sx-r{display:flex;align-items:center;gap:10px;min-width:0;} .sx-c+.sx-c{border-left:1px solid var(--line);} .sx-t{flex:1 1 auto;} .sx-v{font-size:17px;} .sx-t .sx-v{font-size:21px;} #summaryTotalBox .sx-s,.sx-c:last-child .sx-s{display:none;}
 @media(max-width:760px){ .sx-box{display:block;} .sx-c{justify-content:space-between;padding:0 14px;min-height:44px;} .sx-t{min-height:0;padding:12px 14px;display:block;} .sx-t .sx-l{justify-content:space-between;margin-bottom:6px;} .sx-t .sx-r{justify-content:space-between;} .sx-c+.sx-c{border-left:0;border-top:1px solid var(--line);} .sx-t .sx-r{gap:4px 6px;flex-wrap:wrap;} .sx-t .sx-v{font-size:21px !important;} .sx-t .stat-delta{font-size:11.5px;padding:3px 7px;} .sx-v{font-size:16px;} }
+/* == 줄 하나로 == 칸 안의 가로줄은 모두 칸 끝에서 끝까지, 실선, 같은 색. 안쪽 여백(--lo)만큼 줄만 바깥으로 늘린다(글자 자리는 그대로).
+   새 줄을 만들면 여기에 넣고 work/lines.py로 잰다 */
+.acct-modal-row,#acctModal .inline-form,.cal-daylist-head,.cal-evt-row,.cal-legend,.journal-filter-row,.ck-box .ck-parts,.chk-rule-row,.carousel-nav-inline,.pf-list .responsive-tbl tr,#mccTrend,#mccAllocWrap,.fxeff-row.tot,.wc-stats,#view-settings .cash-row,#view-settings .acct-toggle,#view-settings .acct-fold.open > h4,.jv-c :is(.jv-r,.jv-o,.jv-hr),.jx-ms>div,.jx-kc>div,#hpPost .hp-p>div,.journal-modal :is(.rv-sec,.rv-det,.rv-tr,.pf-tr){border-image:conic-gradient(var(--line) 0 0) 1/1/0 var(--lo,16px) !important;}
+.acct-modal-list{margin:0 -14px;padding-left:28px !important;padding-right:28px !important;} .acct-modal-row{--lo:28px;} .jv-c{--lo:17px;} .jv-wide .jv-c{--lo:28px;} .journal-modal{--lo:14px;} #acctModal .inline-form,.journal-filter-row,.chk-rule-row{--lo:14px;} .carousel-nav-inline{--lo:11px;} .pf-list .responsive-tbl tr{--lo:12px;} .ck-box .ck-parts{--lo:12px;} .wc-stats{--lo:13px;border-top-style:solid !important;} .fxeff-row.tot{border-top-style:solid !important;} #mccTrend{--lo:18px;} #mccAllocWrap{--lo:24px;}
+@media(max-width:760px){ .wc-stats{--lo:11px;} .pf-list .responsive-tbl tr{border-width:0 0 1px !important;} .pf-list .responsive-tbl :is(thead tr,tr.total-row){border:0 !important;} .pf-list .tbl-scroll{overflow:visible !important;} }
+/* 설정: 펼친 칸, 화살표, 단추를 한 모양으로 */
+#view-settings .acct-fold.open > h4{border-bottom:1px solid var(--line) !important;} #view-settings .acct-fold > h4{font-size:14.5px !important;}
+#view-settings .acct-fold.open > .acct-fold-body{margin:0 -16px !important;padding:12px 16px !important;background:rgba(0,0,0,.24);} [data-theme="light"] #view-settings .acct-fold.open > .acct-fold-body{background:rgba(15,23,42,.045);} #view-settings .acct-fold.open > .acct-fold-body:has(.acct-toggle:last-child){padding-bottom:0 !important;} #view-settings .acct-btns .btn,#view-settings .acct-btns .btn.acct-danger{background:var(--surface-3) !important;border-color:rgba(255,255,255,.10) !important;} [data-theme="light"] #view-settings .acct-btns .btn:not(.primary){background:#e3e8ef !important;border-color:rgba(15,23,42,.10) !important;}
+#view-settings .acct-btns .btn.btn.primary{background:var(--brand) !important;border-color:var(--brand) !important;}
+#view-settings .acct-fold > h4::after,.set-card > .card-head::after{width:8px !important;height:8px !important;margin:0 3px 0 auto !important;box-sizing:content-box;} .set-card > .card-head::after{margin-left:6px !important;} #view-settings .acct-fold.open > h4::after,.set-card:not(.collapsed) > .card-head::after{position:relative;top:-2px;}
+#view-settings .cash-seg{padding:3px;gap:2px;border-radius:10px;} #view-settings .cash-seg button{height:100% !important;border-radius:7px;}
+input[list]::-webkit-calendar-picker-indicator,input[list]::-webkit-list-button{display:none !important;}
+/* == 줄 끝 == */
 </style>
 <style>
 /* 배율 맞춤: 포트폴리오 윗줄: 트리맵은 넓게, 공포·탐욕은 좁게 */
