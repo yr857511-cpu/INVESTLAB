@@ -16273,7 +16273,12 @@ async function jvOpenList(){
 // 매일 글의 d는 날짜, 주간은 W+일요일, 월간은 M+달, 종목별은 S+날짜
 var JX_SEG = [["","매일"],["W","주간"],["M","월간"],["S","종목별"]];
 function jvNew(p){ var k = p.d[0]; return /[WMS]/.test(k) && !p.draft && p.d > ((lsGet("jvReadX",{})||{})[k]||""); }
-function jxWeekName(d){ var a = new Date(d.slice(1)+"T12:00:00Z"), m = new Date(a-6*864e5), f = function(x){ return (x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일"; }; return f(m)+"~"+(m.getUTCMonth()===a.getUTCMonth() ? a.getUTCDate()+"일" : f(a)); }
+// 글 날짜는 올라온 날(p.d, 한국)이 아니라 미국장이 열린 날로 보여 준다. 서버가 준 날짜가 없으면 올라온 날 바로 앞 평일
+function jvMk(p){ var D = (p.days||[]).map(function(x){ return x.d; }).sort(); if(D.length) return D[D.length-1]; if(/^\d{4}-\d\d-\d\d$/.test(p.ny||"")) return p.ny;
+  var t = new Date(p.d.replace(/^[WS]/,"")+"T12:00:00Z"); do{ t = new Date(t-864e5); } while(t.getUTCDay()%6===0); return t.toISOString().slice(0,10); }
+function jvMd(x){ return (+x.slice(5,7))+"월 "+(+x.slice(8))+"일"; }
+function jvWk(p){ var b = jvMk(p), D = (p.days||[]).map(function(x){ return x.d; }).sort(); return [D[0] || new Date(new Date(b+"T12:00:00Z")-(new Date(b+"T12:00:00Z").getUTCDay()-1)*864e5).toISOString().slice(0,10), b]; }
+function jxWeekName(p){ var w = jvWk(p); return w[0]===w[1] ? jvMd(w[1]) : jvMd(w[0])+"~"+(w[0].slice(0,7)===w[1].slice(0,7) ? (+w[1].slice(8))+"일" : jvMd(w[1])); }
 function jxSeg(){ return '<div class="seg jx-seg">'+JX_SEG.map(function(x){ var nw = x[0] && (ui.jvMore||[]).some(function(p){ return p.d[0]===x[0] && jvNew(p); }); return '<button type="button" data-jx="'+x[0]+'" class="'+((ui.jxTab||"")===x[0]?"active":"")+(nw?" has-new":"")+'">'+x[1]+'</button>'; }).join("")+'</div>'; }
 // 평소에는 고른 종목만 보인다. 돋보기를 누르면 검색칸이 펼쳐지고 내 종목이 후보로 나온다
 function jxCand(){
@@ -16291,7 +16296,7 @@ function jxPickHtml(){
   var L0 = (ui.jvMore||[]).filter(function(p){ return p.d[0]==="S"; }).sort(function(a,b){ return a.d<b.d?1:-1; })[0];
   var P = ui.jvPicks, o = !!ui.jxOpen, sv = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; };
   var picks = P.length ? '<div class="jx-ch" aria-label="받아 볼 종목">'+P.map(function(x){ return o ? '<button type="button" data-jxp="'+escAttr(x)+'" aria-label="'+escAttr(x)+' 빼기">'+jxTile(x,"×")+'</button>' : '<span role="img" aria-label="'+escAttr(x)+'" title="'+escAttr(x)+'">'+jxTile(x)+'</span>'; }).join("")+'</div>' : '<div class="jx-no">돋보기를 눌러 종목을 골라 보세요.</div>';
-  return '<div class="jx-pk'+(o?" open":"")+'"><div class="jx-ph">'+(o ? '<form class="jx-ad"><input type="text" id="jxAdd" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="더할 종목 티커" placeholder="티커로 찾기 (예: AAPL)" value="'+escAttr(ui.jxQ||"")+'"></form>' : P.length ? '<b class="jx-tl">'+(L0 && L0.items ? (+L0.d.slice(6,8))+"월 "+(+L0.d.slice(9))+"일까지 한 주 동안" : "내 종목")+'</b>' : picks)+
+  return '<div class="jx-pk'+(o?" open":"")+'"><div class="jx-ph">'+(o ? '<form class="jx-ad"><input type="text" id="jxAdd" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="더할 종목 티커" placeholder="티커로 찾기 (예: AAPL)" value="'+escAttr(ui.jxQ||"")+'"></form>' : P.length ? '<b class="jx-tl">'+(L0 && L0.items ? jvMd(jvMk(L0))+"까지 한 주 동안" : "내 종목")+'</b>' : picks)+
     '<button type="button" class="jx-sb" data-jxo="1" aria-expanded="'+o+'" aria-label="'+(o?"닫기":"종목 찾기")+'">'+(o ? sv('<path d="M6 6l12 12M18 6L6 18"/>') : sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'))+'</button></div>'+
     (o && P.length ? picks : "")+
     (o ? '<div id="jxCand">'+jxCandHtml()+'</div>' : "")+'</div>';
@@ -16309,7 +16314,7 @@ function jxSymHtml(list){
   var hot = S.some(function(o){ return o.p && !jvNew(o.p); });
   var n = S.length, c = n<=4 ? Math.max(2,n) : n<=6 ? 3 : 4;
   return '<div class="jx-sy" style="--n:'+c+'">'+S.map(function(o){ var x = o.x, w = x && x.w;
-    return '<button type="button"'+(x?' data-jv="'+escAttr(o.p.d)+'" data-jk="'+escAttr(o.k)+'"':' disabled')+'><span class="lg">'+jxTile(o.k)+(x && hot && jvNew(o.p)?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</span><span class="nm"><b>'+escHtml(x?x.name:o.k)+'</b><small>'+(x?escHtml(x.t):"일요일 아침에 첫 글이 올라와요")+'</small></span>'+(x?'<span class="pc">'+(w==null?"":'<b class="'+jvCls(w)+'">'+(w>0?"+":"")+w.toFixed(1)+'%</b>')+(o.p===list[0] ? "" : '<small>'+(+o.p.d.slice(6,8))+'월 '+(+o.p.d.slice(9))+'일</small>')+'</span>':"")+'</button>'; }).join("")+'</div>';
+    return '<button type="button"'+(x?' data-jv="'+escAttr(o.p.d)+'" data-jk="'+escAttr(o.k)+'"':' disabled')+'><span class="lg">'+jxTile(o.k)+(x && hot && jvNew(o.p)?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</span><span class="nm"><b>'+escHtml(x?x.name:o.k)+'</b><small>'+(x?escHtml(x.t):"일요일 아침에 첫 글이 올라와요")+'</small></span>'+(x?'<span class="pc">'+(w==null?"":'<b class="'+jvCls(w)+'">'+(w>0?"+":"")+w.toFixed(1)+'%</b>')+(o.p===list[0] ? "" : '<small>'+jvMd(jvMk(o.p))+'</small>')+'</span>':"")+'</button>'; }).join("")+'</div>';
 }
 function jxDrawList(k){
   var list = (ui.jvMore||[]).filter(function(p){ return p.d[0]===k; }).sort(function(a,b){ return a.d<b.d?1:-1; }), L = document.getElementById("jvList"), top = jxSeg()+(k==="S"?jxPickHtml():"");
@@ -16318,11 +16323,11 @@ function jxDrawList(k){
   if(!list.length) h = '<div class="jv-empty">아직 글이 없어요.<br>'+none+'</div>';
   else if(k==="S" && ui.jvPicks && list.every(function(p){ return p.items; })) h = jxSymHtml(list);
   else list.forEach(function(p){
-    var y = p.d.slice(1,5), m = +p.d.slice(6,8), dd = +p.d.slice(9), g = y+"년"+(k==="M"?"":" "+m+"월"), nw = jvNew(p), t;
+    var x = k==="M" ? p.d.slice(1) : jvMk(p), y = x.slice(0,4), m = +x.slice(5,7), dd = +x.slice(8), g = y+"년"+(k==="M"?"":" "+m+"월"), nw = jvNew(p), t;
     if(g!==grp){ grp = g; h += '<div class="jv-mon">'+g+'</div>'; }
-    if(k==="W"){ var a = new Date(new Date(p.d.slice(1)+"T12:00:00Z")-6*864e5).getUTCDate(); t = jvTile(Math.ceil(dd/7)+"주", a+"~"+dd, nw, " w"); }
-    else t = k==="M" ? jvTile(m, "월", nw) : jvTile(dd, jvDow(p.d.slice(1)), nw);
-    h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'"'+(k==="W"?' aria-label="'+escAttr(jxWeekName(p.d)+" "+(p.title||""))+'"':"")+'>'+t+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+(k==="W" && p.days ? jxBars(p.days, mx) : "")+(k==="S" ? "" : jvAmt(p.me, p.line||""))+'</button>';
+    if(k==="W"){ var a = +jvWk(p)[0].slice(8); t = jvTile(Math.ceil(dd/7)+"주", a+"~"+dd, nw, " w"); }
+    else t = k==="M" ? jvTile(m, "월", nw) : jvTile(dd, jvDow(x), nw);
+    h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'"'+(k==="W"?' aria-label="'+escAttr(jxWeekName(p)+" "+(p.title||""))+'"':"")+'>'+t+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+(k==="W" && p.days ? jxBars(p.days, mx) : "")+(k==="S" ? "" : jvAmt(p.me, p.line||""))+'</button>';
   });
   L.innerHTML = jvCard(JV_ICO+"리포트", top+h);
   wireTsrLogoErrorHandlers(L);
@@ -16333,13 +16338,13 @@ function jvDrawList(){
   var L = document.getElementById("jvList"), list = ui.jvPosts||[], read = lsGet("jvRead",""), mon = "", h = jxSeg();
   if(!list.length){ L.innerHTML = jvCard(JV_ICO+"리포트", h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
   list.forEach(function(p){
-    var m = p.d.slice(0,7); if(m!==mon){ mon = m; h += '<div class="jv-mon">'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</div>'; }
-    h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'">'+jvTile(+p.d.slice(8), jvDow(p.d), p.d>read)+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+jvAmt(p.me, String(p.line||"").split(" / ")[0])+'</button>';
+    var x = jvMk(p), m = x.slice(0,7); if(m!==mon){ mon = m; h += '<div class="jv-mon">'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</div>'; }
+    h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'">'+jvTile(+x.slice(8), jvDow(x), p.d>read)+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+jvAmt(p.me, String(p.line||"").split(" / ")[0])+'</button>';
   });
   L.innerHTML = jvCard(JV_ICO+"리포트", h);
 }
 function jvPostHtml(d, p){
-  var h = '<button type="button" class="jv-back">‹ 목록</button><h2 class="jv-title" data-nomi="1">'+escHtml(p.title||"")+'</h2><div class="jv-sub">'+(+d.slice(5,7))+'월 '+(+d.slice(8))+'일 '+jvDow(d)+'요일</div>';
+  var mk = jvMk({ d:d, ny:p.facts && p.facts.ny }), h = '<button type="button" class="jv-back">‹ 목록</button><h2 class="jv-title" data-nomi="1">'+escHtml(p.title||"")+'</h2><div class="jv-sub">'+jvMd(mk)+' '+jvDow(mk)+'요일</div>';
   if((p.summary||[]).length) h += jvCard("📝 세 줄 요약", '<ol class="jv-sum">'+p.summary.map(function(x){ return '<li>'+escHtml(x)+'</li>'; }).join("")+'</ol>');
   var f = p.facts, C = f ? [["내 계좌",f.me],["S&P 500",f.sp],["나스닥",f.nq]].filter(function(x){ return x[1]!=null; }) : [];
   if(C.length){
@@ -16536,7 +16541,7 @@ function jxCards(p, f, own, me, K){
   var root = p.facts, F = f, big = F.me!=null ? '<div class="jv-big '+jvCls(F.me)+'">'+jvPct(F.me)+'<small>'+jvWon(F.won)+' 원</small></div>' : "", nm = jvAcctName(F), ttl = function(w){ return own ? p.title : nm+(F.me>0?"가 오른 ":F.me<0?"가 내린 ":"의 ")+w; };
   if(p.r==="week"){
     var mx = Math.max.apply(null, F.days.map(function(x){ return Math.abs(x.won); }).concat([1]));
-    K("top", jxWeekName(root.key), ttl("한 주"), big+'<div class="jx-dy">'+F.days.map(function(x){ var h = (Math.abs(x.won)/mx*50).toFixed(1); return '<div><i><u class="'+jvCls(x.won)+'" style="height:'+h+'%;'+(x.won<0?"top":"bottom")+':50%"></u></i><b class="'+jvCls(x.won)+'">'+jvWon(x.won)+'</b><span>'+jvDow(x.d)+'</span></div>'; }).join("")+'</div>'+(root.idx ? "" : '<div class="jv-sh" style="margin:8px 0 10px">시장은 한 주 동안</div>'+jxCmp([["나스닥100",root.nd],["S&P 500",root.sp]].filter(function(x){ return x[1]!=null; })))+(F.days.some(function(x){ return x.est; })?'<div class="jv-p" style="margin-top:0">매일 글이 없던 날은 지금 가진 수량으로 어림했어요.</div>':""));
+    K("top", jxWeekName({ d:root.key, days:root.days }), ttl("한 주"), big+'<div class="jx-dy">'+F.days.map(function(x){ var h = (Math.abs(x.won)/mx*50).toFixed(1); return '<div><i><u class="'+jvCls(x.won)+'" style="height:'+h+'%;'+(x.won<0?"top":"bottom")+':50%"></u></i><b class="'+jvCls(x.won)+'">'+jvWon(x.won)+'</b><span>'+jvDow(x.d)+'</span></div>'; }).join("")+'</div>'+(root.idx ? "" : '<div class="jv-sh" style="margin:8px 0 10px">시장은 한 주 동안</div>'+jxCmp([["나스닥100",root.nd],["S&P 500",root.sp]].filter(function(x){ return x[1]!=null; })))+(F.days.some(function(x){ return x.est; })?'<div class="jv-p" style="margin-top:0">매일 글이 없던 날은 지금 가진 수량으로 어림했어요.</div>':""));
     if(F.groups.length) K("why", (me==="내 계좌"?"내 돈을":"이 계좌를")+" 움직인 것", F.groups[0].name+(F.groups[0].won<0?" 때문에 가장 많이 줄었어요":" 덕분에 가장 많이 늘었어요"), jxWhy(F, p, me));
     if(own && p.think) K("think", "이번 주에 보인 것", p.think.title, '<div class="jv-pts">'+p.think.text.map(jvPoint).join("")+'</div>');
     if((root.idx||[]).length){ var mk = p.market||{}, mi = mk.items||{}; K("mkt", "이번 주 시장", mk.title||"시장은 이렇게 움직였어요", '<div class="jx-ms" data-nobrk="1">'+root.idx.map(function(x){ var g = mi[x.key]; return '<div>'+jxMark(x)+'<div class="n"><b>'+escHtml(x.name)+'</b>'+(x.d200!=null?'<small>'+(Math.abs(x.d200)<0.5?"평균 가격과 비슷해요":x.d200>0?"평균 가격보다 비싸요":"평균 가격보다 싸요")+'</small>':"")+'</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+jxArea(x).svg+'</svg><b class="v '+jvCls(x.w)+'">'+jvPct(x.w)+'</b>'+(g?'<p>'+jvRich(g.text)+' '+jvLink(g.url).replace("기사 보기","기사")+'</p>':"")+'</div>'; }).join("")+'</div><div class="jv-p" style="margin-top:8px">그림은 여섯 달 동안의 가격이에요. 점선은 최근 200일 평균이에요.</div>'); }
@@ -16564,12 +16569,12 @@ function jxCards(p, f, own, me, K){
   });
 }
 function jvDeckHtml(d, p, sel){
-  var root = p.facts, by = root.by||null, f = by ? by[sel] : root, own = !by || f.acct===root.main, me = own||!f.acct ? "내 계좌" : "이 계좌", C = [], day = root.ny||d;
+  var root = p.facts, by = root.by||null, f = by ? by[sel] : root, own = !by || f.acct===root.main, me = own||!f.acct ? "내 계좌" : "이 계좌", C = [], day = jvMk({ d:d, ny:root.ny });
   var K = function(id, k, t, b, hd){ C.push('<section class="jv-c" data-c="'+id+'">'+(hd || '<div class="jv-k">'+escHtml(k)+'</div>')+'<h2 data-nomi="1">'+escHtml(t)+'</h2>'+b+'</section>'); };
   if(p.r){ jxCards(p, f, own, me, K); return jvWrap(C, by, sel); }
   // 1 결과
   var cmp = [[me,f.me],["나스닥100",f.nd],["S&P 500",f.sp]].filter(function(x){ return x[1]!=null; }), mx = Math.max.apply(null, cmp.map(function(x){ return Math.abs(x[1]); }).concat([0.01]));
-  K("top", (+day.slice(5,7))+"월 "+(+day.slice(8))+"일 "+jvDow(day)+"요일 마감", own ? p.title : jvAcctName(f)+(f.me>0?"가 오른 날":f.me<0?"가 내린 날":" 하루"),
+  K("top", jvMd(day)+" "+jvDow(day)+"요일 마감", own ? p.title : jvAcctName(f)+(f.me>0?"가 오른 날":f.me<0?"가 내린 날":" 하루"),
     (f.me!=null ? '<div class="jv-big '+jvCls(f.me)+'">'+jvPct(f.me)+'<small>'+jvWon(f.won)+' 원</small></div>' : "")+(jvLine(d, f.acct)||'<div style="height:22px"></div>')+
     '<div class="jv-bs" style="margin-bottom:18px;">'+cmp.slice(f.me!=null?1:0).map(function(x){ return '<span>'+escHtml(x[0])+'</span>'+jvBar(x[1],mx,jvCls(x[1]))+'<b class="'+jvCls(x[1])+'">'+jvPct(x[1])+'</b>'; }).join("")+'</div>'+jvUsual(f, me));
   // 새 소식(있는 날만): 시장 판단 변화, 새 경고, 다가온 실적. 아침 알림에 온 것과 같다
@@ -16636,7 +16641,7 @@ function jvBindNotes(p){
 // 종목별 글 위쪽: 지난 글 날짜. 보고 있던 종목 그대로 옮겨 간다
 function jxPast(d){
   var A = (ui.jvMore||[]).filter(function(p){ return p.d[0]==="S"; }).sort(function(a,b){ return a.d<b.d?1:-1; }).slice(0,5), T = document.querySelector("#jvPost .jv-top"); if(A.length<2 || !T) return;
-  T.insertAdjacentHTML("beforeend", '<div class="jv-ac" aria-label="글 날짜">'+A.map(function(p){ return '<button type="button" data-jpd="'+escAttr(p.d)+'" aria-pressed="'+(p.d===d)+'">'+(+p.d.slice(6,8))+'/'+(+p.d.slice(9))+'</button>'; }).join("")+'</div>');
+  T.insertAdjacentHTML("beforeend", '<div class="jv-ac" aria-label="글 날짜">'+A.map(function(p){ return '<button type="button" data-jpd="'+escAttr(p.d)+'" aria-pressed="'+(p.d===d)+'">'+(+jvMk(p).slice(5,7))+'/'+(+jvMk(p).slice(8))+'</button>'; }).join("")+'</div>');
 }
 async function jvOpenPost(d, key){
   var L = document.getElementById("jvList"), P = document.getElementById("jvPost");
