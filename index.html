@@ -3886,6 +3886,9 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 .jv-new{position:absolute;right:-8px;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
 .jv-mon{padding:10px 16px 6px;font-size:12.5px;font-weight:700;color:var(--ink-muted);border-bottom:1px solid var(--line);}
 .jv-empty{padding:34px 16px;text-align:center;font-size:14px;color:var(--ink-2);line-height:1.6;}
+.jv-pg{display:flex;align-items:center;justify-content:space-between;padding:2px 8px;border-bottom:1px solid var(--line);} .jv-pg button{appearance:none;border:0;background:none;display:grid;place-items:center;width:44px;height:40px;color:var(--ink-2);font-size:16px;cursor:pointer;} .jv-pg button:disabled{opacity:.25;cursor:default;}
+.jv-pg label{position:relative;display:grid;place-items:center;height:40px;padding:0 12px;cursor:pointer;} .jv-pg b{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;} .jv-pg select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;} .jv-pg label:focus-within{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px;}
+.jv-top .jv-pg{margin-left:auto;padding:0;border:0;} .jv-top .jv-pg button{width:36px;height:36px;} .jv-top .jv-pg label{height:36px;padding:0 4px;}
 .jv-back{appearance:none;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;padding:8px 10px 8px 2px;cursor:pointer;}
 .jv-title{margin:2px 2px 3px;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);} .jv-sub{margin:0 2px 14px;font-size:13px;color:var(--ink-muted);}
 .jv-sum{margin:0;padding:12px 16px 12px 36px;font-size:15px;line-height:1.5;} .jv-sum li{padding:3px 0;} .jv-sum li::marker{color:var(--accent);font-weight:800;}
@@ -16260,15 +16263,38 @@ function jvTabs(){
 }
 async function jvLoad(){
   if(!(acct() && acct().admin)) return null;
-  try{ var r = await api("GET","/api/jarvis/posts"); if(r.ok && Array.isArray(r.j.posts)){ ui.jvPosts = jvYo(r.j.posts); ui.jvMore = jvYo(r.j.more||[]).filter(function(p){ return !p.draft; }); ui.jvPicks = r.j.picks||null; jvTabs(); return true; } return r.status===404 ? "old" : false; }catch(e){ return false; }
+  try{ var r = await api("GET","/api/jarvis/posts"); if(r.ok && Array.isArray(r.j.posts)){ ui.jvPosts = jvYo(r.j.posts); ui.jvMore = jvYo(r.j.more||[]).filter(function(p){ return !p.draft; }); ui.jvPicks = r.j.picks||null; jvKeep(ui.jvPosts.concat(ui.jvMore)); ui.jvKeys = r.j.keys || ui.jvPosts.concat(ui.jvMore).map(function(p){ return [p.d, p.ny]; }); jvTabs(); return true; } return r.status===404 ? "old" : false; }catch(e){ return false; }
 }
 async function jvOpenList(){
   var L = document.getElementById("jvList"), P = document.getElementById("jvPost"); if(!L) return;
-  P.hidden = true; L.hidden = false; window.scrollTo(0,0); setTimeout(jvHabSync, 800);
+  P.hidden = true; L.hidden = false; ui.jvPer = {}; window.scrollTo(0,0); setTimeout(jvHabSync, 800);
   if(ui.jvPosts) jvDrawList(); else L.innerHTML = jvCard(JV_ICO+"리포트", '<div class="jv-empty">불러오는 중…</div>');
   var ok = await jvLoad();
   if(ui.jvPosts) jvDrawList();
   else L.innerHTML = jvCard(JV_ICO+"리포트", '<div class="jv-empty">'+(ok==="old" ? "서버를 새 버전으로 바꾸면 여기에 글이 올라와요." : "글을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.")+'</div>');
+}
+// 글이 많이 쌓여도 한 번에 한 묶음만 보여 준다(매일·주간은 한 달, 월간은 한 해). 지난 묶음은 열 때 서버에서 받는다
+function jvKeep(A){ ui.jvAll = ui.jvAll||{}; A.forEach(function(p){ ui.jvAll[p.d] = p; }); }
+function jvPerOf(d){ return d[0]==="M" ? d.slice(1,5) : d[0]==="W" ? new Date(new Date(d.slice(1)+"T12:00:00Z")-6*864e5).toISOString().slice(0,7) : jvMk({ d:d }).slice(0,7); }
+function jvPerNm(x){ return x.slice(0,4)+"년"+(x.length>4 ? " "+(+x.slice(5))+"월" : ""); }
+function jvKind(k){ return (ui.jvKeys||[]).filter(function(x){ return k ? x[0][0]===k : /^\d/.test(x[0]); }).sort(function(a,b){ return a[0]<b[0]?1:-1; }); }
+// ‹ 2026년 12월 › : 가운데를 누르면 원하는 때로 바로 간다. 고를 것이 하나뿐이면 글자만 보인다
+function jvPager(O, now, what){
+  var i = O.findIndex(function(o){ return o[0]===now; }), b = function(o, t, c){ return '<button type="button" data-pg="'+(o?escAttr(o[0]):"")+'"'+(o?"":" disabled")+' aria-label="'+t+" "+what+'">'+c+'</button>'; };
+  return '<div class="jv-pg">'+b(O[i+1], "이전", "‹")+'<label><b>'+escHtml((O[i]||["",""])[1])+'</b><select aria-label="'+what+' 고르기">'+O.map(function(o){ return '<option value="'+escAttr(o[0])+'"'+(o[0]===now?" selected":"")+'>'+escHtml(o[2]||o[1])+'</option>'; }).join("")+'</select></label>'+b(O[i-1], "다음", "›")+'</div>';
+}
+function jvPage(k){
+  var K = jvKind(k), O = []; K.forEach(function(x){ var p = jvPerOf(x[0]); if(O.indexOf(p)<0) O.push(p); });
+  ui.jvPer = ui.jvPer||{}; var now = O.indexOf(ui.jvPer[k||"D"])>=0 ? ui.jvPer[k||"D"] : O[0];
+  var ds = K.filter(function(x){ return jvPerOf(x[0])===now; }).map(function(x){ return x[0]; }), list = ds.map(function(d){ return ui.jvAll[d]; }).filter(Boolean), wait = list.length<ds.length && (ui.jvGet||{})[k+now]!==2;
+  if(wait) jvFetch(k, now, ds);
+  return { list:list, wait:wait, head:!O.length ? "" : O.length>1 ? jvPager(O.map(function(x){ return [x, jvPerNm(x)]; }), now, k==="M"?"해":"달") : '<div class="jv-mon">'+jvPerNm(now)+'</div>' };
+}
+async function jvFetch(k, per, ds){
+  var key = k+per; ui.jvGet = ui.jvGet||{}; if(ui.jvGet[key]) return; ui.jvGet[key] = 1; var r = null;
+  try{ r = await api("GET","/api/jarvis/posts?from="+ds[ds.length-1]+"&to="+ds[0]); }catch(e){}
+  if(r && r.ok && Array.isArray(r.j.posts)) { jvKeep(jvYo(r.j.posts)); ui.jvGet[key] = 2; } else { delete ui.jvGet[key]; ui.jvPer[k||"D"] = null; toast("글을 불러오지 못했어요. 잠시 뒤에 다시 눌러 주세요."); }
+  if((ui.jxTab||"")===k && !document.getElementById("jvList").hidden) jvDrawList();
 }
 // 매일 글의 d는 날짜, 주간은 W+일요일, 월간은 M+달, 종목별은 S+날짜
 var JX_SEG = [["","매일"],["W","주간"],["M","월간"],["S","종목별"]];
@@ -16317,30 +16343,28 @@ function jxSymHtml(list){
     return '<button type="button"'+(x?' data-jv="'+escAttr(o.p.d)+'" data-jk="'+escAttr(o.k)+'"':' disabled')+'><span class="lg">'+jxTile(o.k)+(x && hot && jvNew(o.p)?'<i class="jv-new" role="img" aria-label="새 글"></i>':"")+'</span><span class="nm"><b>'+escHtml(x?x.name:o.k)+'</b><small>'+(x?escHtml(x.t):"일요일 아침에 첫 글이 올라와요")+'</small></span>'+(x?'<span class="pc">'+(w==null?"":'<b class="'+jvCls(w)+'">'+(w>0?"+":"")+w.toFixed(1)+'%</b>')+(o.p===list[0] ? "" : '<small>'+jvMd(jvMk(o.p))+'</small>')+'</span>':"")+'</button>'; }).join("")+'</div>';
 }
 function jxDrawList(k){
-  var list = (ui.jvMore||[]).filter(function(p){ return p.d[0]===k; }).sort(function(a,b){ return a.d<b.d?1:-1; }), L = document.getElementById("jvList"), top = jxSeg()+(k==="S"?jxPickHtml():"");
+  var pg = k==="S" ? null : jvPage(k), list = pg ? pg.list : (ui.jvMore||[]).filter(function(p){ return p.d[0]===k; }).sort(function(a,b){ return a.d<b.d?1:-1; }), L = document.getElementById("jvList"), top = jxSeg()+(k==="S"?jxPickHtml():"");
   var none = { W:"매주 일요일 아침에 올라와요.", M:"매달 1일 아침에 지난달 글이 올라와요.", S:(ui.jvPicks||[]).length ? "일요일 아침과 실적이 나온 다음 날에 올라와요." : "위에서 종목을 고르면 일요일 아침부터 올라와요." }[k];
   var h = "", grp = "", mx = Math.max.apply(null, [0.1].concat.apply([0.1], list.map(function(p){ return (p.days||[]).map(function(x){ return Math.abs(x.me)||0; }); })));
-  if(!list.length) h = '<div class="jv-empty">아직 글이 없어요.<br>'+none+'</div>';
+  if(!list.length && !(pg && pg.wait)) h = '<div class="jv-empty">아직 글이 없어요.<br>'+none+'</div>';
   else if(k==="S" && ui.jvPicks && list.every(function(p){ return p.items; })) h = jxSymHtml(list);
-  else list.forEach(function(p){
-    var x = k==="M" ? p.d.slice(1) : jvMk(p), y = x.slice(0,4), m = +x.slice(5,7), dd = +x.slice(8), g = y+"년"+(k==="M"?"":" "+m+"월"), nw = jvNew(p), t;
-    if(g!==grp){ grp = g; h += '<div class="jv-mon">'+g+'</div>'; }
-    if(k==="W"){ var a = +jvWk(p)[0].slice(8); t = jvTile(Math.ceil(dd/7)+"주", a+"~"+dd, nw, " w"); }
-    else t = k==="M" ? jvTile(m, "월", nw) : jvTile(dd, jvDow(x), nw);
+  else { h = pg.head; list.forEach(function(p){
+    var nw = jvNew(p), t;
+    if(k==="W"){ var w = jvWk(p), mo = new Date(new Date(p.d.slice(1)+"T12:00:00Z")-6*864e5), dd = mo.getUTCDate(); t = jvTile(Math.ceil((dd+new Date(Date.UTC(mo.getUTCFullYear(),mo.getUTCMonth(),1)).getUTCDay())/7)+"주", (+w[0].slice(8))+"~"+(+w[1].slice(8)), nw, " w"); }
+    else t = k==="M" ? jvTile(+p.d.slice(6), "월", nw) : jvTile(+jvMk(p).slice(8), jvDow(jvMk(p)), nw);
     h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'"'+(k==="W"?' aria-label="'+escAttr(jxWeekName(p)+" "+(p.title||""))+'"':"")+'>'+t+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+(k==="W" && p.days ? jxBars(p.days, mx) : "")+(k==="S" ? "" : jvAmt(p.me, p.line||""))+'</button>';
-  });
+  }); if(pg.wait) h += '<div class="jv-empty">불러오는 중…</div>'; }
   L.innerHTML = jvCard(JV_ICO+"리포트", top+h);
   wireTsrLogoErrorHandlers(L);
 }
 function jvAmt(me, line){ return '<span class="jv-amt">'+(me!=null ? '<b class="'+jvCls(me)+'">'+jvPct(me)+'</b>' : "<b></b>")+(me!=null ? '<span class="'+jvCls(me)+'">'+escHtml(line)+'</span>' : escHtml(line))+'</span>'; }
 function jvDrawList(){
   if(ui.jxTab) return jxDrawList(ui.jxTab);
-  var L = document.getElementById("jvList"), list = ui.jvPosts||[], read = lsGet("jvRead",""), mon = "", h = jxSeg();
-  if(!list.length){ L.innerHTML = jvCard(JV_ICO+"리포트", h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
-  list.forEach(function(p){
-    var x = jvMk(p), m = x.slice(0,7); if(m!==mon){ mon = m; h += '<div class="jv-mon">'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</div>'; }
+  var L = document.getElementById("jvList"), pg = jvPage(""), list = pg.list, read = lsGet("jvRead",""), h = jxSeg();
+  if(!list.length && !pg.wait){ L.innerHTML = jvCard(JV_ICO+"리포트", h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
+  h += pg.head; list.forEach(function(p){ var x = jvMk(p);
     h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'">'+jvTile(+x.slice(8), jvDow(x), p.d>read)+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+jvAmt(p.me, String(p.line||"").split(" / ")[0])+'</button>';
-  });
+  }); if(pg.wait) h += '<div class="jv-empty">불러오는 중…</div>';
   L.innerHTML = jvCard(JV_ICO+"리포트", h);
 }
 function jvPostHtml(d, p){
@@ -16640,8 +16664,8 @@ function jvBindNotes(p){
 }
 // 종목별 글 위쪽: 지난 글 날짜. 보고 있던 종목 그대로 옮겨 간다
 function jxPast(d){
-  var A = (ui.jvMore||[]).filter(function(p){ return p.d[0]==="S"; }).sort(function(a,b){ return a.d<b.d?1:-1; }).slice(0,5), T = document.querySelector("#jvPost .jv-top"); if(A.length<2 || !T) return;
-  T.insertAdjacentHTML("beforeend", '<div class="jv-ac" aria-label="글 날짜">'+A.map(function(p){ return '<button type="button" data-jpd="'+escAttr(p.d)+'" aria-pressed="'+(p.d===d)+'">'+(+jvMk(p).slice(5,7))+'/'+(+jvMk(p).slice(8))+'</button>'; }).join("")+'</div>');
+  var A = jvKind("S").map(function(x){ var m = jvMk({ d:x[0], ny:x[1] }); return [x[0], jvMd(m), m.slice(0,4)+"년 "+jvMd(m)]; }), T = document.querySelector("#jvPost .jv-top"); if(A.length<2 || !T) return;
+  T.insertAdjacentHTML("beforeend", jvPager(A, d, "글"));
 }
 async function jvOpenPost(d, key){
   var L = document.getElementById("jvList"), P = document.getElementById("jvPost");
@@ -16651,12 +16675,18 @@ async function jvOpenPost(d, key){
   if(/^[WMS]/.test(d)){ var X = lsGet("jvReadX",{})||{}; if(!pp.draft && d > (X[d[0]]||"")){ X[d[0]] = d; lsSet("jvReadX", X); jvTabs(); } }
   else if(d > lsGet("jvRead","")){ lsSet("jvRead", d); jvTabs(); }
 }
+// 목록에서는 다른 달로, 종목별 글에서는 보고 있던 종목 그대로 다른 날짜로 간다
+function jvGo(v){
+  if(!v) return; if(document.getElementById("jvPost").hidden){ ui.jvPer = ui.jvPer||{}; ui.jvPer[ui.jxTab||"D"] = v; jvDrawList(); return; }
+  var D = document.querySelector("#jvPost .jv-deck"), cd = D && D.children[jvAt(D)]; jvOpenPost(v, cd ? cd.getAttribute("data-c").slice(1) : null);
+}
+document.getElementById("view-jarvis").addEventListener("change", function(e){ if(e.target.closest(".jv-pg")) jvGo(e.target.value); });
 document.getElementById("view-jarvis").addEventListener("click", function(e){
   var sg = e.target.closest("[data-jx]"); if(sg){ ui.jxTab = sg.getAttribute("data-jx"); ui.jxOpen = false; ui.jxQ = ""; jvDrawList(); return; }
   if(e.target.closest("[data-jxo]")){ ui.jxOpen = !ui.jxOpen; ui.jxQ = ""; jvDrawList(); if(ui.jxOpen){ var pn = document.querySelector(".jx-pk"); pn.classList.add("in"); document.getElementById("jxAdd").focus({ preventScroll:true }); } return; }
   var pk = e.target.closest("[data-jxp]"); if(pk){ var y = pk.getAttribute("data-jxp"), a = ui.jvPicks||[]; if(a.indexOf(y)<0 && a.length>=8) toast("8개까지 고를 수 있어요."); else (ui.jxQ = "", jxPickSave)(a.indexOf(y)<0 ? a.concat([y]) : a.filter(function(v){ return v!==y; })); return; }
   var r = e.target.closest("[data-jv]"); if(r){ jvOpenPost(r.getAttribute("data-jv"), r.getAttribute("data-jk")); return; }
-  var pd = e.target.closest("[data-jpd]"); if(pd){ var D = document.querySelector("#jvPost .jv-deck"), cd = D && D.children[jvAt(D)]; jvOpenPost(pd.getAttribute("data-jpd"), cd ? cd.getAttribute("data-c").slice(1) : null); return; }
+  var pg = e.target.closest("[data-pg]"); if(pg){ jvGo(pg.getAttribute("data-pg")); return; }
   if(e.target.closest(".jv-back")){ document.getElementById("jvPost").hidden = true; document.getElementById("jvList").hidden = false; jvDrawList(); window.scrollTo(0,0); }
 });
 document.getElementById("view-jarvis").addEventListener("submit", function(e){
