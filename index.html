@@ -9395,6 +9395,7 @@ function renameAccountByName(oldName){
   if(state.investedOverrides.hasOwnProperty(oldName)){ state.investedOverrides[newName] = state.investedOverrides[oldName]; delete state.investedOverrides[oldName]; lsSet("investedOverrides", state.investedOverrides); }
   if(ui.investedScope===oldName) ui.investedScope = newName;
   if(ui.cashScope===oldName) ui.cashScope = newName;
+  var fxB = lsGet("fxBaseRates", null); if(fxB && fxB[oldName]){ fxB[newName] = fxB[oldName]; delete fxB[oldName]; lsSet("fxBaseRates", fxB); }
   lsSet("trades", state.trades); lsSet("valueHistory", state.valueHistory); lsSet("targetWeights", state.targetWeights);
   if(ui.selectedAccount===oldName) setSelectedAccount(newName);
   rebuildAssetGroupSnapshot(); // 스냅샷은 옛 키 기준이라 이름이 바뀌면 다시 계산해야 함(저장 안 되는 값이라 비우기만 하면 됨)
@@ -10715,17 +10716,36 @@ function pfListify(pb, on){
   }
 }
 // 💱 환율 효과: 달러 자산 손익을 "주가로 번 것"과 "환율로 번 것"으로 나눈다.
-// 기준 환율 = 직접 입력한 값 > 환전 평단가(환전 내역) — 둘 다 없으면 입력을 안내한다.
-function fxBaseRate(){ var m = lsGet("fxBaseRate", null); if(m>0) return {rate:+m, src:"직접 입력"}; try{ var j = computeFxJournalTimeline(); if(j.avgRate>0) return {rate:j.avgRate, src:"환전 평단가"}; }catch(e){} return null; }
+/* 기준 환율 = 달러를 산 평균 환율. 계좌마다 따로 구한다.
+   직접 적은 값 > 그 계좌의 환전 기록 > 그 계좌에서 주식을 산 날들의 환율 순서로 쓴다.
+   환전 기록에는 계좌 이름이 없어서, 같은 증권사 파일에서 온 거래(번호 앞 글자가 같음)의 계좌로 알아본다. */
+function fxEntryAcct(e){ var p = /^(toss|tp)-/.test(e.id) ? /^(toss|tp)-/ : /^mr-/.test(e.id) ? /^mr-/ : /^kk-/.test(e.id) ? /^kk-/ : null; if(!p) return null; var t = (state.trades||[]).filter(function(x){ return p.test(x.id); })[0]; return t ? t.account : null; }
+function fxTradeRate(acct){   // 지금 갖고 있는 주식을 산 날들의 환율(산 금액만큼 무게를 둠)
+  var K = 0, D = 0; pfWalk(acct).forEach(function(g){ if(g.cur!=="USD" || g.base) return; var q = 0, k = 0, d = 0;
+    g.ev.forEach(function(e){ if(e.type==="split"){ q *= e.r; return; } if(e.type==="buy"){ q += e.q; d += e.q*e.p; k += e.q*e.p*e.fx; } else if(q>1e-9){ var f = Math.min(1, e.q/q); q = Math.max(0, q-e.q); k -= k*f; d -= d*f; } }); if(q>1e-6){ K += k; D += d; } });
+  return D>0 ? K/D : null;
+}
+function fxUsdCost(acct){ return scopedHoldings(acct).reduce(function(s,h){ if(h.currency!=="USD") return s; var c = rowCalc(h,-1); return s+c.qty*c.buy; }, 0); }
+function fxBaseRate(acct){
+  var all = !acct || acct==="__ALL__", m = all ? lsGet("fxBaseRate", null) : (lsGet("fxBaseRates", null)||{})[acct]; if(m>0) return { rate:+m, src:"직접 입력" };
+  if(!all){
+    var own = getFxJournalEntries().filter(function(e){ return fxEntryAcct(e)===acct; }), j = own.length ? computeFxJournalTimeline(own) : null; if(j && j.avgRate>0) return { rate:j.avgRate, src:"환전 기록" };
+    var t = fxTradeRate(acct); if(t>0) return { rate:t, src:"주식을 산 날의 환율" };
+    return fxBaseRate("__ALL__");
+  }
+  var A = accounts().filter(function(x){ return fxUsdCost(x)>0; });   // 전체는 계좌별 값을 투자금만큼 섞어서, 계좌별 환율 손익을 더한 것과 같게 한다
+  if(A.length){ var K = 0, D = 0; A.forEach(function(x){ var o = getFxJournalEntries().some(function(e){ return fxEntryAcct(e)===x; }) || fxTradeRate(x)>0 || (lsGet("fxBaseRates", null)||{})[x]>0; if(!o) return; var c = fxUsdCost(x); K += c*fxBaseRate(x).rate; D += c; }); if(D>0) return { rate:K/D, src:"계좌별 평균" }; }
+  var h = computeFxJournalTimeline(); return h.avgRate>0 ? { rate:h.avgRate, src:"환전 기록" } : null;
+}
 function renderFxEffect(){
   var el = document.getElementById("fxEffPanel"); if(!el) return;
   var cur = state.fx && state.fx.usdkrw, cost = 0, val = 0;
   scopedHoldings(ui.selectedAccount).forEach(function(h){ if(h.currency!=="USD") return; var c = rowCalc(h,-1); cost += c.qty*c.buy; val += c.valueLocal; });
   if(!(cost>0) || !cur){ el.hidden = true; return; }
   el.hidden = false;
-  var base = fxBaseRate();
+  var base = fxBaseRate(ui.selectedAccount);
   var head = '<div class="mcc-panel-title-row"><span class="mcc-panel-title">💱 환율 효과</span><span class="meta">달러 자산 손익을 주가·환율로 나눠 보기</span>'+
-    '<button type="button" class="btn small" id="fxBaseEditBtn" style="margin-left:auto;">기준 환율'+(base ? ' '+fmtNum(base.rate,1) : ' 입력')+'</button></div>';
+    '<button type="button" class="btn small" id="fxBaseEditBtn" style="margin-left:auto;">'+(base && base.src==="직접 입력" ? '직접 입력' : '기준 환율')+(base ? ' '+fmtNum(base.rate,1) : ' 입력')+'</button></div>';
   if(!base){ el.innerHTML = head+'<div class="fxeff-empty">달러를 샀을 때의 평균 환율을 입력하거나, 시장 › 환율의 "환전 평단가"에 환전 기록을 남기면 계산돼요.</div>'; wire(); return; }
   var stockK = (val-cost)*cur, fxK = cost*(cur-base.rate), totK = stockK+fxK, costK = cost*base.rate;
   var bar = function(v){ var w = Math.min(100, Math.abs(v)/Math.max(Math.abs(stockK),Math.abs(fxK),1)*100); return '<span class="fxeff-bar '+(v>=0?"pos":"neg")+'"><i style="width:'+w.toFixed(0)+'%"></i></span>'; };
@@ -10738,7 +10758,9 @@ function renderFxEffect(){
     '</div><div class="fxeff-note">달러 투자금 '+fmtUSD(cost,0)+' · 지금 환율 '+fmtNum(cur,1)+'원</div></div>';
   wire();
   var hr = el.querySelector(".mcc-panel-title-row"); if(hr) hr.onclick = function(e){ if(e.target.closest("button") || !window.matchMedia("(max-width:760px)").matches) return; ui.fxEffOpen = !ui.fxEffOpen; el.classList.toggle("open", ui.fxEffOpen); };
-  function wire(){ ["fxBaseEditBtn","fxBaseEditBtn2"].forEach(function(id){ var b = document.getElementById(id); if(b) b.onclick = fxEdit; }); function fxEdit(){ var v = prompt("달러를 산 평균 환율(원)을 입력하세요.\n비우면 환전 평단가를 써요.", (lsGet("fxBaseRate",null)||"")); if(v===null) return; v = String(v).replace(/[^0-9.]/g,""); lsSet("fxBaseRate", v ? +v : null); renderFxEffect(); } }
+  function wire(){ ["fxBaseEditBtn","fxBaseEditBtn2"].forEach(function(id){ var b = document.getElementById(id); if(b) b.onclick = fxEdit; }); function fxEdit(){ var A = ui.selectedAccount, all = A==="__ALL__", M = lsGet("fxBaseRates", null)||{}, now = all ? lsGet("fxBaseRate", null) : M[A];
+    var v = prompt((all ? "전체" : A)+"에서 달러를 산 평균 환율을 적어 주세요.\n"+(now>0 ? "비우면 기록으로 다시 계산해요." : base ? "지금은 "+base.src+(base.src==="계좌별 평균" ? "으로" : base.src==="환전 기록" ? "으로" : "로")+" 계산한 값이에요. 그대로 두려면 취소를 누르세요." : ""), now>0 ? now : ""); if(v===null) return; v = +String(v).replace(/[^0-9.]/g,"");
+    if(all) lsSet("fxBaseRate", v>0 ? v : null); else { if(v>0) M[A] = v; else delete M[A]; lsSet("fxBaseRates", M); } renderFxEffect(); } }
 }
 function renderPortfolioBody(){
   try{ renderFxEffect(); }catch(eF){}
@@ -12251,8 +12273,8 @@ function fxJournalSortedEntries(){
 // 날짜순으로 처음부터 다시 재생(replay)하면서 각 시점의 "매도 전 평단가"·매도별 실현손익을
 // 함께 계산해둔다 — 요약 카드와 모달 내역 목록(건별 실현손익 표시)이 같은 계산을 두 번
 // 짜지 않고 이 타임라인 하나를 같이 쓴다.
-function computeFxJournalTimeline(){
-  var sorted = fxJournalSortedEntries();
+function computeFxJournalTimeline(list){
+  var sorted = fxJournalSortedEntries(); if(list) sorted = sorted.filter(function(e){ return list.indexOf(e)>=0 || list.some(function(x){ return x.id===e.id; }); });
   var heldUsd = 0, costKrw = 0, realizedTotal = 0;
   var timeline = sorted.map(function(e){
     var avgBefore = heldUsd>0 ? costKrw/heldUsd : null;
@@ -15246,7 +15268,7 @@ function pfDraw(el, C, R, nm){
 /* 올해 실제로 판 이익(양도세 기준): 살 때는 산 날 환율, 팔 때는 판 날 환율. 세금은 사람 기준이라 모든 계좌를 더한다 */
 function taxYearGain(){
   var y = String(new Date().getFullYear()), g = 0, n = 0;
-  pfWalk("__ALL__").forEach(function(G){ if(G.cur!=="USD") return; var q = G.base ? baseQty(G.h) : 0, c = G.base ? q*baseBuy(G.h)*(fxBaseRate().rate||state.fx.usdkrw||0) : 0;
+  pfWalk("__ALL__").forEach(function(G){ if(G.cur!=="USD") return; var q = G.base ? baseQty(G.h) : 0, c = G.base ? q*baseBuy(G.h)*((fxBaseRate(G.key.split("||")[0])||{}).rate||state.fx.usdkrw||0) : 0;
     G.ev.forEach(function(e){ if(e.type==="split"){ q *= e.r; return; } if(e.type==="buy"){ q += e.q; c += (e.q*e.p+e.fee)*e.fx; return; }
       var u = q>1e-9 ? c*Math.min(1, e.q/q) : 0; if(e.d.slice(0,4)===y){ g += (e.q*e.p-e.fee)*e.fx-u; n++; } c -= u; q = Math.max(0, q-e.q); }); });
   return { gain:g, n:n };
@@ -16174,14 +16196,14 @@ autoSwitch.addEventListener("click", function(){
 var BACKUP_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoDevToken","portfolioKeys","cash",
   "scenarioRates","scenarioPresets","activePresetName","simScenarios","activeSimScenarioId","multOverrides","qtyOverrides","buyOverrides",
   "assetClassOverrides","riskOverrides","tradeQty","investedOverride","investedOverrides","investStartDate","autoRefresh","manualWatchlist","tickerColorOverrides",
-  "trades","tradeWhy","valueHistory","targetWeights","checkRules","techRules","buyRules","journal","fxJournal","fxBaseRate","splitPlans"];
+  "trades","tradeWhy","valueHistory","targetWeights","checkRules","techRules","buyRules","journal","fxJournal","fxBaseRate","fxBaseRates","splitPlans"];
 // 투자 일지·환전 내역은 state가 아니라 localStorage에서 바로 읽고 쓰는 값이라(getJournalEntries 등)
 // 내보낼 때도 거기서 직접 읽는다. 예전엔 이 둘이 백업 목록에서 빠져 있어서, 기기를 옮기면
 // 일지가 사라졌다(사용자 요청으로 추가).
 var BACKUP_KEYS_FROM_STORAGE = { journal:[], fxJournal:[] };
 // 화면 상태(state)에 없고 저장소에만 있는 값. 이 기기에 없으면 아예 안 담는다(빈 값으로 다른 기기 것을 지우지 않게).
 // 전에는 state에서 찾다가 빠져서 서버에도 백업 파일에도 안 들어갔다.
-var BACKUP_KEYS_IF_SAVED = { fxBaseRate:1, splitPlans:1 };
+var BACKUP_KEYS_IF_SAVED = { fxBaseRate:1, fxBaseRates:1, splitPlans:1 };
 document.getElementById("exportSettingsBtn").addEventListener("click", function(){
   var data = syncCollect();
   var payload = { app:"invest-lab-settings", version:1, exportedAt:new Date().toISOString(), data:data };
@@ -16747,22 +16769,27 @@ async function renderJarvisBox(){
 
 /* 폰 알림: 새 리포트가 올라오면 이 기기로 알림이 온다(아이폰은 홈 화면에 추가한 앱에서만 됨) */
 function pushU8(s){ s = atob(s.replace(/-/g,"+").replace(/_/g,"/")); var a = new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a; }
+function wirePrefs(root){ root.querySelectorAll("[data-pref]").forEach(function(c){ c.addEventListener("change", async function(){ var b = {}; b[c.getAttribute("data-pref")] = c.checked; var r = null; try{ r = await api("PUT","/api/prefs", b); }catch(e){} if(r && r.ok && acctMe) acctMe.prefs = r.j.prefs; else c.checked = !c.checked; toast(r && r.ok ? "알림 설정을 저장했어요." : "저장하지 못했어요."); }); }); }
+var PUSH_KINDS = [["pReport","새 리포트가 올라오면"],["pMarket","시장 매수 판단이 바뀌면"],["pWarn","포트폴리오에 새 경고가 생기면"],["pEarnings","내 종목 실적 발표가 다가오면"]];
 async function renderPushBox(){
   var box = document.getElementById("pushBox"), st = document.getElementById("pushState"); if(!box) return;
-  var say = function(t){ st.textContent = t; }, btn = function(id, t, c){ return '<button type="button" class="btn small'+(c||"")+'" id="'+id+'">'+t+'</button>'; };
-  if(!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)){ say(/iPhone|iPad/.test(navigator.userAgent) ? "홈 화면에 추가한 앱에서 켜요" : "이 브라우저는 안 돼요"); return; }
+  var say = function(t, more){ st.textContent = t; st.classList.toggle("on", t==="켜짐"); if(more) box.innerHTML = '<div class="acct-hint">'+more+'</div>'; }, btn = function(id, t, c){ return '<button type="button" class="btn small'+(c||"")+'" id="'+id+'">'+t+'</button>'; };
+  if(!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)){ say("꺼짐", /iPhone|iPad/.test(navigator.userAgent) ? "홈 화면에 추가한 INVEST LAB을 열어서 켜 주세요." : "이 브라우저에서는 알림을 켤 수 없어요."); return; }
   var reg = null, sub = null, r = null;
-  try{ reg = await navigator.serviceWorker.register("sw.js"); if(!reg.active) reg = await Promise.race([navigator.serviceWorker.ready, new Promise(function(_, no){ setTimeout(function(){ no(new Error("slow")); }, 8000); })]); sub = await reg.pushManager.getSubscription(); }catch(e){ say("준비하지 못했어요"); return; }
+  try{ reg = await navigator.serviceWorker.register("sw.js"); if(!reg.active) reg = await Promise.race([navigator.serviceWorker.ready, new Promise(function(_, no){ setTimeout(function(){ no(new Error("slow")); }, 8000); })]); sub = await reg.pushManager.getSubscription(); }catch(e){ say("꺼짐", "알림을 준비하지 못했어요. 앱을 껐다가 다시 열어 주세요."); return; }
   try{ r = await api("GET","/api/push"); }catch(e){}
   if(!document.body.contains(box)) return;
-  if(!r || !r.ok || !r.j.key){ say(r && r.status===404 ? "서버를 새 버전으로 바꾸면 켜져요" : "확인하지 못했어요"); return; }
+  if(!r || !r.ok || !r.j.key){ say("꺼짐", r && r.status===404 ? "서버를 새 버전으로 바꾸면 켤 수 있어요." : "확인하지 못했어요. 잠시 뒤 다시 열어 주세요."); return; }
   var key = r.j.key;
-  if(Notification.permission==="denied"){ say("폰 설정 > 알림에서 허용해 주세요"); return; }
+  if(Notification.permission==="denied"){ say("꺼짐", "폰 설정 > 알림 > INVEST LAB에서 알림을 허용해 주세요."); return; }
   var on = !!sub && Notification.permission==="granted";
   if(on && !lsGet("pushOn", false)) on = false;
   if(on) api("POST","/api/push",{ sub:sub.toJSON() }).catch(function(){});   // 다시 로그인했거나 주소가 바뀐 경우를 위해 열 때마다 새로 알린다
-  say(on ? "켜져 있어요" : "꺼져 있어요");
-  box.innerHTML = on ? btn("pushTest","시험")+btn("pushOff","끄기"," acct-danger") : btn("pushOnBtn","켜기");
+  say(on ? "켜짐" : "꺼짐");
+  var pf = (acctMe && acctMe.prefs) || {};
+  box.innerHTML = '<div class="acct-btns">'+(on ? btn("pushTest","시험해 보기")+btn("pushOff","알림 끄기"," acct-danger") : btn("pushOnBtn","알림 켜기"))+'</div>'+
+    (on ? PUSH_KINDS.filter(function(x){ return pf.hasOwnProperty(x[0]); }).map(function(x){ return '<label class="acct-toggle"><span>'+x[1]+'</span><input type="checkbox" data-pref="'+x[0]+'"'+(pf[x[0]] ? " checked" : "")+'></label>'; }).join("") : '');
+  wirePrefs(box);
   var hit = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", async function(){ b.disabled = true; try{ await fn(); }catch(e){ toast("하지 못했어요. 다시 눌러 주세요."); } b.disabled = false; }); };
   hit("pushOnBtn", async function(){
     var x; try{ if(sub){ await sub.unsubscribe(); } x = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:pushU8(key) }); }
@@ -16774,7 +16801,9 @@ async function renderPushBox(){
 }
 // 알림을 누르면 그 글을 바로 연다
 function openReportLink(d){ if(!/^(?:[WS]?\d{4}-\d{2}-\d{2}|M\d{4}-\d{2})$/.test(d) || !(acct() && acct().admin)) return; ui.jxTab = /^[WMS]/.test(d) ? d[0] : ""; switchToTab("jarvis"); jvOpenPost(d); }
-if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function(e){ if(e.data && e.data.report) openReportLink(String(e.data.report)); });
+if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function(e){ if(e.data && e.data.report) openReportLink(String(e.data.report)); else if(e.data && e.data.go) openPushTab(e.data.go); });
+function openPushTab(t){ if(["home","portfolio","calendar"].indexOf(t)<0) return; switchToTab(t); window.scrollTo(0,0); }
+if(/^#go=/.test(location.hash)){ var pushT = location.hash.slice(4); history.replaceState(null, "", location.pathname+location.search); setTimeout(function(){ openPushTab(pushT); }, 600); }
 if(/^#report=/.test(location.hash)){ var pushD = decodeURIComponent(location.hash.slice(8)); history.replaceState(null, "", location.pathname+location.search); setTimeout(function(){ openReportLink(pushD); }, 600); }
 
 /* ================= 계정 · 기기 간 동기화 · 텔레그램 알림 =================
@@ -17088,7 +17117,8 @@ function renderAcct(){ jvTabs();
     '<div class="acct-btns"><button type="button" class="btn small" id="acctPwBtn">비밀번호 변경</button><button type="button" class="btn small acct-danger" id="acctLogout">로그아웃</button></div>'+
     (me.mustChange ? '<div class="acct-hint" style="color:var(--warn);">임시 비밀번호로 로그인했어요. 비밀번호를 바꿔 주세요.</div>' : '');
   el.innerHTML = html;
-  html = '<div class="acct-fold'+(ui.tgOpen?' open':'')+'"><h4>📨 텔레그램 알림'+(me.tg ? ' <span class="acct-state on">연결됨</span>' : me.tgReady===false ? '' : ' <span class="acct-state">미연결</span>')+'</h4><div class="acct-fold-body">';
+  html = !a.admin ? '' : '<div class="acct-fold'+(ui.pushOpen?' open':'')+'" data-fold="pushOpen"><h4>🔔 폰 알림 <span class="acct-state" id="pushState">확인 중</span></h4><div class="acct-fold-body"><div id="pushBox"></div></div></div>';
+  html += '<div class="acct-fold'+(ui.tgOpen?' open':'')+'" data-fold="tgOpen"><h4>📨 텔레그램 알림'+(me.tg ? ' <span class="acct-state on">연결됨</span>' : me.tgReady===false ? '' : ' <span class="acct-state">미연결</span>')+'</h4><div class="acct-fold-body">';
   if(me.tgReady===false) html += '<div class="acct-hint">관리자가 아직 텔레그램 봇을 설정하지 않았어요.</div>';
   else if(me.tg){
     html += '<div class="acct-btns"><button type="button" class="btn small" id="tgReportNow">지금 받아 보기</button><button type="button" class="btn small acct-danger" id="tgUnlink">연결 끊기</button></div>'+
@@ -17100,10 +17130,9 @@ function renderAcct(){ jvTabs();
   tgBox.innerHTML = html;
   if(a.admin) admBox.innerHTML = '<div class="section-title set-sec">관리자</div><div class="set-group">'+
     '<div class="set-row set-backup"><span class="set-row-title set-t2">📄 <span class="set-tt">리포트<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="하는 일|Claude가 내 투자 요약을 읽고 리포트 탭에 글을 올려요&#10;주소 복사|Claude 예약 작업을 새로 만들 때만 써요. 평소에는 누를 일이 없어요&#10;끄기|리포트가 모두 멈춰요">i</span></span><small id="jvState">확인 중</small></span><span class="set-bs" id="jvBox"></span></div>'+
-    '<div class="set-row set-backup"><span class="set-row-title set-t2">🔔 <span class="set-tt">폰 알림</span><small id="pushState">확인 중</small></span><span class="set-bs" id="pushBox"></span></div>'+
     (me.tgReady===false ? '<div class="set-row set-backup"><span class="set-row-title">🤖 텔레그램 봇</span><span class="set-bs"><button type="button" class="btn small" id="admTg">봇 연결</button></span></div>' : '')+
     '<div class="set-row set-backup"><span class="set-row-title">👤 사용자</span><span class="set-bs"><button type="button" class="btn small" id="admUsers" aria-expanded="false" aria-controls="admOut">목록</button></span></div><div id="admOut"></div></div>';
-  tgBox.querySelector("h4").addEventListener("click", function(){ ui.tgOpen = this.parentNode.classList.toggle("open"); });
+  tgBox.querySelectorAll("h4").forEach(function(h){ h.addEventListener("click", function(){ var f = this.parentNode; ui[f.getAttribute("data-fold")] = f.classList.toggle("open"); }); });
   renderJarvisBox(); renderPushBox();
   renderAcctSyncLine();
   var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
@@ -17127,7 +17156,7 @@ function renderAcct(){ jvTabs();
   });
   on("tgUnlink", async function(){ await api("POST","/api/tg/unlink"); syncCheck(); });
   on("tgReportNow", async function(){ this.disabled = true; var r = await api("POST","/api/tg/report"); this.disabled = false; toast(r.ok ? "텔레그램으로 보냈어요." : (r.j.error||"보내지 못했어요")); });
-  tgBox.querySelectorAll("[data-pref]").forEach(function(c){ c.addEventListener("change", async function(){ var b = {}; b[c.getAttribute("data-pref")] = c.checked; var r = await api("PUT","/api/prefs", b); if(r.ok && acctMe) acctMe.prefs = r.j.prefs; toast(r.ok ? "알림 설정을 저장했어요." : "저장하지 못했어요."); }); });
+  wirePrefs(tgBox);
   var out = function(h){ var o = document.getElementById("admOut"); if(o) o.innerHTML = h; };
   var admBtn = document.getElementById("admUsers"), admOpen = function(o){ if(admBtn){ admBtn.textContent = o ? "닫기" : "목록"; admBtn.setAttribute("aria-expanded", o ? "true" : "false"); } if(!o) out(""); };
   on("admUsers", function(){ if(admBtn.getAttribute("aria-expanded")==="true") admOpen(false); else { admOpen(true); admLoad(); } });
@@ -17851,7 +17880,7 @@ function tossApply(b, c){
   var fxAll = getFxJournalEntries().filter(function(e){ return !c.ids.test(e.id) && !(newFx.length && fxByHand(e)); });
   newFx.forEach(function(e, n){ fxAll.push({id:e.id, ts:new Date(e.date+"T00:00:00").getTime(), createdAt:t0+n, type:e.type, krw:e.krw, usd:e.usd, memo:c.memo}); });
   ["qtyOverrides","buyOverrides","manualWatchlist","trades","portfolioKeys"].forEach(function(k){ lsSet(k, state[k]); });
-  saveFxJournalEntries(fxAll);
+  saveFxJournalEntries(fxAll); var fxB = lsGet("fxBaseRates", null); if(fxB && fxB[c.acct]){ delete fxB[c.acct]; lsSet("fxBaseRates", fxB); }   // 직접 적은 환율도 불러온 내역으로 바꾼다
   state.watchlist = state.manualWatchlist.slice(); state.usingSample = false;
   syncPortfolioFromWatchlist(); invalidateLedger(); refreshAfterHoldingEdit(); renderFxJournalSummary();
   toast("불러왔어요. 거래 "+newTr.length+"건, 환전 "+newFx.length+"건");
@@ -18235,6 +18264,7 @@ function tossFetchQuotes(acct){
 .pf-tr.w{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);} .pf-tr .wait{grid-column:2/-1;color:var(--ink-muted);font-size:12px;}
 .pf-more{display:block;width:100%;padding:10px 0;background:none;border:0;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
 .why-ask{font-size:14px;margin:12px 0 8px;} .why-ask small{float:right;font-size:12px;color:var(--ink-muted);line-height:20px;} .why-chips{display:flex;flex-wrap:wrap;gap:6px;} .why-chips button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;} .why-chips button[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-strong);}
+#view-settings #tgBox .acct-fold + .acct-fold{border-top:1px solid var(--line) !important;} #view-settings #pushBox .acct-toggle:last-child{border-bottom:0 !important;} #backupStatusBadge{white-space:nowrap !important;}
 .why-edit{padding:10px 0 12px;border-bottom:1px solid var(--overlay-3);} .why-in{width:100%;box-sizing:border-box;padding:0 12px !important;border-radius:10px;height:40px;margin-top:8px;font-size:16px;} .rv-tr.tap{cursor:pointer;} .rv-tr .g em.wy{background:var(--brand-soft);color:var(--brand-strong);}
 </style>
 </body>
