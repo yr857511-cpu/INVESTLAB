@@ -16745,6 +16745,38 @@ async function renderJarvisBox(){
   on("jvOff", async function(){ if(!confirm("리포트를 끌까요?\n매일, 주간, 월간, 종목별 리포트가 모두 멈춰요. 다시 켜려면 새 주소를 Claude 예약 작업에 넣어야 해요.")) return; await api("DELETE","/api/jarvis/key"); renderJarvisBox(); toast("껐어요."); });
 }
 
+/* 폰 알림: 새 리포트가 올라오면 이 기기로 알림이 온다(아이폰은 홈 화면에 추가한 앱에서만 됨) */
+function pushU8(s){ s = atob(s.replace(/-/g,"+").replace(/_/g,"/")); var a = new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a; }
+async function renderPushBox(){
+  var box = document.getElementById("pushBox"), st = document.getElementById("pushState"); if(!box) return;
+  var say = function(t){ st.textContent = t; }, btn = function(id, t, c){ return '<button type="button" class="btn small'+(c||"")+'" id="'+id+'">'+t+'</button>'; };
+  if(!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)){ say(/iPhone|iPad/.test(navigator.userAgent) ? "홈 화면에 추가한 앱에서 켜요" : "이 브라우저는 안 돼요"); return; }
+  var reg = null, sub = null, r = null;
+  try{ reg = await navigator.serviceWorker.register("sw.js"); if(!reg.active) reg = await Promise.race([navigator.serviceWorker.ready, new Promise(function(_, no){ setTimeout(function(){ no(new Error("slow")); }, 8000); })]); sub = await reg.pushManager.getSubscription(); }catch(e){ say("준비하지 못했어요"); return; }
+  try{ r = await api("GET","/api/push"); }catch(e){}
+  if(!document.body.contains(box)) return;
+  if(!r || !r.ok || !r.j.key){ say(r && r.status===404 ? "서버를 새 버전으로 바꾸면 켜져요" : "확인하지 못했어요"); return; }
+  var key = r.j.key;
+  if(Notification.permission==="denied"){ say("폰 설정 > 알림에서 허용해 주세요"); return; }
+  var on = !!sub && Notification.permission==="granted";
+  if(on && !lsGet("pushOn", false)) on = false;
+  if(on) api("POST","/api/push",{ sub:sub.toJSON() }).catch(function(){});   // 다시 로그인했거나 주소가 바뀐 경우를 위해 열 때마다 새로 알린다
+  say(on ? "켜져 있어요" : "꺼져 있어요");
+  box.innerHTML = on ? btn("pushTest","시험")+btn("pushOff","끄기"," acct-danger") : btn("pushOnBtn","켜기");
+  var hit = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", async function(){ b.disabled = true; try{ await fn(); }catch(e){ toast("하지 못했어요. 다시 눌러 주세요."); } b.disabled = false; }); };
+  hit("pushOnBtn", async function(){
+    var x; try{ if(sub){ await sub.unsubscribe(); } x = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:pushU8(key) }); }
+    catch(e){ if(Notification.permission==="denied") toast("알림을 허용해야 켤 수 있어요."); else toast("켜지 못했어요. 다시 눌러 주세요."); renderPushBox(); return; }
+    var q = await api("POST","/api/push",{ sub:x.toJSON() }); if(!q.ok){ await x.unsubscribe(); toast(q.j.error||"켜지 못했어요."); renderPushBox(); return; }
+    lsSet("pushOn", true); toast("알림을 켰어요."); renderPushBox(); });
+  hit("pushOff", async function(){ await api("DELETE","/api/push",{ endpoint:sub.endpoint }); await sub.unsubscribe(); lsSet("pushOn", false); toast("알림을 껐어요."); renderPushBox(); });
+  hit("pushTest", async function(){ var q = await api("POST","/api/push/test",{ endpoint:sub.endpoint }); toast(q.ok ? "보냈어요. 곧 알림이 와요." : (q.j.error||"보내지 못했어요")); if(!q.ok && /먼저/.test(q.j.error||"")){ lsSet("pushOn", false); renderPushBox(); } });
+}
+// 알림을 누르면 그 글을 바로 연다
+function openReportLink(d){ if(!/^(?:[WS]?\d{4}-\d{2}-\d{2}|M\d{4}-\d{2})$/.test(d) || !(acct() && acct().admin)) return; ui.jxTab = /^[WMS]/.test(d) ? d[0] : ""; switchToTab("jarvis"); jvOpenPost(d); }
+if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function(e){ if(e.data && e.data.report) openReportLink(String(e.data.report)); });
+if(/^#report=/.test(location.hash)){ var pushD = decodeURIComponent(location.hash.slice(8)); history.replaceState(null, "", location.pathname+location.search); setTimeout(function(){ openReportLink(pushD); }, 600); }
+
 /* ================= 계정 · 기기 간 동기화 · 텔레그램 알림 =================
    Worker(state.quoteBackendUrl)의 /api/... 로 로그인하고, 이 기기의 데이터(백업 항목과 같음)를 서버에 올려
    폰·아이패드·PC가 같은 데이터를 보게 한다. 바뀌면 몇 초 뒤 자동으로 올리고, 앱을 열거나 다시 볼 때 다른
@@ -16762,7 +16794,7 @@ function syncOwnerOk(){ var a = acct(); return !!a && dataOwner===a.id; }
 var SHARED_KEYS = ["tickerDirUrl","quoteBackendUrl","marketDataMirrorUrl","logoDevToken","autoRefresh"]; // 사람과 상관없는 설정
 function wipeLocal(){
   clearTimeout(syncTimer);
-  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["planSynced","syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","brokerAcct","brokerTicker","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
+  syncKeys().filter(function(k){ return SHARED_KEYS.indexOf(k)<0; }).concat(["planSynced","syncUpdated","syncDirty","syncFp","syncSnapFp","tossDust","brokerAcct","brokerTicker","selectedAccount","jvHab","lastBackupAt","jvRead","jvReadX","helpRead","helpDone","pushOn"]).forEach(function(k){ try{ localStorage.removeItem(LS_PREFIX+k); }catch(e){} });
   try{ localStorage.removeItem("fxm_ath"); localStorage.removeItem("fxm_athday"); }catch(e){}
 }
 function reloadFrozen(msg){ syncApplying = true; lsFrozen = true; toast(msg); setTimeout(function(){ location.reload(); }, 700); }
@@ -17068,10 +17100,11 @@ function renderAcct(){ jvTabs();
   tgBox.innerHTML = html;
   if(a.admin) admBox.innerHTML = '<div class="section-title set-sec">관리자</div><div class="set-group">'+
     '<div class="set-row set-backup"><span class="set-row-title set-t2">📄 <span class="set-tt">리포트<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="하는 일|Claude가 내 투자 요약을 읽고 리포트 탭에 글을 올려요&#10;주소 복사|Claude 예약 작업을 새로 만들 때만 써요. 평소에는 누를 일이 없어요&#10;끄기|리포트가 모두 멈춰요">i</span></span><small id="jvState">확인 중</small></span><span class="set-bs" id="jvBox"></span></div>'+
+    '<div class="set-row set-backup"><span class="set-row-title set-t2">🔔 <span class="set-tt">폰 알림</span><small id="pushState">확인 중</small></span><span class="set-bs" id="pushBox"></span></div>'+
     (me.tgReady===false ? '<div class="set-row set-backup"><span class="set-row-title">🤖 텔레그램 봇</span><span class="set-bs"><button type="button" class="btn small" id="admTg">봇 연결</button></span></div>' : '')+
     '<div class="set-row set-backup"><span class="set-row-title">👤 사용자</span><span class="set-bs"><button type="button" class="btn small" id="admUsers" aria-expanded="false" aria-controls="admOut">목록</button></span></div><div id="admOut"></div></div>';
   tgBox.querySelector("h4").addEventListener("click", function(){ ui.tgOpen = this.parentNode.classList.toggle("open"); });
-  renderJarvisBox();
+  renderJarvisBox(); renderPushBox();
   renderAcctSyncLine();
   var on = function(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener("click", fn); };
   on("acctSyncNow", function(){ syncCheck().then(function(){ if(!syncIsDirty()) syncPush(false); }); });
@@ -17878,7 +17911,8 @@ function tossFetchQuotes(acct){
 /* ===== 단색 선 아이콘: 제목 앞 이모지를 탭 아이콘과 같은 선 아이콘으로 바꾼다 (포인트색) ===== */
 (function(){
   var P={
-    report:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3M12 17v-6M16 17v-2"/>',
+    bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  report:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3M12 17v-6M16 17v-2"/>',
     wallet:'<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M16 15h2"/>',
     compass:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>',
     save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
@@ -17946,7 +17980,7 @@ function tossFetchQuotes(acct){
     tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
     arrows:'<polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/>'
   };
-  var E={"📄":"report","⚠":"alert","💰":"wallet","🧭":"compass","💾":"save","🏭":"grid","📈":"trend","📉":"down","✨":"zap","⚡":"zap","📅":"cal","📆":"cal","🗓":"cal","🏦":"bank","🏛":"bank","💡":"bulb","📚":"book","📘":"book","📒":"bookopen","🩺":"pulse","💵":"cash","🔄":"refresh","⚖":"scale","🛒":"cart","🧘":"mind","🏢":"building","🎯":"target","🧾":"receipt","📝":"edit","✏":"edit","📊":"bars","🏠":"home","🏡":"home","⭐":"star","🔍":"search","💱":"swap","⚙":"gear","📁":"folder","🗂":"folder","🧮":"calc","🧱":"grid","🟩":"grid","🎖":"medal","🥇":"medal","🐷":"piggy","🪙":"coin","🛢":"drop","⛽":"drop","😨":"gauge","🔑":"key","📜":"scroll","📋":"clip","❓":"help","🎬":"film","📤":"upload","📱":"phone","🔌":"plug","🧪":"flask","🧹":"eraser","🥧":"pie","🔀":"shuffle","🖥":"monitor","🌐":"globe","➕":"plus","👤":"user","📨":"send","🤖":"cpu","🔥":"flame","🟤":"dot","🏰":"shield","💎":"gem","⏳":"hourglass","🤪":"smile","🧠":"bulb","↔":"arrows","🛠":"tool","💳":"card","💸":"minus","📥":"download","☁":"cloud"};
+  var E={"🔔":"bell","📄":"report","⚠":"alert","💰":"wallet","🧭":"compass","💾":"save","🏭":"grid","📈":"trend","📉":"down","✨":"zap","⚡":"zap","📅":"cal","📆":"cal","🗓":"cal","🏦":"bank","🏛":"bank","💡":"bulb","📚":"book","📘":"book","📒":"bookopen","🩺":"pulse","💵":"cash","🔄":"refresh","⚖":"scale","🛒":"cart","🧘":"mind","🏢":"building","🎯":"target","🧾":"receipt","📝":"edit","✏":"edit","📊":"bars","🏠":"home","🏡":"home","⭐":"star","🔍":"search","💱":"swap","⚙":"gear","📁":"folder","🗂":"folder","🧮":"calc","🧱":"grid","🟩":"grid","🎖":"medal","🥇":"medal","🐷":"piggy","🪙":"coin","🛢":"drop","⛽":"drop","😨":"gauge","🔑":"key","📜":"scroll","📋":"clip","❓":"help","🎬":"film","📤":"upload","📱":"phone","🔌":"plug","🧪":"flask","🧹":"eraser","🥧":"pie","🔀":"shuffle","🖥":"monitor","🌐":"globe","➕":"plus","👤":"user","📨":"send","🤖":"cpu","🔥":"flame","🟤":"dot","🏰":"shield","💎":"gem","⏳":"hourglass","🤪":"smile","🧠":"bulb","↔":"arrows","🛠":"tool","💳":"card","💸":"minus","📥":"download","☁":"cloud"};
   function svg(k){ return '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>'; }
   window.MI_ICO=function(ch){ var k=key(ch); return k ? svg(k) : ''; };
   var RE=/^\s*((?:\p{Extended_Pictographic}|[←-⇿])️?)\s*/u;
