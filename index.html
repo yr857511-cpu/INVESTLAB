@@ -2304,7 +2304,6 @@ a.btn.small{border-radius:999px;padding:5px 12px;}
   #portfolioViewOptsBtn{width:30px;height:30px;border-radius:8px;background:var(--surface);color:var(--ink);border-color:var(--border-strong);}
 }
 @media (max-width:360px){
-  .ins-swipe > .card{flex-basis:92%;}
   .ins-swipe .alloc-sub > span{font-size:12.5px;}
   #view-portfolio .mainbox .ctrlbar{padding-left:10px;padding-right:10px;column-gap:6px;}
   #view-portfolio .ctrlbar-title h3{font-size:13px;}
@@ -2330,7 +2329,7 @@ a.btn.small{border-radius:999px;padding:5px 12px;}
 @media (max-width:760px){
   .ins-swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
   .ins-swipe::-webkit-scrollbar{display:none;}
-  .ins-swipe > .card{flex:0 0 88%;scroll-snap-align:start;height:360px !important;margin:0 !important;}
+  .ins-swipe > .card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:360px !important;margin:0 !important;}
   .ins-swipe .insight-page{display:flex !important;flex-direction:column;flex:1 1 0;min-height:0;}
   .ins-swipe #analysisCardBox .analysis-scroll{display:flex;flex-direction:column;flex:1;min-height:0;height:auto !important;overflow:hidden;}
   /* 왼쪽 카드(공포탐욕 | VIX)와 칸 경계가 같은 높이가 되도록: 각 카드를 정확히 반씩 */
@@ -5569,13 +5568,16 @@ function applyPortfolioInsightCarousel(){
   var gridTop = marketCardEl.parentNode.classList.contains("ins-swipe") ? marketCardEl.parentNode.parentNode : marketCardEl.parentNode;
   var swipe = gridTop.querySelector(":scope > .ins-swipe");
   if(window.innerWidth <= 760){
-    if(!swipe){ swipe = document.createElement("div"); swipe.className = "ins-swipe"; gridTop.insertBefore(swipe, marketCardEl); swipe.appendChild(marketCardEl); swipe.appendChild(analysisCardEl); }
+    if(!swipe){ swipe = document.createElement("div"); swipe.className = "ins-swipe"; gridTop.insertBefore(swipe, marketCardEl); swipe.appendChild(marketCardEl); swipe.appendChild(analysisCardEl);
+      // 옆에 박스가 하나 더 있다는 것을 점으로 알려 준다
+      var dots = document.createElement("div"); dots.className = "jv-dots ins-dots"; dots.setAttribute("aria-hidden","true"); dots.innerHTML = '<i class="on"></i><i></i>'; gridTop.insertBefore(dots, swipe.nextSibling);
+      swipe.addEventListener("scroll", function(){ var k = swipe.scrollLeft > swipe.clientWidth/2 ? 1 : 0; [].forEach.call(dots.children, function(x,i){ x.classList.toggle("on", i===k); }); }, { passive:true }); }
     [marketCardEl, analysisCardEl].concat(pages).forEach(function(x){ x.classList.remove("carousel-hide"); x.querySelectorAll(":scope > .carousel-nav-inline").forEach(function(n){ n.remove(); }); });
     var ah = analysisCardEl.querySelector(":scope > .card-head"); if(ah) ah.classList.remove("analysis-head-hide");
     marketCardEl.style.height = ""; analysisCardEl.style.height = ""; var sc0 = analysisCardEl.querySelector(":scope > .analysis-scroll"); if(sc0) sc0.style.height = "";
     return;
   }
-  if(swipe){ gridTop.insertBefore(marketCardEl, swipe); gridTop.insertBefore(analysisCardEl, swipe); swipe.remove(); }
+  if(swipe){ gridTop.insertBefore(marketCardEl, swipe); gridTop.insertBefore(analysisCardEl, swipe); swipe.remove(); var od = gridTop.querySelector(":scope > .ins-dots"); if(od) od.remove(); }
   var analysisHeadEl = analysisCardEl.querySelector(":scope > .card-head");
   var scrollEl = analysisCardEl.querySelector(":scope > .analysis-scroll");
   // 4페이지 중 가장 긴 페이지 기준으로 맞춘 공통 높이(px) — 클릭할 때마다(아래
@@ -17946,8 +17948,10 @@ function tossFetchQuotes(acct){
 <style>
 /* 배율 맞춤: 포트폴리오 윗줄: 트리맵은 넓게, 공포·탐욕은 좁게 */
 @media (min-width:1181px){ .workspace-grid-top{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.65fr);gap:12px;} }
-/* 순서: 트리맵, 분석(내 자산), 공포·탐욕(시장). 폰의 넘겨 보는 박스도 같은 순서 */
-.workspace-grid-top #analysisCardBox,.ins-swipe #analysisCardBox{order:1;} .workspace-grid-top #marketCardBox,.ins-swipe #marketCardBox{order:2;}
+/* 순서: 트리맵, 분석(내 자산), 공포·탐욕(시장). 폰의 넘겨 보는 박스는 공포·탐욕이 먼저 */
+.workspace-grid-top #analysisCardBox{order:1;} .workspace-grid-top #marketCardBox{order:2;}
+.workspace-grid-top .ins-swipe #marketCardBox{order:1;} .workspace-grid-top .ins-swipe #analysisCardBox{order:2;}
+.ins-dots{justify-content:center;margin:-2px 0 2px;}
 /* 홈의 총 평가금액 박스처럼 이익이면 초록, 손실이면 빨강. 오른쪽으로 갈수록 옅어진다 */
 .sx-box.pos{--sx:rgba(38,166,154,.24);border-left:3px solid var(--pos);} .sx-box.neg{--sx:rgba(239,83,80,.24);border-left:3px solid var(--neg);}
 [data-theme="light"] .sx-box.pos{--sx:rgba(0,137,123,.24);} [data-theme="light"] .sx-box.neg{--sx:rgba(220,38,38,.20);}
