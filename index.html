@@ -3888,7 +3888,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 @media (max-width:599px){ .jx-5{display:none;} }
 .jv-main{flex:1;min-width:0;} .jv-main b{display:block;font-size:15px;font-weight:700;line-height:21px;word-break:keep-all;} .jv-main span{line-height:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px;font-size:13.5px;color:var(--ink-2);white-space:nowrap;}
 .jv-row{align-items:flex-start;} .jv-amt{flex:none;text-align:right;font-size:13px;line-height:18px;color:var(--ink-2);font-variant-numeric:tabular-nums;} .jv-amt b{display:block;min-height:21px;margin-bottom:3px;font-size:15px;font-weight:700;line-height:21px;} .jvp .pos{color:var(--pos);} .jvp .neg{color:var(--neg);}
-.jv-new{position:absolute;right:-8px;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.card-head > .btn.small:last-child,.card-head > .sim-head-btns:last-child{margin-right:4px;} .ctrlbar-segs{margin-right:4px;} .card-head > .meta:last-child,.mkt-head > .meta:last-child{margin-right:4px;} .card-head .jv-all{position:relative;flex:none;margin:-8px 4px -8px auto;} .jv-all::after{content:"";position:absolute;inset:-6px;} .jv-new{position:absolute;right:-8px;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
 .jv-mon{padding:10px 16px 6px;font-size:12.5px;font-weight:700;color:var(--ink-muted);border-bottom:1px solid var(--line);}
 .jv-empty{padding:34px 16px;text-align:center;font-size:14px;color:var(--ink-2);line-height:1.6;}
 .jv-pg{display:flex;align-items:center;justify-content:space-between;padding:2px 8px;border-bottom:1px solid var(--line);} .jv-pg button{appearance:none;border:0;background:none;display:grid;place-items:center;width:44px;height:40px;color:var(--ink-2);font-size:16px;cursor:pointer;} .jv-pg button:disabled{opacity:.25;cursor:default;}
@@ -16216,6 +16216,15 @@ function jvTabs(){
   var on = !!(acct() && acct().admin), nw = on && (ui.jvPosts && ui.jvPosts.length && ui.jvPosts[0].d > lsGet("jvRead","") || (ui.jvMore||[]).some(jvNew));
   document.querySelectorAll(".jv-tab").forEach(function(b){ b.hidden = !on; b.classList.toggle("has-new", !!nw); });
 }
+function jvAnyNew(){ var rd = lsGet("jvRead",""); return (ui.jvPosts||[]).some(function(p){ return p.d > rd; }) || (ui.jvMore||[]).some(jvNew); }
+// 새 글이 하나라도 있을 때만 제목 오른쪽에 "모두 읽음"이 보인다(매일, 주간, 월간, 종목별 한꺼번에)
+function jvLsCard(body){ return jvCard(JV_ICO+"리포트", body).replace("</h3>", "</h3>"+(jvAnyNew() ? '<button type="button" class="btn small jv-all" data-jvall="1">모두 읽음</button>' : "")); }
+function jvReadAll(){
+  var rd = lsGet("jvRead",""), X = lsGet("jvReadX",{})||{};
+  (ui.jvPosts||[]).forEach(function(p){ if(p.d > rd) rd = p.d; });
+  (ui.jvMore||[]).forEach(function(p){ if(jvNew(p) && p.d > (X[p.d[0]]||"")) X[p.d[0]] = p.d; });
+  lsSet("jvRead", rd); lsSet("jvReadX", X); jvTabs(); jvDrawList(); toast("모두 읽음으로 바꿨어요.");
+}
 async function jvLoad(){
   if(!(acct() && acct().admin)) return null;
   try{ var r = await api("GET","/api/jarvis/posts"); if(r.ok && Array.isArray(r.j.posts)){ ui.jvPosts = jvYo(r.j.posts); ui.jvMore = jvYo(r.j.more||[]).filter(function(p){ return !p.draft; }); ui.jvPicks = r.j.picks||null; jvKeep(ui.jvPosts.concat(ui.jvMore)); ui.jvKeys = r.j.keys || ui.jvPosts.concat(ui.jvMore).map(function(p){ return [p.d, p.ny]; }); jvTabs(); return true; } return r.status===404 ? "old" : false; }catch(e){ return false; }
@@ -16309,18 +16318,18 @@ function jxDrawList(k){
     else t = k==="M" ? jvTile(+p.d.slice(6), "월", nw) : jvTile(+jvMk(p).slice(8), jvDow(jvMk(p)), nw);
     h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'"'+(k==="W"?' aria-label="'+escAttr(jxWeekName(p)+" "+(p.title||""))+'"':"")+'>'+t+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+(k==="W" && p.days ? jxBars(p.days, mx) : "")+(k==="S" ? "" : jvAmt(p.me, p.line||""))+'</button>';
   }); if(pg.wait) h += '<div class="jv-empty">불러오는 중…</div>'; }
-  L.innerHTML = jvCard(JV_ICO+"리포트", top+h);
+  L.innerHTML = jvLsCard(top+h);
   wireTsrLogoErrorHandlers(L);
 }
 function jvAmt(me, line){ return '<span class="jv-amt">'+(me!=null ? '<b class="'+jvCls(me)+'">'+jvPct(me)+'</b>' : "<b></b>")+(me!=null ? '<span class="'+jvCls(me)+'">'+escHtml(line)+'</span>' : escHtml(line))+'</span>'; }
 function jvDrawList(){
   if(ui.jxTab) return jxDrawList(ui.jxTab);
   var L = document.getElementById("jvList"), pg = jvPage(""), list = pg.list, read = lsGet("jvRead",""), h = jxSeg();
-  if(!list.length && !pg.wait){ L.innerHTML = jvCard(JV_ICO+"리포트", h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
+  if(!list.length && !pg.wait){ L.innerHTML = jvLsCard(h+'<div class="jv-empty">아직 글이 없어요.<br>미국장이 끝나고 한 시간 뒤에 올라와요.</div>'); return; }
   h += pg.head; list.forEach(function(p){ var x = jvMk(p);
     h += '<button type="button" class="jv-row jv-dr" data-jv="'+escAttr(p.d)+'">'+jvTile(+x.slice(8), jvDow(x), p.d>read)+'<span class="jv-main"><b>'+escHtml(p.title||"")+'</b></span>'+jvAmt(p.me, String(p.line||"").split(" / ")[0])+'</button>';
   }); if(pg.wait) h += '<div class="jv-empty">불러오는 중…</div>';
-  L.innerHTML = jvCard(JV_ICO+"리포트", h);
+  L.innerHTML = jvLsCard(h);
 }
 function jvPostHtml(d, p){
   var mk = jvMk({ d:d, ny:p.facts && p.facts.ny }), h = '<button type="button" class="jv-back">‹ 목록</button><h2 class="jv-title" data-nomi="1">'+escHtml(p.title||"")+'</h2><div class="jv-sub">'+jvMd(mk)+' '+jvDow(mk)+'요일</div>';
@@ -16637,6 +16646,7 @@ function jvGo(v){
 }
 document.getElementById("view-jarvis").addEventListener("change", function(e){ if(e.target.closest(".jv-pg")) jvGo(e.target.value); });
 document.getElementById("view-jarvis").addEventListener("click", function(e){
+  if(e.target.closest("[data-jvall]")){ jvReadAll(); return; }
   var sg = e.target.closest("[data-jx]"); if(sg){ ui.jxTab = sg.getAttribute("data-jx"); ui.jxOpen = false; ui.jxQ = ""; jvDrawList(); return; }
   if(e.target.closest("[data-jxo]")){ ui.jxOpen = !ui.jxOpen; ui.jxQ = ""; jvDrawList(); if(ui.jxOpen){ var pn = document.querySelector(".jx-pk"); pn.classList.add("in"); document.getElementById("jxAdd").focus({ preventScroll:true }); } return; }
   var pk = e.target.closest("[data-jxp]"); if(pk){ var y = pk.getAttribute("data-jxp"), a = ui.jvPicks||[]; if(a.indexOf(y)<0 && a.length>=8) toast("8개까지 고를 수 있어요."); else (ui.jxQ = "", jxPickSave)(a.indexOf(y)<0 ? a.concat([y]) : a.filter(function(v){ return v!==y; })); return; }
