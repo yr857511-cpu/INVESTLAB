@@ -466,7 +466,7 @@ a{color:inherit;}
 .icon{width:13px;height:13px;flex:none;}
 /* 설정 탭 "관련 사이트" 버튼 앞의 파비콘 — 구글 파비콘 서비스로 도메인마다 자동으로 받아오고,
    혹시 못 받아오면(onerror) 그냥 지워서 이모지 없는 텍스트만 남긴다(사용자 요청). */
-.site-icon{width:14px;height:14px;flex:none;border-radius:3px;}
+.site-icon{width:16px;height:16px;flex:none;border-radius:4px;}
 .spin{animation:spin 1s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .toggle-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);}
@@ -3252,7 +3252,7 @@ body #summaryGrid .stat.stat-perf-empty{border-left-color:var(--border-strong) !
 .sim-preset-actions{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 2px !important;margin:0 !important;border:0 !important;background:none !important;}
 .sim-preset-actions .btn{width:100%;margin:0 !important;justify-content:center;height:36px;}
 
-#view-settings .set-links .urlrow{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 !important;width:100%;}
+#view-settings .set-links .set-row{padding:12px 16px !important;} #view-settings .set-links .urlrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 !important;width:100%;} #view-settings .set-links .btn.small{width:100%;justify-content:center;white-space:nowrap;padding:0 8px !important;} @media(max-width:760px){#view-settings .set-links .urlrow{grid-template-columns:repeat(2,minmax(0,1fr));} #view-settings .set-links .btn.small:last-child:nth-child(odd){grid-column:1/-1;}}
 
 #view-settings .set-links{padding:0 !important;}
 #view-settings .set-card .urlrow .badge{order:3;margin-left:0;margin-right:auto;}
@@ -3566,7 +3566,7 @@ html:has(.tsr-detail-overlay:not([hidden]),.idx-chart-overlay:not([hidden]),.jou
 /* 시장 하위 탭(환율·금리·암호화폐·원자재): PC도 칸 크기 같게 */
 @media(min-width:761px){ .mkt-subtabs{display:inline-grid !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;} .mkt-subtabs button{justify-content:center;text-align:center;} }
 
-#v-settings .set-links .urlrow,#view-settings .set-links .urlrow{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+#v-settings .set-links .urlrow,#view-settings .set-links .urlrow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 #v-settings .set-links .btn.small,#view-settings .set-links .btn.small{width:100%;justify-content:center;white-space:nowrap;padding:0 8px !important;}
 @media(max-width:760px){
  #v-settings .set-links .urlrow,#view-settings .set-links .urlrow{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -4621,6 +4621,15 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     </div>
     <div id="admBox" hidden></div>
     <div id="scenarioGrid" hidden></div>
+    <div class="section-title set-sec">바로가기</div>
+    <div class="set-group set-links"><div class="set-row"><div class="urlrow">
+      <a class="btn small" href="https://yr857511-cpu.github.io/THEN-NOW/" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="../THEN-NOW/favicon.png" width="16" height="16" alt="" onerror="this.remove()">그때와 지금 ↗</a>
+      <a class="btn small" href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=finance.yahoo.com" width="16" height="16" alt="" onerror="this.remove()">야후 파이낸스 ↗</a>
+      <a class="btn small" href="https://www.sbhnews.com" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=www.sbhnews.com" width="16" height="16" alt="" onerror="this.remove()">SBHNews ↗</a>
+      <a class="btn small" href="https://www.saveticker.com" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=www.saveticker.com" width="16" height="16" alt="" onerror="this.remove()">세이브 ↗</a>
+      <a class="btn small" href="https://kr.tradingview.com" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=kr.tradingview.com" width="16" height="16" alt="" onerror="this.remove()">트레이딩뷰 ↗</a>
+      <a class="btn small" href="https://kr.investing.com" target="_blank" rel="noopener noreferrer"><img class="site-icon" src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=kr.investing.com" width="16" height="16" alt="" onerror="this.remove()">인베스팅닷컴 ↗</a>
+    </div></div></div>
   </div>
 
   <div class="view" id="view-jarvis">
