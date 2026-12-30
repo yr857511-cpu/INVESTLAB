@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>시뮬레이션 시험판</title>
+<meta name="claude:search" content="주식 시뮬레이션 시험판. 과거 여섯 해의 달별 움직임을 12단계로 따라가면서 단계마다 어떤 종목을 얼마나 사고팔지 정하고, 그냥 뒀을 때와 비교하는 도구. 어두운 화면에 보라색 선 그래프와 표가 있다. 매매 계획 연습, 투자 시나리오 시뮬레이터.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#08090d;--card:#151b25;--head:#1f2530;--line:#2d343f;--soft:#1b222d;--ink:#eceef2;--ink2:#a9b0bb;--mute:#7d8591;--ac:#a78bfa;--ac2:#7c3aed;--pos:#26a69a;--neg:#ef5350}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 60px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.hd{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 16px;background:var(--head);border-bottom:1px solid var(--line)}
+.hd h2{margin:0;font-size:16px;font-weight:700;white-space:nowrap}.sp{flex:1}
+.btn{height:34px;padding:0 13px;border:1px solid #3c4350;border-radius:10px;background:#131922;font-size:13.5px;font-weight:600;white-space:nowrap}.btn.pri{background:var(--ac2);border-color:var(--ac2);color:#fff}.btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mute{color:var(--mute)}
+.top{padding:14px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px}.top .t{font-size:13px;color:var(--ink2)}.top .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25}.top .s{font-size:18px;font-weight:700}.top>div:not(:first-child){padding-left:28px;border-left:1px solid var(--line)}
+select.pick{appearance:none;-webkit-appearance:none;height:34px;max-width:200px;padding:0 30px 0 13px;border:1px solid #4a5262;border-radius:99px;background:#222936 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a9b0bb' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:14px;font-weight:600}
+.ch{padding:14px 16px 0}.lg{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-bottom:4px}.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
+svg{display:block;width:100%;touch-action:manipulation}
+.st{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin:0 16px 12px}.st button{border:0;background:none;padding:6px 0;border-radius:10px;line-height:1.3;min-width:0}.st b{display:block;font-size:13px;font-weight:700}.st span{font-size:12px}.st .on{background:color-mix(in srgb,var(--ac2) 34%,transparent);box-shadow:inset 0 0 0 1px var(--ac2)}
+.sth{gap:8px}.nav{width:34px;padding:0;font-size:17px}.mk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}.mk input,.rl input{width:62px;height:34px;border:1px solid #3c4350;border-radius:10px;background:#0f141c;text-align:right;padding:0 9px;font-weight:700;font-size:16px;color:var(--ink);appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.rw{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left}#step>div:last-child>div:first-child .rw{border-top:0}
+.rw .l{flex:1;min-width:0}.nm{font-weight:700}.mt{font-size:13px;color:var(--mute)}.mt.neg{color:var(--neg)}.mt.pos{color:var(--pos)}.rw .r{text-align:right}.rw .r b{font-weight:700}
+.tg{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:7px;font-size:12px;font-weight:700;vertical-align:1px}.tg.b{background:color-mix(in srgb,var(--pos) 20%,transparent);color:#4fd1c5}.tg.s{background:color-mix(in srgb,var(--neg) 20%,transparent);color:#ff8a87}
+.cv{width:9px;color:var(--mute);transition:transform .15s}.op .cv{transform:rotate(90deg)}
+.ed{padding:2px 16px 14px;display:grid;gap:9px}.eg{display:grid;grid-template-columns:44px repeat(4,1fr);gap:7px;align-items:center;font-size:13.5px;font-weight:600}.eg button{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-weight:600;font-size:13.5px}.eg button.on.b{background:var(--pos);border-color:var(--pos);color:#06201d}.eg button.on.s{background:var(--neg);border-color:var(--neg);color:#2a0504}.eg button:disabled{opacity:.35}
+.two{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr)}
+table{width:100%;border-collapse:collapse}th{font-size:12.5px;font-weight:500;color:var(--mute);text-align:right;padding:7px 6px}td{border-top:1px solid var(--line);text-align:right;padding:10px 6px;font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:16px}th:last-child,td:last-child{padding-right:16px}tbody tr{cursor:pointer}tbody tr.on{background:color-mix(in srgb,var(--ac2) 20%,transparent)}td small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.rl{padding:4px 16px 14px}.rl p{margin:0;padding:11px 0;display:flex;flex-wrap:wrap;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.rl select{height:34px;border:1px solid #3c4350;border-radius:10px;background:#0f141c;padding:0 8px;font-weight:600}.rl .ac{display:flex;gap:8px;padding-top:13px}.rl .ac .btn{flex:1;height:40px}
+.i{width:16px;height:16px;padding:0;border:1px solid var(--mute);border-radius:50%;background:none;color:var(--mute);font-size:10.5px;line-height:1;position:relative}.i::after{content:"";position:absolute;inset:-12px}
+.tip{padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2);background:var(--soft)}.tip div+div{margin-top:4px}
+#ts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2b3240;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#ts.on{opacity:1}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:560px){main{padding:10px 10px 50px;gap:10px}.top .v{font-size:25px}.top .s{font-size:15.5px}.top>div:first-child{width:100%}.top>div:nth-child(2){padding-left:0;border-left:0}.top{gap:6px 18px}.top>div:nth-child(3){padding-left:18px}.ch{padding:12px 8px 0}.lg{padding:0 8px}.st{margin:0 8px 10px}.st b{font-size:12px}.st span{font-size:11px;letter-spacing:-.04em}.hd h2{font-size:15.5px}.btn{padding:0 11px}.wide{display:none}select.pick{max-width:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<section class="card top" id="top"></section>
+<section class="card"><div class="hd"><h2>시뮬레이션</h2><select class="pick" id="sc" aria-label="시나리오 고르기"></select><span class="sp"></span><button class="btn" id="rb" aria-expanded="false">규칙<span class="wide">으로 채우기</span></button></div>
+<div class="rl" id="rl" hidden></div>
+<div class="ch"><div class="lg"><span><i style="background:var(--ac)"></i>계획대로</span><span><i style="background:#6b7380"></i>그냥 두면</span></div><svg id="g" role="img"></svg></div><div class="st" id="st"></div></section>
+<div class="two"><section class="card" id="step"></section><section class="card" id="cmp"></section></div>
+</main><div id="ts" role="status"></div>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),C={ // 달마다 S&P 500이 실제로 움직인 폭
+covid:["코로나 폭락 (2020)",[-.2,-8.4,-12.5,12.7,4.5,1.8,5.5,7,-3.9,-2.8,10.8,3.7]],
+hike:["금리 인상 하락 (2022)",[-5.3,-3,3.8,-8.8,.2,-8.2,9.2,-4.1,-9.2,8.1,5.6,-5.8]],
+gfc:["금융위기 (2008)",[-6.1,-3.5,-.6,4.8,1.1,-8.6,-1,1.2,-9.1,-16.9,-7.5,.8]],
+side:["제자리걸음 (2011)",[2.3,3.2,-.1,2.9,-1.4,-1.8,-2.2,-5.7,-7.2,10.8,-.5,.9]],
+bull:["꾸준한 상승 (1995)",[2.4,3.9,3,2.9,4,2.4,3.3,.3,4.2,-.4,4.4,1.9]],
+tariff:["관세 급락 (2025)",[2.3,-.3,-6,-.5,5.1,5.2,2.5,2.8,4.5,2.6,-.5,.5]]};
+// 시험용 계좌. b: 시장이 1% 움직일 때 바탕 지수가 움직이는 폭, L: 레버리지
+const H=[{s:"TQQQ",q:180,a:68,p:61,b:1.2,L:3},{s:"SOXL",q:150,a:48,p:39,b:1.6,L:3},{s:"TSLA",q:12,a:410,p:438,b:1.9,L:1}],FX=1440,CASH=6e6;
+const K="sim3",D={sc:"covid",step:3,mk:{},plan:{},rule:{sym:"TQQQ",dn:25,buy:30,up:40,sell:25,add:0}};
+let S=D;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+let open=null,tip=false;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const mk=k=>S.mk[k]||C[k][1];
+// 한 달 움직임. 레버리지는 날마다 다시 맞추느라 출렁일수록 깎이는 몫까지 어림한다(0원 아래로는 안 내려간다)
+function mv(h,r){const u=Math.max(-.95,r/100*h.b);if(h.L===1)return 1+u;const v=.03+(u<0?1.1:.4)*Math.abs(u);return Math.pow(1+u,h.L)*Math.exp(-(h.L*h.L-h.L)/2*v*v)}
+// 단계마다: 가격이 움직이고 → 팔고 → 산다. rule이 있으면 규칙이 매매를 정한다
+function run(k,plan,rule){let cash=CASH;const P=H.map(h=>({s:h.s,h,q:h.q,a:h.a,p:h.p,top:h.p,bl:0,sl:Math.max(0,Math.floor((h.p/h.a-1)*100/(S.rule.up||1)))})),R=mk(k),out=[],made={};
+ const snap=(i,T)=>({i,cash,T,v:cash+P.reduce((t,x)=>t+x.q*x.p*FX,0),h:P.map(x=>({s:x.s,q:x.q,a:x.a,p:x.p,p0:x.h.p}))});out.push(snap(0,{}));
+ for(let i=1;i<=12;i++){P.forEach(x=>x.p*=mv(x.h,R[i-1]));cash+=S.rule.add*1e4;let A={...((plan||{})[i]||{})};
+  if(rule){A={};P.forEach(x=>{const g=(x.p/x.a-1)*100,l=Math.floor(g/rule.up);if(x.q>0&&l>=1&&l>x.sl){A[x.s]=["s",rule.sell];x.sl=l}
+    if(x.p>x.top){x.top=x.p;x.bl=0}const d=Math.floor((1-x.p/x.top)*100/rule.dn);if(x.s===rule.sym&&d>x.bl){A[x.s]=["b",Math.min(100,rule.buy*(d-x.bl))];x.bl=d}})}
+  const T={};for(const w of"sb")P.forEach(x=>{const o=A[x.s];if(!o||o[0]!==w)return;const c=x.p*FX;let n;if(w==="s"){n=o[1]===100?x.q:Math.floor(x.q*o[1]/100);cash+=n*c;x.q-=n}else{n=Math.floor(cash*o[1]/100/c);cash-=n*c;if(n){x.a=(x.a*x.q+x.p*n)/(x.q+n);x.q+=n;x.sl=Math.max(0,Math.floor((x.p/x.a-1)*100/(rule?rule.up:1e9)))}}
+   if(n)T[x.s]=[w,o[1],n,n*c]});
+  if(Object.keys(A).length)made[i]=A;out.push(snap(i,T))}
+ out.made=made;return out}
+const man=v=>{const a=Math.abs(v);return(a>=1e8?(a/1e8).toFixed(2)+"억":Math.round(a/1e4).toLocaleString("ko-KR")+"만")},won=v=>"₩"+Math.round(v).toLocaleString("ko-KR"),sg=v=>(v<0?"-":"+"),pc=(v,d=0)=>sg(v)+Math.abs(v).toFixed(d)+"%",cl=v=>v<0?"neg":"pos",low=a=>Math.min(...a.map(x=>x.v));
+const say=t=>{const e=$("#ts");e.textContent=t;e.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>e.classList.remove("on"),1900)};
+function fill(){const n=S.rule;for(const k in C)S.plan[k]=run(k,null,n).made}
+if(!Object.keys(S.plan).length)fill();
+function draw(){save();const A=run(S.sc,S.plan[S.sc]),B=run(S.sc,{}),i=S.step,a=A[i],n=A[12].v-B[12].v;
+ $("#top").innerHTML=`<div><div class="t">${i?i+"단계 뒤 내 돈":"지금 내 돈"}</div><div class="v">${won(a.v)}</div></div><div><div class="t">그냥 둔 것보다</div><div class="s ${i?cl(a.v-B[i].v):""}">${i?sg(a.v-B[i].v)+man(a.v-B[i].v):"같아요"}</div></div><div><div class="t">현금</div><div class="s">${man(a.cash)}</div></div>`;
+ $("#sc").innerHTML=Object.keys(C).map(k=>`<option value="${k}"${k===S.sc?" selected":""}>${C[k][0].replace(/ \(.*/,"")}</option>`).join("");
+ chart(A,B);
+ $("#st").innerHTML=A.map((x,j)=>{const r=j?mk(S.sc)[j-1]:0;return`<button data-j="${j}" class="${j===i?"on":""}" aria-label="${j?j+"단계, 시장 "+pc(r,1):"지금"}"><b>${j||"지금"}</b><span class="${j?cl(r):"mute"}">${j?sg(r)+Math.abs(r).toFixed(Math.abs(r)<10?1:0):"·"}</span></button>`}).join("");
+ // 단계 칸
+ const pv=i?A[i-1]:null;
+ $("#step").innerHTML=`<div class="hd sth"><h2>${i?i+"단계":"지금"}</h2>${i?`<label class="mk">시장<input id="mi" type="number" step="0.1" inputmode="text" value="${mk(S.sc)[i-1]}">%</label>`:""}<span class="sp"></span><button class="btn nav" data-go="-1" aria-label="앞 단계"${i?"":" disabled"}>‹</button><button class="btn nav" data-go="1" aria-label="다음 단계"${i<12?"":" disabled"}>›</button></div><div>`+
+  a.h.map((x,m)=>{const t=a.T[x.s],w=((S.plan[S.sc]||{})[i]||{})[x.s],o=open===x.s&&i,g=(x.p/x.a-1)*100,q0=i?pv.h[m].q:x.q;
+   const btn=(d,p)=>`<button data-t="${x.s}" data-d="${d}" data-p="${p}" class="${d} ${w&&w[0]===d&&w[1]===p?"on":""}"${d==="s"&&!q0?" disabled":""}>${p===100?"전부":p+"%"}</button>`;
+   return`<div><button class="rw ${o?"op":""}" data-o="${x.s}"${i?"":" disabled"}><span class="l"><span class="nm">${x.s}</span>${t?`<span class="tg ${t[0]}">${t[2].toLocaleString()}주 ${t[0]==="b"?"사기":"팔기"} ${man(t[3])}</span>`:w?`<span class="tg ${w[0]}">${w[0]==="b"?"살 돈이 모자라요":"팔 게 없어요"}</span>`:""}<br><span class="mt">${x.q.toLocaleString()}주 · $${x.p<10?x.p.toFixed(2):x.p.toFixed(1)}${i?` · 지금보다 ${pc((x.p/x.p0-1)*100)}`:""}</span></span><span class="r"><b>${man(x.q*x.p*FX)}</b><br><span class="mt ${x.q?cl(g):""}">${x.q?pc(g):"없음"}</span></span>${i?'<span class="cv">›</span>':""}</button>${o?`<div class="ed"><div class="eg"><span>팔기</span>${[25,50,75,100].map(p=>btn("s",p)).join("")}</div><div class="eg"><span>사기</span>${[25,50,75,100].map(p=>btn("b",p)).join("")}</div><div class="mt">팔기는 가진 주식에서, 사기는 남은 현금에서 고른 만큼이에요. 다시 누르면 지워져요.</div></div>`:""}</div>`}).join("")+`</div>`;
+ // 시나리오 비교
+ $("#cmp").innerHTML=`<div class="hd"><h2>시나리오마다 결과</h2><button class="i" id="tb" aria-label="설명" aria-expanded="${tip}">i</button><span class="sp"></span><span class="mt">${(z=>z?`6개 중 ${z}개에서 나아요`:"아직 계획이 없어요")(Object.keys(C).filter(k=>run(k,S.plan[k])[12].v-run(k,{})[12].v>5e3).length)}</span></div>${tip?`<div class="tip"><div><b>12단계</b> 한 단계가 한 달이에요. 그해 S&P 500이 달마다 실제로 움직인 폭을 썼어요.</div><div><b>레버리지</b> 출렁일수록 깎이는 몫까지 어림했어요. 실제와 다를 수 있어요.</div><div><b>빠진 것</b> 세금, 수수료, 환율 변화는 넣지 않았어요.</div></div>`:""}<table><thead><tr><th>12단계 뒤</th><th>그냥 두면</th><th>계획대로</th><th>차이</th></tr></thead><tbody>`+Object.keys(C).map(k=>{const x=run(k,S.plan[k]),y=run(k,{}),d=x[12].v-y[12].v;return`<tr data-k="${k}" class="${k===S.sc?"on":""}" tabindex="0"><td>${C[k][0].replace(/ \((\d+)\)/,'<small>$1년</small>')}</td><td>${man(y[12].v)}<small>최저 ${man(low(y))}</small></td><td>${man(x[12].v)}<small>최저 ${man(low(x))}</small></td><td class="${Math.abs(d)<5e3?"mute":cl(d)}">${Math.abs(d)<5e3?"0":sg(d)+man(d)}</td></tr>`}).join("")+`</tbody></table>`}
+function chart(A,B){const e=$("#g"),W=e.clientWidth||600,Ht=W<560?190:230,cw=W/13,all=A.concat(B).map(x=>x.v),hi=Math.max(...all),lo=Math.min(...all),X=j=>cw*(j+.5),Y=v=>26+(hi-v)/((hi-lo)||1)*(Ht-56),ln=(a,c,w)=>`<polyline points="${a.map((x,j)=>X(j)+","+Y(x.v)).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,i=S.step;
+ e.setAttribute("viewBox",`0 0 ${W} ${Ht}`);e.setAttribute("height",Ht);e.setAttribute("aria-label",`계획대로 ${man(A[12].v)}, 그냥 두면 ${man(B[12].v)}`);
+ let s=`<rect x="${cw*i}" y="0" width="${cw}" height="${Ht}" rx="10" fill="#7c3aed" opacity=".16"/><line x1="0" x2="${W}" y1="${Y(A[0].v)}" y2="${Y(A[0].v)}" stroke="#3a4250" stroke-dasharray="3 5"/>`+ln(B,"#6b7380",2)+ln(A,"#a78bfa",3);
+ A.forEach((x,j)=>{const t=Object.values(x.T),y=Y(x.v);const b=t.some(z=>z[0]==="b"),l=t.some(z=>z[0]==="s");if(b)s+=`<path d="M${X(j)} ${y+9}l7 12h-14z" fill="#26a69a"/>`;if(l)s+=`<path d="M${X(j)} ${y-9}l7 -12h-14z" fill="#ef5350"/>`;s+=`<circle cx="${X(j)}" cy="${y}" r="${j===i?5.5:3}" fill="${j===i?"#fff":"#a78bfa"}"/>`});
+ for(let j=0;j<13;j++)s+=`<rect data-j="${j}" x="${cw*j}" y="0" width="${cw}" height="${Ht}" fill="transparent" style="cursor:pointer"/>`;e.innerHTML=s}
+function rules(){const r=S.rule,n=(k,mx,u)=>`<span style="white-space:nowrap"><input type="number" inputmode="numeric" min="${k==="add"?0:1}" max="${mx}" data-r="${k}" value="${r[k]}"> ${u}</span>`;$("#rl").innerHTML=`<p><b class="pos">사기</b><select data-r="sym" aria-label="살 종목">${H.map(h=>`<option${h.s===r.sym?" selected":""}>${h.s}</option>`).join("")}</select>가 고점보다${n("dn",90,"%")} 떨어질 때마다 현금의${n("buy",100,"%로")}</p><p><b class="neg">팔기</b>산 값보다${n("up",500,"%")} 오를 때마다 가진 것의${n("sell",100,"%씩")}</p><p><b>더 넣기</b>매달${n("add",9999,"만 원")}</p><div class="ac"><button class="btn" id="clr">이 시나리오 비우기</button><button class="btn pri" id="ro">모든 시나리오에 채우기</button></div>`}
+document.addEventListener("click",e=>{const q=s=>e.target.closest(s);let x;
+ if(x=q("[data-j]")){S.step=+x.dataset.j;draw()}
+ else if(x=q("[data-go]")){S.step=Math.max(0,Math.min(12,S.step+ +x.dataset.go));draw()}
+ else if(x=q("[data-t]")){const P=S.plan[S.sc]=S.plan[S.sc]||{},Q=P[S.step]=P[S.step]||{},{t,d,p}=x.dataset;if(Q[t]&&Q[t][0]===d&&Q[t][1]===+p)delete Q[t];else Q[t]=[d,+p];draw()}
+ else if(x=q("[data-o]")){open=open===x.dataset.o?null:x.dataset.o;draw()}
+ else if(x=q("[data-k]")){S.sc=x.dataset.k;draw();if(innerWidth<900)$("#top").scrollIntoView({behavior:"smooth"})}
+ else if(q("#rb")){const o=$("#rl").hidden;$("#rl").hidden=!o;$("#rb").setAttribute("aria-expanded",o);if(o)rules()}
+ else if(q("#ro")){fill();$("#rl").hidden=true;$("#rb").setAttribute("aria-expanded",false);draw();say("모든 시나리오에 채웠어요")}
+ else if(q("#clr")){S.plan[S.sc]={};$("#rl").hidden=true;$("#rb").setAttribute("aria-expanded",false);draw();say("이 시나리오의 계획을 지웠어요")}
+ else if(q("#tb")){tip=!tip;draw()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr[data-k]"))e.target.click()});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="sc"){S.sc=t.value;draw()}
+ else if(t.id==="mi"){const v=Math.max(-60,Math.min(60,+t.value||0));S.mk[S.sc]=mk(S.sc).slice();S.mk[S.sc][S.step-1]=v;draw()}
+ else if(t.dataset.r){const k=t.dataset.r;S.rule[k]=k==="sym"?t.value:Math.max(+t.min,Math.min(+t.max,Math.round(+t.value||0)));t.value=S.rule[k];save();if(k==="add")draw()}});
+addEventListener("resize",()=>draw());draw();document.fonts&&document.fonts.ready.then(()=>draw());
+</script></body></html>
