@@ -1150,16 +1150,17 @@ a{color:inherit;}
 /* ===== SIM PERFORMANCE 차트: STEP01~12를 0% 기준선 있는 라인/영역 차트로 ===== */
 .simchart-wrap{position:relative;padding:8px 16px 4px;}
 .sim-mk{position:absolute;width:0;height:0;margin-left:-6px;border:6px solid transparent;pointer-events:none;} .sim-mk.b{border-top:0;border-bottom:9px solid var(--pos);} .sim-mk.s{border-bottom:0;border-top:9px solid var(--neg);}
-.scn-tbl{width:100%;min-width:0;border-collapse:collapse;} .scn-tbl th{padding:8px 8px;font-size:12.5px;font-weight:500;color:var(--ink-muted);text-align:right;} .scn-tbl td{padding:9px 8px;border-top:1px solid var(--card-border,var(--border));text-align:right;font-weight:600;font-size:14px;} .scn-tbl .left{text-align:left;padding-left:16px;} .scn-tbl th:last-child,.scn-tbl td:last-child{padding-right:16px;} .scn-tbl small{display:block;font-size:12px;font-weight:500;color:var(--ink-muted);} .scn-tbl small.neg{color:var(--neg);} .scn-tbl tbody tr{cursor:pointer;} .scn-tbl tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-n{display:inline-block;min-width:20px;color:var(--accent);}
-@media (max-width:760px){ .scn-tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));} .scn-tbl thead .left{display:none;} .scn-tbl thead tr{border-top:0;} .scn-tbl tbody tr{border-top:1px solid var(--card-border,var(--border));padding:9px 0;} .scn-tbl td,.scn-tbl th{border:0 !important;padding:0 6px !important;} .scn-tbl th{padding:8px 6px !important;} .scn-tbl .left{grid-column:1/-1;padding:0 16px 3px !important;} .scn-tbl :is(td,th):nth-child(2){text-align:left;padding-left:16px !important;} .scn-tbl :is(td,th):last-child{padding-right:16px !important;} .scn-tbl tr.on{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-tbl tr.on td{background:none;}
+.scn-tbl{width:100%;min-width:0;border-collapse:collapse;} .scn-tbl th{padding:8px 8px;font-size:12.5px;font-weight:500;color:var(--ink-muted);text-align:right;} .scn-tbl td{height:42px;padding:4px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--card-border,var(--border));text-align:right;font-weight:600;font-size:14px;} .scn-tbl .left{text-align:left;padding-left:16px;} .scn-tbl th:last-child,.scn-tbl td:last-child{padding-right:16px;} .scn-tbl small{display:block;font-size:12px;font-weight:500;color:var(--ink-muted);} .scn-tbl small.neg{color:var(--neg);} .scn-tbl tbody tr{cursor:pointer;} .scn-tbl tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-n{display:inline-block;min-width:20px;color:var(--accent);}
+@media (max-width:760px){ .scn-tbl th,.scn-tbl td{padding-left:4px;padding-right:4px;} .scn-tbl td{font-size:13.5px;} .scn-tbl .left{padding-left:16px;} .scn-tbl .scn-n{min-width:17px;}
   #scnCard .card-head .meta{display:none;}
   #view-sim:not(.sim-one-scn) .card-head:has(#simScenarioTabs){flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;} #view-sim .sim-head-btns{margin-left:auto;} #view-sim:not(.sim-one-scn) #simScenarioTabs{order:9;flex:0 0 100% !important;margin:0;padding:8px 8px 4px 2px;}
 }
 #scnCard .card-head .meta{margin-left:auto !important;}
 .scn-row{appearance:none;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 2px;border:0;border-top:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;} .scn-row b{white-space:nowrap;} .scn-row:first-child{border-top:0;} .scn-row i{position:relative;width:20px;height:20px;border:1.5px solid var(--border-strong);border-radius:6px;} .scn-row.on i{border-color:var(--accent);background:var(--accent);} .scn-row.on i::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);} .scn-row i.plus{border-style:dashed;} .scn-row i.plus::before,.scn-row i.plus::after{content:"";position:absolute;left:4px;top:7.5px;width:9px;height:2px;background:var(--ink-2);} .scn-row i.plus::after{transform:rotate(90deg);}
 /* 결과 네 칸: 떠 있는 네모 대신 줄로 나눈다 */
-#view-sim .sim-result{gap:0;padding:0;border-top:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell{background:none;border:0;border-radius:0;padding:11px 16px 12px;border-left:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell:first-child{border-left:0;} #view-sim .sr-label{font-size:12.5px;} #view-sim .sr-val{font-size:16px;margin-top:2px;} #view-sim .sr-sub{font-size:12.5px;}
-@media (max-width:760px){ #view-sim .sim-result .sr-cell:nth-child(odd){border-left:0;} #view-sim .sim-result .sr-cell:nth-child(n+3){border-top:1px solid var(--card-border,var(--border));} #view-sim .sr-val{font-size:15px;} }
+#view-sim .sim-result{gap:0;padding:0;border-top:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell{background:none;border:0;border-radius:0;padding:11px 16px 12px;border-left:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell:first-child{border-left:0;} #view-sim .sr-label{font-size:12.5px;color:var(--ink-muted);} .sr-line{display:flex;align-items:baseline;gap:8px;margin-top:2px;white-space:nowrap;} #view-sim .sr-val{font-family:inherit;font-size:18px;margin:0;font-variant-numeric:tabular-nums;} #view-sim .sr-sub{font-family:inherit;font-size:13px;margin:0;color:var(--ink-2);}
+@media (max-width:760px){ #view-sim .sim-result .sr-cell:nth-child(odd){border-left:0;} #view-sim .sim-result .sr-cell:nth-child(n+3){border-top:1px solid var(--card-border,var(--border));} #view-sim .sr-val{font-size:16.5px;} .sr-line{gap:6px;} #view-sim .sr-sub{font-size:12px;letter-spacing:-.03em;} }
+#view-sim :is(.sr-val,.sr-sub){overflow:visible;text-overflow:clip;} #simBody .sub-usd{display:none;} #simBody td.num{font-variant-numeric:tabular-nums;}
 /* 시나리오 이름표 */
 #view-sim .sim-scenario-tabs{gap:6px;padding:0;margin:0;} #view-sim .sim-scenario-tab,#view-sim .sim-scenario-tab-add{height:32px;min-width:32px;border-radius:9px;font-size:13px;} #view-sim .sim-scenario-tab{padding:0 10px;gap:6px;font-family:inherit;flex:none;} #view-sim .sim-scenario-tab .nm{font-weight:600;white-space:nowrap;} #view-sim .sim-scenario-tab-add{flex:none;width:32px;}
 #view-sim .sim-scenario-tab.active .sim-scenario-tab-del{position:static;display:inline-flex !important;align-items:center;justify-content:center;width:20px !important;height:20px !important;margin-right:-5px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;font-size:14px !important;line-height:1 !important;}
@@ -1187,7 +1188,7 @@ html #simTradeOverlay #simTradeBody .st-q label input#simTradeQty{background:tra
 .st-q{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;} .st-q label{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-2);} .st-q input{width:84px;padding:0;border:0 !important;outline:0;background:none !important;box-shadow:none !important;color:var(--ink);font:inherit;font-size:18px;font-weight:700;text-align:right;appearance:textfield;-moz-appearance:textfield;} .st-q input::-webkit-inner-spin-button{display:none;} .st-q label:focus-within{border-color:var(--accent);} .st-q em{font-style:normal;color:var(--ink-2);font-size:14px;}
 .st-sum{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-content:center;min-height:50px;margin:14px 0;font-size:14px;color:var(--ink-2);} .st-sum b{color:var(--ink);text-align:right;} .st-sum b.neg{color:var(--neg);}
 .st-foot{display:grid;grid-template-columns:1fr 2fr;gap:8px;} .st-foot .btn{justify-content:center;height:44px;font-size:15px;border-radius:12px;}
-#fillSeg{display:flex;width:100%;margin-bottom:12px;} #fillSeg button{flex:1;} .rule-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:12px 0;border-bottom:1px solid var(--border);font-size:14.5px;} .rn{white-space:nowrap;} .rule-l input[type=number]{width:62px;height:36px;margin-right:4px;padding:0 9px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:right;} .rule-l select{height:36px;max-width:190px;padding:0 8px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:600;} .rule-l input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);} #fillRule .journal-form-actions{margin:12px 0 10px;justify-content:flex-end;}
+#fillSeg{display:flex;width:100%;margin-bottom:12px;} #fillSeg button{flex:1;} .rule-t{padding:10px 0 4px;font-size:14px;font-weight:800;} .rule-t.neg{margin-top:6px;border-top:1px solid var(--border);} .rule-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;margin:0;font-size:14.5px;} .rule-all{margin-top:6px;border-top:1px solid var(--border);} .rn{white-space:nowrap;} .dp{display:grid;grid-template-columns:1fr auto 84px;gap:10px;font-size:13.5px;line-height:1.9;font-variant-numeric:tabular-nums;} .dp b{text-align:right;color:var(--ink);} .dp.sum{margin-top:4px;padding-top:4px;border-top:1px solid var(--border);color:var(--ink);font-weight:700;} .rule-l input[type=number]{width:62px;height:36px;margin-right:4px;padding:0 9px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:right;} .rule-l select{height:36px;max-width:190px;padding:0 8px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:600;} .rule-l input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);} #fillRule .journal-form-actions{margin:12px 0 10px;justify-content:flex-end;}
 .simchart-wrap svg{width:100%;height:160px;display:block;overflow:visible;cursor:crosshair;}
 .simchart-wrap.mini svg{height:104px;}
 .simchart-tooltip{position:absolute;top:10px;right:16px;background:var(--surface-3);border:1px solid var(--border-strong);border-radius:5px;padding:5px 9px;font-size:11.5px;color:var(--ink-2);pointer-events:none;font-family:var(--font-mono);display:none;white-space:nowrap;}
@@ -4897,21 +4898,26 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
     </div>
     <div class="seg" id="fillSeg"><button type="button" data-m="rule">규칙대로 사고팔기</button><button type="button" data-m="dca">매달 사기</button></div>
     <div id="fillRule">
-      <p class="rule-l"><b class="pos">사기</b><select id="ruleHolding" aria-label="살 종목"></select><span>고점보다</span><span class="rn"><input type="number" id="ruleDn" inputmode="numeric" min="1" max="95">%</span><span>떨어질 때마다 현금의</span><span class="rn"><input type="number" id="ruleBuy" inputmode="numeric" min="1" max="100">%로</span></p>
-      <p class="rule-l"><b class="neg">팔기</b><span>산 값보다</span><span class="rn"><input type="number" id="ruleUp" inputmode="numeric" min="1">%</span><span>오를 때마다 가진 것의</span><span class="rn"><input type="number" id="ruleSell" inputmode="numeric" min="1" max="100">%씩</span></p>
-      <label class="rule-l"><input type="checkbox" id="ruleAll" checked><span>모든 시나리오에 채우기</span></label>
+      <div class="rule-t pos">사기</div>
+      <label class="rule-l"><span>종목</span><select id="ruleHolding"></select></label>
+      <label class="rule-l"><span>고점에서 떨어질 때마다</span><span class="rn"><input type="number" id="ruleDn" inputmode="numeric" min="1" max="95">%</span></label>
+      <label class="rule-l"><span>쓸 현금</span><span class="rn"><input type="number" id="ruleBuy" inputmode="numeric" min="1" max="100">%</span></label>
+      <div class="rule-t neg">팔기</div>
+      <label class="rule-l"><span>산 값에서 오를 때마다</span><span class="rn"><input type="number" id="ruleUp" inputmode="numeric" min="1">%</span></label>
+      <label class="rule-l"><span>팔 주식</span><span class="rn"><input type="number" id="ruleSell" inputmode="numeric" min="1" max="100">%</span></label>
+      <label class="rule-l rule-all"><span>모든 시나리오에 채우기</span><input type="checkbox" id="ruleAll" checked></label>
       <div class="journal-form-actions"><button class="btn small primary" id="ruleApplyBtn" type="button">채우기</button></div>
-      <div class="hint" style="padding:0;">이미 적어 둔 매매는 새로 채운 것으로 바뀌어요. 채운 뒤에 단계마다 고칠 수 있어요.</div>
+      <div class="hint" style="padding:0;">적어 둔 매매는 새것으로 바뀌어요.</div>
     </div>
     <div id="fillDca" hidden>
     <div class="dca-row"><span>종목</span><select id="dcaHolding"></select></div>
-    <div class="dca-row"><span>매달 금액</span><input type="number" id="dcaAmount" inputmode="numeric" step="10000" min="0" placeholder="원 단위, 예: 500000"></div>
+    <div class="dca-row"><span>매달 금액</span><input type="number" id="dcaAmount" inputmode="numeric" step="10000" min="0" placeholder="예: 500000"></div>
     <div class="dca-row"><span>기간</span><select id="dcaFrom"></select><select id="dcaTo"></select></div>
     <div class="dca-preview" id="dcaPreview"></div>
     <div class="journal-form-actions" style="justify-content:flex-end;">
       <button class="btn small primary" id="dcaApplyBtn" type="button">채우기</button>
     </div>
-    <div class="hint" style="padding:0;">지금 보는 시나리오에만 채워요. 새로 넣는 돈이 아니라 가진 현금으로 사는 것으로 계산해요.</div>
+    <div class="hint" style="padding:0;">가진 현금으로만 사요. 지금 보는 시나리오에만 채워요.</div>
     </div>
   </div>
 </div>
@@ -5089,7 +5095,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
 "use strict";
 
 /* ================= constants ================= */
-var USP_LABELS = ["STEP 1","STEP 2","STEP 3","STEP 4","STEP 5","STEP 6","STEP 7","STEP 8","STEP 9","STEP 10","STEP 11","STEP 12"];
+var USP_LABELS = ["1단계","2단계","3단계","4단계","5단계","6단계","7단계","8단계","9단계","10단계","11단계","12단계"];
 var DEFAULT_RATES = [0.02,-0.02,0.08,0.07,0.05,-0.06,0.06,0.04,-0.02,-0.04,0.08,0.10];
 // 해외주식 양도소득세 참고용 추정치(사용자 요청으로 요약 박스의 "보유 계좌" 칸을 대체) —
 // 실제 세법: 연간(1~12월) 손익통산 후 기본공제 250만원을 빼고 22%(양도세 20%+지방소득세 2%)
@@ -5771,10 +5777,17 @@ function measureMaxInsightHeight(pages, marketCardEl, analysisCardEl, analysisHe
 }
 
 /* ================= helpers ================= */
-function fmtKRW(n){ if(n==null||isNaN(n)) return "-"; var neg=n<0; n=Math.abs(n); return (neg?"-₩":"₩")+Math.round(n).toLocaleString("ko-KR"); }
+/* 시뮬레이션은 어림한 앞날이라 원 단위까지 보여도 뜻이 없다. 이 탭을 그리는 동안만 "3,191만", "+38.6%"처럼 짧게 쓴다 */
+var SHORT = false;
+function shortKRW(n){ if(n==null||isNaN(n)) return "-"; var a = Math.abs(n), t = a>=1e8 ? +(a/1e8).toFixed(a>=1e9?1:2)+"억" : a>=99500 ? Math.round(a/1e4).toLocaleString("ko-KR")+"만" : a>=9950 ? +(a/1e4).toFixed(1)+"만" : a<0.5 ? "0" : Math.round(a).toLocaleString("ko-KR")+"원"; return (n<0 && t!=="0" ? "-" : "")+t; }
+function shortPct(n){ if(n==null||isNaN(n)) return "-"; var t = n.toFixed(Math.abs(n)>=100 ? 0 : 1); if(+t===0) return "0%"; return (n>0?"+":"")+t+"%"; }
+function inShort(fn, when){ return function(){ var was = SHORT; SHORT = when ? when() : true; try{ return fn.apply(this, arguments); } finally { SHORT = was; } }; }
+renderSimBars = inShort(renderSimBars); renderSimBody = inShort(renderSimBody); renderSummary = inShort(renderSummary, function(){ return ui.tab==="sim" && ui.uspIndex>=0; });
+function fmtKRW(n){ if(SHORT) return shortKRW(n); if(n==null||isNaN(n)) return "-"; var neg=n<0; n=Math.abs(n); return (neg?"-₩":"₩")+Math.round(n).toLocaleString("ko-KR"); }
 function fmtKRWs(n){ return (n>0 ? "+" : "")+fmtKRW(n); }   // 손익·변화처럼 늘고 준 금액: 앞에 + 를 붙인다
 function fmtUSD(n,d){ if(n==null||isNaN(n)) return "-"; var neg=n<0; n=Math.abs(n); var dd=d==null?2:d; return (neg?"-$":"$")+n.toLocaleString("en-US",{minimumFractionDigits:dd,maximumFractionDigits:dd}); }
 function fmtKRWCompact(n){
+  if(SHORT) return shortKRW(n);
   if(n==null||isNaN(n)) return "-";
   var neg=n<0; var abs=Math.abs(n);
   var unit="", div=1;
@@ -5811,7 +5824,7 @@ function dualCellUSDMain(usdVal, krwText){
 }
 function fmtQty(q){ return q==null||isNaN(q) ? "-" : Number(q).toLocaleString("en-US",{maximumFractionDigits:4}); }   // 주식 수: 끝에 붙는 0은 안 보이게
 function fmtNum(n,d){ if(n==null||isNaN(n)) return "-"; return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d}); }
-function fmtPct(n){ if(n==null||isNaN(n)) return "-"; return (n>0?"+":"")+n.toFixed(2)+"%"; }
+function fmtPct(n){ if(SHORT) return shortPct(n); if(n==null||isNaN(n)) return "-"; return (n>0?"+":"")+n.toFixed(2)+"%"; }
 // BTC·ETH·원자재 차트 헤더의 "현재가 · 등락률 (기간)" 표시를 한곳에 모았다. 가격·등락률을
 // 사이트 전역 상승/하락 색 관례(상승=--pos/초록, 하락=--neg/빨강)로 같이 물들이고,
 // 괄호 안 기간 설명("24h"/"전일 대비")만 중립색으로 남겨서 어떤 방향인지 숫자만 보고도
@@ -9646,7 +9659,7 @@ function renderSummary(){
   var taxKRW = estimateCapitalGainsTaxKRW(taxBasisKRW);
   var taxTitle = basisIdx===-1
     ? "가정|지금 가격으로 다 판다고 치고 계산했어요\n계산|이익에서 250만원을 빼고 22%\n참고|환율·수수료는 빠져 있어서 실제 세금과 달라요"
-    : "가정|이 STEP 가격으로 다 판다고 치고 계산했어요\n계산|이익에서 250만원을 빼고 22%\n참고|환율·수수료는 빠져 있어서 실제 세금과 달라요";
+    : "가정|이 단계 가격으로 다 판다고 치고 계산했어요\n계산|이익에서 250만원을 빼고 22%\n참고|환율·수수료는 빠져 있어서 실제 세금과 달라요";
   // 과세 대상 손익은 있지만(양수) 세금이 0원이면 대부분 "연 250만원 기본공제 이하"라 그런
   // 거지 계산이 안 되는 게 아니라는 걸 보조문구에서 바로 알 수 있게 한다(사용자가 "항상
   // 0원만 나온다"고 오해하지 않도록 — 실제로 소액 포트폴리오는 흔히 공제 이하로 세금이 없다).
@@ -9867,7 +9880,7 @@ function midCellTd(key, h, c, editable){
     case "risk": return '<td class="left col-risk"'+lbl+'>'+riskCell(h, editable)+'</td>';
     case "mult": return '<td class="num"'+lbl+'>'+(editable?
       '<input class="cell-input num" style="width:52px;" data-mult="'+escAttr(multKey(h))+'" type="number" step="0.25" value="'+effMult(h)+'">' :
-      '<span class="mono">x'+fmtNum(effMult(h),2)+'</span>')+'</td>';
+      '<span class="mono">x'+(SHORT ? fmtQty(effMult(h)) : fmtNum(effMult(h),2))+'</span>')+'</td>';
     // 거래 내역이 있는 종목은 수량·매입단가가 거래에서 자동 계산되므로 직접 고치는 입력칸 대신
     // 눌러서 거래 내역을 여는 버튼으로 보여준다(여기서 숫자를 고치면 거래 기록과 어긋나기 때문).
     case "qty": return '<td class="num"'+lbl+'>'+(editable?
@@ -10317,7 +10330,7 @@ function drawStepChart(elId, items, pnlPcts, interactive, opts){
     if(far(0, pnlPcts[hiI]) && (!showLo || far(0, pnlPcts[loI]))) lab += axisAt(0, "0% 원금");
     el.insertAdjacentHTML("beforeend", lab);
     if(opts.acts) el.insertAdjacentHTML("beforeend", items.map(function(it,i){ var a = opts.acts[it.idx]; if(!a) return ""; var y = 8+yPos(pnlPcts[i])/H*hpx, x = (i+0.5)/items.length*100;
-      return (a.b ? '<i class="sim-mk b" style="left:calc(16px + (100% - 32px)*'+(x/100).toFixed(4)+');top:'+(y+7).toFixed(1)+'px"></i>' : "")+(a.s ? '<i class="sim-mk s" style="left:calc(16px + (100% - 32px)*'+(x/100).toFixed(4)+');top:'+(y-16).toFixed(1)+'px"></i>' : ""); }).join(""));
+      return (a.b ? '<i class="sim-mk b" style="left:calc(16px + (100% - 32px)*'+(x/100).toFixed(4)+');top:'+(y+18>hpx+8 ? y-16 : y+7).toFixed(1)+'px"></i>' : "")+(a.s ? '<i class="sim-mk s" style="left:calc(16px + (100% - 32px)*'+(x/100).toFixed(4)+');top:'+(y-16).toFixed(1)+'px"></i>' : ""); }).join(""));
   }
   var svgEl = el.querySelector("svg");
   if(!interactive) return;
@@ -10332,8 +10345,8 @@ function drawStepChart(elId, items, pnlPcts, interactive, opts){
     var px = xPos(idx);
     cross.setAttribute("x1", px); cross.setAttribute("x2", px);
     tt.style.display="block";
-    tt.innerHTML = items[idx].label+" · <b class=\""+pctClass(pnlPcts[idx])+"\">"+fmtPct(pnlPcts[idx])+"</b>"+(opts.amounts ? " · "+fmtKRW(opts.amounts[idx]) : "")+(opts.base ? '<br><span class="muted">그냥 두면 '+fmtPct(opts.base[idx].pct)+" · "+fmtKRW(opts.base[idx].v)+"</span>" : "")+
-      extra.map(function(x){ return '<br><span style="color:'+x.color+';">'+escHtml(x.name)+" "+fmtPct(x.pcts[idx])+"</span>"; }).join("");
+    tt.innerHTML = items[idx].label+" · <b class=\""+pctClass(pnlPcts[idx])+"\">"+shortPct(pnlPcts[idx])+"</b>"+(opts.amounts ? " · "+shortKRW(opts.amounts[idx]) : "")+(opts.base ? '<br><span class="muted">그냥 두면 '+shortPct(opts.base[idx].pct)+" · "+shortKRW(opts.base[idx].v)+"</span>" : "")+
+      extra.map(function(x){ return '<br><span style="color:'+x.color+';">'+escHtml(x.name)+" "+shortPct(x.pcts[idx])+"</span>"; }).join("");
   });
   svgEl.addEventListener("mouseleave", function(){
     tt.style.display="none";
@@ -10369,7 +10382,7 @@ function renderSimBars(){
       ? '<span class="val" style="color:var(--ink-muted);">—</span>'
       : '<span class="val '+pctClass(state.scenarioRates[it.idx]*100)+'">'+fmtPct(state.scenarioRates[it.idx]*100)+'</span>';
     return '<button'+(isActive?' class="active"':'')+' data-usp="'+it.idx+'" title="'+titleAttr+'">'+
-      '<span class="lbl">'+(it.isBase?"투자현황":it.label.replace("STEP ",""))+'</span>'+
+      '<span class="lbl">'+(it.isBase?"투자현황":it.label.replace("단계",""))+'</span>'+
       presetCell+'</button>';
   }).join("");
   el.querySelectorAll("[data-usp]").forEach(function(btn){
@@ -10437,14 +10450,13 @@ function renderSimResult(items, simBase){
     var dd = peak>0 ? (v-peak)/peak*100 : 0;
     if(dd<mdd){ mdd = dd; mddFrom = peakPos; mddTo = i; }
   });
-  var name = function(pos){ return pos===0 ? "지금" : "STEP "+pos; };
-  var diff = function(v){ return '<span class="'+pctClass(v-base)+'">'+fmtPct((v-base)/base*100)+'</span> · 지금 대비'; };
-  var cell = function(label, val, sub){ return '<div class="sr-cell"><div class="sr-label">'+label+'</div><div class="sr-val">'+val+'</div><div class="sr-sub">'+sub+'</div></div>'; };
-  el.innerHTML =
-    cell(simBase ? "계획대로 12개월 뒤" : "12개월 뒤", fmtKRW(last), diff(last))+
-    (simBase ? cell("그냥 두면 12개월 뒤", fmtKRW(simBase[simBase.length-1].v), diff(simBase[simBase.length-1].v)) : cell("최고점: "+name(vals.indexOf(Math.max.apply(null,vals))), fmtKRW(Math.max.apply(null,vals)), diff(Math.max.apply(null,vals))))+
-    cell("최저점: "+name(minPos), fmtKRW(vals[minPos]), minPos===0 ? "지금이 가장 낮아요" : diff(vals[minPos]))+
-    cell("최대 낙폭", mdd<0 ? '<span class="neg">'+fmtPct(mdd)+'</span>' : "없음", mdd<0 ? name(mddFrom)+" → "+name(mddTo) : "고점 대비 하락 구간 없음");
+  var name = function(pos){ return pos===0 ? "지금" : pos+"단계"; };
+  var diff = function(v){ return '<span class="'+pctClass(v-base)+'">'+fmtPct((v-base)/base*100)+'</span>'; };
+  var cell = function(label, val, sub){ return '<div class="sr-cell"><div class="sr-label">'+label+'</div><div class="sr-line"><b class="sr-val">'+val+'</b><span class="sr-sub">'+sub+'</span></div></div>'; }, top = Math.max.apply(null, vals);
+  el.innerHTML = cell("12개월 뒤", fmtKRW(last), diff(last))+
+    (simBase ? cell("그냥 두면", fmtKRW(simBase[simBase.length-1].v), diff(simBase[simBase.length-1].v)) : cell("최고", fmtKRW(top), name(vals.indexOf(top))))+
+    cell("최저", fmtKRW(vals[minPos]), name(minPos))+
+    cell("최대 낙폭", mdd<0 ? '<span class="neg">'+fmtPct(mdd)+'</span>' : "없음", mdd<0 ? (mddFrom ? mddFrom+"~"+mddTo+"단계" : "지금~"+mddTo+"단계") : "");
 }
 function renderSimPnlRow(items, pnlPcts){
   var el = document.getElementById("simPnlRow");
@@ -11157,7 +11169,7 @@ function syncScenarioGridValues(containerId){
 // 프리셋 드롭다운([설정] 탭 + "값 수정" 팝업)과 [시뮬레이션] 탭 상단 시나리오 탭 — 그리드
 // 입력칸 DOM은 건드리지 않는, renderPresets()의 "그리드 제외" 버전.
 function refreshPresetTabsAndDropdowns(){
-  var optionsHtml = state.scenarioPresets.map(function(p){ return '<option value="'+p.id+'">'+escHtml(p.name)+'</option>'; }).join("");
+  var optionsHtml = state.scenarioPresets.map(function(p){ return '<option value="'+p.id+'">'+escHtml(scnName(p))+'</option>'; }).join("");
   var activePreset = state.scenarioPresets.find(function(p){ return p.name===state.activePresetName; });
   ["presetSelect","simRatesPresetSelect"].forEach(function(selId){
     var sel = document.getElementById(selId);
@@ -11181,7 +11193,7 @@ function nextScenarioName(){
 // 프리셋을 저장할 때마다 여기에도 탭이 자동으로 생겼다). "+"는 새 시뮬레이션(시나리오 N,
 // 기본값 STEP 수치로 시작)을 만들어 바로 활성화한다. 탭에 마우스를 올리면 나오는 × 로 그
 // 시뮬레이션을 지울 수 있다(최소 1개는 항상 남긴다).
-function scnName(p){ return p.name.replace(/^[^\w가-힣]+/,""); }
+function scnName(p){ var n = p.name.replace(/^[^\w가-힣]+/,""), m = n.match(/^(.*?)\s*\((.*)\)$/); if(!m) return n; var y = m[2].match(/(19|20)\d\d/); return (y && m[1].indexOf(y[0])<0 ? y[0]+" " : "")+m[1]; }
 function removeScenario(id){
   if(state.simScenarios.length<=1){ toast("시나리오는 하나 이상 있어야 해요."); return; }
   pushSimUndo(); var was = id===state.activeSimScenarioId;
@@ -11212,7 +11224,7 @@ function renderSimScenarioTabs(){
   el.querySelectorAll("[data-sim-tab-del]").forEach(function(delEl){
     delEl.addEventListener("click", function(e){
       e.stopPropagation();
-      removeScenario(delEl.getAttribute("data-sim-tab-del")); toast("지웠어요. 매매 계획의 되돌리기로 살릴 수 있어요.");
+      removeScenario(delEl.getAttribute("data-sim-tab-del")); toast("지웠어요. 되돌리기로 살릴 수 있어요.");
     });
   });
   var addBtn = document.getElementById("simScenarioAddBtn");
@@ -11225,7 +11237,7 @@ function addScenario(name, rates){
 }
 // ＋: 실제 있었던 시장을 여러 개 이어서 고른다. 다시 누르면 빠진다
 function openScnPick(){
-  var row = function(id, nm, rates, on){ var t = rates.reduce(function(a,b){ return a*(1+b); },1)-1; return '<button type="button" class="scn-row'+(on?" on":"")+'" data-scn-add="'+escAttr(id)+'" aria-pressed="'+!!on+'"><i aria-hidden="true"></i><span>'+escHtml(scnName({name:nm}))+'</span><b class="'+pctClass(t)+'">'+fmtPct(t*100)+'</b></button>'; };
+  var row = function(id, nm, rates, on){ var t = rates.reduce(function(a,b){ return a*(1+b); },1)-1; return '<button type="button" class="scn-row'+(on?" on":"")+'" data-scn-add="'+escAttr(id)+'" aria-pressed="'+!!on+'"><i aria-hidden="true"></i><span>'+escHtml(scnName({name:nm}))+'</span><b class="'+pctClass(t)+'">'+shortPct(t*100)+'</b></button>'; };
   document.getElementById("scnPickBody").innerHTML = state.scenarioPresets.map(function(x){ return row(x.id, x.name, x.rates, state.simScenarios.some(function(p){ return p.name===x.name; })); }).join("")+'<button type="button" class="scn-row" data-scn-add="__new"><i class="plus" aria-hidden="true"></i><span>직접 만들기</span></button>';
   document.getElementById("scnPickOverlay").hidden = false;
 }
@@ -15576,7 +15588,7 @@ function simCompareSeries(items){
     state.simScenarios.forEach(function(p, i){
       if(p.id===state.activeSimScenarioId) return;
       withScenario(p, scenarioTrades(p), function(){ out.push({
-        name: (i+1)+". "+p.name, color: SIM_COMPARE_COLORS[ci++ % SIM_COMPARE_COLORS.length],
+        name: scnName(p), color: SIM_COMPARE_COLORS[ci++ % SIM_COMPARE_COLORS.length],
         pcts: items.map(function(it){ return computeTotals(it.idx, ui.selectedAccount).pnlPct||0; }),
         last: computeTotals(items[items.length-1].idx, ui.selectedAccount).totalKRW||0
       }); });
@@ -15591,11 +15603,10 @@ function renderSimCompareLegend(items, pnlPcts, amounts, extra, base){
   if(base){ var hasB = 0, hasS = 0; Object.keys(acts).forEach(function(k){ if(acts[k].b) hasB = 1; if(acts[k].s) hasS = 1; }); mk = (hasB ? '<span class="lg"><i class="sim-mk b"></i><span style="color:var(--ink-2);">사기</span></span>' : "")+(hasS ? '<span class="lg"><i class="sim-mk s"></i><span style="color:var(--ink-2);">팔기</span></span>' : ""); }
   if(!extra.length){ el.hidden = !base; el.innerHTML = base ? lg("var(--pos)", "계획대로")+baseHtml+mk : ""; return; }
   var cur = state.simScenarios.findIndex(function(p){ return p.id===state.activeSimScenarioId; });
-  var curName = (cur+1)+". "+(state.simScenarios[cur] ? state.simScenarios[cur].name : "");
   var last = items.length-1;
   el.hidden = false;
-  el.innerHTML = '<span class="lg" style="color:var(--pos);"><span class="sw solid"></span><span style="color:var(--ink);">'+escHtml(curName)+' (보는 중) '+fmtPct(pnlPcts[last])+' · '+fmtKRWCompact(amounts[last])+'</span></span>'+baseHtml+
-    extra.map(function(x){ return '<span class="lg" style="color:'+x.color+';"><span class="sw"></span><span style="color:var(--ink-2);">'+escHtml(x.name)+' '+fmtPct(x.pcts[last])+' · '+fmtKRWCompact(x.last)+'</span></span>'; }).join("");
+  el.innerHTML = lg("var(--pos)", '<b style="color:var(--ink);">'+escHtml(scnName(state.simScenarios[cur]))+'</b> '+fmtKRW(amounts[last]))+baseHtml+
+    extra.map(function(x){ return '<span class="lg" style="color:'+x.color+';"><span class="sw"></span><span style="color:var(--ink-2);">'+escHtml(x.name)+' '+fmtKRW(x.last)+'</span></span>'; }).join("");
 }
 document.getElementById("simCompareBtn").addEventListener("click", function(){
   if(!state.simScenarios || state.simScenarios.length<2){ toast("비교하려면 시나리오가 2개 이상 필요해요. 제목 옆 + 로 하나 더 만들어 주세요."); return; }
@@ -15627,13 +15638,13 @@ function drawSimTrade(){
   var same = scopedHoldings(ui.selectedAccount).filter(function(x){ return (x.ticker||x.name)===(h.ticker||h.name) && x.currency===h.currency; });   // 같은 종목을 여러 계좌에 갖고 있으면 계좌를 고른다
   document.getElementById("simTradeTitle").textContent = h.ticker||h.name;
   document.getElementById("simTradeBody").innerHTML =
-    '<div class="st-nav"><button type="button" data-go="-1" aria-label="이전 단계"'+(t.i<=0?" disabled":"")+'></button><div><b>'+USP_LABELS[t.i]+'</b><span>시장 <em class="'+pctClass(rate)+'">'+fmtPct(rate)+'</em></span></div><button type="button" class="nx" data-go="1" aria-label="다음 단계"'+(t.i>=USP_LABELS.length-1?" disabled":"")+'></button></div>'+
+    '<div class="st-nav"><button type="button" data-go="-1" aria-label="이전 단계"'+(t.i<=0?" disabled":"")+'></button><div><b>'+USP_LABELS[t.i]+'</b><span>시장 <em class="'+pctClass(rate)+'">'+shortPct(rate)+'</em></span></div><button type="button" class="nx" data-go="1" aria-label="다음 단계"'+(t.i>=USP_LABELS.length-1?" disabled":"")+'></button></div>'+
     (same.length>1 ? '<div class="seg st-seg">'+same.map(function(x){ return '<button type="button" data-tk="'+escAttr(tradeKey(x,t.i))+'" class="'+(x===h?"active":"")+'">'+escHtml(x.account)+'</button>'; }).join("")+'</div>' : "")+
-    '<div class="st-info"><div><span>가격</span><b>'+(h.currency==="USD"?fmtUSD(at.price):fmtKRW(at.price))+'</b><small class="'+pctClass(now)+'">지금보다 '+(now>0?"+":"")+now.toFixed(1)+'%</small></div><div><span>가진 주식</span><b>'+dec(had)+'주</b><small>'+fmtKRWCompact(had*px)+'</small></div><div><span>쓸 수 있는 현금</span><b class="'+(cash<0?"neg":"")+'">'+planMoney(cash)+'원</b><small>'+(px>0 && cash>=px ? fmtNum(Math.floor(cash/px),0)+"주까지" : "살 수 없어요")+'</small></div></div>'+
+    '<div class="st-info"><div><span>가격</span><b>'+(h.currency==="USD"?fmtUSD(at.price):fmtKRW(at.price))+'</b><small class="'+pctClass(now)+'">'+shortPct(now)+'</small></div><div><span>가진 주식</span><b>'+dec(had)+'주</b><small>'+shortKRW(had*px)+'</small></div><div><span>현금</span><b class="'+(cash<0?"neg":"")+'">'+planMoney(cash)+'</b><small>'+(px>0 && cash>=px ? fmtNum(Math.floor(cash/px),0)+"주 가능" : "부족")+'</small></div></div>'+
     '<div class="seg st-seg st-side"><button type="button" data-side="b" class="b'+(sell?"":" active")+'">사기</button><button type="button" data-side="s" class="s'+(sell?" active":"")+'">팔기</button></div>'+
     '<div class="st-g '+t.side+'">'+[25,50,75,100].map(function(p){ var v = p===100 ? max : Math.floor(max*p/100); return '<button type="button" data-tq="'+v+'"'+(v>0?"":" disabled")+' class="'+(v>0 && v===n ? "on" : "")+'">'+(p===100?"전부":p+"%")+'</button>'; }).join("")+'</div>'+
     '<div class="st-q"><button type="button" data-step="-1" aria-label="1주 줄이기"'+(n>0?"":" disabled")+'>-</button><label><input type="number" min="0" step="any" id="simTradeQty" inputmode="decimal" aria-label="주식 수" placeholder="0" value="'+(n||"")+'"><em>주</em></label><button type="button" data-step="1" aria-label="1주 늘리기"'+(n>=(sell?had:max) ? " disabled" : "")+'>+</button></div>'+
-    '<div class="st-sum">'+(n ? '<span>'+(sell?"파는":"사는")+' 금액</span><b>'+fmtKRW(n*px)+'</b><span>'+(sell?"남는 주식":left<0?"모자란 현금":"남는 현금")+'</span><b class="'+(left<0?"neg":"")+'">'+(sell ? dec(had-n)+"주" : fmtKRW(Math.abs(left)))+'</b>' : '<span>이 단계에서는 그대로 둬요</span>')+'</div>'+
+    '<div class="st-sum">'+(n ? '<span>'+(sell?"파는":"사는")+' 금액</span><b>'+shortKRW(n*px)+'</b><span>'+(sell?"남는 주식":left<0?"모자란 현금":"남는 현금")+'</span><b class="'+(left<0?"neg":"")+'">'+(sell ? dec(had-n)+"주" : shortKRW(Math.abs(left)))+'</b>' : '<span>이 단계에서는 그대로 둬요</span>')+'</div>'+
     '<div class="st-foot"><button type="button" class="btn" data-clear="1"'+(n?"":" disabled")+'>지우기</button><button type="button" class="btn primary" data-done="1">완료</button></div>';
 }
 function setSimTrade(n){ var t = simTrade, q = state.tradeQty[t.key]||0, had = simChain(t.h, t.i).qty-q; n = Math.max(0, n||0); if(t.side==="s"){ n = n>=had ? had : Math.floor(n); n = -n; } else n = Math.max(0, Math.min(Math.floor(n), Math.floor(simCashAt(t.i, t.key)/toKRW(simChain(t.h, t.i).price, t.h.currency)))); if(n===q) return drawSimTrade(); if(!t.snap){ pushSimUndo(); t.snap = 1; } if(!n) delete state.tradeQty[t.key]; else state.tradeQty[t.key] = n; afterTradeQtyChange(); drawSimTrade(); }
@@ -15660,8 +15671,8 @@ function renderScnTable(){
   var el = document.getElementById("scnTable"); if(!el) return; var last = USP_LABELS.length-1, better = 0, planned = 0;
   var H = scopedHoldings(ui.selectedAccount), C0 = scopedCashKRW(ui.selectedAccount), run = function(){ var lo = Infinity, v = 0, short = 0; for(var i=-1;i<=last;i++){ v = computeTotals(i, ui.selectedAccount).totalKRW||0; lo = Math.min(lo, v); if(i>=0 && !short && C0+H.reduce(function(a,h){ return a+(rowCalc(h,i).tradeCashDeltaKRW||0); }, 0)<-1) short = i+1; } return { v:v, lo:lo, short:short }; };
   var rows = state.simScenarios.map(function(p, i){ var T = scenarioTrades(p), R = p.id===state.activeSimScenarioId ? { rates:state.scenarioRates } : p, a = withScenario(R, T, run), b = withScenario(R, {}, run), has = withScenario(R, T, function(){ return simStepActs().any; }), d = a.v-b.v; if(has){ planned++; if(d>0) better++; }
-    return '<tr data-scn="'+escAttr(p.id)+'" class="'+(p.id===state.activeSimScenarioId?"on":"")+'"><td class="left"><b class="scn-n">'+(i+1)+'</b>'+escHtml(scnName(p))+'</td><td>'+fmtKRWCompact(b.v)+'<small>최저 '+fmtKRWCompact(b.lo)+'</small></td><td>'+(has ? fmtKRWCompact(a.v)+(a.short ? '<small class="neg">STEP '+a.short+' 현금 부족</small>' : '<small>최저 '+fmtKRWCompact(a.lo)+'</small>') : '<span class="muted">계획 없음</span>')+'</td><td class="'+(has?pctClass(d):"muted")+'">'+(has ? (d>0?"+":"")+fmtKRWCompact(d) : "-")+'</td></tr>'; }).join("");
-  document.getElementById("scnTableSub").textContent = planned>1 ? planned+"개 중 "+better+"개에서 나아요" : "";
+    return '<tr data-scn="'+escAttr(p.id)+'" class="'+(p.id===state.activeSimScenarioId?"on":"")+'"><td class="left"><b class="scn-n">'+(i+1)+'</b>'+escHtml(scnName(p))+'</td><td>'+fmtKRW(b.v)+'</td><td>'+(has ? fmtKRW(a.v)+(a.short ? '<small class="neg">'+a.short+'단계 현금 부족</small>' : "") : '<span class="muted">계획 없음</span>')+'</td><td class="'+(has?pctClass(d):"muted")+'">'+(has ? fmtKRWs(d) : "-")+'</td></tr>'; }).join("");
+  document.getElementById("scnTableSub").textContent = planned>1 ? planned+"개 중 "+better+"개 이득" : "";
   el.innerHTML = '<table class="scn-tbl"><thead><tr><th class="left">12개월 뒤</th><th>그냥 두면</th><th>계획대로</th><th>차이</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 document.getElementById("scnTable").addEventListener("click", function(e){ var t = e.target.closest("[data-scn]"); if(!t) return; var p = state.simScenarios.find(function(x){ return x.id===t.dataset.scn; }); if(!p || p.id===state.activeSimScenarioId) return; useScenario(p); renderSimAll(); document.getElementById("simScenarioTabs").closest(".card").scrollIntoView({ block:"start", behavior:"smooth" }); });
@@ -15696,20 +15707,21 @@ function dcaPlan(){
   var amt = parseFloat(document.getElementById("dcaAmount").value);
   var from = parseInt(document.getElementById("dcaFrom").value,10), to = parseInt(document.getElementById("dcaTo").value,10);
   if(!h || !(amt>0) || isNaN(from) || isNaN(to) || to<from) return { h:h, rows:[], ok:false };
-  var rows = [];
+  var rows = [], left = scopedCashKRW(ui.selectedAccount);   // 가진 현금 안에서만 산다
   for(var i=from;i<=to;i++){
     var priceKRW = toKRW(simChain(h, i).price, h.currency);   // 그 STEP의 시뮬레이션 가격(매매수량과 무관)
-    var q = priceKRW>0 ? Math.floor(amt/priceKRW) : 0;
-    rows.push({ step:i, priceKRW:priceKRW, qty:q, costKRW:q*priceKRW });
+    var want = priceKRW>0 ? Math.floor(amt/priceKRW) : 0, q = Math.max(0, Math.min(want, priceKRW>0 ? Math.floor(left/priceKRW) : 0)); left -= q*priceKRW;
+    rows.push({ step:i, priceKRW:priceKRW, qty:q, costKRW:q*priceKRW, noCash:q<want });
   }
   return { h:h, rows:rows, ok:true, amt:amt };
 }
 function renderDcaPreview(){
   var el = document.getElementById("dcaPreview"), plan = dcaPlan();
-  if(!plan.ok){ el.textContent = "종목·금액·기간을 정하면 STEP별로 몇 주를 사게 되는지 미리 보여줘요."; return; }
+  if(!plan.ok){ el.textContent = "금액을 넣으면 몇 주를 사는지 보여줘요."; return; }
   var totalQ = 0, totalC = 0;
-  var lines = plan.rows.map(function(r){ totalQ += r.qty; totalC += r.costKRW; return "STEP "+(r.step+1)+": "+fmtNum(r.qty,0)+"주 × "+fmtKRW(r.priceKRW)+" = "+fmtKRW(r.costKRW)+(r.qty===0 ? "  (금액이 1주 가격보다 적어요)" : ""); });
-  el.innerHTML = lines.map(escHtml).join("<br>")+"<br><b>합계 "+fmtNum(totalQ,0)+"주 · "+fmtKRW(totalC)+"</b>";
+  var row = function(a, b, c, cls){ return '<div class="dp'+(cls||"")+'"><span>'+a+'</span><span>'+b+'</span><b>'+c+'</b></div>'; };
+  var lines = plan.rows.map(function(r){ totalQ += r.qty; totalC += r.costKRW; return row((r.step+1)+"단계", fmtNum(r.qty,0)+"주", r.qty ? shortKRW(r.costKRW) : r.noCash ? "현금 부족" : "금액 부족"); });
+  el.innerHTML = lines.join("")+row("합계", fmtNum(totalQ,0)+"주", shortKRW(totalC), " sum");
 }
 function openDcaModal(){
   var hs = dcaHoldings();
@@ -15739,7 +15751,7 @@ function fitTrades(rates, T, cashToo){
   });
   return { t:o, cut:cutN };
 }
-function planMoney(v){ var a = Math.abs(v)/1e4; return (v<0?"-":"")+(a>=1e4 ? (a/1e4).toFixed(1)+"억" : fmtNum(Math.round(a),0)+"만"); }
+function planMoney(v){ return shortKRW(v); }
 function renderPlan(){
   var el = document.getElementById("planGrid"); if(!el) return;
   var H = scopedHoldings(ui.selectedAccount), by = {}, order = [], keep = el.scrollLeft;
@@ -15765,8 +15777,8 @@ document.getElementById("planGrid").addEventListener("click", function(e){
 });
 document.getElementById("planUndoBtn").addEventListener("click", function(){ popSimUndo(); toast("되돌렸어요."); });
 document.getElementById("planClearBtn").addEventListener("click", function(){ pushSimUndo(); state.tradeQty = {}; afterTradeQtyChange(); toast("이 시나리오의 매매를 지웠어요."); });
-document.getElementById("planCopyBtn").addEventListener("click", function(){ pushSimUndo(); var n = 0; state.simScenarios.forEach(function(p){ if(p.id===state.activeSimScenarioId) return; var f = fitTrades(p.rates, state.tradeQty, true); state.simTrades[p.id] = f.t; n += f.cut; }); afterTradeQtyChange(); toast(n ? "복사했어요. 돈이나 주식이 모자란 곳은 줄였어요." : "모든 시나리오에 복사했어요."); });
-function afterTradeQtyChange(){ var f = fitTrades(state.scenarioRates, state.tradeQty); if(f.cut) toast("가진 주식보다 많이 파는 단계가 있어서 줄였어요."); state.tradeQty = f.t; saveTradeQty(); renderSummary(); renderSimBars(); renderSimBody(); }
+document.getElementById("planCopyBtn").addEventListener("click", function(){ pushSimUndo(); var n = 0; state.simScenarios.forEach(function(p){ if(p.id===state.activeSimScenarioId) return; var f = fitTrades(p.rates, state.tradeQty, true); state.simTrades[p.id] = f.t; n += f.cut; }); afterTradeQtyChange(); toast(n ? "복사했어요. 모자란 곳은 줄였어요." : "모든 시나리오에 복사했어요."); });
+function afterTradeQtyChange(){ var f = fitTrades(state.scenarioRates, state.tradeQty); if(f.cut) toast("가진 주식만큼으로 줄였어요."); state.tradeQty = f.t; saveTradeQty(); renderSummary(); renderSimBars(); renderSimBody(); }
 document.getElementById("planFillBtn").addEventListener("click", openDcaModal);
 document.getElementById("dcaCloseBtn").addEventListener("click", function(){ document.getElementById("dcaOverlay").hidden = true; });
 document.getElementById("dcaOverlay").addEventListener("click", function(e){ if(e.target===this) this.hidden = true; });
@@ -15775,11 +15787,11 @@ document.getElementById("dcaAmount").addEventListener("input", renderDcaPreview)
 document.getElementById("dcaApplyBtn").addEventListener("click", function(){
   var plan = dcaPlan();
   if(!plan.ok){ toast("종목, 매달 금액, 기간(시작 ≤ 끝)을 확인해 주세요."); return; }
-  if(!plan.rows.some(function(r){ return r.qty>0; })){ toast("매달 금액이 1주 가격보다 적어서 살 수 있는 주식이 없어요."); return; }
+  if(!plan.rows.some(function(r){ return r.qty>0; })){ toast("살 수 있는 주식이 없어요. 금액과 현금을 확인해 주세요."); return; }
   pushSimUndo(); lsSet("simDcaAmt", plan.amt); plan.rows.forEach(function(r){ var k = tradeKey(plan.h, r.step); if(r.qty>0) state.tradeQty[k] = r.qty; else delete state.tradeQty[k]; });
-  afterTradeQtyChange();
+  state.tradeQty = fitTrades(state.scenarioRates, state.tradeQty, true).t; afterTradeQtyChange();
   document.getElementById("dcaOverlay").hidden = true;
-  toast((plan.h.ticker||plan.h.name)+" 매달 사기를 STEP "+(plan.rows[0].step+1)+"~"+(plan.rows[plan.rows.length-1].step+1)+"에 넣었어요.");
+  toast((plan.h.ticker||plan.h.name)+" "+(plan.rows[0].step+1)+"~"+(plan.rows[plan.rows.length-1].step+1)+"단계에 채웠어요.");
 });
 document.getElementById("portfolioTradesBtn").addEventListener("click", function(){ openTradesModal(); });
 document.getElementById("pfEditBtn").addEventListener("click", function(){ ui.pfEdit = !ui.pfEdit; ui.pfVals = false; ui.pfSel = {}; renderPortfolioDeleteControls(); renderPortfolioBody(); });
