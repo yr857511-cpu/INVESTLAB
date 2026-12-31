@@ -18538,9 +18538,9 @@ input[list]::-webkit-calendar-picker-indicator,input[list]::-webkit-list-button{
 </style>
 <style>
 /* 배율 맞춤: 포트폴리오 윗줄: 트리맵은 넓게, 공포·탐욕은 좁게 */
-@media (min-width:1181px){ .workspace-grid-top{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.65fr);gap:12px;} }
+@media (min-width:1181px){ .workspace-grid-top{grid-template-columns:minmax(0,1.55fr) minmax(0,.65fr) minmax(0,1fr);gap:12px;} }
 /* 순서: 트리맵, 분석(내 자산), 공포·탐욕(시장). 폰의 넘겨 보는 박스는 공포·탐욕이 먼저 */
-.workspace-grid-top #analysisCardBox{order:1;} .workspace-grid-top #marketCardBox{order:2;}
+.workspace-grid-top #marketCardBox{order:1;} .workspace-grid-top #analysisCardBox{order:2;}
 .workspace-grid-top .ins-swipe #marketCardBox{order:1;} .workspace-grid-top .ins-swipe #analysisCardBox{order:2;}
 .ins-dots{justify-content:center;margin:-2px 0 2px;}
 /* 홈의 총 평가금액 박스처럼 이익이면 초록, 손실이면 빨강. 오른쪽으로 갈수록 옅어진다 */
