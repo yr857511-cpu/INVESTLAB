@@ -1530,8 +1530,7 @@ th.col-watchname,td.col-watchname{min-width:220px;}
 .watch-tbl .namewrap{min-width:0;width:100%;}
 .watch-tbl .name-desc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 /* 관심종목 표: 헤더 글씨를 종목명과 같은 크기로, 회색이 아닌 검정으로 통일하고
-   칸이 많아 헷갈리지 않도록 모든 열 사이에 얇은 구분선을 긋는다(그룹 경계는
-   아래 grp-th/grp-l의 더 진한 선이 덮어써서 그대로 강조된다). */
+   세로선 없이 가로줄만 쓴다(포트폴리오 표와 같은 모양). */
 .watch-tbl th{color:var(--ink-2);font-size:11px;}
 .watch-tbl tbody td.num{font-size:12.5px;}
 /* 전일대비/최고대비: 0을 중심으로 양수는 오른쪽(초록), 음수는 왼쪽(빨강)으로 자라는 작은 막대 */
@@ -1542,9 +1541,8 @@ th.col-watchname,td.col-watchname{min-width:220px;}
 .pct-bar-fill.pos{left:50%;background:var(--pos);}
 .pct-bar-fill.neg{right:50%;background:var(--neg);}
 .pct-value{font-weight:700;}
-.watch-tbl th,.watch-tbl td{border-left:1px solid var(--border);}
-.watch-tbl th.left,.watch-tbl td.left{border-left:none;}
-.watch-tbl thead tr:nth-child(2) th{border-top:1px solid var(--border-strong);}
+@media(min-width:1100px) and (max-width:1290px){ .watch-tbl col.col-watchdata{width:89px;} .watch-tbl :is(th,td):not(:first-child){padding-left:4px !important;padding-right:8px !important;} .watch-tbl .sort-btns{margin-left:2px;} .watch-tbl .pct-cell{gap:4px;} .watch-tbl .pct-bar{width:22px;} }
+@media(min-width:761px){ .watch-tbl :is(th,td):first-child{padding-left:16px !important;} .watch-tbl :is(th,td):last-child{padding-right:16px !important;} .watch-tbl td:is([data-label="52주 최고"],[data-label="52주 최저"],[data-label="거래량"]){color:var(--ink-2);} }
 /* 관심종목 필드 헤더의 정렬(오름/내림차순) 버튼: 작은 삼각형 두 개를 칸 오른쪽 끝에 세로로 배치 */
 .sort-btns{display:inline-flex;flex-direction:column;gap:2px;margin-left:5px;vertical-align:middle;}
 .sort-btn{appearance:none;border:none;background:none;padding:0;margin:0;width:10px;height:6px;cursor:pointer;position:relative;line-height:0;}
@@ -1553,14 +1551,6 @@ th.col-watchname,td.col-watchname{min-width:220px;}
 .sort-btn.desc::before{border-top:4.5px solid var(--ink-muted);}
 .sort-btn:hover::before{border-bottom-color:var(--ink);border-top-color:var(--ink);}
 .sort-btn.active::before{border-bottom-color:var(--brand-strong);border-top-color:var(--brand-strong);}
-th.grp-th{border-left:1px solid var(--border-strong);}
-td.grp-l{border-left:1px solid var(--border-strong);}
-/* 모바일 카드 모드(.responsive-tbl)에서는 칸이 세로로 쌓이므로 데스크톱 열 구분선(칸 왼쪽 세로줄)이
-   카드 왼쪽에 긴 줄로 남는다(사용자 요청으로 제거) — 위 .watch-tbl·grp 세로줄을 모바일에서만 끈다. */
-@media (max-width:760px){
-  .watch-tbl.responsive-tbl th, .watch-tbl.responsive-tbl td,
-  .responsive-tbl th.grp-th, .responsive-tbl td.grp-l{border-left:none;}
-}
 .del-check{width:15px;height:15px;flex:none;cursor:pointer;accent-color:var(--neg);}
 .hint{font-size:12px;color:var(--ink-muted);padding:12px 14px;line-height:1.6;}
 .empty{padding:22px 14px;text-align:center;color:var(--ink-muted);font-size:12.5px;}
@@ -2620,8 +2610,9 @@ tr.merge-child td.col-name .name-desc{color:var(--ink-2);}
 .fxeff-row b{font-size:14px;text-align:right;white-space:nowrap;} .fxeff-row b.pos{color:var(--pos);} .fxeff-row b.neg{color:var(--neg);}
 .fxeff-row b small{font-size:11.5px;font-weight:700;}
 .fxeff-row.tot{border-top:1px dashed var(--line);padding-top:8px;}
-.fxeff-bar{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden;}
-.fxeff-bar i{display:block;height:100%;border-radius:4px;} .fxeff-bar.pos i{background:var(--pos);} .fxeff-bar.neg i{background:var(--neg);}
+.fxeff-rows{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;} .fxeff-row{grid-column:1 / -1;} .fxeff-row:not(.tot){grid-template-columns:subgrid !important;}   /* 두 줄의 0원 눈금이 한 줄로 서게 */
+.fxeff-bar{height:7px;border-radius:4px;background:var(--surface-2);position:relative;} .fxeff-bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink-muted);}   /* 가운데 = 0원 */
+.fxeff-bar i{position:absolute;top:0;height:100%;min-width:2px;} .fxeff-bar.pos i{left:50%;border-radius:0 4px 4px 0;background:var(--pos);} .fxeff-bar.neg i{right:50%;border-radius:4px 0 0 4px;background:var(--neg);}
 .fxeff-note,.fxeff-empty{font-size:11.5px;color:var(--ink-2);margin-top:10px;line-height:1.5;}
 /* 월별 배당 */
 .div-bars-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;} .div-bars-title small{font-weight:600;color:var(--ink-2);font-size:11px;}
@@ -10881,7 +10872,7 @@ function renderFxEffect(){
     '<button type="button" class="btn small" id="fxBaseEditBtn" style="margin-left:auto;">'+(base && base.src==="직접 입력" ? '직접 입력' : '기준 환율')+(base ? ' '+fmtNum(base.rate,1) : ' 입력')+'</button></div>';
   if(!base){ el.innerHTML = head+'<div class="fxeff-empty">달러를 샀을 때의 평균 환율을 입력하거나, 시장 › 환율의 "환전 평단가"에 환전 기록을 남기면 계산돼요.</div>'; wire(); return; }
   var stockK = (val-cost)*cur, fxK = cost*(cur-base.rate), totK = stockK+fxK, costK = cost*base.rate;
-  var bar = function(v){ var w = Math.min(100, Math.abs(v)/Math.max(Math.abs(stockK),Math.abs(fxK),1)*100); return '<span class="fxeff-bar '+(v>=0?"pos":"neg")+'"><i style="width:'+w.toFixed(0)+'%"></i></span>'; };
+  var bar = function(v){ var w = Math.min(100, Math.abs(v)/Math.max(Math.abs(stockK),Math.abs(fxK),1)*50); return '<span class="fxeff-bar '+(v>=0?"pos":"neg")+'"><i style="width:'+w.toFixed(1)+'%"></i></span>'; };
   el.classList.toggle("open", !!ui.fxEffOpen);
   head = head.replace('<span class="meta">달러 자산 손익을 주가·환율로 나눠 보기</span>', '<span class="fxeff-meta">달러 투자금 '+fmtUSD(cost,0)+' · 지금 환율 '+fmtNum(cur,1)+'원</span><span class="fold-caret"></span>');
   el.innerHTML = head+'<div class="fxeff-body"><div class="fxeff-rows">'+
@@ -11025,14 +11016,14 @@ function renderWatchlistBody(){
   var rows = list.map(function(w){
     return '<tr data-watch-key="'+escAttr(multKey(w))+'">'+
       '<td class="left col-watchname">'+watchlistNameCell(w)+'</td>'+
-      '<td class="num grp-l" data-price-key="'+escAttr(multKey(w))+'" data-label="현재가">'+priceCell(w.price, w)+'</td>'+
+      '<td class="num" data-price-key="'+escAttr(multKey(w))+'" data-label="현재가">'+priceCell(w.price, w)+'</td>'+
       '<td class="num" data-label="전일대비">'+pctBarCell(w.changePct, maxChangeAbs)+'</td>'+
-      '<td class="num grp-l" data-label="52주 최고">'+priceCell(w.high52, w)+'</td>'+
+      '<td class="num" data-label="52주 최고">'+priceCell(w.high52, w)+'</td>'+
       '<td class="num" data-label="최고대비">'+pctBarCell(w.highDiffPct, maxHighDiffAbs)+'</td>'+
       '<td class="num" data-label="52주 최저">'+priceCell(w.low52, w)+'</td>'+
-      '<td class="num grp-l" data-label="거래량">'+fmtNum(w.volume,0)+'</td>'+
+      '<td class="num" data-label="거래량">'+fmtNum(w.volume,0)+'</td>'+
       '<td class="num" data-label="거래대금">'+fmtUSDCompact(w.tradeValue,0)+'</td>'+
-      '<td class="num grp-l" data-label="시가총액">'+fmtUSDCompact(w.marketCap)+'</td>'+
+      '<td class="num" data-label="시가총액">'+fmtUSDCompact(w.marketCap)+'</td>'+
       '<td class="num" data-label="PER">'+fmtNum(w.per,2)+'</td>'+
       '<td class="num" data-label="EPS">'+fmtNum(w.eps,2)+'</td>'+
     '</tr>';
@@ -11047,15 +11038,10 @@ function renderWatchlistBody(){
         '<col class="col-watchdata"><col class="col-watchdata"><col class="col-watchdata"><col class="col-watchdata"><col class="col-watchdata">'+
       '</colgroup>'+
       '<thead>'+
-      '<tr><th class="left col-watchname" rowspan="2">종목</th>'+
-        '<th class="grp-th" colspan="2">가격</th>'+
-        '<th class="grp-th" colspan="3">52주 범위</th>'+
-        '<th class="grp-th" colspan="2">거래</th>'+
-        '<th class="grp-th" colspan="3">밸류에이션</th></tr>'+
-      '<tr>'+sortHeaderCell("현재가","price","grp-th")+sortHeaderCell("전일대비","changePct")+
-        sortHeaderCell("52주 최고","high52","grp-th")+sortHeaderCell("최고대비","highDiffPct")+sortHeaderCell("52주 최저","low52")+
-        sortHeaderCell("거래량","volume","grp-th")+sortHeaderCell("거래대금","tradeValue")+
-        sortHeaderCell("시가총액","marketCap","grp-th")+sortHeaderCell("PER","per")+sortHeaderCell("EPS","eps")+'</tr>'+
+      '<tr><th class="left col-watchname">종목</th>'+sortHeaderCell("현재가","price")+sortHeaderCell("전일대비","changePct")+
+        sortHeaderCell("52주 최고","high52")+sortHeaderCell("최고대비","highDiffPct")+sortHeaderCell("52주 최저","low52")+
+        sortHeaderCell("거래량","volume")+sortHeaderCell("거래대금","tradeValue")+
+        sortHeaderCell("시가총액","marketCap")+sortHeaderCell("PER","per")+sortHeaderCell("EPS","eps")+'</tr>'+
     '</thead><tbody>'+rows+'</tbody></table></div></div>';
   // 관심종목 현재가(사용자 요청) — 포트폴리오/시뮬레이션 표와 같은 flashPriceCells 재사용.
   // 관심종목·포트폴리오는 같은 종목 객체를 공유(state.watchlist의 항목이 그대로 state.holdings에
