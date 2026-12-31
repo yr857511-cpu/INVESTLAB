@@ -5183,7 +5183,7 @@ function tickerColor(h){
     var customHex = state.tickerColorOverrides[ovKey];
     return { bg: customHex, text: contrastText(customHex) };
   }
-  var key = ((h.ticker||"")+" "+(h.name||"")).toUpperCase();
+  var key = ((h.ticker||"")+" "+(h.name||"")).toUpperCase(), un = h.ticker ? logoSym(h.ticker) : ""; if(un && un!==String(h.ticker).toUpperCase()) key = un;
   for(var i=0;i<TICKER_COLOR_RULES.length;i++){
     if(TICKER_COLOR_RULES[i].re.test(key)) return { bg: TICKER_COLOR_RULES[i].color, text: contrastText(TICKER_COLOR_RULES[i].color) };
   }
@@ -6258,15 +6258,17 @@ function toKRW(amountLocal, currency){
 // (매도는 수량만 줄고 평단가는 그대로 유지 — 일반적인 평균매입단가 회계와 동일).
 // 나스닥 100을 따라가는 상품은 S&P 500이 아니라 나스닥 100의 등락률로 계산한다(반도체 ETF도 나스닥 쪽이 더 가깝다)
 var simIdxMemo = {};
-function simIsNdx(h){ var k = (h.ticker||"")+"|"+(h.name||""); if(!(k in simIdxMemo)) simIdxMemo[k] = /^(QQQM?|QQQI|TQQQ|SQQQ|QLD|QID|PSQ|SOXX|SOXL|SOXS|USD|SMH)$/i.test(h.ticker||"") || /나스닥|nasdaq[- ]?100|필라델피아|반도체.*(ETF|레버리지|배)/i.test(h.name||""); return simIdxMemo[k]; }
+function simIsNdx(h){ var k = (h.ticker||"")+"|"+(h.name||""); if(!(k in simIdxMemo)) simIdxMemo[k] = /^(QQQM?|QQQI|TQQQ|SQQQ|QLD|QID|PSQ|SOXX|SOXL|SOXS|USD|SMH)$/i.test(h.ticker||"") || /나스닥|nasdaq[- ]?100|\bQQQ\b|필라델피아|반도체.*(ETF|레버리지|배)|semiconductor.*(ETF|Bull|Bear|[23]X)/i.test(h.name||""); return simIdxMemo[k]; }
 function simRate(h, rate, i){ var m = scnMeta(); return m && simIsNdx(h) ? m.n[i]/100+(rate-m.rates[i])*1.2 : rate; }   // 값을 직접 고쳤으면 고친 만큼 같이 움직인다
 // 한 달 움직임(배). 배율이 있는 상품은 날마다 배율을 다시 맞추느라 출렁일수록 깎이고, 빌린 돈의 이자와 수수료도 나간다.
 // 출렁임은 그달 VIX로 잡는다. 2021~2026년 실제 TQQQ와 한 달 평균 0.6%포인트 차이
 function simMove(h, rate, i){
   var m = effMult(h), lev = effAssetClass(h)==="레버리지ETF", d = scnMeta(), u = simRate(h, rate, i);
   if(!lev && m>=0) return Math.max(0.02, 1+u*m);
-  var L = m<0 ? (Math.abs(m)>=2.5 ? -3 : Math.abs(m)>=1.5 ? -2 : -1) : (m>=2.5 ? 3 : 2); u = Math.max(-0.95, u*m/L);
-  var v = d ? (simIsNdx(h) ? 1.1 : 1)*d.v[i]/100/Math.sqrt(12) : 0.03+(u<0 ? 1.1 : 0.4)*Math.abs(u);
+  var L = m<0 ? (Math.abs(m)>=2.5 ? -3 : Math.abs(m)>=1.5 ? -2 : -1) : (m>=2.5 ? 3 : 2), one = m>0 && logoSym(h.ticker)!==String(h.ticker||"").toUpperCase(), dg;
+  if(one){ dg = String(h.name||"").match(/([1-5](?:\.\d+)?)\s?(?:x\b|배)/i); L = dg && +dg[1]>1 ? +dg[1] : 2; }
+  u = Math.max(-0.95, u*m/L);
+  var v = d ? (simIsNdx(h) ? 1.1 : 1)*d.v[i]/100/Math.sqrt(12) : 0.03+(u<0 ? 1.1 : 0.4)*Math.abs(u); if(one && d) v *= Math.max(1, m/L);
   return Math.pow(1+u, L)*Math.exp(-(L*L-L)/2*v*v-(Math.max(0, L-1)*(d ? d.f : 4)/100+0.0095)/12);
 }
 function simChain(h, uspIdx){
@@ -7327,14 +7329,20 @@ var LEVERAGED_UNDERLYING = {
   RKLX:"RKLB",RKLZ:"RKLB",IONX:"IONQ",MUU:"MU",ARMG:"ARM",TSMX:"TSM",TSMG:"TSM",
   SNXX:"SNDK"
 };
-var LEV_NAME_SKIP = {QQQ:1,SPY:1,SPX:1,NDX:1,SOX:1,SOXX:1,TQQQ:1,SQQQ:1,ETF:1,USD:1,BTC:1,ETH:1,GOLD:1,OIL:1};
+var LEV_NAME_SKIP = {QQQ:1,SPY:1,SPX:1,NDX:1,SOX:1,SOXX:1,TQQQ:1,SQQQ:1,ETF:1,ETN:1,USD:1,BTC:1,ETH:1,GOLD:1,OIL:1,LONG:1,SHORT:1,DAILY:1,BULL:1,BEAR:1,ULTRA:1,FTSE:1,MSCI:1,DOW:1,REX:1,AI:1,US:1,TARGET:1,MAG:1,FANG:1,NYSE:1,VIX:1};
+// 이름에 티커 대신 회사 이름이 들어가는 상품용("2X Long Tesla Daily", "테슬라 2배")
+var LEV_NAME_CO = [["TSLA",/tesla|테슬라/i],["NVDA",/nvidia|엔비디아/i],["AAPL",/\bapple\b|애플/i],["MSFT",/microsoft(?!rategy)|마이크로소프트/i],["GOOGL",/alphabet|google|알파벳|구글/i],["AMZN",/amazon|아마존/i],["META",/\bmeta\b|메타/i],["PLTR",/palantir|팔란티어/i],["MSTR",/microstrategy|스트래티지/i],["COIN",/coinbase|코인베이스/i],["AMD",/\badvanced micro\b/i],["AVGO",/broadcom|브로드컴/i],["MU",/micron\b|마이크론/i],["NFLX",/netflix|넷플릭스/i],["TSM",/\btsmc\b|taiwan semi/i],["IONQ",/ionq|아이온큐/i],["RKLB",/rocket ?lab|로켓랩/i],["ORCL",/oracle|오라클/i],["SNDK",/sandisk|샌디스크/i]];
 // 종목명에서 "Direxion Daily TSLA Bull 2X", "2x Long NVDA Daily" 같은 패턴의 티커를 뽑는다(지수 토큰은 제외).
 function leveragedUnderlyingOf(h){
   var t = String((h && h.ticker)||"").toUpperCase();
   if(LEVERAGED_UNDERLYING[t]) return LEVERAGED_UNDERLYING[t];
   var nm = String((h && h.name)||"");
-  var m = nm.match(/\b([A-Z]{2,5})\s+(?:Bull|Bear|Long|Short|Daily)\b/) || nm.match(/\b(?:Long|Short|2X|3X|-?1X|1\.5X)\s+([A-Z]{2,5})\b/i);
-  if(m){ var tok = m[1].toUpperCase(); if(tok!==t && !LEV_NAME_SKIP[tok] && /^[A-Z]{2,5}$/.test(tok) && /2X|3X|Bull|Bear|Leverag|Ultra|Daily|Long|Short/i.test(nm) && /\b(ETF|ETN|Shares|Fund)\b/i.test(nm)) return tok; }
+  // 배율이 붙은 상품 이름일 때만 찾는다. 새 상품이 나와도 이름만 보고 알아낸다
+  if(!/(^|[^A-Za-z0-9])-?[1-5](\.\d+)?\s?x\b|\bBull\b|\bBear\b|Leverag|\bUltra(Short|Pro)?\b|레버리지|인버스|[2-5]\s?배|곱버스/i.test(nm)) return null;
+  var m, c = [], near = /\b([A-Z]{1,5})\s+(?:Bull|Bear|Daily|Long|Short)\b|\b(?:Long|Short|Ultra|UltraShort|Bull|Bear)\s+([A-Z]{1,5})\b|\b[1-5](?:\.\d+)?[xX]\s+([A-Z]{2,5})\b/g;
+  while((m = near.exec(nm))){ var tok = m[1]||m[2]||m[3]; if(tok!==t && !LEV_NAME_SKIP[tok] && !/^[1-9]?X$/.test(tok)) c.push(tok); near.lastIndex = m.index+1; }
+  if(c.length) return c[0];
+  for(var k=0;k<LEV_NAME_CO.length;k++) if(LEV_NAME_CO[k][1].test(nm)) return LEV_NAME_CO[k][0];
   return null;
 }
 var earningsCache = lsGet("earningsCache", {}) || {};   // { 심볼: {dates:["yyyy-mm-dd",...], t:조회시각, type:"EQUITY"|"ETF"|... } }
@@ -13813,7 +13821,15 @@ function triggerMarketSearch(q){
 }
 // logo.dev의 티커 기반 로고 이미지 주소를 만든다. 토큰이 없으면(설정 안 했으면) null을 돌려주고,
 // 호출하는 쪽에서 그 경우 로고 <img> 자체를 아예 그리지 않는다 — 깨진 이미지 아이콘이 보이지 않도록.
+// 레버리지 상품은 원래 종목의 로고를 쓴다(TSLL → 테슬라)
+var logoSymMemo = {};
+function logoSym(t){
+  t = String(t||"").toUpperCase(); if(LEVERAGED_UNDERLYING[t]) return LEVERAGED_UNDERLYING[t];
+  var h = (state.holdings||[]).concat(state.watchlist||[]).find(function(x){ return String(x.ticker||"").toUpperCase()===t && x.name; }); if(!h) return t;
+  var k = t+"|"+h.name; if(!(k in logoSymMemo)) logoSymMemo[k] = leveragedUnderlyingOf(h)||t; return logoSymMemo[k];
+}
 function tsrLogoUrl(ticker, size){
+  ticker = ticker && logoSym(ticker);
   if(!state.logoDevToken || !ticker) return null;
   return "https://img.logo.dev/ticker/"+encodeURIComponent(ticker)+"?token="+encodeURIComponent(state.logoDevToken)+"&size="+(size||64)+"&format=png&retina=true&theme="+(document.documentElement.getAttribute("data-theme")==="light"?"light":"dark");
 }
@@ -15795,7 +15811,7 @@ function fitTrades(rates, T, cashToo){
 }
 // 종목 표시: 회사는 로고, 지수 ETF는 어느 지수인지. 색은 포트폴리오 배지와 같은 색
 function simMark(h){
-  var t = (h.ticker||"").toUpperCase(), k = simIsNdx(h) ? (/^(SOX|USD$|SMH)/.test(t) || /반도체/.test(h.name||"") ? "^SOX" : "^NDX") : /^(SPY|VOO|IVV|SPLG|SPYM|SSO|SDS|UPRO|SPXL|SPXS|SH)$/.test(t) ? "^GSPC" : /^(IWM|TNA|TZA|UWM)$/.test(t) ? "^RUT" : "";
+  var t = (h.ticker||"").toUpperCase(), k = simIsNdx(h) ? (/^(SOX|USD$|SMH)/.test(t) || /반도체|semiconductor/i.test(h.name||"") ? "^SOX" : "^NDX") : /^(SPY|VOO|IVV|SPLG|SPYM|SSO|SDS|UPRO|SPXL|SPXS|SH)$/.test(t) || /S&P ?500/i.test(h.name||"") ? "^GSPC" : /^(IWM|TNA|TZA|UWM)$/.test(t) || /russell 2000|러셀/i.test(h.name||"") ? "^RUT" : "";
   return jxMark(k ? { key:k, idx:1 } : { key:t||h.name||"?", idx:!t });
 }
 function simBadge(h){ var c = tickerColor(h), n = h.ticker||String(h.name||"").slice(0,4); return '<span class="ticker-badge'+(n.length>5?" tb-long":"")+'" style="background:'+c.bg+';color:'+c.text+'">'+escHtml(n)+'</span>'; }
@@ -16503,7 +16519,7 @@ function jxCand(){
   return C;
 }
 // 로고 타일. ETF는 회사 로고가 다 같아서(TQQQ, QLD, SSO) 구별이 안 되니 글자로 둔다. 로고를 못 받아도 글자가 남는다
-function jxTile(x, bd){ var c = earningsCache[x], etf = (c && c.type==="ETF") || /^(TQQQ|SQQQ|QLD|QID|SSO|SDS|UPRO|SPXL|SPXS|SOXL|SOXS|USD|BITX|TNA|TZA|FNGU|TECL|LABU|TMF|TLT|SCHD|VOO|VTI|IVV|SMH|GLD|SLV|IBIT)$/.test(x); return '<span class="jx-mk'+(x.length>3?" s":"")+'">'+escHtml(x)+(etf ? "" : tsrLogoImgHtml(x,64,"jx-lg"))+'</span>'+(bd ? '<i>'+bd+'</i>' : ""); }
+function jxTile(x, bd){ var c = earningsCache[x], etf = (c && c.type==="ETF" && logoSym(x)===x) || /^(TQQQ|SQQQ|QLD|QID|SSO|SDS|UPRO|SPXL|SPXS|SOXL|SOXS|USD|BITX|TNA|TZA|FNGU|TECL|LABU|TMF|TLT|SCHD|VOO|VTI|IVV|SMH|GLD|SLV|IBIT)$/.test(x); return '<span class="jx-mk'+(x.length>3?" s":"")+'">'+escHtml(x)+(etf ? "" : tsrLogoImgHtml(x,64,"jx-lg"))+'</span>'+(bd ? '<i>'+bd+'</i>' : ""); }
 function jxCandHtml(){ var C = jxCand(); return C.length ? '<small>'+(ui.jxQ ? "눌러서 더하기" : "내 종목에서 더하기")+'</small><div class="jx-ch">'+C.map(function(x){ return '<button type="button" data-jxp="'+escAttr(x)+'" aria-label="'+escAttr(x)+' 더하기">'+jxTile(x,"+")+'</button>'; }).join("")+'</div>' : ""; }
 function jxPickHtml(){
   if(!ui.jvPicks) return "";
@@ -16729,7 +16745,7 @@ function jxWhy(f, p, me, t){
 function jxPoly(a, lo, hi, st){ var n = a.length; return '<polyline points="'+a.map(function(v,i){ return v==null ? "" : (i/(n-1)*100).toFixed(2)+","+(5+(hi-v)/((hi-lo)||1)*90).toFixed(2); }).join(" ")+'" style="fill:none;stroke-linejoin:round;stroke-linecap:round;'+st+'" vector-effect="non-scaling-stroke"/>'; }
 // 회사는 로고, 지수는 이름에 든 숫자(반도체는 칩 그림). 로고를 못 받으면 첫 글자
 function jxMark(x){
-  var t = { "^NDX":"100", "^GSPC":"500", "^RUT":"2000" }[x.key], ic = x.key==="^SOX" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>' : escHtml(t || x.key.charAt(0));
+  var t = { "^NDX":"100", "^GSPC":"500", "^RUT":"2000" }[x.key], ic = x.key==="^SOX" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>' : escHtml(t || (x.idx ? x.key : logoSym(x.key)).charAt(0));
   return '<span class="jx-mk'+(t&&t.length>3?" s":"")+'" aria-hidden="true">'+ic+(x.idx ? "" : tsrLogoImgHtml(x.key,64,"jx-lg"))+'</span>';
 }
 // 하얀 선은 가격, 점선은 200일 평균. 평균보다 비쌀 때는 초록, 쌀 때는 빨강으로 사이를 칠한다
