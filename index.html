@@ -1927,7 +1927,8 @@ td.grp-l{border-left:1px solid var(--border-strong);}
 /* 4) 표가 화면보다 넓어 옆으로 밀 때 종목 이름 칸은 왼쪽에 고정 */
 @media (min-width:761px){
   .tbl-scroll th.col-name,.tbl-scroll td.col-name,
-  .watch-tbl thead tr:first-child > th:first-child,.watch-tbl tbody tr > td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);box-shadow:1px 0 0 var(--border);}
+  .watch-tbl thead tr:first-child > th:first-child,.watch-tbl tbody tr > td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);}
+  .tbl-scroll.scx :is(th.col-name,td.col-name),.tbl-scroll.scx .watch-tbl :is(thead tr:first-child > th:first-child,tbody tr > td:first-child){box-shadow:1px 0 0 var(--border);}   /* 옆으로 밀었을 때만 고정 칸 표시선 */
   tbody tr:hover > td.col-name,.watch-tbl tbody tr:hover > td:first-child{background:var(--surface-2);}
   .stick-lbl{position:sticky;left:10px;display:inline-block;}
 }
@@ -5658,6 +5659,7 @@ function applyGroupedCarousels(tableEl){
 // 호출하므로, 카드 표시 로직이 mountFn 밖에 있으면 첫 렌더 이후에는 반영되지 않는다.
 // 창 크기가 폰 폭과 PC 폭 사이를 오가면 카드 배치를 다시 맞춤(좁게 줄였을 때 분석 카드가 숨던 문제)
 (function(){ var m = innerWidth<=760; addEventListener("resize", function(){ var n = innerWidth<=760; if(n===m) return; m = n; try{ applyPortfolioInsightCarousel(); }catch(e){} }); })();
+document.addEventListener("scroll", function(e){ var t = e.target; if(t && t.classList && t.classList.contains("tbl-scroll")) t.classList.toggle("scx", t.scrollLeft>1); }, true);
 function applyPortfolioInsightCarousel(){
   var fgPage = document.getElementById("fgPage");
   var vixPage = document.getElementById("vixPage");
@@ -9899,7 +9901,8 @@ var HOLD_VIEW_MIDDLE = {
   risk:        ["risk","assetClass","mult","weight"]
 };
 var HOLD_COL_LABEL = {assetClass:"자산군", risk:"위험도", mult:"배율", qty:"수량", buy:"매입단가", price:"현재가", tradeValue:"거래대금", weight:"비중"};
-function holdViewMiddle(mode){ return HOLD_VIEW_MIDDLE[mode] || HOLD_VIEW_MIDDLE.position; }
+var midNoClass = false;
+function holdViewMiddle(mode){ var m = HOLD_VIEW_MIDDLE[mode] || HOLD_VIEW_MIDDLE.position; return midNoClass ? m.filter(function(k){ return k!=="assetClass"; }) : m; }
 function weightPct(valueKRW){
   var totalKRW = computeTotals(-1).totalKRW;
   if(!totalKRW) return null;
@@ -10065,6 +10068,8 @@ function renderGroupedBody(containerId, grouping, uspIdx, editable, mode, titleE
   var titleEl = titleElId ? document.getElementById(titleElId) : null;
   // 정렬(사용자 요청, 포트폴리오 탭에서만 sortable=true로 켜짐) — 그룹 구분·소계 행은 그대로 두고
   // 각 그룹 "안"의 종목 배열만 정렬해서 buildRows에 넘긴다.
+  // 자산군으로 묶어 보일 때는 묶음 제목에 자산군이 있으니 칸을 또 만들지 않는다(고칠 때와 폰은 그대로)
+  midNoClass = grouping==="all" && !editable && window.matchMedia("(min-width:761px)").matches;
   function sortedList(list){ return sortable ? sortHoldingsList(list, ui.holdSort, uspIdx) : list; }
   if(grouping==="all"){
     var byClass = {};
