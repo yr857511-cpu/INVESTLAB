@@ -1541,8 +1541,8 @@ th.col-watchname,td.col-watchname{min-width:220px;}
 .pct-bar-fill.pos{left:50%;background:var(--pos);}
 .pct-bar-fill.neg{right:50%;background:var(--neg);}
 .pct-value{font-weight:700;}
-@media(min-width:1100px) and (max-width:1290px){ .watch-tbl col.col-watchdata{width:89px;} .watch-tbl :is(th,td):not(:first-child){padding-left:4px !important;padding-right:8px !important;} .watch-tbl .sort-btns{margin-left:2px;} .watch-tbl .pct-cell{gap:4px;} .watch-tbl .pct-bar{width:22px;} }
-@media(min-width:761px){ .watch-tbl :is(th,td):first-child{padding-left:16px !important;} .watch-tbl :is(th,td):last-child{padding-right:16px !important;} .watch-tbl td:is([data-label="52주 최고"],[data-label="52주 최저"],[data-label="거래량"]){color:var(--ink-2);} }
+@media(min-width:1100px) and (max-width:1290px){ .watch-tbl col.col-watchdata{width:86px;} .watch-tbl col:nth-child(3),.watch-tbl col:nth-child(5){width:101px !important;} .watch-tbl :is(th,td):not(:first-child){padding-left:4px !important;padding-right:8px !important;} .watch-tbl .sort-btns{margin-left:2px;} .watch-tbl .pct-cell{gap:4px;} .watch-tbl .pct-bar{width:22px;} }
+@media(min-width:761px){ .watch-tbl :is(th,td):first-child{padding-left:16px !important;} .watch-tbl th:last-child,.watch-tbl td[data-label="EPS"]{padding-right:16px !important;} .watch-tbl td:is([data-label="52주 최고"],[data-label="52주 최저"],[data-label="거래량"]){color:var(--ink-2);} }
 /* 관심종목 필드 헤더의 정렬(오름/내림차순) 버튼: 작은 삼각형 두 개를 칸 오른쪽 끝에 세로로 배치 */
 .sort-btns{display:inline-flex;flex-direction:column;gap:2px;margin-left:5px;vertical-align:middle;}
 .sort-btn{appearance:none;border:none;background:none;padding:0;margin:0;width:10px;height:6px;cursor:pointer;position:relative;line-height:0;}
