@@ -1180,6 +1180,16 @@ a{color:inherit;}
 .scn-one{width:100%;justify-content:center;height:40px;} .scn-row small{display:block;font-size:12px;color:var(--ink-muted);} .scn-gh + .scn-row{border-top:0;}
 .scn-tbl tr.scn-gr td{height:42px;padding:0 !important;} .scn-gr button{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 16px;text-align:left;} .scn-tbl .scn-gr b{font-size:14px;} .scn-gr span{margin-left:auto;font-size:13px;font-weight:600;color:var(--ink-2);} .scn-gr span.pos{color:var(--pos);} .scn-gr span.neg{color:var(--neg);} .scn-gr small + .fd{margin-left:auto;} .scn-tbl .scn-gr small{display:inline;font-size:12.5px !important;}
 .plan-row .pn{gap:5px;} .plan-row .jx-mk{width:22px;height:22px;border-radius:7px;font-size:9.5px;} .plan-row .jx-mk.s{font-size:7.5px;} .plan-row .jx-mk svg{width:14px;height:14px;} .plan-row .ticker-badge,#simTradeTitle .ticker-badge{cursor:default;}
+/* 거래 내역, 수량과 평단 고치기 창 */
+.tj-pick,.tj-f select,.tj-f input{width:100% !important;height:44px !important;min-height:0 !important;margin:0;padding:0 12px !important;border:1px solid var(--border-strong) !important;border-radius:12px !important;background:var(--surface-2) !important;box-shadow:none !important;color:var(--ink);font-family:inherit !important;font-size:16px !important;font-weight:600;box-sizing:border-box;} .tj-f input::placeholder{color:var(--ink-muted);font-weight:400;} .tj-f input[type=date]{text-align:left;-webkit-appearance:none;appearance:none;} .tj-f input[type=date]::-webkit-date-and-time-value{text-align:left;} .tj-f :is(input,select):focus{outline:0;border-color:var(--accent) !important;}
+.tj-f{display:block;min-width:0;margin-bottom:10px;} .tj-f[hidden],.tj-form[hidden],.tj-add[hidden],.tj-g[hidden]{display:none !important;} .tj-f > span{display:block;margin-bottom:5px;font-size:13px;color:var(--ink-2);} .tj-g{display:flex;gap:10px;} .tj-g > *{flex:1 1 0;}
+.tj-seg{display:flex;width:100%;margin:0 0 12px;} .tj-seg button{flex:1;min-height:36px;font-size:14px;}
+.tj-sum{margin:12px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;} .tj-now,.tj-two{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;} .tj-now{grid-template-columns:1fr 1fr auto;align-items:center;border-bottom:1px solid var(--border);cursor:pointer;} .tj-now > div,.tj-two > div{min-width:0;padding:10px 14px 11px;} .tj-now em{padding:0 14px;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);} .tj-sum span,.tj-sum small{display:block;font-size:12.5px;color:var(--ink-2);} .tj-sum b{font-size:17px;font-variant-numeric:tabular-nums;} .tj-sum b.pos{color:var(--pos);} .tj-sum b.neg{color:var(--neg);}
+.tj-add{width:100%;height:44px;justify-content:center;margin-bottom:14px;border-radius:12px !important;font-size:15px !important;} .tj-form{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);} #tradesModal .trade-hint,.pos-fix .trade-hint{min-height:20px;margin:0 0 12px;font-family:inherit;font-size:13.5px;} .pos-fix .trade-hint b.pos{color:var(--pos);} .pos-fix .trade-hint b.neg{color:var(--neg);}
+.tj-r{display:grid;grid-template-columns:44px minmax(0,1fr) 32px;gap:10px;padding:12px 0;border-top:1px solid var(--border);} .tj-r:first-child{border-top:0;padding-top:4px;} .tj-k{align-self:start;padding:3px 0;border-radius:7px;background:var(--overlay-1);font-size:12.5px;font-weight:700;text-align:center;color:var(--ink-2);} .tj-k.buy{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos);} .tj-k.sell{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg);} .tj-k.adj{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);}
+.tj-t{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums;} .tj-t span{font-size:13.5px;color:var(--ink-2);} .tj-t em{margin-left:auto;font-style:normal;font-weight:700;} .tj-m p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2);font-variant-numeric:tabular-nums;} .tj-m p b.pos{color:var(--pos);} .tj-m p b.neg{color:var(--neg);} .tj-m p.mm{color:var(--ink-muted);} .tj-m .tj-g{margin-top:8px;} .tj-m .tj-f{margin:0;}
+.tj-x{align-self:start;width:32px;height:28px;margin:-2px 0 0;padding:0;border:0;background:none;color:var(--ink-muted);font-size:20px;line-height:1;cursor:pointer;} #tradesModal .journal-list{max-height:none;overflow:visible;display:block;} .tj-undo{margin-top:12px;border-top:0 !important;}
+#posFixTitle{display:flex;align-items:center;gap:7px;min-width:0;} #posFixTitle .jx-mk{width:28px;height:28px;border-radius:9px;font-size:11px;} #posFixTitle .jx-mk.s{font-size:9px;} #posFixTitle > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink-2);} .pos-fix{max-width:420px !important;}
 #simTradeTitle{display:flex;align-items:center;gap:7px;min-width:0;} #simTradeTitle .jx-mk{width:28px;height:28px;border-radius:9px;font-size:11px;} #simTradeTitle .jx-mk.s{font-size:9px;} #simTradeTitle .jx-mk svg{width:17px;height:17px;} #simTradeTitle > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink-2);}
 @media (min-width:761px) and (max-width:1100px){ .plan-row .jx-mk{display:none;} }
 @media (max-width:760px){ .scn-tbl tbody tr.scn-gr{display:block;padding:0;} .scn-tbl tr.scn-gr td{display:block;height:42px;} }
@@ -3524,8 +3534,8 @@ body .mcc-hero.mcc-hero.neg{background:linear-gradient(165deg,rgba(239,83,80,.16
 [data-theme="light"] #view-settings select, [data-theme="light"] #view-settings select.mi-full{background-color:#e3e8ef !important;border-color:rgba(15,23,42,.10) !important;box-shadow:none !important;}
 
 /* [2026-12] 빈칸(적는 칸)은 어디서나 움푹: 설정에서 쓰던 모양을 전체로 */
-input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=search]):not(#tickerSearchInput):not(#simTradeQty):not(#aptQ):not(#helpSearch), textarea{background-color:color-mix(in srgb,var(--page) 65%,var(--surface)) !important;border:1px solid var(--overlay-3,rgba(255,255,255,.06)) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.35) !important;}
-html[data-theme="light"] input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=search]):not(#tickerSearchInput):not(#simTradeQty):not(#aptQ):not(#helpSearch), html[data-theme="light"] textarea{background-color:#fff !important;border-color:rgba(15,23,42,.18) !important;box-shadow:inset 0 1px 2px rgba(15,23,42,.08) !important;}
+input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=search]):not(#tickerSearchInput):not(#simTradeQty):not(.tj-in):not(#aptQ):not(#helpSearch), textarea{background-color:color-mix(in srgb,var(--page) 65%,var(--surface)) !important;border:1px solid var(--overlay-3,rgba(255,255,255,.06)) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.35) !important;}
+html[data-theme="light"] input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=search]):not(#tickerSearchInput):not(#simTradeQty):not(.tj-in):not(#aptQ):not(#helpSearch), html[data-theme="light"] textarea{background-color:#fff !important;border-color:rgba(15,23,42,.18) !important;box-shadow:inset 0 1px 2px rgba(15,23,42,.08) !important;}
 /* 설정 박스: 펼친 안쪽은 한 단계 어둡게, 제목 줄과 구분 */
 .set-card:not(.collapsed) > .card-head{border-bottom:1px solid var(--card-border,var(--line)) !important;}
 .set-card:not(.collapsed) > :not(.card-head){background:rgba(0,0,0,.24) !important;}
@@ -5038,46 +5048,42 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <span class="journal-title">📒 거래 내역</span>
       <button class="journal-close" id="tradesCloseBtn" type="button" aria-label="닫기">&times;</button>
     </div>
-    <div class="journal-form-row">
-      <label class="journal-inline-field trade-date-field">날짜<input type="date" id="tradeDateInput"></label>
-      <select id="tradeTypeSelect">
-        <option value="buy">매수</option>
-        <option value="sell">매도</option>
-        <option value="div">배당</option>
-      </select>
-    </div>
-    <div class="journal-form-row">
-      <select id="tradeHoldingSelect"></select>
-    </div>
-    <div class="journal-form-row" id="tradeQtyPriceRow">
-      <label class="journal-inline-field">수량<input type="number" id="tradeQtyInput" placeholder="예: 10" step="any" inputmode="decimal"></label>
-      <label class="journal-inline-field">단가<input type="number" id="tradePriceInput" placeholder="예: 150.25" step="any" inputmode="decimal"></label>
-    </div>
-    <div class="journal-form-row" id="tradeAmountRow" hidden>
-      <label class="journal-inline-field">받은 배당금<input type="number" id="tradeAmountInput" placeholder="세후 금액, 예: 12.30" step="any" inputmode="decimal"></label>
-    </div>
-    <div class="journal-form-row">
-      <label class="journal-inline-field" id="tradeFeeField">수수료<input type="number" id="tradeFeeInput" placeholder="없으면 비워두기" step="any" inputmode="decimal"></label>
-      <label class="journal-inline-field" id="tradeFxField">환율<input type="number" id="tradeFxInput" placeholder="그날 USD/KRW" step="any" inputmode="decimal"></label>
-    </div>
-    <input type="text" class="trade-memo-input" id="tradeMemoInput" placeholder="메모(선택)" maxlength="120">
-    <div class="trade-hint" id="tradeHint">&nbsp;</div>
-    <div class="journal-form-actions">
-      <button class="btn small primary" id="tradeSaveBtn" type="button">저장</button>
-    </div>
-    <div class="trade-summary" id="tradeSummary"></div>
-    <div class="journal-filter-row">
-      <select id="tradeFilterHolding"></select>
-      <div class="seg" id="tradeFilterType">
-        <button data-tf="" type="button" class="active">전체</button>
-        <button data-tf="buy" type="button">매수</button>
-        <button data-tf="sell" type="button">매도</button>
-        <button data-tf="div" type="button">배당</button>
+    <select id="tradeFilterHolding" class="tj-pick" aria-label="종목"></select>
+    <div class="tj-sum" id="tradeSummary"></div>
+    <button class="btn primary tj-add" id="tradeAddBtn" type="button">거래 적기</button>
+    <div class="tj-form" id="tradeForm" hidden>
+      <div class="seg tj-seg" id="tradeTypeSeg"><button type="button" data-tt="buy">매수</button><button type="button" data-tt="sell">매도</button><button type="button" data-tt="div">배당</button></div>
+      <select id="tradeTypeSelect" hidden><option value="buy">매수</option><option value="sell">매도</option><option value="div">배당</option></select>
+      <label class="tj-f" id="tradeHoldingField"><span>종목</span><select id="tradeHoldingSelect"></select></label>
+      <label class="tj-f"><span>날짜</span><input class="tj-in" type="date" id="tradeDateInput"></label>
+      <div class="tj-g" id="tradeQtyPriceRow">
+        <label class="tj-f"><span>수량</span><input class="tj-in" type="number" id="tradeQtyInput" placeholder="0" step="any" inputmode="decimal"></label>
+        <label class="tj-f"><span>1주 가격</span><input class="tj-in" type="number" id="tradePriceInput" placeholder="0" step="any" inputmode="decimal"></label>
       </div>
+      <label class="tj-f" id="tradeAmountRow" hidden><span>받은 배당금(세후)</span><input class="tj-in" type="number" id="tradeAmountInput" placeholder="0" step="any" inputmode="decimal"></label>
+      <div class="tj-g">
+        <label class="tj-f" id="tradeFeeField"><span>수수료</span><input class="tj-in" type="number" id="tradeFeeInput" placeholder="없으면 비워 두기" step="any" inputmode="decimal"></label>
+        <label class="tj-f" id="tradeFxField"><span>환율</span><input class="tj-in" type="number" id="tradeFxInput" placeholder="그날 환율" step="any" inputmode="decimal"></label>
+      </div>
+      <label class="tj-f"><span>메모</span><input class="tj-in" type="text" id="tradeMemoInput" placeholder="메모(선택)" maxlength="120"></label>
+      <div class="trade-hint" id="tradeHint">&nbsp;</div>
+      <div class="st-foot"><button class="btn" id="tradeCancelBtn" type="button">취소</button><button class="btn primary" id="tradeSaveBtn" type="button">저장</button></div>
+    </div>
+    <div class="seg tj-seg" id="tradeFilterType">
+      <button data-tf="" type="button" class="active">전체</button>
+      <button data-tf="buy" type="button">매수</button>
+      <button data-tf="sell" type="button">매도</button>
+      <button data-tf="div" type="button">배당</button>
     </div>
     <div class="journal-list" id="tradeList"></div>
   </div>
 </div>
+
+<!-- 수량과 평단가를 직접 고치는 창 -->
+<div class="journal-overlay" id="posFixOverlay" hidden><div class="journal-modal pos-fix">
+  <div class="journal-head"><span class="journal-title st-title" id="posFixTitle"></span><button class="journal-close" id="posFixCloseBtn" type="button" aria-label="닫기">&times;</button></div>
+  <div id="posFixBody"></div>
+</div></div>
 
 <!-- 환전 내역(💱 환전 평단가) — 위 투자 일지(journal-overlay)와 똑같은 오버레이·모달 CSS를
      그대로 재사용한다(새 CSS 없음). 다만 이건 순수 기록용 메모가 아니라, 원화→달러(매수)·
@@ -6191,10 +6197,17 @@ function tradeFx(t){ return t.currency==="USD" ? (t.fx||state.fx.usdkrw||0) : 1;
 function replayTrades(trades, startQty, startAvg){
   var qty = startQty||0, avg = startAvg||0;
   var realizedLocal = 0, realizedKRW = 0, divLocal = 0, divKRW = 0, negative = false;
-  var timeline = trades.slice().sort(tradeSortCmp).map(function(t){
+  var sorted = trades.slice().sort(tradeSortCmp), frag = null;   // frag: 병합 때 새 주식으로 못 바뀌고 남은 옛 주식. 새 주식과 섞어 평균 내면 안 된다
+  var timeline = sorted.map(function(t, n){
     var row = { t:t, realizedLocal:null, realizedKRW:null };
     var fee = t.fee||0;
-    if(t.type==="buy"){
+    if(t.type==="adj"){ qty = t.qty||0; avg = t.price||0; }   // 직접 맞춘 수량과 평단. 이 뒤의 거래는 여기서부터 이어진다
+    else if(t.type==="sell" && frag && /조각/.test(t.memo||"")){
+      row.realizedLocal = (t.price-frag.avg)*t.qty - fee; row.realizedKRW = row.realizedLocal*tradeFx(t);
+      realizedLocal += row.realizedLocal; realizedKRW += row.realizedKRW; frag = null;
+    } else if(t.type==="buy" && qty>1e-9 && /새 주식 받음/.test(t.memo||"") && sorted.slice(n+1).some(function(x){ return x.type==="sell" && /조각/.test(x.memo||"") && Math.abs(x.qty-qty)<1e-3; })){
+      frag = { avg:avg }; qty = t.qty; avg = t.price;
+    } else if(t.type==="buy"){
       var newQty = qty + t.qty;
       avg = newQty>0 ? (qty*avg + t.qty*t.price + fee)/newQty : 0;
       qty = newQty;
@@ -9900,14 +9913,14 @@ function midCellTd(key, h, c, editable){
     case "mult": return '<td class="num"'+lbl+'>'+(editable?
       '<input class="cell-input num" style="width:52px;" data-mult="'+escAttr(multKey(h))+'" type="number" step="0.25" value="'+effMult(h)+'">' :
       '<span class="mono">x'+fmtQty(effMult(h))+'</span>')+'</td>';
-    // 거래 내역이 있는 종목은 수량·매입단가가 거래에서 자동 계산되므로 직접 고치는 입력칸 대신
-    // 눌러서 거래 내역을 여는 버튼으로 보여준다(여기서 숫자를 고치면 거래 기록과 어긋나기 때문).
+    // 거래 내역이 있는 종목은 수량·매입단가를 바로 넣는 칸 대신
+    // 고치는 창(openPosFix)을 여는 버튼으로 보여준다(거래 기록과 어긋나지 않게 고친 기록을 남긴다).
     case "qty": return '<td class="num"'+lbl+'>'+(editable?
-      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="거래 내역에서 자동 계산된 값이에요. 눌러서 거래 내역 보기">'+fmtQty(c.qty)+'</button>' :
+      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="눌러서 고치기">'+fmtQty(c.qty)+'</button>' :
       '<input class="cell-input num" style="width:70px;" data-qty="'+escAttr(multKey(h))+'" type="number" step="any" value="'+effQty(h)+'">') :
       '<span class="mono">'+fmtQty(c.qty)+'</span>')+'</td>';
     case "buy": return '<td class="num"'+lbl+'>'+(editable?
-      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="거래 내역에서 자동 계산된 평균단가에요. 눌러서 거래 내역 보기">'+(h.currency==="USD"?fmtUSD(c.buy):fmtNum(c.buy,2))+'</button>' :
+      (hasTrades(h) ? '<button type="button" class="cell-ledger-btn" data-open-trades="'+escAttr(multKey(h))+'" title="눌러서 고치기">'+(h.currency==="USD"?fmtUSD(c.buy):fmtNum(c.buy,2))+'</button>' :
       '<input class="cell-input num" style="width:78px;" data-buy="'+escAttr(multKey(h))+'" type="number" step="any" value="'+effBuy(h)+'">') :
       '<span class="mono">'+(h.currency==="USD"?fmtUSD(c.buy):fmtNum(c.buy,2))+'</span>')+'</td>';
     // data-price-key(=multKey)는 렌더 자체와는 무관하고, 아래 renderGroupedBody 끝에서 이
@@ -12073,7 +12086,7 @@ function closeRebalanceModal(){ document.getElementById("rebalanceOverlay").hidd
 /* ================= 거래 내역(📒) — 화면 =================
    계산은 위쪽 ledgerIndex/replayTrades가 하고, 여기는 입력 폼·목록·요약만 그린다. 일지와 달리
    여기 저장한 매수·매도는 보유 수량·평균단가를 실제로 바꾼다(effQty/effBuy). */
-var TRADE_TYPE_LABEL = { buy:"매수", sell:"매도", div:"배당" };
+var TRADE_TYPE_LABEL = { buy:"매수", sell:"매도", div:"배당", adj:"고침" };
 var tradesFilter = { key:"", type:"" };
 function todayLocalStr(){
   var d = new Date();
@@ -12109,7 +12122,7 @@ function populateTradeSelects(){
   // 필터 목록 — 지금 범위에서 거래가 있는 종목만. 관심종목에서 지운 종목의 옛 거래도 남아 보이게
   // 거래 기록 자체에서 이름을 모은다.
   var names = {};
-  scopedTrades().forEach(function(t){ names[tradeKeyOf(t)] = t.sym + (ui.selectedAccount==="__ALL__" ? " — "+t.account : ""); });
+  scopedTrades().forEach(function(t){ names[tradeKeyOf(t)] = t.sym + (ui.selectedAccount==="__ALL__" ? " · "+t.account : ""); });
   filterSel.innerHTML = '<option value="">전체 종목</option>'+Object.keys(names).sort().map(function(k){
     return '<option value="'+escAttr(k)+'">'+escHtml(names[k])+'</option>';
   }).join("");
@@ -12137,6 +12150,8 @@ function updateTradeFormUi(){
   // 메모 칸 안내 글자: 사고팔 때 한 번 더 생각하게(피터 린치 '2분 이야기', 코스톨라니 '주인과 개', 레버리지는 빚)
   var isLevH = !!h && (effMult(h)>1 || effAssetClass(h)==="레버리지ETF");
   document.getElementById("tradeMemoInput").placeholder = isDiv ? "메모(선택)" : f.type==="sell" ? "왜 파나요? 주가만 흔들린 건 아닌가요?" : isLevH ? "레버리지는 작게. 왜 사나요?" : "왜 사나요? 2분 안에 말할 수 있게";
+  Array.prototype.forEach.call(document.querySelectorAll("#tradeTypeSeg button"), function(b){ b.classList.toggle("active", b.dataset.tt===f.type); });
+  document.getElementById("tradeHoldingField").hidden = !!tradesFilter.key && tradesFilter.key===f.key;
   document.getElementById("tradeQtyPriceRow").hidden = isDiv;
   document.getElementById("tradeAmountRow").hidden = !isDiv;
   document.getElementById("tradeFeeField").style.display = isDiv ? "none" : "";
@@ -12181,10 +12196,40 @@ function openTradesModal(presetKey){
     tradesFilter.key = presetKey;
     populateTradeSelects();
   }
-  updateTradeFormUi();
+  updateTradeFormUi(); ui.tjN = 0; tradeFormShow(false);
   renderTradeList();
-  document.getElementById("tradesOverlay").hidden = false;
+  document.getElementById("tradesOverlay").hidden = false; document.getElementById("tradesModal").scrollTop = 0;
 }
+function tradeFormShow(on){ document.getElementById("tradeForm").hidden = !on; document.getElementById("tradeAddBtn").hidden = on; if(on) updateTradeFormUi(); }
+// 수량과 평단가 직접 고치기. 거래 기록은 그대로 두고, 오늘 값만 맞춘다(그 뒤에 적는 거래는 고친 값에서 이어진다)
+var posFixKey = null;
+function openPosFix(key){
+  var h = tradeHoldingByKey(key); if(!h) return; posFixKey = key; var usd = h.currency==="USD", fixed = state.trades.some(function(t){ return tradeKeyOf(t)===key && t.type==="adj"; });
+  var tt = document.getElementById("posFixTitle"); tt.innerHTML = simMark(h)+simBadge(h)+'<span>'+escHtml(phoneName(h.name||""))+'</span>'; wireTsrLogoErrorHandlers(tt);
+  var n = function(v, d){ return +(+v).toFixed(d); };
+  document.getElementById("posFixBody").innerHTML = '<div class="tj-g"><label class="tj-f"><span>수량(주)</span><input class="tj-in" type="number" id="posFixQty" step="any" min="0" inputmode="decimal" value="'+n(effQty(h),6)+'"></label>'+
+    '<label class="tj-f"><span>평단가('+(usd?"$":"₩")+')</span><input class="tj-in" type="number" id="posFixAvg" step="any" min="0" inputmode="decimal" value="'+n(effBuy(h),4)+'"></label></div>'+
+    '<div class="trade-hint has-msg" id="posFixHint"></div>'+
+    '<div class="st-foot"><button type="button" class="btn" data-pf="log">거래 내역</button><button type="button" class="btn primary" data-pf="save">저장</button></div>'+
+    (fixed ? '<button type="button" class="plan-more tj-undo" data-pf="undo">거래 기록으로 계산한 값으로 되돌리기</button>' : "");
+  posFixHint(); document.getElementById("posFixOverlay").hidden = false;
+}
+function posFixHint(){ var h = tradeHoldingByKey(posFixKey), q = parseFloat(document.getElementById("posFixQty").value)||0, a = parseFloat(document.getElementById("posFixAvg").value)||0, p = h.price||0; document.getElementById("posFixHint").innerHTML = q>0 && a>0 && p>0 ? '산 금액 '+journalPriceFmt(q*a, h.currency)+' · 지금 수익률 <b class="'+pctClass(p-a)+'">'+fmtPct((p/a-1)*100)+'</b>' : "&nbsp;"; }
+function posFixDone(msg){ lsSet("trades", state.trades); refreshAfterHoldingEdit(); document.getElementById("posFixOverlay").hidden = true; if(!document.getElementById("tradesOverlay").hidden) renderTradeList(); toast(msg); }
+document.getElementById("posFixBody").addEventListener("input", posFixHint);
+document.getElementById("posFixBody").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pf]"); if(!b) return; var k = posFixKey, h = tradeHoldingByKey(k), a = b.dataset.pf;
+  if(a==="log"){ document.getElementById("posFixOverlay").hidden = true; openTradesModal(k); return; }
+  var rest = state.trades.filter(function(t){ return !(tradeKeyOf(t)===k && t.type==="adj"); });
+  if(a==="undo"){ state.trades = rest; posFixDone("거래 기록으로 계산한 값으로 되돌렸어요."); return; }
+  var q = parseFloat(document.getElementById("posFixQty").value), v = parseFloat(document.getElementById("posFixAvg").value);
+  if(!(q>=0) || !(v>=0) || (q>0 && !(v>0))){ toast("수량과 평단가를 숫자로 넣어 주세요."); return; }
+  if(Math.abs(q-effQty(h))<1e-6 && Math.abs(v-effBuy(h))<5e-5){ document.getElementById("posFixOverlay").hidden = true; return; }
+  state.trades = rest.concat([{ id:uid("tr"), createdAt:Date.now(), date:todayLocalStr(), account:h.account, sym:h.ticker||h.name, type:"adj", currency:h.currency, qty:q, price:v, amount:null, fee:0, fx:null, memo:"" }]);
+  posFixDone("고쳤어요.");
+});
+document.getElementById("posFixCloseBtn").addEventListener("click", function(){ document.getElementById("posFixOverlay").hidden = true; });
+document.getElementById("posFixOverlay").addEventListener("click", function(e){ if(e.target===this) this.hidden = true; });
 function closeTradesModal(){ document.getElementById("tradesOverlay").hidden = true; }
 // 이 종목의 거래 목록이 "보유 수량보다 많이 판" 상태가 되는지 — 저장·삭제·기초 잔고 수정 전에 확인한다.
 function tradesWouldGoNegative(key, tradesForKey, startQty, startAvg){
@@ -12230,7 +12275,7 @@ function saveTradeEntry(){
   ["tradeQtyInput","tradePriceInput","tradeAmountInput","tradeFeeInput","tradeMemoInput"].forEach(function(id){ document.getElementById(id).value = ""; });
   refreshAfterHoldingEdit();
   populateTradeSelects();
-  updateTradeFormUi();
+  tradeFormShow(false);
   renderTradeList();
   toast(TRADE_TYPE_LABEL[f.type]+" 거래를 저장했어요.");
 }
@@ -12273,26 +12318,16 @@ function updateTradeBase(key, field, rawValue){
 }
 function tradeEntryHtml(row){
   var t = row.t, cur = t.currency, isUsd = cur==="USD";
-  var chipStyle = journalTagChipStyle(t.type==="buy" ? "매수" : (t.type==="sell" ? "매도" : ""));
-  var head = '<span class="chip" style="'+chipStyle+'">'+TRADE_TYPE_LABEL[t.type]+'</span><span class="chip">'+escHtml(t.sym)+'</span>'+
-    (ui.selectedAccount==="__ALL__" ? '<span class="chip">'+escHtml(t.account)+'</span>' : '')+
-    '<span class="journal-entry-date">'+escHtml(t.date.replace(/-/g,"."))+'</span>'+
-    '<button class="journal-entry-del" data-trade-del="'+escAttr(t.id)+'" type="button" aria-label="삭제">&times;</button>';
-  var body, extra = "";
-  if(t.type==="div"){
-    body = "배당금 "+journalPriceFmt(t.amount,cur)+(isUsd ? " ("+fmtKRW(t.amount*tradeFx(t))+")" : "");
-  } else {
-    body = fmtQty(t.qty)+"주 × "+journalPriceFmt(t.price,cur)+" = "+journalPriceFmt(t.qty*t.price,cur)+
-      (t.fee ? " · 수수료 "+journalPriceFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
-    if(t.type==="sell"){
-      extra += '<div class="journal-entry-perf">실현손익 <span class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+journalPriceFmt(row.realizedLocal,cur)+
-        (isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</span></div>';
-    }
-    extra += '<div class="journal-entry-trade">거래 후 '+fmtQty(row.qtyAfter)+'주 · 평단 '+journalPriceFmt(row.avgAfter,cur)+'</div>';
+  var amt, line = "", l2 = "";
+  if(t.type==="adj"){ amt = ""; line = "수량 "+fmtQty(t.qty)+"주, 평단 "+journalPriceFmt(t.price,cur)+"로 직접 고쳤어요"; }
+  else if(t.type==="div"){ amt = journalPriceFmt(t.amount,cur); line = isUsd ? fmtKRW(t.amount*tradeFx(t)) : ""; }
+  else {
+    amt = journalPriceFmt(t.qty*t.price,cur);
+    line = fmtQty(t.qty)+"주 × "+journalPriceFmt(t.price,cur)+(t.fee ? " · 수수료 "+journalPriceFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
+    l2 = (t.type==="sell" ? '손익 <b class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+journalPriceFmt(row.realizedLocal,cur)+(isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</b> · ' : "")+"남은 "+fmtQty(row.qtyAfter)+"주, 평단 "+journalPriceFmt(row.avgAfter,cur);
   }
-  return '<div class="journal-entry"><div class="journal-entry-head">'+head+'</div>'+
-    '<div class="journal-entry-body" style="font-family:var(--font-mono);">'+body+'</div>'+extra+
-    (t.memo ? '<div class="journal-entry-trade">'+escHtml(t.memo)+'</div>' : '')+'</div>';
+  return '<div class="tj-r"><span class="tj-k '+t.type+'">'+TRADE_TYPE_LABEL[t.type]+'</span><div class="tj-m"><div class="tj-t">'+(tradesFilter.key ? "" : '<b>'+escHtml(t.sym)+'</b>')+'<span>'+escHtml(t.date.replace(/-/g,"."))+'</span>'+(ui.selectedAccount==="__ALL__" && !tradesFilter.key ? '<span>'+escHtml(t.account)+'</span>' : "")+'<em>'+amt+'</em></div>'+
+    (line ? '<p>'+line+'</p>' : "")+(l2 ? '<p>'+l2+'</p>' : "")+(t.memo ? '<p class="mm">'+escHtml(t.memo)+'</p>' : "")+'</div><button class="tj-x" data-trade-del="'+escAttr(t.id)+'" type="button" aria-label="지우기">&times;</button></div>';
 }
 function renderTradeList(){
   var listEl = document.getElementById("tradeList");
@@ -12315,23 +12350,23 @@ function renderTradeList(){
     });
   });
   rows.sort(function(a,b){ return -tradeSortCmp(a.t, b.t); }); // 최신 거래가 위로
-  sumEl.innerHTML =
-    '<div class="trade-summary-cell"><div class="trade-summary-label">실현손익 ('+year+'년)</div><div class="trade-summary-value '+pctClass(sum.realYear)+'">'+fmtKRWs(sum.realYear)+'</div><div class="trade-summary-sub">누적 '+fmtKRWs(sum.realAll)+'</div></div>'+
-    '<div class="trade-summary-cell"><div class="trade-summary-label">받은 배당 ('+year+'년)</div><div class="trade-summary-value">'+fmtKRW(sum.divYear)+'</div><div class="trade-summary-sub">누적 '+fmtKRW(sum.divAll)+'</div></div>';
+  var fh = tradesFilter.key ? tradeHoldingByKey(tradesFilter.key) : null, cell = function(l, v, c, sub){ return '<div><span>'+l+'</span><b class="'+(c||"")+'">'+v+'</b>'+(sub ? '<small>'+sub+'</small>' : "")+'</div>'; };
+  sumEl.innerHTML = (fh ? '<button type="button" class="tj-now" data-posfix="'+escAttr(tradesFilter.key)+'"><div><span>수량</span><b>'+fmtQty(effQty(fh))+'주</b></div><div><span>평단가</span><b>'+journalPriceFmt(effBuy(fh), fh.currency)+'</b></div><em>고치기</em></button>' : "")+
+    '<div class="tj-two">'+cell(year+"년 실현손익", fmtKRWs(sum.realYear), pctClass(sum.realYear), Math.abs(sum.realAll-sum.realYear)>=1 ? "전체 "+fmtKRWs(sum.realAll) : "")+cell(year+"년 배당", fmtKRW(sum.divYear), "", Math.abs(sum.divAll-sum.divYear)>=1 ? "전체 "+fmtKRW(sum.divAll) : "")+'</div>';
+  var lim = ui.tjN||30, more = rows.length-lim; if(more>0) rows = rows.slice(0, lim);
   var html = rows.map(tradeEntryHtml).join("");
   // 기초 잔고 줄 — 거래가 있는 종목마다 하나씩, 목록 맨 아래에. 유형 필터가 걸려 있으면 숨긴다.
-  if(!tradesFilter.type){
+  if(more>0) html += '<button type="button" class="plan-more" data-tj-more="1">'+more+'건 더 보기</button>';
+  if(!tradesFilter.type && !(more>0)){
     html += baseKeys.map(function(key){
       var h = tradeHoldingByKey(key);
-      if(!h) return "";
-      return '<div class="journal-entry"><div class="journal-entry-head"><span class="chip">기초 잔고</span><span class="chip">'+escHtml(h.ticker||h.name)+'</span>'+
-        (ui.selectedAccount==="__ALL__" ? '<span class="chip">'+escHtml(h.account)+'</span>' : '')+'</div>'+
-        '<div class="trade-base-row"><label>수량<input type="number" step="any" data-base-qty="'+escAttr(key)+'" value="'+baseQty(h)+'"></label>'+
-        '<label>단가<input type="number" step="any" data-base-buy="'+escAttr(key)+'" value="'+baseBuy(h)+'"></label></div>'+
-        '<div class="journal-entry-trade">거래를 기록하기 전부터 갖고 있던 수량이에요. 위 거래들이 여기에 더해져요.</div></div>';
+      if(!h || !(baseQty(h)>0)) return "";
+      return '<div class="tj-r"><span class="tj-k">처음</span><div class="tj-m"><div class="tj-t">'+(tradesFilter.key ? "" : '<b>'+escHtml(h.ticker||h.name)+'</b>')+'<span>거래를 적기 전부터 있던 것</span></div>'+
+        '<div class="tj-g"><label class="tj-f"><span>수량</span><input class="tj-in" type="number" step="any" data-base-qty="'+escAttr(key)+'" value="'+baseQty(h)+'"></label>'+
+        '<label class="tj-f"><span>평단가</span><input class="tj-in" type="number" step="any" data-base-buy="'+escAttr(key)+'" value="'+baseBuy(h)+'"></label></div></div></div>';
     }).join("");
   }
-  listEl.innerHTML = html || '<div class="journal-empty">아직 기록한 거래가 없어요. 위에서 매수·매도·배당을 저장해 보세요.</div>';
+  listEl.innerHTML = html || '<div class="journal-empty">아직 적은 거래가 없어요.</div>';
 }
 
 /* ================= 환전 평단가(환전 내역) =================
@@ -14821,7 +14856,7 @@ document.addEventListener("click", function(e){
   var ledgerBtn = e.target.closest("[data-open-trades]");
   if(ledgerBtn){
     e.preventDefault(); e.stopPropagation();
-    openTradesModal(ledgerBtn.getAttribute("data-open-trades"));
+    openPosFix(ledgerBtn.getAttribute("data-open-trades"));   // 표의 수량이나 평단을 누르면 바로 고치는 창. 거래 내역은 그 안에서 연다
     return;
   }
   var resetColorBtn = e.target.closest("[data-reset-ticker-color]");
@@ -16001,7 +16036,12 @@ document.getElementById("tradesOverlay").addEventListener("click", function(e){ 
   document.getElementById(id).addEventListener("input", updateTradeFormUi);
 });
 document.getElementById("tradeSaveBtn").addEventListener("click", saveTradeEntry);
-document.getElementById("tradeFilterHolding").addEventListener("change", function(){ tradesFilter.key = this.value; renderTradeList(); });
+document.getElementById("tradeAddBtn").addEventListener("click", function(){ tradeFormShow(true); });
+document.getElementById("tradeCancelBtn").addEventListener("click", function(){ tradeFormShow(false); });
+document.getElementById("tradeTypeSeg").addEventListener("click", function(e){ var b = e.target.closest("[data-tt]"); if(!b) return; document.getElementById("tradeTypeSelect").value = b.dataset.tt; updateTradeFormUi(); });
+document.getElementById("tradeSummary").addEventListener("click", function(e){ var b = e.target.closest("[data-posfix]"); if(b) openPosFix(b.dataset.posfix); });
+document.getElementById("tradeList").addEventListener("click", function(e){ if(e.target.closest("[data-tj-more]")){ ui.tjN = (ui.tjN||30)+50; renderTradeList(); } });
+document.getElementById("tradeFilterHolding").addEventListener("change", function(){ tradesFilter.key = this.value; ui.tjN = 0; var w = document.getElementById("tradeHoldingSelect"); if(this.value && w.value!==this.value){ w.value = this.value; document.getElementById("tradeFxInput").value = ""; } updateTradeFormUi(); renderTradeList(); });
 document.getElementById("tradeFilterType").addEventListener("click", function(e){
   var btn = e.target.closest("button[data-tf]"); if(!btn) return;
   tradesFilter.type = btn.getAttribute("data-tf");
@@ -16010,7 +16050,7 @@ document.getElementById("tradeFilterType").addEventListener("click", function(e)
 });
 document.getElementById("tradeList").addEventListener("click", function(e){
   var btn = e.target.closest("[data-trade-del]"); if(!btn) return;
-  if(!confirm("이 거래를 지울까요?")) return;
+  if(!confirm("이 기록을 지울까요?")) return;
   deleteTradeEntry(btn.getAttribute("data-trade-del"));
 });
 document.getElementById("tradeList").addEventListener("change", function(e){
