@@ -2088,9 +2088,11 @@ input[type=text],input[type=number],input[type=password],input[type=date],select
 .mcc-spark svg{width:100%;height:100%;display:block;}
 
 .pnl-wrap{display:inline-flex;flex-direction:column;align-items:flex-end;}
-.pnl-bar{display:block;height:3px;border-radius:2px;background:var(--overlay-3);margin-top:4px;margin-left:auto;width:64px;overflow:hidden;}
-.pnl-bar i{display:block;height:100%;border-radius:2px;}
-.pnl-bar.up i{background:var(--pos);margin-left:auto;} .pnl-bar.down i{background:var(--neg);margin-left:auto;}
+.pnl-bar{display:block;height:3px;border-radius:2px;background:var(--overlay-3);margin-top:4px;margin-left:auto;width:72px;position:relative;} .pnl-bar::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:7px;margin-left:-.5px;background:var(--ink-muted);}   /* 가운데 = 0%. 손실은 왼쪽, 이익은 오른쪽으로 */
+.pnl-bar i{position:absolute;top:0;height:100%;min-width:2px;}
+.pnl-bar.up i{left:50%;background:var(--pos);border-radius:0 2px 2px 0;} .pnl-bar.down i{right:50%;background:var(--neg);border-radius:2px 0 0 2px;}
+/* 표의 강약: 참고 숫자(배율·수량·매입단가)는 흐리게, 봐야 할 숫자(평가금액·손익·수익률)는 또렷하게 */
+@media (min-width:761px){ :is(#portfolioBody,#simBody) tbody tr:not(.total-row) td:is([data-label="배율"],[data-label="수량"],[data-label="매입단가"]) :is(.mono,span){color:var(--ink-2);} :is(#portfolioBody,#simBody) tbody tr:not(.total-row) td.col-pnl{font-weight:500 !important;} }
 @media (max-width:760px){ .pnl-bar{width:80px;} }
 #portfolioBody:not(.pf-editing) .chip{font-weight:600;}
 
@@ -10013,7 +10015,7 @@ function buildRows(list, uspIdx, showAccountCol, editable, mode){
       mid.map(function(key){ return midCellTd(key, h, c, editable); }).join("")+
       '<td class="num num-lg col-val" data-val-key="'+escAttr(multKey(h))+'" data-label="평가금액">'+(c.noPrice && c.qty>0 ? '<span class="no-px">시세 없음</span>' : dualCell(fmtKRW(c.valueKRW), usdEquiv(c.valueKRW), true))+'</td>'+
       '<td class="num num-lg num-bold col-pnl '+(c.noPrice?"":pctClass(c.pnlKRW))+'" data-pnl-key="'+escAttr(multKey(h))+'" data-label="손익">'+(c.noPrice && !(uspIdx>=0) ? "" : fmtKRWs(c.pnlKRW))+'</td>'+
-      '<td class="num num-lg num-bold col-pnlpct '+pctClass(c.pnlPct)+'" data-pnlpct-key="'+escAttr(multKey(h))+'" data-label="수익률"><span class="pnl-wrap">'+(c.pnlPct==null && c.noPrice ? "" : fmtPct(c.pnlPct))+(c.pnlPct!=null && isFinite(c.pnlPct) ? '<span class="pnl-bar '+(c.pnlPct>=0?"up":"down")+'"><i style="width:'+Math.min(100, Math.abs(c.pnlPct)).toFixed(0)+'%"></i></span>' : '')+'</span></td>'+
+      '<td class="num num-lg num-bold col-pnlpct '+pctClass(c.pnlPct)+'" data-pnlpct-key="'+escAttr(multKey(h))+'" data-label="수익률"><span class="pnl-wrap">'+(c.pnlPct==null && c.noPrice ? "" : fmtPct(c.pnlPct))+(c.pnlPct!=null && isFinite(c.pnlPct) ? '<span class="pnl-bar '+(c.pnlPct>=0?"up":"down")+'"><i style="width:'+Math.min(50, Math.abs(c.pnlPct)/2).toFixed(1)+'%"></i></span>' : '')+'</span></td>'+
     '</tr>';
   });
   return rows;
