@@ -1150,14 +1150,14 @@ a{color:inherit;}
 /* ===== SIM PERFORMANCE 차트: STEP01~12를 0% 기준선 있는 라인/영역 차트로 ===== */
 .simchart-wrap{position:relative;padding:8px 16px 4px;}
 .sim-mk{position:absolute;width:0;height:0;margin-left:-6px;border:6px solid transparent;pointer-events:none;} .sim-mk.b{border-top:0;border-bottom:9px solid var(--pos);} .sim-mk.s{border-bottom:0;border-top:9px solid var(--neg);}
-.scn-tbl{width:100%;min-width:0;border-collapse:collapse;} .scn-tbl th{padding:8px 8px;font-size:12.5px;font-weight:500;color:var(--ink-muted);text-align:right;} .scn-tbl td{height:42px;padding:4px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--card-border,var(--border));text-align:right;font-weight:600;font-size:14px;} .scn-tbl .left{text-align:left;padding-left:16px;} .scn-tbl th:last-child,.scn-tbl td:last-child{padding-right:16px;} .scn-tbl small{display:block;font-size:12px;font-weight:500;color:var(--ink-muted);} .scn-tbl small.neg{color:var(--neg);} .scn-tbl tbody tr{cursor:pointer;} .scn-tbl tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-n{display:inline-block;min-width:20px;color:var(--accent);}
+.scn-tbl{width:100%;min-width:0;border-collapse:collapse;} .scn-tbl th{padding:8px 8px;font-size:12.5px;font-weight:500;color:var(--ink-muted);text-align:right;} .scn-tbl td{height:42px;padding:4px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--card-border,var(--border));text-align:right;font-weight:600;font-size:14px;} .scn-tbl .left{text-align:left;padding-left:16px;} .scn-tbl th:last-child,.scn-tbl td:last-child{padding-right:16px;} .scn-tbl small{display:block;font-size:12px;font-weight:500;color:var(--ink-muted);} .scn-tbl small.neg{color:var(--neg);} .scn-tbl tbody tr{cursor:pointer;} .scn-tbl tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-n{display:inline-block;min-width:26px;color:var(--accent);}
 .scn-tbl th + th,.scn-tbl td + td{padding-left:16px;padding-right:16px;} .scn-tbl th{border-top:0;}
 .wn{font-style:normal;} @media (max-width:760px){ .scn-tbl .wn{display:none;} .scn-tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));} .scn-tbl thead .left{display:none;} .scn-tbl tbody tr{border-top:1px solid var(--card-border,var(--border));} .scn-tbl th,.scn-tbl td{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:34px;border-top:0;padding:0 14px 0 6px !important;font-size:13.5px;letter-spacing:-.02em;} .scn-tbl th{font-size:12.5px;} .scn-tbl :is(th,td){border-bottom:0 !important;} .scn-tbl :is(th,td):nth-child(2){align-items:flex-start;padding-left:16px !important;} .scn-tbl td.left{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;height:32px;padding:4px 16px 0 !important;font-size:14px;} .scn-tbl td + td{border-top:0;height:auto;padding-top:2px !important;padding-bottom:10px !important;} .scn-tbl tr.on{background:color-mix(in srgb,var(--accent) 14%,transparent);} .scn-tbl tr.on td{background:none;}
   #scnCard .card-head .meta{display:none;}
   #view-sim:not(.sim-one-scn) .card-head:has(#simScenarioTabs){flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;} #view-sim .sim-head-btns{margin-left:auto;} #view-sim:not(.sim-one-scn) #simScenarioTabs{order:9;flex:0 0 100% !important;margin:0;padding:8px 8px 4px 2px;}
 }
 #scnCard .card-head .meta{margin-left:auto !important;}
-.scn-row{appearance:none;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 2px;border:0;border-top:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;} .scn-row b{white-space:nowrap;} .scn-row:first-child{border-top:0;} .scn-row i{position:relative;width:20px;height:20px;border:1.5px solid var(--border-strong);border-radius:6px;} .scn-row.on i{border-color:var(--accent);background:var(--accent);} .scn-row.on i::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);} .scn-row i.plus{border-style:dashed;} .scn-row i.plus::before,.scn-row i.plus::after{content:"";position:absolute;left:4px;top:7.5px;width:9px;height:2px;background:var(--ink-2);} .scn-row i.plus::after{transform:rotate(90deg);}
+.scn-row{appearance:none;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;width:100%;min-height:50px;padding:5px 2px;border:0;border-top:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.35;text-align:left;cursor:pointer;} .scn-row b{white-space:nowrap;} .scn-row:first-child{border-top:0;} .scn-row i{position:relative;width:20px;height:20px;border:1.5px solid var(--border-strong);border-radius:6px;} .scn-row.on i{border-color:var(--accent);background:var(--accent);} .scn-row.on i::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);} .scn-row i.plus{border-style:dashed;} .scn-row i.plus::before,.scn-row i.plus::after{content:"";position:absolute;left:4px;top:7.5px;width:9px;height:2px;background:var(--ink-2);} .scn-row i.plus::after{transform:rotate(90deg);}
 /* 결과 네 칸: 떠 있는 네모 대신 줄로 나눈다 */
 #view-sim .sim-result{gap:0;padding:0;border-top:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell{background:none;border:0;border-radius:0;padding:11px 16px 12px;border-left:1px solid var(--card-border,var(--border));} #view-sim .sim-result .sr-cell:first-child{border-left:0;} #view-sim .sr-label{font-size:12.5px;color:var(--ink-muted);} .sr-line{display:flex;align-items:baseline;gap:8px;margin-top:2px;white-space:nowrap;} #view-sim .sr-val{font-family:inherit;font-size:18px;margin:0;font-variant-numeric:tabular-nums;} #view-sim .sr-sub{font-family:inherit;font-size:13px;margin:0;color:var(--ink-2);}
 @media (max-width:760px){ #view-sim .sim-result .sr-cell:nth-child(odd){border-left:0;} #view-sim .sim-result .sr-cell:nth-child(n+3){border-top:1px solid var(--card-border,var(--border));}  }
@@ -1172,6 +1172,14 @@ a{color:inherit;}
 #view-sim .sim-scenario-tab.active .sim-scenario-tab-del{position:static;display:inline-flex !important;align-items:center;justify-content:center;width:20px !important;height:20px !important;margin-right:-5px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;font-size:14px !important;line-height:1 !important;}
 .lg-cap{margin-left:auto;font-size:12.5px;color:var(--ink-muted);} @media (max-width:760px){ .lg-cap,#simCompareLegend.only-cap{display:none;} }
 #simCompareLegend .sim-mk{position:static;display:inline-block;margin:0;vertical-align:1px;}
+#view-sim .sim-scenario-tab{position:relative;} #view-sim .sim-scenario-tab::after{content:"";position:absolute;left:50%;bottom:3px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:var(--g);} #view-sim .sim-scenario-tab b{transform:translateY(-1.5px);} #view-sim .sim-scenario-tab.active::after{width:auto;left:11px;right:11px;margin:0;}
+.scn-gh{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:6px;border-bottom:1px solid var(--border);} .scn-gh b,.scn-gr b{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);} .scn-gh b::before,.scn-gr b::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--g);} .scn-gh button{appearance:none;min-height:32px;padding:0 2px 0 12px;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.scn-one{width:100%;justify-content:center;height:40px;} .scn-row small{display:block;font-size:12px;color:var(--ink-muted);} .scn-gh + .scn-row{border-top:0;}
+.scn-tbl tr.scn-gr{cursor:default;} .scn-tbl tr.scn-gr td{height:34px;padding:0 16px !important;text-align:left;background:var(--overlay-1);} .scn-tbl .scn-gr b{font-size:13px;font-weight:700;} .scn-tbl .scn-gr span{float:right;font-size:12.5px;font-weight:600;color:var(--ink-2);} .scn-tbl .scn-gr span.pos{color:var(--pos);} .scn-tbl .scn-gr span.neg{color:var(--neg);}
+.plan-row .pn{gap:5px;} .plan-row .jx-mk{width:22px;height:22px;border-radius:7px;font-size:9.5px;} .plan-row .jx-mk.s{font-size:7.5px;} .plan-row .jx-mk svg{width:14px;height:14px;} .plan-row .ticker-badge,#simTradeTitle .ticker-badge{cursor:default;}
+#simTradeTitle{display:flex;align-items:center;gap:7px;min-width:0;} #simTradeTitle .jx-mk{width:28px;height:28px;border-radius:9px;font-size:11px;} #simTradeTitle .jx-mk.s{font-size:9px;} #simTradeTitle .jx-mk svg{width:17px;height:17px;} #simTradeTitle > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink-2);}
+@media (min-width:761px) and (max-width:1100px){ .plan-row .jx-mk{display:none;} }
+@media (max-width:760px){ .scn-tbl tr.scn-gr{display:block;padding:0;} .scn-tbl tr.scn-gr td{display:flex;flex-direction:row;align-items:center;justify-content:space-between;height:34px;} }
 /* 매매 계획: 위 그래프와 같은 칸 너비라 단계가 세로로 맞는다 */
 .plan-wrap{overflow-x:auto;scrollbar-width:none;} .plan-wrap::-webkit-scrollbar{display:none;}
 .plan-row{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));padding:0 16px;border-top:1px solid var(--card-border,var(--border));} .plan-row:first-child{border-top:0;}
@@ -1182,7 +1190,7 @@ a{color:inherit;}
 .plan-row button[data-trade]:empty::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--border-strong);} .plan-row button[data-trade]:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;} @media (hover:hover){ .plan-row button[data-trade]:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);} }
 .plan-more{appearance:none;width:100%;height:38px;border:0;border-top:1px solid var(--card-border,var(--border));background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;}
 .plan-foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid var(--card-border,var(--border));} .plan-foot[hidden]{display:none;}
-@media (max-width:760px){ .plan-row{grid-template-columns:74px repeat(12,var(--pcw,56px));padding:0;width:max-content;} .plan-row .pn{position:sticky;left:0;z-index:1;padding-left:16px;background:var(--surface);} .plan-row .pc{height:44px;} .plan-h .pc{height:34px;} .plan-c .pc{height:38px;} .plan-more{position:sticky;left:0;width:100%;} .plan-foot{gap:6px;} .plan-foot .btn{flex:1 1 auto;justify-content:center;padding-left:6px;padding-right:6px;} }
+@media (max-width:760px){ .plan-row{grid-template-columns:104px repeat(12,var(--pcw,56px));padding:0;width:max-content;} .plan-row .pn{position:sticky;left:0;z-index:1;padding-left:16px;background:var(--surface);} .plan-row .pc{height:44px;} .plan-h .pc{height:34px;} .plan-c .pc{height:38px;} .plan-more{position:sticky;left:0;width:100%;} .plan-foot{gap:6px;} .plan-foot .btn{flex:1 1 auto;justify-content:center;padding-left:6px;padding-right:6px;} }
 #planCard .btn.small{height:34px;min-height:34px;padding:0 13px;border-radius:9px;font-size:13px;font-weight:700;} @media (max-width:380px){ .scn-tbl small{font-size:11px !important;letter-spacing:-.04em;} #planFoot .btn.small{font-size:12.5px;padding:0 6px;} }
 html #simTradeOverlay #simTradeBody .st-q label input#simTradeQty{background:transparent !important;border:0 !important;box-shadow:none !important;height:auto;min-height:0;}
 @media (max-width:760px){ .tot-n{display:block;margin-left:0 !important;} }
@@ -4356,7 +4364,7 @@ input[type="radio"]:focus-visible{outline:2px solid var(--brand);outline-offset:
       <div class="plan-foot" id="planFoot"><button type="button" class="btn small" id="planUndoBtn">되돌리기</button><button type="button" class="btn small" id="planCopyBtn">다른 시나리오에 복사</button><button type="button" class="btn small" id="planClearBtn">모두 지우기</button></div>
     </div>
     <div class="card" id="scnCard">
-      <div class="card-head"><h3>⚖️ 시나리오마다 결과<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="그냥 두면|아무것도 사고팔지 않았을 때에요\n계획대로|그 시나리오에 적어 둔 매매를 다 했을 때에요\n레버리지|출렁일수록 깎이는 몫까지 어림했어요. 실제와 다를 수 있어요\n빠진 것|세금, 수수료, 환율 변화는 넣지 않았어요">i</span></h3><span class="meta" id="scnTableSub"></span></div>
+      <div class="card-head"><h3>⚖️ 시나리오마다 결과<span class="tipi" tabindex="0" role="button" aria-label="설명" data-tip="그냥 두면|아무것도 사고팔지 않았을 때에요\n계획대로|그 시나리오에 적어 둔 매매를 다 했을 때에요\n시장|실제 있었던 S&amp;P 500과 나스닥 100의 한 달 등락률이에요\n레버리지|출렁일 때 깎이는 몫, 이자, 수수료까지 넣은 어림값이에요\n빠진 것|세금, 수수료, 환율 변화는 넣지 않았어요">i</span></h3><span class="meta" id="scnTableSub"></span></div>
       <div id="scnTable"></div>
     </div>
     <div class="mainbox">
@@ -5469,63 +5477,42 @@ var state = {
 };
 Object.keys(state).forEach(function(k){ try{ lsSeen[k] = localStorage.getItem(LS_PREFIX+k); }catch(e){} });
 
-// STEP 시나리오 프리셋 — 실제 있었던 최근 미국 증시 흐름(월별 등락률 12개월치)을 그대로 옮겨
-// 담은 "역사적 패턴" 프리셋들. 지어낸 숫자가 아니라 S&P 500 월간 수익률 실측치(가격 기준)를
-// 그대로 STEP 1~12에 대입한 것이다. 이미 scenarioPresets를 저장해 둔 기존 사용자도 새로
-// 파일을 받으면 바로 보이도록, 아래에서 없는 것만 한 번 추가해준다(사용자가 직접 만든 프리셋이나
-// 기존 "기본값"은 건드리지 않음).
-// (한 때 기본값+2개로 줄였다가 사용자 요청으로 전부 복구) 역사적 사례 9개를 다시 전부 담는다.
-var HISTORICAL_SCENARIO_PRESETS = [
-  // 2020년 1~12월, 코로나 팬데믹 폭락(2~3월 -8.4%/-12.5%)과 이후 유동성 랠리로 인한 급반등.
-  { id:"preset-covid-crash-2020", name:"📉 코로나 폭락 (2020)",
-    rates:[-0.0016,-0.0841,-0.1251,0.1268,0.0453,0.0184,0.0551,0.0701,-0.0392,-0.0277,0.1075,0.0371] },
-  // 2022년 1~12월, 40년 만의 고인플레이션에 따른 연준 급격한 금리 인상으로 한 해 내내 하락.
-  { id:"preset-2022-bear", name:"📉 2022 하락장 (금리인상)",
-    rates:[-0.053,-0.030,0.038,-0.088,0.002,-0.082,0.092,-0.041,-0.092,0.081,0.056,-0.058] },
-  // 2023년 1~12월, 2022년 하락장 이후 인플레이션 진정 기대와 AI 랠리로 한 해 내내 반등.
-  { id:"preset-2023-rebound", name:"📈 2023 반등 강세장",
-    rates:[0.063,-0.025,0.037,0.016,0.005,0.065,0.033,-0.016,-0.047,-0.022,0.091,0.046] },
-  // 2008년 1~12월, 글로벌 금융위기(GFC). 리먼브라더스 파산 여파로 9~10월에 집중적으로
-  // 폭락(-9.1%, -16.9%)한 뒤 연말까지 낙폭을 회복하지 못한, "한 방에 크게 무너지는" 대표적
-  // 폭락형 패턴.
-  { id:"preset-gfc-2008", name:"📉 금융위기 (2008)",
-    rates:[-0.0612,-0.0348,-0.0060,0.0475,0.0107,-0.0860,-0.0099,0.0122,-0.0908,-0.1694,-0.0748,0.0078] },
-  // 2001년 1~12월, 닷컴버블 붕괴가 이어지는 와중에 9월 미국 9·11 테러 충격까지 겹친 해.
-  // 큰 반등(4월) 없이 잔파도처럼 계속 흘러내리다 9월에 한 번 더 크게 꺾이는 패턴.
-  { id:"preset-dotcom-2001", name:"📉 닷컴버블 붕괴 (2001)",
-    rates:[0.0346,-0.0923,-0.0642,0.0768,0.0051,-0.0250,-0.0107,-0.0641,-0.0817,0.0191,0.0752,0.0076] },
-  // 1995년 1~12월, 거의 매달 상승 마감한 대표적인 대세 상승장(1년 내내 하락한 달이 10월
-  // 단 한 번, 그것도 -0.35%뿐). "쉬지 않고 꾸준히 오르는" 폭등형 패턴의 예시.
-  { id:"preset-bull-1995", name:"📈 1995 대세 상승장",
-    rates:[0.0243,0.0388,0.0296,0.0291,0.0395,0.0235,0.0333,0.0025,0.0419,-0.0035,0.0440,0.0185] },
-  // 2011년 1~12월, 미국 국가신용등급 강등(2011.8) 파동으로 8~9월에 급락했다가 10월에
-  // 그만큼 급반등하며, 결국 연간으로는 거의 제자리(0% 안팎)로 끝난 해. "많이 흔들리지만
-  // 결국 크게 못 가는" 횡보형 패턴의 예시.
-  { id:"preset-sideways-2011", name:"➡️ 횡보장 (2011, 신용등급 강등)",
-    rates:[0.0226,0.0320,-0.0010,0.0285,-0.0135,-0.0183,-0.0215,-0.0568,-0.0718,0.1077,-0.0051,0.0085] },
-  // 2025년 1~12월, 4월초 "해방의 날" 관세 발표로 이틀 만에 -10%대까지 급락했다가(월간으로는
-  // 3~4월에 걸쳐 나눠짐) 4/9 관세 유예 발표 이후 급반등, 하반기 내내 오르며 연간으로는
-  // 오히려 크게 상승 마감한 해. "충격은 짧고 강했지만 회복이 훨씬 더 크고 길었던" 뉴스 충격형
-  // 폭락의 예시.
-  { id:"preset-tariff-crash-2025", name:"📉 관세 폭락 (2025)",
-    rates:[0.0233,-0.0025,-0.0597,-0.0051,0.0509,0.0523,0.0246,0.0275,0.0448,0.0263,-0.0048,0.0049] },
-  // 2025년 9월~2026년 8월(최근 12개월), 2026년 3월 미국-이란 전쟁 우려로 급락(다우 -1000p,
-  // 코스피 -7.24%)했다가 4월에 그보다 더 큰 반등으로 되돌린 최근 사례. 이 역시 전쟁·지정학
-  // 이슈발 충격이 몇 주~한두 달 안에 상당 부분 되돌려지는 패턴을 보여준다.
-  { id:"preset-iran-shock-2026", name:"📉 이란 전쟁 충격 (2025.09~2026.08)",
-    rates:[0.0448,0.0263,-0.0048,0.0049,0.0089,-0.0055,-0.0434,0.0995,0.0478,-0.0109,0.0015,0.0242] }
+// 실제 있었던 시장 21개. r: S&P 500, n: 나스닥 100의 월말 종가 기준 월별 등락률(%), v: 그달 VIX 평균, f: 그때 기준금리 평균(%)
+// 출처: S&P 500과 나스닥 100 월말 종가(서로 다른 두 곳과 맞춰 봄), VIX와 금리는 FRED. 1987년의 v와 f는 어림값
+// g: 비슷한 상황끼리 묶는 유형
+var SCN_DB = [
+  { id:"preset-1987", g:"crash", name:"1987 블랙 먼데이", per:"1987.6~1988.5", f:6.80, r:[4.79,4.82,3.5,-2.42,-21.76,-8.53,7.29,4.04,4.18,-3.33,0.94,0.32], n:[0.25,3.76,6.74,-1.94,-26.98,-8.63,13.95,1.84,8.49,0.36,1.54,-1.46], v:[18,17,20,23,60,45,37,35,30,27,27,26] },
+  { id:"preset-1998", g:"crash", name:"1998 러시아 위기", per:"1998.7~1999.6", f:4.96, r:[-1.16,-14.58,6.24,8.03,5.91,5.64,4.1,-3.23,3.88,3.79,-2.5,5.44], n:[2.99,-17.2,17.99,4.09,11.24,17.85,15.86,-9.49,9.41,1.42,-2.19,9.91], v:[19.9,31.6,38.2,36.6,26.2,25.5,28.0,28.8,25.3,23.5,26.2,23.6] },
+  { id:"preset-2018", g:"crash", name:"2018 금리 충격", per:"2018.10~2019.9", f:2.40, r:[-6.94,1.79,-9.18,7.87,2.97,1.79,3.93,-6.58,6.89,1.31,-1.81,1.72], n:[-8.66,-0.26,-8.91,9.11,2.76,3.96,5.46,-8.4,7.62,2.32,-2.01,0.76], v:[19.4,19.4,25.0,19.6,15.2,14.5,12.9,16.7,15.8,13.3,19.0,15.6] },
+  { id:"preset-covid-crash-2020", g:"crash", name:"2020 코로나 폭락", per:"2020.1~2020.12", f:0.50, r:[-0.16,-8.41,-12.51,12.68,4.53,1.84,5.51,7.01,-3.92,-2.77,10.75,3.71], n:[2.96,-5.89,-7.66,15.19,6.17,6.29,7.37,11.05,-5.72,-3.2,11.0,5.05], v:[13.9,19.6,57.7,41.5,30.9,31.1,26.8,22.9,27.6,29.4,25.0,22.4] },
+  { id:"preset-tariff-crash-2025", g:"crash", name:"2025 관세 폭락", per:"2025.1~2025.12", f:4.33, r:[2.7,-1.42,-5.75,-0.76,6.15,4.96,2.17,1.91,3.53,2.27,0.13,-0.05], n:[2.22,-2.76,-7.69,1.52,9.04,6.27,2.38,0.85,5.4,4.77,-1.64,-0.73], v:[16.8,17.0,21.8,32.0,20.5,18.4,16.4,15.8,15.8,18.1,19.8,15.5] },
+  { id:"preset-iran-shock-2026", g:"crash", name:"2026 이란 전쟁", per:"2025.9~2026.8", f:3.83, r:[3.53,2.27,0.13,-0.05,1.37,-0.87,-5.09,10.42,5.15,-1.06,-0.13,2.62], n:[5.4,4.77,-1.64,-0.73,1.2,-2.32,-4.89,15.64,10.49,-0.19,-6.61,4.18], v:[15.8,18.1,19.8,15.5,16.2,19.2,25.6,19.8,17.2,17.9,17.1,15.2] },
+  { id:"preset-2000", g:"bear", name:"2000 닷컴 붕괴 시작", per:"2000.4~2001.3", f:6.17, r:[-3.08,-2.19,2.39,-1.63,6.07,-5.35,-0.49,-8.01,0.41,3.46,-9.23,-6.42], n:[-14.2,-11.9,13.23,-4.1,12.97,-12.43,-8.07,-23.63,-6.58,10.73,-26.4,-17.56], v:[27.2,26.4,21.5,19.9,18.1,19.7,25.2,26.4,26.5,24.9,23.4,28.5] },
+  { id:"preset-dotcom-2001", g:"bear", name:"2001 닷컴 붕괴", per:"2001.1~2001.12", f:3.73, r:[3.46,-9.23,-6.42,7.68,0.51,-2.5,-1.07,-6.41,-8.17,1.81,7.52,0.76], n:[10.73,-26.4,-17.56,17.92,-2.98,1.68,-8.01,-12.71,-20.5,16.81,16.95,-1.19], v:[24.9,23.4,28.5,28.1,22.9,20.9,22.3,21.9,35.1,32.7,26.6,23.7] },
+  { id:"preset-2002", g:"bear", name:"2002 회계 조작 사태", per:"2002.1~2002.12", f:1.67, r:[-1.56,-2.08,3.67,-6.14,-0.91,-7.25,-7.9,0.49,-11.0,8.64,5.71,-6.03], n:[-1.7,-12.32,6.89,-12.1,-5.38,-12.99,-8.49,-2.05,-11.66,18.86,12.79,-11.8], v:[22.3,22.9,19.0,19.9,20.1,25.3,34.0,33.7,37.6,35.2,28.2,28.2] },
+  { id:"preset-gfc-2008", g:"bear", name:"2008 금융위기", per:"2008.1~2008.12", f:1.88, r:[-6.12,-3.48,-0.6,4.75,1.07,-8.6,-0.99,1.22,-9.08,-16.94,-7.48,0.78], n:[-11.68,-5.22,2.1,7.62,5.99,-9.62,0.66,1.26,-14.84,-16.3,-11.17,2.18], v:[25.8,25.5,27.1,21.6,18.3,22.1,24.3,20.7,30.2,61.2,62.7,52.4] },
+  { id:"preset-2022-bear", g:"bear", name:"2022 금리 인상", per:"2022.1~2022.12", f:2.02, r:[-5.26,-3.14,3.58,-8.8,0.01,-8.39,9.11,-4.24,-9.34,7.99,5.38,-5.9], n:[-8.52,-4.64,4.22,-13.37,-1.65,-9.0,12.55,-5.22,-10.6,3.96,5.48,-9.06], v:[23.2,25.7,27.0,24.4,29.3,28.2,25.0,22.2,27.3,30.0,23.3,21.8] },
+  { id:"preset-2003", g:"rec", name:"2003 닷컴 뒤 반등", per:"2003.1~2003.12", f:1.10, r:[-2.74,-1.7,0.84,8.1,5.09,1.13,1.62,1.79,-1.19,5.5,0.71,5.08], n:[-0.13,2.72,0.88,8.58,8.3,0.32,6.26,5.03,-2.8,8.64,0.55,3.07], v:[27.4,32.2,30.6,24.0,20.2,20.4,19.2,19.3,19.5,18.0,17.4,16.8] },
+  { id:"preset-2009", g:"rec", name:"2009 금융위기 뒤 반등", per:"2009.3~2010.2", f:0.25, r:[8.54,9.39,5.31,0.02,7.41,3.36,3.57,-1.98,5.74,1.78,-3.7,2.85], n:[10.74,12.72,2.96,2.9,8.54,1.36,5.77,-3.02,6.02,5.26,-6.41,4.46], v:[44.8,38.1,32.0,29.1,26.2,25.3,24.9,24.3,23.8,21.2,20.6,22.5] },
+  { id:"preset-2023-rebound", g:"rec", name:"2023 AI 반등", per:"2023.1~2023.12", f:5.23, r:[6.18,-2.61,3.51,1.46,0.25,6.47,3.11,-1.77,-4.87,-2.2,8.92,4.42], n:[10.62,-0.49,9.46,0.49,7.61,6.49,3.81,-1.62,-5.07,-2.08,10.67,5.51], v:[20.2,20.1,21.6,17.8,17.6,14.0,13.9,15.9,15.2,18.9,14.0,12.7] },
+  { id:"preset-1994", g:"flat", name:"1994 갑작스런 금리 인상", per:"1994.1~1994.12", f:4.29, r:[3.25,-3.0,-4.57,1.15,1.24,-2.68,3.15,3.76,-2.69,2.08,-3.95,1.23], n:[3.94,-0.44,-7.09,-2.54,1.5,-4.9,2.74,7.49,-1.02,4.87,-1.99,-0.14], v:[11.3,13.6,15.2,16.5,13.9,13.4,12.5,11.9,13.2,15.2,16.4,14.2] },
+  { id:"preset-sideways-2011", g:"flat", name:"2011 신용등급 강등", per:"2011.1~2011.12", f:0.25, r:[2.26,3.2,-0.1,2.85,-1.35,-1.83,-2.15,-5.68,-7.18,10.77,-0.51,0.85], n:[2.89,3.03,-0.51,2.78,-1.31,-2.0,1.62,-5.15,-4.54,10.33,-2.75,-0.76], v:[17.3,17.4,20.7,16.2,16.9,19.2,19.2,35.0,36.5,32.8,31.9,25.0] },
+  { id:"preset-2015", g:"flat", name:"2015 중국 불안", per:"2015.1~2015.12", f:0.27, r:[-3.1,5.49,-1.74,0.85,1.05,-2.1,1.97,-6.26,-2.64,8.3,0.05,-1.75], n:[-2.07,7.04,-2.41,1.86,2.13,-2.47,4.37,-6.85,-2.19,11.19,0.34,-1.53], v:[19.1,15.9,14.8,13.5,13.3,14.3,14.4,19.4,24.4,16.8,16.2,18.0] },
+  { id:"preset-bull-1995", g:"bull", name:"1995 꾸준한 상승", per:"1995.1~1995.12", f:5.81, r:[2.43,3.61,2.73,2.8,3.63,2.13,3.18,-0.03,4.01,-0.5,4.1,1.74], n:[0.26,6.7,3.39,5.01,3.95,10.23,5.73,1.39,1.44,2.34,-0.85,-2.95], v:[12.3,11.5,12.2,12.4,12.3,11.9,12.5,12.8,12.1,14.4,12.5,11.7] },
+  { id:"preset-1999", g:"bull", name:"1999 닷컴 열풍", per:"1999.4~2000.3", f:5.29, r:[3.79,-2.5,5.44,-3.2,-0.63,-2.86,6.25,1.91,5.78,-5.09,-2.01,9.67], n:[1.42,-2.19,9.91,-1.13,5.55,0.46,9.53,12.48,24.98,-3.72,19.52,3.07], v:[23.5,26.2,23.6,21.0,24.3,24.5,24.0,21.8,22.2,23.2,23.6,22.7] },
+  { id:"preset-2013", g:"bull", name:"2013 쉬지 않는 상승", per:"2013.1~2013.12", f:0.25, r:[5.04,1.11,3.6,1.81,2.08,-1.5,4.95,-3.13,2.97,4.46,2.8,2.36], n:[2.65,0.26,2.93,2.44,3.27,-2.42,6.21,-0.53,4.7,4.96,3.26,2.99], v:[13.5,14.1,13.0,14.0,13.5,17.3,14.0,14.2,14.7,15.4,12.9,14.2] },
+  { id:"preset-2017", g:"bull", name:"2017 조용한 상승", per:"2017.1~2017.12", f:1.12, r:[1.79,3.72,-0.04,0.91,1.16,0.48,1.93,0.05,1.93,2.22,2.81,0.98], n:[5.2,4.17,1.99,2.71,3.68,-2.45,4.13,1.84,-0.16,4.5,1.87,0.48], v:[11.6,11.5,11.9,13.1,10.9,10.5,10.3,12.0,10.4,10.1,10.5,10.3] }
 ];
-(function seedHistoricalScenarioPresets(){
-  var existingIds = {};
-  state.scenarioPresets.forEach(function(p){ existingIds[p.id] = true; });
-  var added = false;
-  HISTORICAL_SCENARIO_PRESETS.forEach(function(p){
-    if(!existingIds[p.id]){
-      state.scenarioPresets.push({ id:p.id, name:p.name, rates:p.rates.slice() });
-      added = true;
-    }
-  });
-  if(added) lsSet("scenarioPresets", state.scenarioPresets);
+var SCN_G = [
+  { k:"crash", n:"갑작스런 폭락", c:"#f5a524" }, { k:"bear", n:"긴 하락장", c:"#e879a6" }, { k:"rec", n:"하락 뒤 반등", c:"#38bdf8" },
+  { k:"flat", n:"제자리", c:"#94a3b8" }, { k:"bull", n:"상승장", c:"#a3c644" }, { k:"own", n:"직접 만든 것", c:"#8b5cf6" }
+];
+var SCN_BY = {}; SCN_DB.forEach(function(x){ SCN_BY[x.id] = x; x.rates = x.r.map(function(v){ return Math.round(v*100)/1e4; }); });
+var SCN_OLD = { "📉 코로나 폭락 (2020)":["preset-covid-crash-2020",[-0.0016,-0.0841,-0.1251,0.1268,0.0453,0.0184,0.0551,0.0701,-0.0392,-0.0277,0.1075,0.0371]], "📉 2022 하락장 (금리인상)":["preset-2022-bear",[-0.053,-0.030,0.038,-0.088,0.002,-0.082,0.092,-0.041,-0.092,0.081,0.056,-0.058]], "📈 2023 반등 강세장":["preset-2023-rebound",[0.063,-0.025,0.037,0.016,0.005,0.065,0.033,-0.016,-0.047,-0.022,0.091,0.046]], "📉 금융위기 (2008)":["preset-gfc-2008",[-0.0612,-0.0348,-0.0060,0.0475,0.0107,-0.0860,-0.0099,0.0122,-0.0908,-0.1694,-0.0748,0.0078]], "📉 닷컴버블 붕괴 (2001)":["preset-dotcom-2001",[0.0346,-0.0923,-0.0642,0.0768,0.0051,-0.0250,-0.0107,-0.0641,-0.0817,0.0191,0.0752,0.0076]], "📈 1995 대세 상승장":["preset-bull-1995",[0.0243,0.0388,0.0296,0.0291,0.0395,0.0235,0.0333,0.0025,0.0419,-0.0035,0.0440,0.0185]], "➡️ 횡보장 (2011, 신용등급 강등)":["preset-sideways-2011",[0.0226,0.0320,-0.0010,0.0285,-0.0135,-0.0183,-0.0215,-0.0568,-0.0718,0.1077,-0.0051,0.0085]], "📉 관세 폭락 (2025)":["preset-tariff-crash-2025",[0.0233,-0.0025,-0.0597,-0.0051,0.0509,0.0523,0.0246,0.0275,0.0448,0.0263,-0.0048,0.0049]], "📉 이란 전쟁 충격 (2025.09~2026.08)":["preset-iran-shock-2026",[0.0448,0.0263,-0.0048,0.0049,0.0089,-0.0055,-0.0434,0.0995,0.0478,-0.0109,0.0015,0.0242]] };   // 전에 쓰던 이름과 값(2025년은 실제와 달랐다)
+(function seedScenarios(){   // 목록을 새 자료로 바꾼다. 직접 저장한 것은 그대로 둔다
+  var mine = state.scenarioPresets.filter(function(p){ return !SCN_BY[p.id]; });
+  state.scenarioPresets = mine.concat(SCN_DB.map(function(x){ return { id:x.id, name:x.name, rates:x.rates.slice() }; }));
+  lsSet("scenarioPresets", state.scenarioPresets);
 })();
 // 프리셋/시뮬레이션 탭 분리 마이그레이션(1회) — 지금 활성 상태인 값 하나만 탭 1개로 옮겨
 // 시작한다. 그 외 프리셋(미리 심어둔 역사적 시나리오 포함)은 없어지지 않고 [설정] 탭 드롭다운에
@@ -5536,6 +5523,15 @@ var HISTORICAL_SCENARIO_PRESETS = [
   state.activeSimScenarioId = state.simScenarios[0].id;
   lsSet("simScenarios", state.simScenarios);
   lsSet("activeSimScenarioId", state.activeSimScenarioId);
+})();
+(function linkScenarios(){   // 이미 만들어 둔 시나리오를 새 자료와 잇는다. 값을 직접 고친 것은 값을 건드리지 않는다
+  var hit = false, same = function(a, b){ return a.every(function(v,i){ return Math.abs(v-b[i])<1e-9; }); };
+  state.simScenarios.forEach(function(p){
+    var o = SCN_OLD[p.name]; if(p.src || !o) return; hit = true; p.src = o[0]; p.name = SCN_BY[o[0]].name;
+    var now = p.id===state.activeSimScenarioId ? state.scenarioRates : p.rates;
+    if(same(now, o[1])){ p.rates = SCN_BY[p.src].rates.slice(); if(p.id===state.activeSimScenarioId){ state.scenarioRates = p.rates.slice(); lsSet("scenarioRates", state.scenarioRates); } }
+  });
+  if(hit) lsSet("simScenarios", state.simScenarios);
 })();
 (function splitTradesByScenario(){   // 전에는 매매가 하나뿐이라 모든 시나리오에 똑같이 들어갔다 → 처음 한 번 각 시나리오에 복사해 두고 그 뒤로 따로 간다
   if(state.simTrades) return;
@@ -6166,8 +6162,10 @@ function ensurePortfolioKeysArray(){
 }
 function saveTradeQty(){ lsSet("tradeQty", state.tradeQty); if(!state.activeSimScenarioId) return; if(!state.simTrades) state.simTrades = {}; state.simTrades[state.activeSimScenarioId] = state.tradeQty; lsSet("simTrades", state.simTrades); }
 function useScenario(p){ state.scenarioRates = p.rates.slice(); state.activeSimScenarioId = p.id; state.tradeQty = (state.simTrades||{})[p.id] || {}; state.activePresetName = p.name; lsSet("scenarioRates", state.scenarioRates); lsSet("activeSimScenarioId", p.id); lsSet("activePresetName", p.name); saveTradeQty(); }
-function keepScenario(name){ var p = (state.simScenarios||[]).find(function(x){ return x.id===state.activeSimScenarioId; }); if(!p) return; p.rates = state.scenarioRates.slice(); if(name) p.name = name; lsSet("simScenarios", state.simScenarios); }
-function withScenario(p, trades, fn){ var a = state.scenarioRates, b = state.tradeQty; state.scenarioRates = p.rates; state.tradeQty = trades||{}; try{ return fn(); } finally { state.scenarioRates = a; state.tradeQty = b; } }
+function keepScenario(name){ var p = (state.simScenarios||[]).find(function(x){ return x.id===state.activeSimScenarioId; }); if(!p) return; p.rates = state.scenarioRates.slice(); if(name){ p.name = name; var d = SCN_DB.find(function(x){ return x.name===name; }); if(d) p.src = d.id; else delete p.src; } lsSet("simScenarios", state.simScenarios); }
+var scnTmp;   // 다른 시나리오로 잠깐 계산할 때 그 시나리오의 자료(null이면 자료 없음)
+function scnMeta(){ if(scnTmp!==undefined) return scnTmp; var p = (state.simScenarios||[]).find(function(x){ return x.id===state.activeSimScenarioId; }); return p && SCN_BY[p.src] || null; }
+function withScenario(p, trades, fn){ var a = state.scenarioRates, b = state.tradeQty, c = scnTmp; scnTmp = p.id ? SCN_BY[p.src]||null : scnMeta(); state.scenarioRates = p.rates; state.tradeQty = trades||{}; try{ return fn(); } finally { state.scenarioRates = a; state.tradeQty = b; scnTmp = c; } }
 function scenarioTrades(p){ return p.id===state.activeSimScenarioId ? state.tradeQty : ((state.simTrades||{})[p.id]||{}); }
 function effMult(h){ var k=multKey(h); return state.multOverrides.hasOwnProperty(k) ? state.multOverrides[k] : (h.multiplier==null?1:h.multiplier); }
 // "기초 잔고" — 표에 직접 입력한 수량·매입단가. 거래 내역이 하나도 없는 종목은 이 값이 곧 보유 수량이다.
@@ -6254,12 +6252,18 @@ function toKRW(amountLocal, currency){
 // 각 STEP마다: ① 그 STEP 고유의 시나리오 배율만큼 가격을 직전 단계 결과에 복리로 적용하고,
 // ② 그 STEP에 입력된 매매수량(tradeQty)만큼 수량을 가감하며, 매수 시엔 그 STEP의 시뮬레이션 가격 기준으로 평단가를 재계산한다
 // (매도는 수량만 줄고 평단가는 그대로 유지 — 일반적인 평균매입단가 회계와 동일).
-// 한 달 움직임(배). 배율이 있는 상품은 날마다 배율을 다시 맞추느라 출렁일수록 깎인다. 전에는 등락률에 배율만 곱해서 크게 빠지면 0원 아래로도 갔다
-function simMove(h, rate){
-  var m = effMult(h), L = effAssetClass(h)==="레버리지ETF" ? (Math.abs(m)>=2.5 ? 3 : 2) : 1;
-  if(L===1 || m<0) return Math.max(0.02, 1+rate*m);
-  var u = Math.max(-0.95, rate*m/L), v = 0.03+(u<0 ? 1.1 : 0.4)*Math.abs(u);
-  return Math.pow(1+u, L)*Math.exp(-(L*L-L)/2*v*v);
+// 나스닥 100을 따라가는 상품은 S&P 500이 아니라 나스닥 100의 등락률로 계산한다(반도체 ETF도 나스닥 쪽이 더 가깝다)
+var simIdxMemo = {};
+function simIsNdx(h){ var k = (h.ticker||"")+"|"+(h.name||""); if(!(k in simIdxMemo)) simIdxMemo[k] = /^(QQQM?|QQQI|TQQQ|SQQQ|QLD|QID|PSQ|SOXX|SOXL|SOXS|USD|SMH)$/i.test(h.ticker||"") || /나스닥|nasdaq[- ]?100|필라델피아|반도체.*(ETF|레버리지|배)/i.test(h.name||""); return simIdxMemo[k]; }
+function simRate(h, rate, i){ var m = scnMeta(); return m && simIsNdx(h) ? m.n[i]/100+(rate-m.rates[i])*1.2 : rate; }   // 값을 직접 고쳤으면 고친 만큼 같이 움직인다
+// 한 달 움직임(배). 배율이 있는 상품은 날마다 배율을 다시 맞추느라 출렁일수록 깎이고, 빌린 돈의 이자와 수수료도 나간다.
+// 출렁임은 그달 VIX로 잡는다. 2021~2026년 실제 TQQQ와 한 달 평균 0.6%포인트 차이
+function simMove(h, rate, i){
+  var m = effMult(h), lev = effAssetClass(h)==="레버리지ETF", d = scnMeta(), u = simRate(h, rate, i);
+  if(!lev && m>=0) return Math.max(0.02, 1+u*m);
+  var L = m<0 ? (Math.abs(m)>=2.5 ? -3 : Math.abs(m)>=1.5 ? -2 : -1) : (m>=2.5 ? 3 : 2); u = Math.max(-0.95, u*m/L);
+  var v = d ? (simIsNdx(h) ? 1.1 : 1)*d.v[i]/100/Math.sqrt(12) : 0.03+(u<0 ? 1.1 : 0.4)*Math.abs(u);
+  return Math.pow(1+u, L)*Math.exp(-(L*L-L)/2*v*v-(Math.max(0, L-1)*(d ? d.f : 4)/100+0.0095)/12);
 }
 function simChain(h, uspIdx){
   var qty = effQty(h), avgCost = effBuy(h), price = h.price>0 ? h.price : (avgCost||0); // 시세를 아직 못 받았으면 산 값으로 둔다(-100%로 보이지 않게)
@@ -6267,7 +6271,7 @@ function simChain(h, uspIdx){
   var cashDeltaKRW = 0, stepCashKRW = 0, realizedGainKRW = 0;
   for(var i=0;i<=uspIdx;i++){
     var rate = state.scenarioRates[i]||0;
-    price = price * simMove(h, rate);
+    price = price * simMove(h, rate, i);
     var g = tradeQtyAt(h, i);
     var thisStepCashLocal = 0;
     if(g){
@@ -10382,7 +10386,7 @@ function renderSimBars(){
       : ("시나리오 배정 수익률 "+fmtPct(state.scenarioRates[it.idx]*100)+" · 누적 총손익률 "+fmtPct(pnlPct));
     // 투자현황(기준)에는 배정된 시나리오가 없으므로(실제 보유 현황이지 시뮬레이션 STEP이 아님) 대시로 표시한다.
     var presetCell = it.isBase
-      ? '<span class="val" style="color:var(--ink-muted);font-weight:500;">시장</span>'
+      ? '<span class="val" style="color:var(--ink-muted);font-weight:500;">S&amp;P 500</span>'
       : '<span class="val '+pctClass(state.scenarioRates[it.idx]*100)+'">'+fmtPct(state.scenarioRates[it.idx]*100)+'</span>';
     return '<button'+(isActive?' class="active"':'')+' data-usp="'+it.idx+'" title="'+titleAttr+'">'+
       '<span class="lbl">'+(it.isBase?"투자현황":it.label.replace("단계",""))+'</span>'+
@@ -11213,7 +11217,7 @@ function renderSimScenarioTabs(){
   var tabsHtml = state.simScenarios.map(function(p,i){
     var isActive = p.id===state.activeSimScenarioId;
     var delHtml = canDelete ? '<span class="sim-scenario-tab-del" data-sim-tab-del="'+escAttr(p.id)+'" title="'+escAttr(p.name)+' 삭제">&times;</span>' : '';
-    return '<span class="sim-scenario-tab'+(isActive?' active':'')+'" data-sim-tab="'+escAttr(p.id)+'" title="'+escAttr(scnName(p))+'"><b>'+(i+1)+(isActive?".":"")+'</b>'+(isActive ? '<span class="nm">'+escHtml(scnName(p))+'</span>'+delHtml : "")+'</span>';
+    return '<span class="sim-scenario-tab'+(isActive?' active':'')+'" data-sim-tab="'+escAttr(p.id)+'" style="--g:'+scnG(p).c+'" title="'+escAttr(scnG(p).n+" · "+scnName(p))+'"><b>'+(i+1)+(isActive?".":"")+'</b>'+(isActive ? '<span class="nm">'+escHtml(scnName(p))+'</span>'+delHtml : "")+'</span>';
   }).join("");
   el.innerHTML = tabsHtml+'<button type="button" class="sim-scenario-tab-add" id="simScenarioAddBtn" title="새 시뮬레이션 추가" aria-label="새 시뮬레이션 추가">＋</button>';
   el.querySelectorAll("[data-sim-tab]").forEach(function(tabEl){
@@ -11234,14 +11238,29 @@ function renderSimScenarioTabs(){
   if(addBtn) addBtn.addEventListener("click", openScnPick);
   var on = el.querySelector(".active"); if(on && el.scrollWidth>el.clientWidth+2) el.scrollLeft = on.offsetLeft-el.offsetLeft-20;
 }
-function addScenario(name, rates){
-  var p = { id:uid("sim"), name:name, rates:rates.slice() }; state.simScenarios.push(p); lsSet("simScenarios", state.simScenarios);
-  useScenario(p); renderPresets(); renderSummary(); renderSimBars(); renderSimBody();
+function scnG(p){ var d = SCN_BY[p.src]; return SCN_G.find(function(g){ return g.k===(d ? d.g : "own"); }); }
+function sortScenarios(){ var ord = function(p){ var g = scnG(p).k; return g==="own" ? -1 : SCN_DB.indexOf(SCN_BY[p.src]); }; state.simScenarios = state.simScenarios.map(function(p,i){ return [p,i]; }).sort(function(a,b){ return ord(a[0])-ord(b[0]) || a[1]-b[1]; }).map(function(x){ return x[0]; }); lsSet("simScenarios", state.simScenarios); }   // 비슷한 상황끼리 붙어 있게
+function newScenario(name, rates, src){ var p = { id:uid("sim"), name:name, rates:rates.slice() }; if(src) p.src = src; state.simScenarios.push(p); return p; }
+function addScenario(name, rates, src){ var p = newScenario(name, rates, src); sortScenarios(); useScenario(p); renderSimAll(); }
+// 여러 개를 한 번에 넣거나 뺀다
+function setScenarios(ids, on){
+  pushSimUndo(); var first = null;
+  ids.forEach(function(id){ var d = SCN_BY[id], had = state.simScenarios.find(function(p){ return p.src===id; }); if(on && !had){ var nw = newScenario(d.name, d.rates, id); first = first||nw; } if(!on && had && state.simScenarios.length>1){ state.simScenarios = state.simScenarios.filter(function(p){ return p!==had; }); delete state.simTrades[had.id]; } });
+  sortScenarios(); if(!state.simScenarios.some(function(p){ return p.id===state.activeSimScenarioId; })) useScenario(state.simScenarios[0]); else if(first) useScenario(first); else saveTradeQty();
+  renderSimAll();
 }
-// ＋: 실제 있었던 시장을 여러 개 이어서 고른다. 다시 누르면 빠진다
+var SCN_ONE = ["preset-covid-crash-2020","preset-2022-bear","preset-2009","preset-sideways-2011","preset-2017"];
+// ＋: 실제 있었던 시장을 비슷한 상황끼리 묶어서 보여준다. 여러 개를 이어서 고르고, 다시 누르면 빠진다
 function openScnPick(){
-  var row = function(id, nm, rates, on){ var t = rates.reduce(function(a,b){ return a*(1+b); },1)-1; return '<button type="button" class="scn-row'+(on?" on":"")+'" data-scn-add="'+escAttr(id)+'" aria-pressed="'+!!on+'"><i aria-hidden="true"></i><span>'+escHtml(scnName({name:nm}))+'</span><b class="'+pctClass(t)+'">'+fmtPct(t*100)+'</b></button>'; };
-  document.getElementById("scnPickBody").innerHTML = state.scenarioPresets.map(function(x){ return row(x.id, x.name, x.rates, state.simScenarios.some(function(p){ return p.name===x.name; })); }).join("")+'<button type="button" class="scn-row" data-scn-add="__new"><i class="plus" aria-hidden="true"></i><span>직접 만들기</span></button>';
+  var has = {}; state.simScenarios.forEach(function(p){ if(p.src) has[p.src] = 1; });
+  var row = function(id, nm, per, rates, on){ var t = rates.reduce(function(a,b){ return a*(1+b); },1)-1; return '<button type="button" class="scn-row'+(on?" on":"")+'" data-scn-add="'+escAttr(id)+'" aria-pressed="'+!!on+'"><i aria-hidden="true"></i><span>'+escHtml(nm)+(per?'<small>'+per+'</small>':"")+'</span><b class="'+pctClass(t)+'">'+fmtPct(t*100)+'</b></button>'; };
+  var own = state.scenarioPresets.filter(function(x){ return !SCN_BY[x.id]; }), oneOn = SCN_ONE.every(function(id){ return has[id]; });
+  document.getElementById("scnPickBody").innerHTML = '<button type="button" class="btn small scn-one" data-scn-one="1"'+(oneOn?" disabled":"")+'>'+(oneOn ? "유형마다 하나씩 들어 있어요" : "유형마다 하나씩 넣기")+'</button>'+
+    SCN_G.map(function(g){
+      if(g.k==="own") return '<div class="scn-gh"><b style="--g:'+g.c+'">'+g.n+'</b></div>'+own.map(function(x){ return row(x.id, scnName(x), "", x.rates, state.simScenarios.some(function(p){ return !p.src && p.name===x.name; })); }).join("")+'<button type="button" class="scn-row" data-scn-add="__new"><i class="plus" aria-hidden="true"></i><span>새로 만들기</span></button>';
+      var L = SCN_DB.filter(function(x){ return x.g===g.k; }), all = L.every(function(x){ return has[x.id]; });
+      return '<div class="scn-gh"><b style="--g:'+g.c+'">'+g.n+'</b><button type="button" data-scn-all="'+g.k+'" data-on="'+(all?0:1)+'">'+(all?"모두 빼기":"모두 넣기")+'</button></div>'+L.map(function(x){ return row(x.id, x.name, x.per, x.rates, has[x.id]); }).join("");
+    }).join("");
   document.getElementById("scnPickOverlay").hidden = false;
 }
 // [시뮬레이션] 탭의 "값 수정" 버튼 — STEP1~12 입력칸 그리드를 팝업으로 열고 닫는다.
@@ -15638,12 +15657,12 @@ function simCashAt(i, skipKey){   // 그 단계에서 쓸 수 있는 현금(지�
 var simTrade = null;
 function openSimTrade(key, side){ var h = scopedHoldings("__ALL__").find(function(x){ return tradeKey(x, ui.uspIndex)===key; }); if(!h) return; var q = state.tradeQty[key]||0; simTrade = { key:key, h:h, i:ui.uspIndex, side:q>0?"b":q<0?"s":(side||(simTrade&&simTrade.side)||"b") }; drawSimTrade(); document.getElementById("simTradeOverlay").hidden = false; }
 function drawSimTrade(){
-  var t = simTrade, h = t.h, q = state.tradeQty[t.key]||0, sell = t.side==="s", at = simChain(h, t.i), had = at.qty-q, px = toKRW(at.price, h.currency), now = h.price>0 ? (at.price/h.price-1)*100 : 0, cash = simCashAt(t.i, t.key), rate = state.scenarioRates[t.i]*100;
+  var t = simTrade, h = t.h, q = state.tradeQty[t.key]||0, sell = t.side==="s", at = simChain(h, t.i), had = at.qty-q, px = toKRW(at.price, h.currency), now = h.price>0 ? (at.price/h.price-1)*100 : 0, cash = simCashAt(t.i, t.key), rate = simRate(h, state.scenarioRates[t.i], t.i)*100, ixn = scnMeta() && simIsNdx(h) ? "나스닥 100" : "S&amp;P 500";
   var max = sell ? had : (px>0 ? Math.max(0, Math.floor(cash/px)) : 0), n = Math.abs(q), dec = function(x){ return fmtNum(x, x%1?2:0); }, left = sell ? 0 : cash-n*px;
   var same = scopedHoldings(ui.selectedAccount).filter(function(x){ return (x.ticker||x.name)===(h.ticker||h.name) && x.currency===h.currency; });   // 같은 종목을 여러 계좌에 갖고 있으면 계좌를 고른다
-  document.getElementById("simTradeTitle").textContent = h.ticker||h.name;
+  var ti = document.getElementById("simTradeTitle"); ti.innerHTML = simMark(h)+simBadge(h)+'<span>'+escHtml(phoneName(h.name||""))+'</span>'; wireTsrLogoErrorHandlers(ti);
   document.getElementById("simTradeBody").innerHTML =
-    '<div class="st-nav"><button type="button" data-go="-1" aria-label="이전 단계"'+(t.i<=0?" disabled":"")+'></button><div><b>'+USP_LABELS[t.i]+'</b><span>시장 <em class="'+pctClass(rate)+'">'+fmtPct(rate)+'</em></span></div><button type="button" class="nx" data-go="1" aria-label="다음 단계"'+(t.i>=USP_LABELS.length-1?" disabled":"")+'></button></div>'+
+    '<div class="st-nav"><button type="button" data-go="-1" aria-label="이전 단계"'+(t.i<=0?" disabled":"")+'></button><div><b>'+USP_LABELS[t.i]+'</b><span>'+ixn+' <em class="'+pctClass(rate)+'">'+fmtPct(rate)+'</em></span></div><button type="button" class="nx" data-go="1" aria-label="다음 단계"'+(t.i>=USP_LABELS.length-1?" disabled":"")+'></button></div>'+
     (same.length>1 ? '<div class="seg st-seg">'+same.map(function(x){ return '<button type="button" data-tk="'+escAttr(tradeKey(x,t.i))+'" class="'+(x===h?"active":"")+'">'+escHtml(x.account)+'</button>'; }).join("")+'</div>' : "")+
     '<div class="st-info"><div><span>가격</span><b>'+(h.currency==="USD"?fmtUSD(at.price):fmtKRW(at.price))+'</b><small class="'+pctClass(now)+'">'+fmtPct(now)+'</small></div><div><span>가진 주식</span><b>'+dec(had)+'주</b><small>'+fmtKRW(had*px)+'</small></div><div><span>현금</span><b class="'+(cash<0?"neg":"")+'">'+fmtKRW(cash)+'</b><small>'+(px>0 && cash>=px ? fmtNum(Math.floor(cash/px),0)+"주 가능" : "부족")+'</small></div></div>'+
     '<div class="seg st-seg st-side"><button type="button" data-side="b" class="b'+(sell?"":" active")+'">사기</button><button type="button" data-side="s" class="s'+(sell?" active":"")+'">팔기</button></div>'+
@@ -15666,17 +15685,22 @@ document.getElementById("simTradeBody").addEventListener("click", function(e){
 document.getElementById("simTradeBody").addEventListener("change", function(e){ if(e.target.id==="simTradeQty") setSimTrade(parseFloat(e.target.value)||0); });
 ["simTrade","scnPick"].forEach(function(k){ var o = document.getElementById(k+"Overlay"), c = function(){ o.hidden = true; }; document.getElementById(k+"CloseBtn").addEventListener("click", c); o.addEventListener("click", function(e){ if(e.target===o) c(); }); });
 document.getElementById("scnPickBody").addEventListener("click", function(e){
-  var b = e.target.closest("[data-scn-add]"); if(!b) return; var id = b.dataset.scnAdd, p = state.scenarioPresets.find(function(x){ return x.id===id; });
-  if(!p){ addScenario(nextScenarioName(), DEFAULT_RATES); document.getElementById("scnPickOverlay").hidden = true; openSimRatesModal(); return; }
-  var had = state.simScenarios.find(function(x){ return x.name===p.name; }); if(had) removeScenario(had.id); else addScenario(p.name, p.rates);
+  var b = e.target.closest("button"); if(!b || b.disabled) return; var d = b.dataset;
+  if(d.scnOne) setScenarios(SCN_ONE, true);
+  else if(d.scnAll) setScenarios(SCN_DB.filter(function(x){ return x.g===d.scnAll; }).map(function(x){ return x.id; }), d.on==="1");
+  else if(d.scnAdd==="__new"){ addScenario(nextScenarioName(), DEFAULT_RATES); document.getElementById("scnPickOverlay").hidden = true; openSimRatesModal(); return; }
+  else if(SCN_BY[d.scnAdd]) setScenarios([d.scnAdd], !state.simScenarios.some(function(p){ return p.src===d.scnAdd; }));
+  else { var p = state.scenarioPresets.find(function(x){ return x.id===d.scnAdd; }), had = state.simScenarios.find(function(x){ return !x.src && x.name===p.name; }); if(had) removeScenario(had.id); else addScenario(p.name, p.rates); }
   openScnPick();
 });
 // 시나리오마다 결과: 같은 계획이 다른 시장에서도 통하는지 한눈에
 function renderScnTable(){
   var el = document.getElementById("scnTable"); if(!el) return; var last = USP_LABELS.length-1, better = 0, planned = 0;
   var H = scopedHoldings(ui.selectedAccount), C0 = scopedCashKRW(ui.selectedAccount), run = function(){ var lo = Infinity, v = 0, short = 0; for(var i=-1;i<=last;i++){ v = computeTotals(i, ui.selectedAccount).totalKRW||0; lo = Math.min(lo, v); if(i>=0 && !short && C0+H.reduce(function(a,h){ return a+(rowCalc(h,i).tradeCashDeltaKRW||0); }, 0)<-1) short = i+1; } return { v:v, lo:lo, short:short }; };
-  var rows = state.simScenarios.map(function(p, i){ var T = scenarioTrades(p), R = p.id===state.activeSimScenarioId ? { rates:state.scenarioRates } : p, a = withScenario(R, T, run), b = withScenario(R, {}, run), has = withScenario(R, T, function(){ return simStepActs().any; }), d = a.v-b.v; if(has){ planned++; if(d>0) better++; }
-    return '<tr data-scn="'+escAttr(p.id)+'" class="'+(p.id===state.activeSimScenarioId?"on":"")+'"><td class="left"><b class="scn-n">'+(i+1)+'</b>'+escHtml(scnName(p))+'</td><td>'+fmtKRW(b.v)+'</td><td>'+(has ? fmtKRW(a.v)+(a.short ? '<small class="neg">'+a.short+'단계 현금 부족</small>' : "") : '<span class="muted">계획 없음</span>')+'</td><td class="'+(has?pctClass(d):"muted")+'">'+(has ? fmtKRWs(d) : "-")+'</td></tr>'; }).join("");
+  var gs = [];
+  state.simScenarios.forEach(function(p, i){ var T = scenarioTrades(p), R = p.id===state.activeSimScenarioId ? { rates:state.scenarioRates } : p, a = withScenario(R, T, run), b = withScenario(R, {}, run), has = withScenario(R, T, function(){ return simStepActs().any; }), d = a.v-b.v; var g = gs.find(function(x){ return x.g===scnG(p); }); if(!g) gs.push(g = { g:scnG(p), h:"", n:0, w:0 }); if(has){ planned++; g.n++; if(d>0){ better++; g.w++; } }
+    g.h += '<tr data-scn="'+escAttr(p.id)+'" class="'+(p.id===state.activeSimScenarioId?"on":"")+'"><td class="left"><b class="scn-n">'+(i+1)+'</b>'+escHtml(scnName(p))+'</td><td>'+fmtKRW(b.v)+'</td><td>'+(has ? fmtKRW(a.v)+(a.short ? '<small class="neg">'+a.short+'단계 현금 부족</small>' : "") : '<span class="muted">계획 없음</span>')+'</td><td class="'+(has?pctClass(d):"muted")+'">'+(has ? fmtKRWs(d) : "-")+'</td></tr>'; });
+  var rows = gs.map(function(x){ return (gs.length>1 ? '<tr class="scn-gr"><td colspan="4"><b style="--g:'+x.g.c+'">'+x.g.n+'</b>'+(x.n>1 ? '<span class="'+(x.w*2>x.n?"pos":x.w?"":"neg")+'">'+x.n+"개 중 "+x.w+"개 이득"+'</span>' : "")+'</td></tr>' : "")+x.h; }).join("");
   document.getElementById("scnTableSub").textContent = planned>1 ? planned+"개 중 "+better+"개 이득" : "";
   rows = rows.replace(/₩/g, '<i class="wn">₩</i>');   // 폰은 칸이 좁아 ₩ 표시만 뺀다(금액은 그대로)
   el.innerHTML = '<table class="scn-tbl"><thead><tr><th class="left">12개월 뒤</th><th>그냥 두면</th><th>계획대로</th><th>차이</th></tr></thead><tbody>'+rows+'</tbody></table>';
@@ -15688,7 +15712,7 @@ function ruleTrades(rates, buyKey, R){
   var H = scopedHoldings(ui.selectedAccount).filter(function(h){ return (h.price||0)>0; }), cash = scopedCashKRW(ui.selectedAccount), out = {};
   var P = H.map(function(h){ var a = effBuy(h)||h.price; return { h:h, q:effQty(h), a:a, p:h.price, top:h.price, bl:0, sl:Math.max(0, Math.floor((h.price/a-1)*100/R.up)) }; });
   rates.forEach(function(rate, i){
-    P.forEach(function(x){ x.p *= simMove(x.h, rate); });
+    P.forEach(function(x){ x.p *= simMove(x.h, rate, i); });
     P.forEach(function(x){ var l = Math.floor((x.p/x.a-1)*100/R.up), n; if(!(x.q>0) || l<1 || l<=x.sl) return; x.sl = l; n = R.sell>=100 ? x.q : Math.floor(x.q*R.sell/100); if(n>0){ x.q -= n; cash += toKRW(n*x.p, x.h.currency); out[tradeKey(x.h,i)] = -n; } });
     P.forEach(function(x){ if(x.p>x.top){ x.top = x.p; x.bl = 0; } var d = Math.floor((1-x.p/x.top)*100/R.dn); if(multKey(x.h)!==buyKey || d<=x.bl) return; var c = toKRW(x.p, x.h.currency), n = Math.floor(cash*Math.min(100, R.buy*(d-x.bl))/100/c); x.bl = d; if(n>0){ cash -= n*c; x.a = (x.a*x.q+x.p*n)/(x.q+n); x.q += n; x.sl = Math.max(0, Math.floor((x.p/x.a-1)*100/R.up)); var k = tradeKey(x.h,i); out[k] = (out[k]||0)+n; } });
   });
@@ -15700,7 +15724,7 @@ document.getElementById("ruleApplyBtn").addEventListener("click", function(){
   var g = function(id, lo, hi){ return Math.max(lo, Math.min(hi, parseFloat(document.getElementById(id).value)||lo)); }, R = { dn:g("ruleDn",1,95), buy:g("ruleBuy",1,100), up:g("ruleUp",1,1000), sell:g("ruleSell",1,100) }, key = document.getElementById("ruleHolding").value, all = document.getElementById("ruleAll").checked;
   var mine = {}; scopedHoldings(ui.selectedAccount).forEach(function(h){ mine[multKey(h)] = 1; });
   var fill = function(rates, T){ var o = {}; Object.keys(T).forEach(function(k){ if(!mine[k.slice(0, k.lastIndexOf("||s"))]) o[k] = T[k]; }); return Object.assign(o, ruleTrades(rates, key, R)); };   // 다른 계좌의 매매는 그대로 둔다
-  pushSimUndo(); if(all) state.simScenarios.forEach(function(p){ if(p.id!==state.activeSimScenarioId) state.simTrades[p.id] = fill(p.rates, state.simTrades[p.id]||{}); });
+  pushSimUndo(); if(all) state.simScenarios.forEach(function(p){ if(p.id!==state.activeSimScenarioId) state.simTrades[p.id] = withScenario(p, {}, function(){ return fill(p.rates, state.simTrades[p.id]||{}); }); });
   state.tradeQty = fill(state.scenarioRates, state.tradeQty); lsSet("simRule", R); afterTradeQtyChange(); document.getElementById("dcaOverlay").hidden = true;
   toast(all && state.simScenarios.length>1 ? "모든 시나리오에 채웠어요." : simStepActs().any ? "이 시나리오에 채웠어요." : "이 시장에서는 규칙에 걸리는 날이 없어요.");
 });
@@ -15752,11 +15776,17 @@ function popSimUndo(){ var u = simUndo.pop(); if(!u) return; u = JSON.parse(u); 
 function fitTrades(rates, T, cashToo){
   var o = Object.assign({}, T), H = scopedHoldings("__ALL__"), q = H.map(effQty), p = H.map(function(h){ return h.price||0; }), cash = scopedCashKRW("__ALL__"), cutN = 0;
   rates.forEach(function(rate, i){
-    H.forEach(function(h, n){ p[n] *= simMove(h, rate); var k = tradeKey(h,i), v = o[k]||0; if(v>=0) return; if(-v>q[n]+1e-9){ cutN++; v = -q[n]; if(v<0) o[k] = v; else delete o[k]; } q[n] += v; cash -= toKRW(v*p[n], h.currency); });
+    H.forEach(function(h, n){ p[n] *= simMove(h, rate, i); var k = tradeKey(h,i), v = o[k]||0; if(v>=0) return; if(-v>q[n]+1e-9){ cutN++; v = -q[n]; if(v<0) o[k] = v; else delete o[k]; } q[n] += v; cash -= toKRW(v*p[n], h.currency); });
     H.forEach(function(h, n){ var k = tradeKey(h,i), v = o[k]||0; if(!(v>0)) return; var c = toKRW(p[n], h.currency); if(cashToo && v*c>cash){ cutN++; v = Math.max(0, Math.floor(cash/c)); if(v) o[k] = v; else delete o[k]; } q[n] += v; cash -= v*c; });
   });
   return { t:o, cut:cutN };
 }
+// 종목 표시: 회사는 로고, 지수 ETF는 어느 지수인지. 색은 포트폴리오 배지와 같은 색
+function simMark(h){
+  var t = (h.ticker||"").toUpperCase(), k = simIsNdx(h) ? (/^(SOX|USD$|SMH)/.test(t) || /반도체/.test(h.name||"") ? "^SOX" : "^NDX") : /^(SPY|VOO|IVV|SPLG|SPYM|SSO|SDS|UPRO|SPXL|SPXS|SH)$/.test(t) ? "^GSPC" : /^(IWM|TNA|TZA|UWM)$/.test(t) ? "^RUT" : "";
+  return jxMark(k ? { key:k, idx:1 } : { key:t||h.name||"?", idx:!t });
+}
+function simBadge(h){ var c = tickerColor(h), n = h.ticker||String(h.name||"").slice(0,4); return '<span class="ticker-badge'+(n.length>5?" tb-long":"")+'" style="background:'+c.bg+';color:'+c.text+'">'+escHtml(n)+'</span>'; }
 function renderPlan(){
   var el = document.getElementById("planGrid"); if(!el) return;
   var H = scopedHoldings(ui.selectedAccount), by = {}, order = [], keep = el.scrollLeft;
@@ -15767,26 +15797,26 @@ function renderPlan(){
   var on = function(i){ return i===ui.uspIndex ? " on" : ""; };
   var cash0 = scopedCashKRW(ui.selectedAccount), cash = USP_LABELS.map(function(l,i){ return cash0+H.reduce(function(a,h){ return a+(rowCalc(h,i).tradeCashDeltaKRW||0); }, 0); });
   el.innerHTML = '<div class="plan-row plan-h"><span class="pn">단계</span>'+USP_LABELS.map(function(l,i){ return '<button type="button" class="pc'+on(i)+'" data-usp="'+i+'">'+(i+1)+'</button>'; }).join("")+'</div>'+
-    show.map(function(g){ return '<div class="plan-row"><span class="pn">'+escHtml(g.n)+'</span>'+USP_LABELS.map(function(l,i){ var q = 0; g.list.forEach(function(h){ q += tradeQtyAt(h,i); }); var h = g.list.find(function(x){ return tradeQtyAt(x,i); })||g.list[0]; return '<button type="button" class="pc'+on(i)+(q>0?" b":q<0?" s":"")+'" data-trade="'+escAttr(tradeKey(h,i))+'" data-i="'+i+'" aria-label="'+escAttr(g.n+" "+l+" "+(q ? Math.abs(q)+"주 "+(q>0?"사기":"팔기") : "사고팔기"))+'">'+(q ? (q>0?"+":"-")+fmtNum(Math.abs(q), q%1?1:0) : "")+'</button>'; }).join("")+'</div>'; }).join("")+
-    (more>0 ? '<button type="button" class="plan-more" data-more="1">'+more+'개 더 보기</button>' : "")+
+    show.map(function(g){ return '<div class="plan-row"><span class="pn">'+simMark(g.list[0])+simBadge(g.list[0])+'</span>'+USP_LABELS.map(function(l,i){ var q = 0; g.list.forEach(function(h){ q += tradeQtyAt(h,i); }); var h = g.list.find(function(x){ return tradeQtyAt(x,i); })||g.list[0]; return '<button type="button" class="pc'+on(i)+(q>0?" b":q<0?" s":"")+'" data-trade="'+escAttr(tradeKey(h,i))+'" data-i="'+i+'" aria-label="'+escAttr(g.n+" "+l+" "+(q ? Math.abs(q)+"주 "+(q>0?"사기":"팔기") : "사고팔기"))+'">'+(q ? (q>0?"+":"-")+fmtNum(Math.abs(q), q%1?1:0) : "")+'</button>'; }).join("")+'</div>'; }).join("")+
+    (more>0 || (ui.planAll && order.length>7) ? '<button type="button" class="plan-more" data-more="'+(more>0?1:0)+'">'+(more>0 ? more+"개 더 보기" : "접기")+'</button>' : "")+
     '<div class="plan-row plan-c"><span class="pn">현금</span>'+cash.map(function(v,i){ return '<span class="pc'+on(i)+(v<-1?" neg":"")+'"><i>'+(Math.abs(v)<.5 ? "0" : Math.round(v).toLocaleString("ko-KR"))+'</i></span>'; }).join("")+'</div>';
   var ci = Array.prototype.slice.call(el.querySelectorAll(".plan-c i")), wide = Math.max.apply(null, ci.map(function(x){ return x.offsetWidth; }));
   el.style.setProperty("--pcw", Math.max(56, wide+12)+"px");   // 폰은 옆으로 미는 표라 칸을 금액 길이에 맞춘다
   if(ci[0].parentNode.clientWidth && wide>ci[0].parentNode.clientWidth-6) ci.forEach(function(x, i){ x.textContent = shortKRW(cash[i]); });
-  el.scrollLeft = keep;
+  wireTsrLogoErrorHandlers(el); el.scrollLeft = keep;
   if(ui.uspIndex>=0 && ui.planAt!==ui.uspIndex && el.scrollWidth>el.clientWidth+2){ var c = el.querySelector(".plan-h .on"); if(c) el.scrollLeft = c.offsetLeft-el.clientWidth/2; } ui.planAt = ui.uspIndex;
   var any = Object.keys(state.tradeQty).length>0, u = document.getElementById("planUndoBtn"), c2 = document.getElementById("planCopyBtn"), c3 = document.getElementById("planClearBtn");
   u.hidden = !simUndo.length; c2.hidden = !any || state.simScenarios.length<2; c3.hidden = !any; document.getElementById("planFoot").hidden = u.hidden && c2.hidden && c3.hidden;
 }
 document.getElementById("planGrid").addEventListener("click", function(e){
   var b = e.target.closest("button"); if(!b) return;
-  if(b.dataset.more){ ui.planAll = true; renderPlan(); return; }
+  if(b.dataset.more){ ui.planAll = b.dataset.more==="1"; renderPlan(); if(!ui.planAll) document.getElementById("planCard").scrollIntoView({ block:"nearest" }); return; }
   ui.uspIndex = +(b.dataset.usp||b.dataset.i); renderSummary(); renderSimBars(); renderSimBody(); if(b.dataset.trade) openSimTrade(b.dataset.trade);
 });
 var planRs; addEventListener("resize", function(){ clearTimeout(planRs); planRs = setTimeout(function(){ if(ui.tab==="sim") renderPlan(); }, 150); });
 document.getElementById("planUndoBtn").addEventListener("click", function(){ popSimUndo(); toast("되돌렸어요."); });
 document.getElementById("planClearBtn").addEventListener("click", function(){ pushSimUndo(); state.tradeQty = {}; afterTradeQtyChange(); toast("이 시나리오의 매매를 지웠어요."); });
-document.getElementById("planCopyBtn").addEventListener("click", function(){ pushSimUndo(); var n = 0; state.simScenarios.forEach(function(p){ if(p.id===state.activeSimScenarioId) return; var f = fitTrades(p.rates, state.tradeQty, true); state.simTrades[p.id] = f.t; n += f.cut; }); afterTradeQtyChange(); toast(n ? "복사했어요. 모자란 곳은 줄였어요." : "모든 시나리오에 복사했어요."); });
+document.getElementById("planCopyBtn").addEventListener("click", function(){ pushSimUndo(); var n = 0; state.simScenarios.forEach(function(p){ if(p.id===state.activeSimScenarioId) return; var T0 = state.tradeQty, f = withScenario(p, {}, function(){ return fitTrades(p.rates, T0, true); }); state.simTrades[p.id] = f.t; n += f.cut; }); afterTradeQtyChange(); toast(n ? "복사했어요. 모자란 곳은 줄였어요." : "모든 시나리오에 복사했어요."); });
 function afterTradeQtyChange(){ var f = fitTrades(state.scenarioRates, state.tradeQty); if(f.cut) toast("가진 주식만큼으로 줄였어요."); state.tradeQty = f.t; saveTradeQty(); renderSummary(); renderSimBars(); renderSimBody(); }
 document.getElementById("planFillBtn").addEventListener("click", openDcaModal);
 document.getElementById("dcaCloseBtn").addEventListener("click", function(){ document.getElementById("dcaOverlay").hidden = true; });
