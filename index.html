@@ -12326,11 +12326,11 @@ function tradeEntryHtml(row){
   else if(t.type==="div"){ amt = tjFmt(t.amount,cur); line = isUsd ? fmtKRW(t.amount*tradeFx(t)) : ""; }
   else {
     amt = tjFmt(t.qty*t.price,cur);
-    line = fmtQty(t.qty)+"주 × "+tjFmt(t.price,cur)+(t.fee ? " · 수수료 "+tjFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
-    l2 = (t.type==="sell" ? '손익 <b class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+tjFmt(row.realizedLocal,cur)+(isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</b> · ' : "")+"남은 "+fmtQty(row.qtyAfter)+"주, 평단 "+tjFmt(row.avgAfter,cur);
+    line = fmtQty(t.qty)+"주 × "+tjFmt(t.price,cur)+(t.fee ? " · 수수료\u00a0"+tjFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율\u00a0"+fmtNum(t.fx,2) : "");
+    l2 = (t.type==="sell" ? '손익 <b class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+tjFmt(row.realizedLocal,cur)+(isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</b> · ' : "")+"남은\u00a0"+fmtQty(row.qtyAfter)+"주, 평단\u00a0"+tjFmt(row.avgAfter,cur);
   }
   if(ui.selectedAccount==="__ALL__" && !tradesFilter.key) line = escHtml(t.account)+(line ? " · "+line : "");
-  return '<div class="tj-r"><span class="tj-k '+t.type+'">'+TRADE_TYPE_LABEL[t.type]+'</span><div class="tj-m"><div class="tj-t">'+(tradesFilter.key ? "" : '<b>'+escHtml(t.sym)+'</b>')+'<span>'+escHtml(t.date.replace(/-/g,"."))+'</span>'+'<em>'+amt+'</em></div>'+
+  return '<div class="tj-r"><span class="tj-k '+t.type+'">'+TRADE_TYPE_LABEL[t.type]+'</span><div class="tj-m"><div class="tj-t">'+(tradesFilter.key ? "" : '<b>'+escHtml(t.sym)+'</b>')+'<span>'+escHtml((tradesFilter.key ? t.date : t.date.slice(2)).replace(/-/g,"."))+'</span>'+'<em>'+amt+'</em></div>'+
     (line ? '<p>'+line+'</p>' : "")+(l2 ? '<p>'+l2+'</p>' : "")+(t.memo ? '<p class="mm">'+escHtml(t.memo)+'</p>' : "")+'</div><button class="tj-x" data-trade-del="'+escAttr(t.id)+'" type="button" aria-label="지우기">&times;</button></div>';
 }
 function renderTradeList(){
