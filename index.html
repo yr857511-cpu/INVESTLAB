@@ -1187,7 +1187,7 @@ a{color:inherit;}
 .tj-sum{margin:12px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;} .tj-now,.tj-two{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;} .tj-now{position:relative;border-bottom:1px solid var(--border);cursor:pointer;} .tj-now > div,.tj-two > div{min-width:0;padding:10px 14px 11px;} .tj-now em{position:absolute;right:14px;top:9px;white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;color:var(--accent);} .tj-sum span,.tj-sum small{display:block;font-size:12.5px;color:var(--ink-2);} .tj-sum span,.tj-sum b,.tj-sum small{white-space:nowrap;} .tj-now > div + div,.tj-two > div + div{border-left:1px solid var(--border);} .tj-sum b{display:block;margin-top:2px;line-height:1.3;font-size:17px;font-variant-numeric:tabular-nums;} .tj-sum b.pos{color:var(--pos);} .tj-sum b.neg{color:var(--neg);}
 .tj-add{width:100%;height:44px;justify-content:center;margin-bottom:14px;border-radius:12px !important;font-size:15px !important;} .tj-form{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);} #tradesModal .trade-hint,.pos-fix .trade-hint{min-height:20px;margin:0 0 12px;font-family:inherit;font-size:13.5px;} .pos-fix .trade-hint b.pos{color:var(--pos);} .pos-fix .trade-hint b.neg{color:var(--neg);}
 .tj-r{display:grid;grid-template-columns:44px minmax(0,1fr) 32px;gap:10px;padding:12px 0;border-top:1px solid var(--border);} .tj-r:first-child{border-top:0;padding-top:4px;} .tj-k{align-self:start;padding:3px 0;border-radius:7px;background:var(--overlay-1);font-size:12.5px;font-weight:700;text-align:center;color:var(--ink-2);} .tj-k.buy{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos);} .tj-k.sell{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg);} .tj-k.adj{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);}
-.tj-t{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums;} .tj-t span{font-size:13.5px;color:var(--ink-2);} .tj-t em{margin-left:auto;font-style:normal;font-weight:700;} .tj-m p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2);font-variant-numeric:tabular-nums;} .tj-m p b.pos{color:var(--pos);} .tj-m p b.neg{color:var(--neg);} .tj-m p.mm{color:var(--ink-muted);} .tj-m .tj-g{margin-top:8px;} .tj-m .tj-f{margin:0;}
+.tj-t{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums;} .tj-t span,.tj-t b,.tj-t em{white-space:nowrap;} .tj-t span{font-size:13.5px;color:var(--ink-2);} .tj-t em{margin-left:auto;font-style:normal;font-weight:700;} .tj-m p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2);font-variant-numeric:tabular-nums;} .tj-m p b.pos{color:var(--pos);} .tj-m p b.neg{color:var(--neg);} .tj-m p.mm{color:var(--ink-muted);} .tj-m .tj-g{margin-top:8px;} .tj-m .tj-f{margin:0;}
 .tj-x{align-self:start;width:32px;height:28px;margin:-2px 0 0;padding:0;border:0;background:none;color:var(--ink-muted);font-size:20px;line-height:1;cursor:pointer;} #tradesModal .journal-list{max-height:none;overflow:visible;display:block;} #tradesModal .st-foot,.pos-fix .st-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;} #tradesModal .st-foot .btn,.pos-fix .st-foot .btn{width:100%;margin:0;} .tj-x{display:flex;align-items:center;justify-content:flex-end;} #tradesModal .journal-close,.pos-fix .journal-close{width:32px;padding:0;margin:0;display:flex;align-items:center;justify-content:flex-end;} .tj-pick,.tj-f select{-webkit-appearance:none !important;appearance:none !important;padding-right:34px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 12px center !important;background-size:16px !important;}
 @media(max-width:430px){.tj-sum b{font-size:15.5px;letter-spacing:-.01em;} .tj-now > div,.tj-two > div{padding-left:12px;padding-right:10px;} .tj-now em{right:12px;}}
 .tj-undo{margin-top:12px;border-top:0 !important;}
@@ -6205,7 +6205,7 @@ function replayTrades(trades, startQty, startAvg){
     var fee = t.fee||0;
     if(t.type==="adj"){ qty = t.qty||0; avg = t.price||0; }   // 직접 맞춘 수량과 평단. 이 뒤의 거래는 여기서부터 이어진다
     else if(t.type==="sell" && frag && /조각/.test(t.memo||"")){
-      row.realizedLocal = (t.price-frag.avg)*t.qty - fee; row.realizedKRW = row.realizedLocal*tradeFx(t);
+      row.avgSold = frag.avg; row.realizedLocal = (t.price-frag.avg)*t.qty - fee; row.realizedKRW = row.realizedLocal*tradeFx(t);
       realizedLocal += row.realizedLocal; realizedKRW += row.realizedKRW; frag = null;
     } else if(t.type==="buy" && qty>1e-9 && /새 주식 받음/.test(t.memo||"") && sorted.slice(n+1).some(function(x){ return x.type==="sell" && /조각/.test(x.memo||"") && Math.abs(x.qty-qty)<1e-3; })){
       frag = { avg:avg }; qty = t.qty; avg = t.price;
@@ -12166,10 +12166,10 @@ function updateTradeFormUi(){
   var cur = h.currency, fx = isUsd ? (f.fx||state.fx.usdkrw||0) : 1;
   var parts = [];
   if(isDiv){
-    if(f.amount>0) parts.push("배당금 "+journalPriceFmt(f.amount,cur)+(isUsd?" ≈ "+fmtKRW(f.amount*fx):""));
+    if(f.amount>0) parts.push("배당금 "+tjFmt(f.amount,cur)+(isUsd?" ≈ "+fmtKRW(f.amount*fx):""));
   } else if(f.qty>0 && f.price>0){
     var gross = f.qty*f.price;
-    parts.push(TRADE_TYPE_LABEL[f.type]+" 금액 "+journalPriceFmt(gross,cur)+(isUsd?" ≈ "+fmtKRW(gross*fx):""));
+    parts.push(TRADE_TYPE_LABEL[f.type]+" 금액 "+tjFmt(gross,cur)+(isUsd?" ≈ "+fmtKRW(gross*fx):""));
     // 저장했을 때와 똑같이, 적은 날짜 자리에 넣고 처음부터 다시 계산해서 보여준다(지난 날짜 거래도 맞게)
     var key = multKey(h), day = /^\d{4}-\d{2}-\d{2}$/.test(f.date) ? f.date : todayLocalStr();
     var mine = (state.trades||[]).filter(function(t){ return tradeKeyOf(t)===key; });
@@ -12177,12 +12177,12 @@ function updateTradeFormUi(){
     var R = replayTrades(mine.concat([cand]), baseQty(h), baseBuy(h));
     var past = mine.some(function(t){ return t.date>day; });   // 이 날짜 뒤에 다른 거래가 있음
     if(f.type==="buy"){
-      parts.push((past ? "저장하면 지금 " : "매수 후 ")+fmtQty(R.qty)+"주 · 평단 "+journalPriceFmt(R.avg, cur));
+      parts.push((past ? "저장하면 지금 " : "매수 후 ")+fmtQty(R.qty)+"주 · 평단 "+tjFmt(R.avg, cur));
     } else {
       var at = R.timeline.findIndex(function(r){ return r.t===cand; }), had = at>0 ? R.timeline[at-1].qtyAfter : baseQty(h);
       if(f.qty > had+1e-9) parts.push('<span class="neg">'+(past ? "그날 " : "")+'보유 '+fmtQty(had)+'주보다 많아요</span>');
       else if(R.negative) parts.push('<span class="neg">뒤에 판 수량보다 모자라게 돼요</span>');
-      else { var rl = R.timeline[at].realizedLocal; parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+(rl>0?"+":"")+journalPriceFmt(rl,cur)+'</span>'); }
+      else { var rl = R.timeline[at].realizedLocal; parts.push('예상 실현손익 <span class="'+pctClass(rl)+'">'+(rl>0?"+":"")+tjFmt(rl,cur)+'</span>'); }
     }
   }
   hintEl.innerHTML = parts.length ? parts.join(" · ") : "&nbsp;";
@@ -12205,18 +12205,19 @@ function openTradesModal(presetKey){
 function tradeFormShow(on){ document.getElementById("tradeForm").hidden = !on; document.getElementById("tradeAddBtn").hidden = on; if(on) updateTradeFormUi(); }
 // 수량과 평단가 직접 고치기. 거래 기록은 그대로 두고, 오늘 값만 맞춘다(그 뒤에 적는 거래는 고친 값에서 이어진다)
 var posFixKey = null;
+function tjFmt(n, cur){ return cur==="USD" ? fmtUSD(n) : fmtKRW(n); }
 function openPosFix(key){
   var h = tradeHoldingByKey(key); if(!h) return; posFixKey = key; var usd = h.currency==="USD", fixed = state.trades.some(function(t){ return tradeKeyOf(t)===key && t.type==="adj"; });
   var tt = document.getElementById("posFixTitle"); tt.innerHTML = simMark(h)+simBadge(h)+'<span>'+escHtml(phoneName(h.name||""))+'</span>'; wireTsrLogoErrorHandlers(tt);
   var n = function(v, d){ return +(+v).toFixed(d); };
   document.getElementById("posFixBody").innerHTML = '<div class="tj-g"><label class="tj-f"><span>수량(주)</span><input class="tj-in" type="number" id="posFixQty" step="any" min="0" inputmode="decimal" value="'+n(effQty(h),6)+'"></label>'+
-    '<label class="tj-f"><span>평단가('+(usd?"$":"₩")+')</span><input class="tj-in" type="number" id="posFixAvg" step="any" min="0" inputmode="decimal" value="'+n(effBuy(h),4)+'"></label></div>'+
+    '<label class="tj-f"><span>평단가('+(usd?"$":"₩")+')</span><input class="tj-in" type="number" id="posFixAvg" step="any" min="0" inputmode="decimal" value="'+n(effBuy(h),usd?4:2)+'"></label></div>'+
     '<div class="trade-hint has-msg" id="posFixHint"></div>'+
     '<div class="st-foot"><button type="button" class="btn" data-pf="log">거래 내역</button><button type="button" class="btn primary" data-pf="save">저장</button></div>'+
     (fixed ? '<button type="button" class="plan-more tj-undo" data-pf="undo">거래 기록으로 계산한 값으로 되돌리기</button>' : "");
   posFixHint(); document.getElementById("posFixOverlay").hidden = false;
 }
-function posFixHint(){ var h = tradeHoldingByKey(posFixKey), q = parseFloat(document.getElementById("posFixQty").value)||0, a = parseFloat(document.getElementById("posFixAvg").value)||0, p = h.price||0; document.getElementById("posFixHint").innerHTML = q>0 && a>0 && p>0 ? '산 금액 '+journalPriceFmt(q*a, h.currency)+' · 지금 수익률 <b class="'+pctClass(p-a)+'">'+fmtPct((p/a-1)*100)+'</b>' : "&nbsp;"; }
+function posFixHint(){ var h = tradeHoldingByKey(posFixKey), q = parseFloat(document.getElementById("posFixQty").value)||0, a = parseFloat(document.getElementById("posFixAvg").value)||0, p = h.price||0; document.getElementById("posFixHint").innerHTML = q>0 && a>0 && p>0 ? '산 금액 '+tjFmt(q*a, h.currency)+' · 지금 수익률 <b class="'+pctClass(p-a)+'">'+fmtPct((p/a-1)*100)+'</b>' : "&nbsp;"; }
 function posFixDone(msg){ lsSet("trades", state.trades); refreshAfterHoldingEdit(); document.getElementById("posFixOverlay").hidden = true; if(!document.getElementById("tradesOverlay").hidden) renderTradeList(); toast(msg); }
 document.getElementById("posFixBody").addEventListener("input", posFixHint);
 document.getElementById("posFixBody").addEventListener("click", function(e){
@@ -12321,12 +12322,12 @@ function updateTradeBase(key, field, rawValue){
 function tradeEntryHtml(row){
   var t = row.t, cur = t.currency, isUsd = cur==="USD";
   var amt, line = "", l2 = "";
-  if(t.type==="adj"){ amt = ""; line = "수량 "+fmtQty(t.qty)+"주, 평단 "+journalPriceFmt(t.price,cur)+"로 직접 고쳤어요"; }
-  else if(t.type==="div"){ amt = journalPriceFmt(t.amount,cur); line = isUsd ? fmtKRW(t.amount*tradeFx(t)) : ""; }
+  if(t.type==="adj"){ amt = ""; line = "수량 "+fmtQty(t.qty)+"주, 평단 "+tjFmt(t.price,cur)+"로 직접 고쳤어요"; }
+  else if(t.type==="div"){ amt = tjFmt(t.amount,cur); line = isUsd ? fmtKRW(t.amount*tradeFx(t)) : ""; }
   else {
-    amt = journalPriceFmt(t.qty*t.price,cur);
-    line = fmtQty(t.qty)+"주 × "+journalPriceFmt(t.price,cur)+(t.fee ? " · 수수료 "+journalPriceFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
-    l2 = (t.type==="sell" ? '손익 <b class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+journalPriceFmt(row.realizedLocal,cur)+(isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</b> · ' : "")+"남은 "+fmtQty(row.qtyAfter)+"주, 평단 "+journalPriceFmt(row.avgAfter,cur);
+    amt = tjFmt(t.qty*t.price,cur);
+    line = fmtQty(t.qty)+"주 × "+tjFmt(t.price,cur)+(t.fee ? " · 수수료 "+tjFmt(t.fee,cur) : "")+(isUsd && t.fx ? " · 환율 "+fmtNum(t.fx,2) : "");
+    l2 = (t.type==="sell" ? '손익 <b class="'+pctClass(row.realizedLocal)+'">'+(row.realizedLocal>0?"+":"")+tjFmt(row.realizedLocal,cur)+(isUsd ? " ("+fmtKRWs(row.realizedKRW)+")" : "")+'</b> · ' : "")+"남은 "+fmtQty(row.qtyAfter)+"주, 평단 "+tjFmt(row.avgAfter,cur);
   }
   return '<div class="tj-r"><span class="tj-k '+t.type+'">'+TRADE_TYPE_LABEL[t.type]+'</span><div class="tj-m"><div class="tj-t">'+(tradesFilter.key ? "" : '<b>'+escHtml(t.sym)+'</b>')+'<span>'+escHtml(t.date.replace(/-/g,"."))+'</span>'+(ui.selectedAccount==="__ALL__" && !tradesFilter.key ? '<span>'+escHtml(t.account)+'</span>' : "")+'<em>'+amt+'</em></div>'+
     (line ? '<p>'+line+'</p>' : "")+(l2 ? '<p>'+l2+'</p>' : "")+(t.memo ? '<p class="mm">'+escHtml(t.memo)+'</p>' : "")+'</div><button class="tj-x" data-trade-del="'+escAttr(t.id)+'" type="button" aria-label="지우기">&times;</button></div>';
@@ -12353,7 +12354,7 @@ function renderTradeList(){
   });
   rows.sort(function(a,b){ return -tradeSortCmp(a.t, b.t); }); // 최신 거래가 위로
   var fh = tradesFilter.key ? tradeHoldingByKey(tradesFilter.key) : null, cell = function(l, v, c, sub){ return '<div><span>'+l+'</span><b class="'+(c||"")+'">'+v+'</b>'+(sub ? '<small>'+sub+'</small>' : "")+'</div>'; };
-  sumEl.innerHTML = (fh ? '<button type="button" class="tj-now" data-posfix="'+escAttr(tradesFilter.key)+'"><div><span>수량</span><b>'+fmtQty(effQty(fh))+'주</b></div><div><span>평단가</span><b>'+journalPriceFmt(effBuy(fh), fh.currency)+'</b></div><em>고치기</em></button>' : "")+
+  sumEl.innerHTML = (fh ? '<button type="button" class="tj-now" data-posfix="'+escAttr(tradesFilter.key)+'"><div><span>수량</span><b>'+fmtQty(effQty(fh))+'주</b></div><div><span>평단가</span><b>'+tjFmt(effBuy(fh), fh.currency)+'</b></div><em>고치기</em></button>' : "")+
     '<div class="tj-two">'+cell(year+"년 실현손익", fmtKRWs(sum.realYear), pctClass(sum.realYear), Math.abs(sum.realAll-sum.realYear)>=1 ? "전체 "+fmtKRWs(sum.realAll) : "")+cell(year+"년 배당", fmtKRW(sum.divYear), "", Math.abs(sum.divAll-sum.divYear)>=1 ? "전체 "+fmtKRW(sum.divAll) : "")+'</div>';
   var lim = ui.tjN||30, more = rows.length-lim; if(more>0) rows = rows.slice(0, lim);
   var html = rows.map(tradeEntryHtml).join("");
@@ -15158,7 +15159,7 @@ async function rvLoad(syms, earliest){
 }
 function rvCompute(trades){
   var spy = RV.cache.SPY || null, idx = ledgerIndex(), realizedById = {};
-  Object.keys(idx).forEach(function(k){ idx[k].timeline.forEach(function(row){ if(row.t.type==="sell" && row.t.id) realizedById[row.t.id] = { pnl: row.realizedLocal, pct: row.avgAfter>0 ? row.t.price/row.avgAfter-1 : null }; }); });
+  Object.keys(idx).forEach(function(k){ idx[k].timeline.forEach(function(row){ if(row.t.type==="sell" && row.t.id) realizedById[row.t.id] = { pnl: row.realizedLocal, pct: (row.avgSold||row.avgAfter)>0 ? row.t.price/(row.avgSold||row.avgAfter)-1 : null }; }); });
   var spyAt = function(date){ if(!spy) return null; var i = rvIdx(spy, date); if(i<0) return null;
     var mx = 0; for(var j=Math.max(0,i-251); j<=i; j++) if(spy[j].c>mx) mx = spy[j].c;
     return { i:i, dd: spy[i].c/mx-1, a21: i+21<spy.length ? spy[i+21].c/spy[i].c-1 : null }; };
@@ -15277,10 +15278,13 @@ function pfWalk(scope){
   var all = (state.trades||[]).filter(function(t){ return (t.type==="buy"||t.type==="sell") && t.sym && t.qty>0 && (scope==="__ALL__" || t.account===scope); }).sort(tradeSortCmp);
   var keep = {}; dropSplitTrades(all).forEach(function(t){ keep[all.indexOf(t)] = 1; });
   var by = {}, H = {}; (state.watchlist||[]).forEach(function(w){ H[multKey(w)] = w; });
-  all.forEach(function(t, i){ var k = tradeKeyOf(t), g = by[k] = by[k] || { key:k, sym:t.sym, cur:t.currency||"USD", h:H[k]||null, ev:[], pend:null };
-    if(keep[i] || /조각/.test(t.memo||"")){ g.ev.push({ t:t, d:String(t.date), type:t.type, q:t.qty, p:t.price||0, fee:t.fee||0, fx:tradeFx(t), adj:1 }); return; }
+  all.forEach(function(t, i){ var k = tradeKeyOf(t), g = by[k] = by[k] || { key:k, sym:t.sym, cur:t.currency||"USD", h:H[k]||null, ev:[], pend:null, q:H[k] ? baseQty(H[k]) : 0, frag:null };
+    if(keep[i] || /조각/.test(t.memo||"")){
+      // 병합 때 못 바뀐 옛 주식 조각은 옛 단위로 적혀 있어서, 새 단위로 바꿔야 남은 주식의 산 값과 맞는다
+      var m = t.type==="sell" && g.frag && /조각/.test(t.memo||"") && Math.abs(g.frag.q-t.qty)<1e-3 ? g.frag.r : 1; if(m!==1) g.frag = null;
+      g.ev.push({ t:t, d:String(t.date), type:t.type, q:t.qty*m, p:(t.price||0)/m, fee:t.fee||0, fx:tradeFx(t), adj:1 }); g.q += (t.type==="buy" ? 1 : -1)*t.qty*m; return; }
     if(t.type==="sell"){ g.pend = t.qty; return; }
-    if(g.pend){ var r = t.qty/g.pend; g.ev.push({ d:String(t.date), type:"split", r:r }); g.pend = null; } });
+    if(g.pend){ var r = t.qty/g.pend, left = g.q-g.pend; g.frag = left>1e-6 ? { q:left, r:r } : null; g.q *= r; g.ev.push({ d:String(t.date), type:"split", r:r }); g.pend = null; } });
   return Object.keys(by).map(function(k){ var g = by[k], a = 1; g.base = g.h ? baseQty(g.h)>1e-9 : false;
     for(var i=g.ev.length-1; i>=0; i--){ if(g.ev[i].type==="split") a *= g.ev[i].r; else g.ev[i].adj = a; } return g; }).filter(function(g){ return g.ev.some(function(e){ return e.t; }); });
 }
